@@ -308,8 +308,9 @@
     text-align: left;
 }
 
+/* 字段间距统一由标签 margin（--blai-field-label-gap-*）决定，这里不再叠加。 */
 #blai-subrule-edit-modal .blai-subrule-field {
-    margin-bottom: var(--blai-space-10) !important;
+    margin-bottom: 0 !important;
 }
 
 #blai-subrule-edit-modal .blai-textarea {
@@ -322,11 +323,8 @@
     border-radius: var(--blai-radius-lg);
 }
 
-@media screen and (max-width: 600px) {#blai-rule-edit-modal .blai-edit-modal-card, #blai-subrule-edit-modal .blai-subrule-modal-card {
-    width: calc(100vw - var(--blai-size-20));
-    max-height: calc(var(--blai-viewport-h) - var(--blai-size-20));
-    padding: var(--blai-space-12);
-}}
+/* 编辑分组 / 编辑子规则的手机尺寸已收敛到 .blai-modal 语义类（99-mobile.css 整屏）。
+   旧版这里按 ID 写死 width/max-height，特异性盖过语义类导致差 20px 不满屏，已移除。 */
 
 /* 手机端「简易组合」头部：标题下拉、代码高亮、关闭三者必须落在同一条中线。
    原结构是「select + hint」两行块 + 单行控件，控件相对两行整体居中会与 select 错开。

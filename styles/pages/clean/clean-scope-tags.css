@@ -4,13 +4,15 @@
     z-index: var(--blai-z-modal);
 }
 
+/* 内容很少：按对话框处理，宽高随内容收缩，不再固定高度或整屏。 */
 .blai-scope-tag-editor-card {
-    width: 100%;
-    max-width: var(--blai-size-520);
+    width: min(var(--blai-dialog-w), calc(100vw - var(--blai-size-40)));
+    max-width: var(--blai-dialog-w);
+    height: auto;
     max-height: calc(var(--blai-viewport-h) - var(--blai-size-40));
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
-    padding: var(--blai-space-34) var(--blai-space-38) var(--blai-space-36);
+    padding: var(--blai-space-20) var(--blai-space-24);
     border-radius: var(--blai-radius-lg);
     background: var(--bg-surface);
     color: var(--text-main);
@@ -103,11 +105,11 @@
 
 @media screen and (min-width: 601px) {
 #blai-scope-tag-editor-modal .blai-scope-tag-editor-card {
-    width: min(var(--blai-size-560), calc(100vw - var(--blai-size-28)));
-    max-width: var(--blai-size-560);
-    height: calc(var(--blai-viewport-h) - var(--blai-size-28));
-    max-height: calc(var(--blai-viewport-h) - var(--blai-size-28));
-    padding: var(--blai-space-16) var(--blai-space-20) var(--blai-space-18);
+    width: min(var(--blai-dialog-w), calc(100vw - var(--blai-size-40)));
+    max-width: var(--blai-dialog-w);
+    height: auto;
+    max-height: calc(var(--blai-viewport-h) - var(--blai-size-40));
+    padding: var(--blai-space-18) var(--blai-space-20);
     border-radius: var(--blai-radius-lg);
     box-sizing: border-box;
 }
@@ -153,30 +155,7 @@
 }
 
 @media (max-width: 600px) {
-#blai-scope-tag-editor-modal {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: var(--blai-viewport-h);
-    align-items: stretch;
-    justify-content: stretch;
-    padding: 0;
-    margin: 0;
-    z-index: var(--blai-z-modal);
-}
-
-#blai-scope-tag-editor-modal .blai-scope-tag-editor-card {
-    width: 100vw !important;
-    max-width: 100vw !important;
-    height: var(--blai-viewport-h) !important;
-    max-height: var(--blai-viewport-h) !important;
-    margin: 0 !important;
-    padding: max(var(--blai-space-14), env(safe-area-inset-top)) max(var(--blai-space-14), env(safe-area-inset-right)) max(var(--blai-space-14), env(safe-area-inset-bottom)) max(var(--blai-space-14), env(safe-area-inset-left)) !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    box-sizing: border-box !important;
-}
-
+/* 手机端也走通用对话框：不铺满屏幕，宽高由内容决定，靠通用 .blai-modal-shell 居中。 */
 #blai-scope-tag-editor-modal .blai-scope-tag-editor-title {
     margin-bottom: var(--blai-space-10) !important;
     font-size: var(--blai-fs-title) !important;

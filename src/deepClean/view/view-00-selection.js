@@ -84,12 +84,18 @@ export function deepCleanHeaderStopAction() {
     return '<button id="blai-deep-clean-stop" class="blai-deep-clean-header-icon" type="button" aria-label="停止" title="停止"><i class="fas fa-xmark" aria-hidden="true"></i></button>';
 }
 
-export function setDeepCleanWorkspaceHeader(title, description, actionHtml = '') {
+export function setDeepCleanWorkspaceHeader(title, description, actionHtml = '', backHtml = '') {
     $('#blai-deep-clean-title').text(title).prop('hidden', !title);
     $('#blai-deep-clean-description').text(description).prop('hidden', !description);
+    $('#blai-deep-clean-header-back').html(backHtml);
     $('#blai-deep-clean-header-actions').html(actionHtml);
     // 停止态等无标题页面不留一条 58px 的空白顶栏，避免正文被顶到角落。
-    $('#blai-deep-clean-workspace > .blai-deep-clean-header').prop('hidden', !title && !description && !actionHtml);
+    $('#blai-deep-clean-workspace > .blai-deep-clean-header').prop('hidden', !title && !description && !actionHtml && !backHtml);
+}
+
+/** 顶栏标题左侧的无边框返回箭头；选择器沿用底栏按钮，不新增事件分支。 */
+export function deepCleanHeaderBackAction(attrs, label) {
+    return `<button ${attrs} class="blai-deep-clean-header-icon" type="button" aria-label="${label}" title="${label}"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>`;
 }
 
 export function openDeepCleanInitialSelection(options = {}) {
@@ -264,6 +270,7 @@ export function renderDeepCleanScanResult(scanResult = {}) {
         '扫描结果',
         directProgramApply ? '确认后按批处理并直接写入。' : '确认后逐批生成审核。',
         deepCleanHeaderCloseAction(),
+        deepCleanHeaderBackAction('id="blai-deep-clean-back-to-selection"', '上一步'),
     );
     $('#blai-deep-clean-content').html(`
         <section class="blai-deep-clean-result" aria-label="深度清理扫描结果">
@@ -278,7 +285,6 @@ export function renderDeepCleanScanResult(scanResult = {}) {
                 ${categories.map(([key, label]) => `<div><span>${deepCleanSafeHtml(label)}</span><strong>${Number(affectedByType[key]) || 0}</strong></div>`).join('')}
             </section>
             <div class="blai-deep-clean-actions">
-                <button id="blai-deep-clean-back-to-selection" class="blai-deep-clean-secondary-action" type="button" aria-label="上一步" title="上一步">上一步</button>
                 <button id="blai-deep-clean-preview" class="blai-deep-clean-secondary-action" type="button" aria-label="预览并筛选" title="预览并筛选">预览</button>
                 <button id="blai-deep-clean-process-program" class="blai-deep-clean-primary-action" type="button">${directProgramApply ? '直接写入' : '开始清理'}</button>
             </div>

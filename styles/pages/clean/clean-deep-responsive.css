@@ -109,9 +109,10 @@
     gap: var(--blai-space-10);
 }
 
+/* 两个模式选项仍并排一行：外层已单列，宽度足够，不必再各自占满一行。 */
 #blai-deep-clean-workspace .blai-deep-clean-mode-options {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--blai-space-2);
 }
 

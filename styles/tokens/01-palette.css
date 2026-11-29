@@ -50,6 +50,9 @@
        portal 到 body 的菜单不继承面板变量，故上面选择器列表把菜单类也接进来了。 */
     --blai-scrollbar-size: 7px;
     --blai-scrollbar-radius: var(--blai-radius-full);
+    /* 拇指在轨道内的透明内缩：让滚动条"浮"起来，不贴住左侧内容/边框，也不贴容器右边。
+       桌面 2px；手机轨道仅 5px，覆盖为 1px（见 base/00-reset.css）以免缩到看不见。 */
+    --blai-scrollbar-inset: 2px;
     /* 滚动条与左侧内容之间的留白：滚区右侧统一预留，避免拇指贴住菜单项或列表文字。 */
     --blai-scrollbar-gutter: var(--blai-space-6);
     --blai-scrollbar-thumb: rgba(0, 0, 0, 0.26);

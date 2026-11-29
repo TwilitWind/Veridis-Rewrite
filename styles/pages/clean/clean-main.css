@@ -61,7 +61,10 @@
 /* 左栏「标签作用范围」卡：标签列表吃掉卡片剩余高度，白卡填满不留灰底 */
 #blai-purifier-popup .blai-clean-primary-column > .blai-clean-section {
     display: grid;
-    grid-template-rows: auto auto auto minmax(0, 1fr);
+    /* 5 个子元素：页头 / 净化模式标题 / 模式卡片 / 标签列表标题 / 标签列表。
+       1fr 必须落在最后一行（列表）；写在第 4 行会把「标签列表」工具栏撑到 200px+，
+       标题被居中后上下各空出近 100px。 */
+    grid-template-rows: auto auto auto auto minmax(0, 1fr);
     align-content: stretch;
 }
 
@@ -97,9 +100,37 @@
     text-wrap: pretty;
 }
 
+/* 净化模式 / 标签列表：两个小模块的居左标题，图标 + 加粗文字同构。
+   上下视觉边距统一取 15px：subhead 直接 space-15，toolbar 因按钮居中偏移取 space-9+6px。 */
+#blai-purifier-popup :is(.blai-clean-subhead, .blai-clean-list-label) {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--blai-space-8);
+}
+
+#blai-purifier-popup :is(.blai-clean-subhead, .blai-clean-list-label) > i {
+    width: var(--blai-size-16);
+    flex: none;
+    /* 图标跟随标题文字色，不再单独用强调色，避免两个标题看起来像两个色块。 */
+    color: inherit;
+    font-size: var(--blai-font-13);
+    line-height: 1;
+    text-align: center;
+}
+
+#blai-purifier-popup :is(.blai-clean-subhead, .blai-clean-list-label) > strong {
+    font-size: var(--blai-font-13);
+    font-weight: var(--blai-weight-bold);
+}
+
+#blai-purifier-popup .blai-clean-subhead {
+    margin: var(--blai-space-15) 0;
+}
+
 #blai-purifier-popup .blai-clean-mode-cards {
     min-width: 0;
-    margin-top: var(--blai-space-12);
+    margin-top: 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -204,8 +235,11 @@
 
 #blai-purifier-popup .blai-clean-list-toolbar {
     min-width: 0;
-    margin-top: var(--blai-space-20);
-    padding: 0 0 var(--blai-space-10);
+    /* 工具栏里「新建标签」按钮高 32px、标题文字高 20px，flex 居中会让文字上下
+       各多出 6px。这里 margin/padding 取 9px，加上偏移后文字到卡片/列表的
+       视觉间距正好都是 15px（与「净化模式」标题一致）。 */
+    margin-top: var(--blai-space-9);
+    padding: 0 0 var(--blai-space-9);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -268,7 +302,8 @@
 #blai-purifier-popup .blai-clean-group-list {
     min-width: 0;
     max-height: min(54vh, var(--blai-size-560));
-    margin-top: var(--blai-space-14);
+    /* 标题下 15px 已由 toolbar 的 padding + 文字居中偏移凑足，这里不再叠加间距。 */
+    margin-top: 0;
     padding-right: var(--blai-space-4);
     display: grid;
     align-content: start;

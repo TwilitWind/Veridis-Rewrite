@@ -99,8 +99,6 @@
     /* 深底上滚动条拇指改为浅灰，否则黑色拇指在深卡上看不见。 */
     --blai-scrollbar-thumb: rgba(255, 255, 255, 0.3);
     --blai-scrollbar-thumb-hover: rgba(255, 255, 255, 0.46);
-    /* 深灰蓝底配白字，避免浅蓝底在深主题下发荧光；蓝同步去青。 */
-    --blai-dropdown-active-bg: #47567E;
     --re-escape: color-mix(in srgb, #FF8F40 76%, var(--text-main));
     --re-class: color-mix(in srgb, #39BAE6 76%, var(--text-main));
     --re-group: color-mix(in srgb, #D2A6FF 76%, var(--text-main));
@@ -139,7 +137,6 @@
     --blai-diff-program: #A85832;
     --blai-diff-ai: #8A6A9E;
     --blai-diff-manual: #8D7A3F;
-    --blai-dropdown-active-bg: #A85832;
     --re-escape: color-mix(in srgb, #C25E00 72%, var(--text-main));
     --re-class: color-mix(in srgb, #2A7B9B 72%, var(--text-main));
     --re-group: color-mix(in srgb, #7A4FA8 72%, var(--text-main));
@@ -182,7 +179,6 @@
     --blai-shadow-color: rgba(0, 0, 0, 0.44);
     --blai-scrollbar-thumb: rgba(255, 255, 255, 0.24);
     --blai-scrollbar-thumb-hover: rgba(255, 255, 255, 0.38);
-    --blai-dropdown-active-bg: #4A6147;
     --re-escape: color-mix(in srgb, #EBCB8B 76%, var(--text-main));
     --re-class: color-mix(in srgb, #A3BE8C 76%, var(--text-main));
     --re-group: color-mix(in srgb, #B48EAD 76%, var(--text-main));
@@ -293,9 +289,11 @@
 ) {
     --blai-dropdown-bg: var(--bg-surface);
     --blai-dropdown-ink: var(--text-main);
-    /* 强调色底白字：不跟 --accent-contrast（自动主题下它可能是浅灰底），保证白字对比。 */
-    --blai-dropdown-active-bg: #4D79CB;
-    --blai-dropdown-active-ink: #FFFFFF;
+    /* 下拉高亮跟随当前主题强调色：底色用 --accent-color，文字用 --accent-contrast。
+       两套主题各自定义强调色与反差文字色，自动主题下取酒馆 QuoteColor / BlurTintColor，
+       不再写死蓝色，也不再让浅色强调底配白字糊成一片。 */
+    --blai-dropdown-active-bg: var(--accent-color);
+    --blai-dropdown-active-ink: var(--accent-contrast);
     --blai-dropdown-border: var(--border-color);
     --blai-dropdown-radius: var(--blai-radius-10);
     /* 菜单四方向留白：上下左 6px、右侧再加 --blai-scrollbar-gutter，行间 2px，每行自带小圆角。

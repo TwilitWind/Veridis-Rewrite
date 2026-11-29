@@ -18,7 +18,7 @@
     gap: 0;
 }
 
-/* 处理设置、处理范围各成一张独立卡片：边框 + 圆角 + 内边距，和截图一致。 */
+/* 处理设置、处理范围各成一张容器色卡片浮在画布底上，与手机端一页化同构。 */
 #blai-deep-clean-workspace .blai-deep-clean-section,
 #blai-deep-clean-workspace .blai-deep-clean-resources {
     min-width: 0;
@@ -26,7 +26,7 @@
     padding: var(--blai-space-12) var(--blai-space-14);
     border: var(--blai-border-1) solid var(--border-color);
     border-radius: var(--blai-radius-lg);
-    background: transparent;
+    background: var(--bg-surface);
 }
 
 #blai-deep-clean-workspace :is(.blai-deep-clean-section h3, .blai-deep-clean-resource-header h3) {
@@ -152,6 +152,7 @@
     #blai-deep-clean-workspace .blai-deep-clean-preview-change-counter {
         padding-inline: var(--blai-space-3);
     }
+
 }
 
 /* 320~360px 极窄屏：两组左右箭头与「条目 N/M」标签都保留，只收紧几何。 */
@@ -235,17 +236,35 @@
     gap: var(--blai-space-10);
 }
 
-/* ---- 预览顶栏：标题与角色卡名合并，不再另占描述行 ---- */
+/* ---- 预览顶栏：标题与角色卡说明同行居中；标题字号与扫描结果一致 ---- */
 #blai-deep-clean-workspace:has(> .blai-deep-clean-content > .blai-deep-clean-preview) > .blai-deep-clean-header {
     min-height: var(--blai-size-44);
     padding: var(--blai-space-8) var(--blai-space-16);
 }
 
+#blai-deep-clean-workspace:has(> .blai-deep-clean-content > .blai-deep-clean-preview) .blai-deep-clean-heading {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--blai-space-8);
+}
+
 #blai-deep-clean-workspace:has(> .blai-deep-clean-content > .blai-deep-clean-preview) .blai-deep-clean-header h2 {
+    flex: 0 0 auto;
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
-    font-size: var(--blai-font-12);
+    white-space: nowrap;
+}
+
+#blai-deep-clean-workspace:has(> .blai-deep-clean-content > .blai-deep-clean-preview) .blai-deep-clean-header #blai-deep-clean-description {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--blai-font-11);
+    font-weight: var(--blai-weight-normal);
+    line-height: 1.35;
 }
 
 /* ---- 预览正文：条目名与徽标贴着正文，不做额外固定栏 ---- */

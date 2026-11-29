@@ -35,6 +35,7 @@
   "pages/clean/clean-deep-processing.css",
   "pages/clean/clean-deep-results.css",
   "pages/clean/clean-deep-preview.css",
+  "pages/clean/clean-deep-reverted-modal.css",
   "pages/clean/clean-deep-responsive.css",
   "pages/clean/clean-deep-polish.css",
   "pages/tools/00-tools.css",

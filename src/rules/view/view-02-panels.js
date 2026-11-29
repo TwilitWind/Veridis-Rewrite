@@ -1,5 +1,5 @@
 /** view 的分块：panels。实现按依赖拓扑拆分，对外接口从同名 barrel 导出。 */
-import { rulesUiState, captureEditGroupBaseline } from '../state.js';
+import { rulesUiState, captureEditGroupBaseline, captureSubruleFormBaseline } from '../state.js';
 import { getFadeDuration } from '../../ui/motion.js';
 import { safeHtml } from '../../ui/html.js';
 import { extensionName } from '../../settings/defaults.js';
@@ -37,6 +37,9 @@ export function renderSubrulesToModal() {
         const checkedAttr = subEnabled ? 'checked' : '';
         const moveUpDisabled = i === 0 ? 'disabled' : '';
         const moveDownDisabled = i === rulesUiState.currentEditingSubrules.length - 1 ? 'disabled' : '';
+        // 上移/下移只在「全部」筛选下显示：筛选后列表是子集，按原始下标移动会挪到看不见的位置。
+        // AI 改写 / 程序改写下隐藏，避免误操作。
+        const moveMenuHidden = activeFilter === 'all' ? '' : ' hidden';
 
         const badgeText = mode === 'regex' ? '正则' : mode === 'simple' ? '简易' : '文本';
         const badgeHTML = `<span class="blai-mapping-badge">${badgeText}</span>`;
@@ -50,14 +53,14 @@ export function renderSubrulesToModal() {
         let remarkHTML = '';
         if (remark) {
             remarkHTML = `
-                <div class="blai-subrule-remark" style="margin-top: 8px; padding-top: 10px; border-top: 1px dotted color-mix(in srgb, var(--text-main) 35%, color-mix(in srgb, var(--bg-base) 12%, transparent)); font-size: var(--blai-fs-note); color: var(--text-secondary);">
+                <div class="blai-subrule-remark">
                     <i class="fas fa-info-circle" style="margin-right: 4px;"></i>${safeHtml(remark)}
                 </div>
             `;
         }
 
         return `
-            <div class="blai-subrule-card ${subEnabled ? '' : 'blai-is-disabled'}" style="flex-shrink: 0; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; display: flex; flex-direction: column; box-shadow: 0 4px 10px color-mix(in srgb, var(--bg-base) 12%, transparent);">
+            <div class="blai-subrule-card ${subEnabled ? '' : 'blai-is-disabled'}">
                 <div class="blai-subrule-header">
                     <div class="blai-subrule-badges">
                         <label class="blai-checkbox-label blai-subrule-enable-label" title="${subEnabled ? '停用这条规则' : '启用这条规则'}">
@@ -72,8 +75,8 @@ export function renderSubrulesToModal() {
                         <div class="blai-subrule-menu-wrap">
                             <button class="blai-subrule-menu-toggle blai-subrule-action-btn" type="button" data-index="${i}" title="更多操作" aria-label="更多操作" aria-haspopup="true" aria-expanded="false"><i class="fas fa-ellipsis-vertical" aria-hidden="true"></i></button>
                             <div class="blai-subrule-menu" data-index="${i}" hidden>
-                                <button type="button" class="blai-subrule-menu-item" data-subrule-action="up" data-index="${i}" ${moveUpDisabled} hidden><i class="fas fa-arrow-up" aria-hidden="true"></i>上移</button>
-                                <button type="button" class="blai-subrule-menu-item" data-subrule-action="down" data-index="${i}" ${moveDownDisabled} hidden><i class="fas fa-arrow-down" aria-hidden="true"></i>下移</button>
+                                <button type="button" class="blai-subrule-menu-item" data-subrule-action="up" data-index="${i}" ${moveUpDisabled}${moveMenuHidden}><i class="fas fa-arrow-up" aria-hidden="true"></i>上移</button>
+                                <button type="button" class="blai-subrule-menu-item" data-subrule-action="down" data-index="${i}" ${moveDownDisabled}${moveMenuHidden}><i class="fas fa-arrow-down" aria-hidden="true"></i>下移</button>
                                 <button type="button" class="blai-subrule-menu-item" data-subrule-action="copy" data-index="${i}"><i class="fas fa-clone" aria-hidden="true"></i>复制</button>
                                 <button type="button" class="blai-subrule-menu-item" data-subrule-action="transfer" data-index="${i}"><i class="fas fa-arrows-turn-right" aria-hidden="true"></i><span aria-hidden="true">移动</span><span class="blai-visually-hidden">移至其他规则分组</span></button>
                                 <button type="button" class="blai-subrule-menu-item" data-subrule-action="remark" data-index="${i}"><i class="fas fa-comment-dots" aria-hidden="true"></i>备注</button>
@@ -138,6 +141,8 @@ export function openSingleRuleModal(index, options = {}) {
 
     $('#blai-modal-sub-mode').trigger('change');
     $('#blai-modal-sub-rewrite-mode').trigger('change');
+    // 表单全部就位后再记录基线；后续叉号据此判断是否有改动需要提醒。
+    captureSubruleFormBaseline();
     if (options.hideEditModal === true) $('#blai-rule-edit-modal').hide();
     $('#blai-subrule-edit-modal').css('display', 'flex').hide().fadeIn(getFadeDuration('in'));
 }
@@ -163,7 +168,7 @@ export function openEditModal(index = -1, options = {}) {
         rulesUiState.currentEditingSubrules = [{ targets: [], replacements: [], mode: 'simple', enabled: true, isEditing: false }];
     } else {
         const rule = settings.rules[index];
-        $('#blai-edit-modal-title').html('<i class="fas fa-pen"></i> 编辑规则分组');
+        $('#blai-edit-modal-title').html('<i class="fas fa-pen"></i> 编辑分组');
         $('#blai-edit-name').val(rule.name || '');
         rulesUiState.currentEditingSubrules = JSON.parse(JSON.stringify(rule.subRules || []));
         rulesUiState.currentEditingSubrules.forEach((sub) => {
@@ -178,5 +183,7 @@ export function openEditModal(index = -1, options = {}) {
     // 名称与规则都已就位，记录基线供关闭前判断是否有未保存改动。
     captureEditGroupBaseline();
     modal.css('display', 'flex');
+    const body = modal.find('.blai-edit-modal-body').get(0);
+    if (body) body.scrollTop = 0;
 }
 

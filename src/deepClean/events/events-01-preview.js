@@ -6,7 +6,7 @@ import { openMenuPopover, closeMenuPopover } from '../../ui/popover.js';
 import { deepCleanRuntimeState } from '../state.js';
 import { applyDeepCleanPreviewSelection } from '../lifecycle.js';
 import { cancelDeepCleanReviewComparisons } from '../review.js';
-import { renderDeepCleanPreview, renderDeepCleanScanResult } from '../view.js';
+import { renderDeepCleanPreview, renderDeepCleanScanResult, closeDeepCleanInitialSelection } from '../view.js';
 import { openDeepCleanRevertedModal, closeDeepCleanRevertedModal } from '../view/view-04-reverted-modal.js';
 import {
     createDeepCleanPreviewSession,
@@ -257,6 +257,19 @@ $(document).off('click', '[data-deep-clean-preview-reverted-open]').on('click', 
         active.changeIndex = Math.max(0, blockIndexes.indexOf(blockIndex));
         renderDeepCleanPreview(active);
         requestAnimationFrame(() => locateDeepCleanPreviewChange(active, blockIndex));
+    }, async () => {
+        // 叉号：关整个深度清理工作区；文案与顶栏叉号的丢弃确认保持一致。
+        const phase = deepCleanRuntimeState.deepCleanPhase;
+        const inProgress = ['frozen', 'scan-result', 'batch-processing', 'review', 'apply', 'stopping'].includes(phase);
+        const confirmed = await showConfirmModal(
+            inProgress
+                ? '深度清理尚未完成，关闭后会丢失本次扫描、预览与审核结果。确定关闭吗？'
+                : '确定关闭深度清理吗？',
+            { okText: '关闭' },
+        );
+        if (!confirmed) return;
+        closeDeepCleanRevertedModal();
+        closeDeepCleanInitialSelection();
     });
 });
 

@@ -115,9 +115,11 @@ export function bindScopeEvents() {
         const $menu = $(this).closest('.blai-clean-group-menu-wrap').find('.blai-clean-group-menu');
         const menu = $menu.get(0);
         if (!menu) return;
-        const willOpen = openGroupMenu !== menu;
+        // 以菜单自身 hidden 为唯一真源：popover.js 在 mousedown 捕获阶段静默关闭浮层时
+        // 不会通知本模块，openGroupMenu 残留会让下一次点击被当成「收起」吞掉，要点两次。
+        const isOpen = !menu.hasAttribute('hidden');
         closeScopeGroupMenus();
-        if (!willOpen) return;
+        if (isOpen) return;
         openGroupMenu = menu;
         openGroupMenuTrigger = trigger;
         openMenuPopover(trigger, menu);
@@ -144,9 +146,10 @@ export function bindScopeEvents() {
         const trigger = this;
         const menu = $(this).closest('.blai-clean-tag-menu-wrap').find('.blai-clean-tag-menu').get(0);
         if (!menu) return;
-        const willOpen = openTagMenu !== menu;
+        // 同上：用 hidden 真源，避免浮层被外部点击静默关闭后状态残留导致要点两次。
+        const isOpen = !menu.hasAttribute('hidden');
         closeScopeTagMenus();
-        if (!willOpen) return;
+        if (isOpen) return;
         openTagMenu = menu;
         openTagMenuTrigger = trigger;
         openMenuPopover(trigger, menu);

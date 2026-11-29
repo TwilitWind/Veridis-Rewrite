@@ -400,7 +400,7 @@
 
 #blai-purifier-popup.blai-app-shell .blai-ai-api-preset-actions {
     display: grid;
-    grid-template-columns: repeat(4, 36px);
+    grid-template-columns: repeat(3, 36px);
     gap: var(--blai-space-5);
 }
 
@@ -408,14 +408,16 @@
     display: none !important;
 }
 
-/* API 预设的四个操作收进一个竖省略号；原按钮仍作为隐藏的动作锚点保留事件绑定。 */
+/* API 预设：保存按钮常驻在省略号左侧，其余操作收进菜单；隐藏锚点保留事件绑定。
+   两个常驻按钮都用 .blai-ai-icon-button 的边框，与左侧下拉框(40px 高)视为一组。 */
 #blai-purifier-popup.blai-app-shell .blai-ai-preset-actions-wrap {
     position: relative;
     display: inline-flex;
     align-items: center;
+    gap: var(--blai-space-5);
 }
 
-#blai-purifier-popup.blai-app-shell .blai-ai-preset-actions-toggle {
+#blai-purifier-popup.blai-app-shell :is(#blai-ai-api-preset-save, .blai-ai-preset-actions-toggle) {
     width: var(--blai-size-40);
     height: var(--blai-size-40);
     min-width: var(--blai-size-40);
@@ -467,6 +469,11 @@
 
 
 
+/* 全局提示词放大按钮：去边框，靠图标本身表达操作，避免容器色卡内多余轮廓。 */
+#blai-purifier-popup.blai-app-shell #blai-ai-prompt-expand {
+    border: 0;
+}
+
 #blai-purifier-popup.blai-app-shell .blai-ai-icon-button:hover {
     border-color: var(--blai-border-highlight) !important;
     background: var(--bg-surface) !important;
@@ -483,11 +490,12 @@
     height: var(--blai-size-40);
 }
 
-/* 模型区：一行 = 模型下拉 + 操作菜单触发器；三个动作收进省略号菜单。 */
+/* 模型区：一行 = 模型下拉 + 刷新按钮 + 操作菜单触发器；刷新按钮常驻，其余动作收进菜单。
+   刷新按钮与下拉框同为 40px 并共用边框，三者视为一组。 */
 #blai-purifier-popup.blai-app-shell .blai-ai-model-row {
     min-width: 0;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto auto;
     align-items: center;
     gap: var(--blai-space-6);
 }

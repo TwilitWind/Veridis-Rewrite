@@ -11,9 +11,9 @@
     z-index: var(--blai-z-modal);
     display: none;
     padding: 0;
-    background: color-mix(in srgb, var(--text-main) 38%, transparent);
-    backdrop-filter: blur(9px);
-    -webkit-backdrop-filter: blur(9px);
+    background: var(--blai-scrim-color);
+    backdrop-filter: blur(var(--blai-scrim-blur));
+    -webkit-backdrop-filter: blur(var(--blai-scrim-blur));
 }
 
 #blai-deep-clean-backdrop.blai-is-open {
@@ -44,7 +44,7 @@
     align-items: stretch;
     justify-content: stretch;
     overflow: hidden;
-    background: var(--bg-surface);
+    background: var(--bg-base);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     color: var(--text-main);
@@ -63,14 +63,14 @@
    (1,0,0) 的媒体查询会被压掉，铺不满屏。 */
 #blai-deep-clean-backdrop.blai-modal-shell {
     padding: 0;
-    background: color-mix(in srgb, var(--text-main) 38%, transparent);
-    backdrop-filter: blur(9px);
-    -webkit-backdrop-filter: blur(9px);
+    background: var(--blai-scrim-color);
+    backdrop-filter: blur(var(--blai-scrim-blur));
+    -webkit-backdrop-filter: blur(var(--blai-scrim-blur));
 }
 
 #blai-deep-clean-workspace.blai-modal-shell {
     padding: 0;
-    background: var(--bg-surface);
+    background: var(--bg-base);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
 }
@@ -88,8 +88,8 @@
     padding: var(--blai-space-12) var(--blai-space-24);
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--blai-space-20);
+    justify-content: flex-start;
+    gap: var(--blai-space-8);
     border-bottom: var(--blai-border-1) solid var(--border-color);
     background: var(--bg-surface);
 }
@@ -97,8 +97,21 @@
 #blai-deep-clean-workspace .blai-deep-clean-heading {
     min-width: 0;
     display: flex;
-    align-items: baseline;
-    gap: var(--blai-space-13);
+    align-items: center;
+    gap: var(--blai-space-8);
+}
+
+/* 标题左侧返回箭头插槽：无内容时不占位，有内容时与标题垂直居中。 */
+#blai-deep-clean-workspace .blai-deep-clean-header-back {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    align-self: center;
+    border: 0;
+    background: transparent;
+}
+#blai-deep-clean-workspace .blai-deep-clean-header-back:empty {
+    display: none;
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-header h2, #blai-deep-clean-workspace .blai-deep-clean-header p, #blai-deep-clean-workspace .blai-deep-clean-content p, #blai-deep-clean-workspace .blai-deep-clean-content h3, #blai-deep-clean-workspace .blai-deep-clean-content h4 {
@@ -121,6 +134,7 @@
 
 #blai-deep-clean-workspace .blai-deep-clean-header-actions {
     flex: 0 0 auto;
+    margin-left: auto;
 }
 
 /* 右上角统一叉号：纯图标按钮，和导航箭头用同一套图标字号与方形触点。 */
@@ -144,12 +158,22 @@
     color: var(--text-main);
 }
 
-/* 工作区只用一层容器色，内部模块靠边框分区。 */
+/* 32px 触点里的 10px 图标默认内缩 11px；把图标推到顶栏内容左右边界，
+   标题紧跟图标，而不是隔着整个按钮盒和 20px 的旧间距。 */
+#blai-deep-clean-workspace .blai-deep-clean-header-back .blai-deep-clean-header-icon {
+    justify-content: flex-start;
+    margin-right: -22px;
+}
+#blai-deep-clean-workspace .blai-deep-clean-header-actions .blai-deep-clean-header-icon {
+    justify-content: flex-end;
+}
+
+/* 内容区回画布底色，内部模块用容器色浮出——与手机端一页化同构。 */
 #blai-deep-clean-workspace .blai-deep-clean-content {
     min-width: 0;
     min-height: 0;
     overflow: hidden;
-    background: var(--bg-surface);
+    background: var(--bg-base);
 }
 
 #blai-deep-clean-workspace :is(.blai-deep-clean-loading, .blai-deep-clean-error, .blai-deep-clean-empty) {

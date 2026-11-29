@@ -219,7 +219,7 @@
 }
 
 #blai-purifier-popup.blai-app-shell .blai-ai-api-preset-actions {
-    grid-template-columns: repeat(4, 32px);
+    grid-template-columns: repeat(3, 32px);
 }
 
 #blai-purifier-popup.blai-app-shell .blai-ai-api-preset-actions .blai-ai-icon-button {
@@ -466,23 +466,36 @@
     box-shadow: none !important;
 }
 
+/* 所有模型共用一个外框，行之间用缩进分隔线，避免每行各套一个框显得碎。 */
 #blai-ai-model-manage-modal .blai-ai-model-manage-list {
     min-height: 0;
     display: grid;
-    gap: var(--blai-space-4);
+    gap: 0;
     overflow-y: auto;
+    border: var(--blai-border-1) solid var(--border-color);
+    border-radius: var(--blai-radius-sm);
+    background: var(--blai-input-bg);
 }
 
 #blai-ai-model-manage-modal .blai-ai-model-manage-row {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--blai-space-8);
     min-height: var(--blai-size-36);
     padding: 0 var(--blai-space-10);
-    border: var(--blai-border-1) solid var(--border-color);
-    border-radius: var(--blai-radius-sm);
-    background: var(--blai-input-bg);
+}
+
+/* 分隔线左右各缩进一个行内边距，与文字/删除按钮对齐。 */
+#blai-ai-model-manage-modal .blai-ai-model-manage-row + .blai-ai-model-manage-row::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: var(--blai-space-10);
+    right: var(--blai-space-10);
+    height: var(--blai-border-1);
+    background: var(--border-color);
 }
 
 #blai-ai-model-manage-modal .blai-ai-model-manage-name {
@@ -501,6 +514,7 @@
 
 #blai-ai-model-manage-modal .blai-ai-model-manage-empty {
     margin: 0;
+    padding: var(--blai-space-10);
     color: var(--text-secondary);
     font-size: var(--blai-font-12);
 }

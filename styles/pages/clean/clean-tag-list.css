@@ -43,6 +43,7 @@
 }
 
 #blai-purifier-popup .blai-clean-tag-item {
+    position: relative;
     min-width: 0;
     min-height: var(--blai-size-48);
     /* 右侧留白与分组头同源 token，保证右侧操作组上下对齐。 */
@@ -55,8 +56,17 @@
     transition: background-color var(--blai-duration-slow) var(--blai-ease-out), opacity var(--blai-duration-slow) var(--blai-ease-out);
 }
 
-#blai-purifier-popup .blai-clean-tag-item + .blai-clean-tag-item {
-    border-top: var(--blai-border-1) solid var(--border-color);
+/* 相邻标签之间用缩进分隔线：左右各退一个行内边距，与分组头文字对齐，
+   避免整条横线顶到边框、显得死板。 */
+#blai-purifier-popup .blai-clean-tag-item + .blai-clean-tag-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: var(--blai-clean-tag-inline-pad);
+    right: var(--blai-clean-tag-inline-pad);
+    height: var(--blai-border-1);
+    background: var(--border-color);
+    pointer-events: none;
 }
 
 #blai-purifier-popup .blai-clean-tag-item:hover, #blai-purifier-popup .blai-clean-tag-item.is-active {

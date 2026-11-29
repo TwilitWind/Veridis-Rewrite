@@ -254,6 +254,30 @@
   --blai-size-1440: 1440px;
 }
 
+/* 浮层 token 放在 :root，手机端才能用媒体查询只覆盖模糊而不影响压暗值。
+   加载层等特殊情况只覆盖自己的模糊令牌，不再另起一套颜色。 */
+:root {
+  --blai-scrim-alpha: 30%;
+  --blai-scrim-blur: 9px;
+  /* 遮罩用纯黑混合：深色主题下若拿 --text-main（浅色正文）去混，40% 会提亮背景而不是压暗。
+     black 是关键字不依赖主题变量，放在 :root 就能稳定求值，各浮层只引用本 token。 */
+  --blai-scrim-color: color-mix(in srgb, black var(--blai-scrim-alpha), transparent);
+  --blai-loading-blur: 5px;
+
+  /* 尺寸分两档：对话框由内容决定高度，大弹窗桌面定高、手机全屏。 */
+  --blai-dialog-w: var(--blai-size-420);
+  --blai-modal-w: var(--blai-size-560);
+  --blai-modal-h-offset: var(--blai-size-28);
+
+  /* 表单字段标签（分组名称 / 规则列表 / 备注 / 处理方式 / 查找内容 / 替换为 等）功能相同：
+     字号与上下间距收成一组 token，双端一致，避免各弹窗各写内联 style。
+     视觉间距：距上方控件 15px、距下方控件 10px，由标签 margin 唯一决定
+     （字段容器的 gap / margin 全部归零，见 home-breakpoints.css）。 */
+  --blai-field-label-fs: var(--blai-fs-body);
+  --blai-field-label-gap-above: var(--blai-space-15);
+  --blai-field-label-gap-below: var(--blai-space-10);
+}
+
 /* 语义层：组件只引用这一层，改一处全站同步。 */
 #blai-purifier-popup, .blai-modal-shell, #blai-scope-tag-editor-modal, #blai-rule-transfer-modal, #blai-diff-modal, #blai-rule-search-modal, #blai-preset-import-choice-modal, .blai-toast, #blai-loading-overlay, #blai-tour-layer {
   /* 内容区四周留白：模块卡片内边距、模块之间、模块到边。统一加大一档，避免次级容器贴边。 */
@@ -302,6 +326,7 @@
   --blai-modal-btn-height: var(--blai-size-32);
   /* 弹窗底栏左右留白：按钮距卡片边缘的统一距离，深度清理底栏也读这里。 */
   --blai-modal-pad-x: var(--blai-space-20);
+
   /* 开关与同排文字/图标之间的横向间距：全站只有一个值，避免各行疏密不一。 */
   --blai-switch-gap: var(--blai-space-8);
   /* 净化透视弹窗：顶栏与工具行视作一组，左右内边距共用同一来源；
@@ -322,7 +347,9 @@
     --blai-dialog-btn-height: var(--blai-size-32);
     --blai-dialog-btn-min-width: var(--blai-size-104);
     --blai-dialog-actions-gap: var(--blai-space-8);
-    --blai-dialog-actions-pad-x: var(--blai-space-20);
+    /* 底栏不再额外左右留白：卡片自身已有 padding，再叠一层会让最右按钮离内容边缘多出一截（图2 红框）。
+       与正文贴齐内容区右边缘，pad-x 归零。 */
+    --blai-dialog-actions-pad-x: var(--blai-space-0);
 }
 
 @media (max-width: 600px) {
@@ -332,7 +359,7 @@
     #blai-binding-history-modal, #blai-zh-dictionary-modal, #blai-rule-transfer-modal
 ) {
     --blai-dialog-btn-pad: var(--blai-space-6) var(--blai-space-10);
-    --blai-dialog-actions-pad-x: var(--blai-space-16);
+    --blai-dialog-actions-pad-x: var(--blai-space-0);
 }
 }
 
@@ -349,6 +376,8 @@
   --blai-fs-control-compact: 13px;
   /* 弹窗底部按钮：手机端单独一档，与桌面分离；当前同为 8px 12px。 */
   --blai-modal-btn-pad: var(--blai-btn-pad);
+  /* 手机端只关模糊，压暗值仍与桌面共用。 */
+  --blai-scrim-blur: 0px;
 }
 
 /* 语义令牌定义在 #blai-diff-modal 自身上，手机端覆盖也必须落在同一元素；
@@ -356,6 +385,18 @@
 @media (max-width: 600px) {
 #blai-diff-modal {
   --blai-diff-inline-pad: var(--blai-space-8);
+}
+}
+
+/* 手机端间距与桌面分开管理：在 shell 上覆盖同名语义令牌，
+   组件无需改动，桌面改 :root 也不会连带手机。值为独立档，不用裸 px。 */
+@media (max-width: 600px) {
+#blai-purifier-popup.blai-app-shell {
+  --blai-canvas-pad: var(--blai-space-12);
+  --blai-panel-pad: var(--blai-space-14);
+  --blai-panel-pad-tight: var(--blai-space-12);
+  --blai-panel-gap: var(--blai-space-12);
+  --blai-column-gap: var(--blai-space-12);
 }
 }
 }

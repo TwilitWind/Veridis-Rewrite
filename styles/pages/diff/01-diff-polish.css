@@ -6,9 +6,9 @@
     background: var(--blai-scrim);
 }
 
-/* 卡片跟随主题容器色：日间主题就是白色。 */
+/* 卡片用画布底做「底色」，顶栏与内部模块再用容器色浮出——两端同构。 */
 #blai-diff-modal > .blai-diff-modal-card {
-    background: var(--bg-surface);
+    background: var(--bg-base);
     box-shadow: 0 12px 30px var(--blai-modal-shadow);
 }
 

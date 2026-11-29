@@ -38,13 +38,12 @@
                                                     <span class="blai-ai-preset-actions-wrap">
                                                         <span class="blai-ai-api-preset-actions" hidden>
                                                             <button type="button" id="blai-ai-api-preset-new" class="blai-ai-icon-button" title="将当前 API 配置另存为新预设" aria-label="将当前 API 配置另存为新预设"><i class="fas fa-plus" aria-hidden="true"></i></button>
-                                                            <button type="button" id="blai-ai-api-preset-save" class="blai-ai-icon-button" title="保存当前 API 配置" aria-label="保存当前 API 配置"><i class="fas fa-save" aria-hidden="true"></i></button>
                                                             <button type="button" id="blai-ai-api-preset-edit" class="blai-ai-icon-button" title="重命名当前 API 预设" aria-label="重命名当前 API 预设"><i class="fas fa-pen" aria-hidden="true"></i></button>
                                                             <button type="button" id="blai-ai-api-preset-delete" class="blai-ai-icon-button" title="删除当前 API 预设" aria-label="删除当前 API 预设"><i class="fas fa-trash" aria-hidden="true"></i></button>
                                                         </span>
+                                                        <button type="button" id="blai-ai-api-preset-save" class="blai-ai-icon-button" title="保存当前 API 配置" aria-label="保存当前 API 配置"><i class="fas fa-save" aria-hidden="true"></i></button>
                                                         <button type="button" id="blai-ai-preset-actions-toggle" class="blai-ai-icon-button blai-ai-preset-actions-toggle" title="API 预设操作" aria-label="API 预设操作" aria-haspopup="menu" aria-expanded="false"><i class="fas fa-ellipsis-vertical" aria-hidden="true"></i></button>
                                                         <div id="blai-ai-preset-actions-menu" class="blai-preset-menu blai-ai-preset-actions-menu" role="menu" aria-label="API 预设操作" hidden>
-                                                            <button type="button" class="blai-preset-menu-item" role="menuitem" data-blai-ai-preset-action="#blai-ai-api-preset-save"><i class="fas fa-save" aria-hidden="true"></i><span>保存</span></button>
                                                             <button type="button" class="blai-preset-menu-item" role="menuitem" data-blai-ai-preset-action="#blai-ai-api-preset-new"><i class="fas fa-plus" aria-hidden="true"></i><span>新建</span></button>
                                                             <button type="button" class="blai-preset-menu-item" role="menuitem" data-blai-ai-preset-action="#blai-ai-api-preset-edit"><i class="fas fa-pen" aria-hidden="true"></i><span>重命名</span></button>
                                                             <button type="button" class="blai-preset-menu-item blai-preset-action-danger" role="menuitem" data-blai-ai-preset-action="#blai-ai-api-preset-delete"><i class="fas fa-trash" aria-hidden="true"></i><span>删除</span></button>
@@ -73,15 +72,15 @@
                                                 </span>
                                                 <span class="blai-ai-compound-control blai-ai-model-row">
                                                     <select id="blai-ai-model" class="blai-select-box blai-ai-model-select" aria-label="模型"></select>
+                                                    <button type="button" id="blai-ai-model-fetch" class="blai-ai-icon-button" aria-label="刷新模型列表" title="刷新模型列表"><i class="fas fa-rotate" aria-hidden="true"></i></button>
                                                     <button type="button" id="blai-ai-model-actions-toggle" class="blai-ai-icon-button blai-ai-model-actions-toggle" aria-haspopup="menu" aria-expanded="false" title="模型操作" aria-label="模型操作"><i class="fas fa-ellipsis-vertical" aria-hidden="true"></i></button>
                                                     <div id="blai-ai-model-actions-menu" class="blai-preset-menu blai-ai-model-actions-menu" role="menu" hidden>
                                                         <button type="button" id="blai-ai-model-manual-add" class="blai-preset-menu-item" role="menuitem" aria-label="手动填写模型 ID" title="手动填写模型 ID"><i class="fas fa-pen" aria-hidden="true"></i><span>手动填写</span></button>
-                                                        <button type="button" id="blai-ai-model-manage" class="blai-preset-menu-item" role="menuitem" aria-label="管理手动模型" title="管理手动模型"><i class="fas fa-list-check" aria-hidden="true"></i><span>管理模型</span></button>
-                                                        <button type="button" id="blai-ai-model-fetch" class="blai-preset-menu-item" role="menuitem" aria-label="刷新模型列表" title="刷新模型列表"><i class="fas fa-rotate" aria-hidden="true"></i><span>刷新模型</span></button>
+                                                        <button type="button" id="blai-ai-model-manage" class="blai-preset-menu-item" role="menuitem" aria-label="模型管理" title="模型管理"><i class="fas fa-list-check" aria-hidden="true"></i><span>管理模型</span></button>
                                                     </div>
                                                 </span>
                                             </label>
-                                            <button id="blai-ai-generation-open" type="button" class="blai-ai-generation-open" aria-haspopup="dialog" aria-controls="blai-ai-generation-modal" aria-expanded="false" aria-label="高级生成参数" title="高级生成参数">
+                                            <button id="blai-ai-generation-open" type="button" class="blai-ai-generation-open" aria-haspopup="dialog" aria-controls="blai-ai-generation-modal" aria-expanded="false" aria-label="生成参数" title="生成参数">
                                                 <span><i class="fas fa-sliders" aria-hidden="true"></i>生成参数</span>
                                                 <small>默认参数可直接使用，熟悉采样设置后再调整。</small>
                                             </button>
@@ -118,11 +117,11 @@
                                                 <label class="blai-ai-control" title="控制候选 token 的累计概率范围，越低越保守"><span class="blai-ai-control-label">Top P</span><input type="number" id="blai-ai-top-p" class="blai-input" min="0" max="1" step="0.01"></label>
                                                 <label class="blai-ai-control" title="只保留概率最高的前 K 个 token；0 表示不额外限制"><span class="blai-ai-control-label">Top K</span><input type="number" id="blai-ai-top-k" class="blai-input" min="0" max="500" step="1"></label>
                                                 <label class="blai-ai-control" title="发送给接口的最大输出 token；0 表示使用接口默认值"><span class="blai-ai-control-label">最大输出 Token</span><input type="number" id="blai-ai-max-tokens" class="blai-input" min="0" max="65536" step="1"></label>
+                                                <label class="blai-ai-control" title="单次请求发送给模型的原文字符数，不是历史消息条数"><span class="blai-ai-control-label">上下文上限</span><input type="number" id="blai-ai-max-context" class="blai-input" min="1000" max="60000" step="500"></label>
+                                                <label class="blai-ai-control" title="把同一条消息内命中的改写目标按此数量分批"><span class="blai-ai-control-label">每次改写条数</span><input type="number" id="blai-ai-max-items" class="blai-input" min="1" step="1"></label>
                                                 <label class="blai-ai-control" title="降低模型重复已经出现过的词；标准范围为 -2 到 2"><span class="blai-ai-control-label">频率惩罚</span><input type="number" id="blai-ai-frequency-penalty" class="blai-input" min="-2" max="2" step="0.01"></label>
                                                 <label class="blai-ai-control" title="降低模型谈论已经出现过的主题；标准范围为 -2 到 2"><span class="blai-ai-control-label">存在惩罚</span><input type="number" id="blai-ai-presence-penalty" class="blai-input" min="-2" max="2" step="0.01"></label>
                                                 <label class="blai-ai-control" title="部分兼容接口支持；1 表示不额外启用"><span class="blai-ai-control-label">重复惩罚</span><input type="number" id="blai-ai-repetition-penalty" class="blai-input" min="1" max="2" step="0.01"></label>
-                                                <label class="blai-ai-control" title="把同一条消息内命中的改写目标按此数量分批"><span class="blai-ai-control-label">每次改写条数</span><input type="number" id="blai-ai-max-items" class="blai-input" min="1" step="1"></label>
-                                                <label class="blai-ai-control" title="单次请求发送给模型的原文字符数，不是历史消息条数"><span class="blai-ai-control-label">上下文上限</span><input type="number" id="blai-ai-max-context" class="blai-input" min="1000" max="60000" step="500"></label>
                                                 <label class="blai-ai-control" title="超时或网络错误时，只重试未完成的批"><span class="blai-ai-control-label">失败重试次数</span><input type="number" id="blai-ai-max-retries" class="blai-input" min="0" max="5" step="1"></label>
                                                 <label class="blai-ai-control" title="单次请求的等待秒数"><span class="blai-ai-control-label">请求超时</span><input type="number" id="blai-ai-timeout" class="blai-input" min="1" max="120" step="1"></label>
                                             </div>

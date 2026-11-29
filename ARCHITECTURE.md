@@ -15,8 +15,8 @@ SillyTavern 扩展，无打包器、无 npm 依赖。`manifest.json` 只声明�
 
 四条硬约束：
 
-1. `src/` `styles/` `templates/` `vendor/` 必须随扩展安装；只拷两个产物会因模块加载失败不启动。
-2. 样式只改 `styles/` 分文件；改完由维护者按源码仓库 `DEVELOPMENT.md` 的流程执行构建与闸门。
+1. **安装 zip 带运行闭包和样式源码**：`src/` `templates/` `vendor/` `images/` 必须随扩展安装，`index.js` 会直接 import / 读取它们；`styles/` 是唯一样式真源并固定随包，根 `style.css` 是构建产物，禁止 `@import` 外壳。
+2. 样式只改 `styles/` 分文件；改完由维护者按源码仓库 `DEVELOPMENT.md` 的流程执行构建与闸门，再生成安装 zip。源码以 GitHub 仓库为准。
 3. 改完刷新酒馆页面：ESM 与 CSS 都走浏览器缓存。
 4. 不引入打包器；校验靠 `node --check` 与真机刷新核对。
 

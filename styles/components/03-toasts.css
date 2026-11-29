@@ -193,11 +193,23 @@
     box-sizing: border-box;
 }
 
-.blai-modal-shell:not(#blai-tour-layer) {
-    background: color-mix(in srgb, var(--text-main) 38%, transparent);
+/* 次级弹窗 / 对话框在基础层就不铺遮罩，避免叠第二层。 */
+.blai-modal-shell:not(#blai-tour-layer):not(.blai-modal-shell-raised):not(.blai-no-scrim):not(.blai-plugin-dialog):not(#blai-risk-confirm-modal):not(#blai-risk-info-modal) {
+    background: var(--blai-scrim-color);
 }
 
-.blai-modal-shell > .blai-modal-card {
+/* 手机端次级对话框 / 编辑子规则同样不叠第二层遮罩。 */
+.blai-modal-shell.blai-no-scrim,
+.blai-modal-shell.blai-modal-shell-raised,
+.blai-modal-shell.blai-plugin-dialog,
+.blai-modal-shell#blai-risk-confirm-modal,
+.blai-modal-shell#blai-risk-info-modal {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.blai-modal-shell:not(.blai-modal) > .blai-modal-card {
     width: 100% !important;
     max-width: var(--blai-size-420) !important;
     max-height: calc(var(--blai-viewport-h) - var(--blai-size-40)) !important;

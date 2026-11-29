@@ -443,7 +443,9 @@
     aspect-ratio: auto;
     border: 0;
     border-radius: 0;
-    background: var(--bg-surface);
+    /* 手机端与桌面同构：外壳用画布色，模块卡用容器色，靠明度差分区。
+       旧值 --bg-surface 会让顶栏/底栏/模块卡与外壳同色，分区感归零。 */
+    background: var(--bg-base);
     box-shadow: none;
     grid-template-rows: auto minmax(0, 1fr) auto;
 }

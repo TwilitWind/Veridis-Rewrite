@@ -5,34 +5,16 @@
    --------------------------------------------------------------------------- */
 @media (min-width: 601px) {
     /* 三个弹窗同一把尺子：更窄（560px）更高（整屏减 28px），避免横向松散 */
-    #blai-rule-search-modal,
-    #blai-rule-edit-modal,
-    #blai-scope-tag-editor-modal {
+    #blai-rule-search-modal {
         padding: var(--blai-space-14);
     }
 
-    #blai-rule-search-modal > .blai-rule-search-card,
-    #blai-rule-edit-modal > .blai-edit-modal-card,
-    #blai-scope-tag-editor-modal > .blai-scope-tag-editor-card {
+    #blai-rule-search-modal > .blai-rule-search-card {
         width: min(var(--blai-size-560), calc(100vw - var(--blai-size-28)));
         max-width: var(--blai-size-560);
         height: calc(var(--blai-viewport-h) - var(--blai-size-28));
         max-height: calc(var(--blai-viewport-h) - var(--blai-size-28));
         border-radius: var(--blai-radius-lg);
-    }
-
-    /* 编辑规则弹窗与编辑规则分组弹窗同一把尺子：以前者为准 */
-    #blai-subrule-edit-modal {
-        padding: var(--blai-space-14);
-    }
-
-    #blai-subrule-edit-modal > .blai-subrule-modal-card {
-        width: min(var(--blai-size-560), calc(100vw - var(--blai-size-28)));
-        max-width: var(--blai-size-560);
-        height: calc(var(--blai-viewport-h) - var(--blai-size-28));
-        max-height: calc(var(--blai-viewport-h) - var(--blai-size-28));
-        border-radius: var(--blai-radius-lg);
-        box-sizing: border-box;
     }
 
     #blai-rule-search-modal > .blai-rule-search-card {
@@ -93,13 +75,10 @@
 
 /* ---------------------------------------------------------------------------
  * 三个编辑弹窗（编辑规则集 / 编辑单条规则 / 新增标签）的统一版式。
- * 1) 三张卡片内边距用同一组数：16 / 20，标题下 12。
- * 2) 整张弹窗只用一层容器色；顶栏、正文、底栏不再分三段底色。
- * 3) 内部模块靠低对比边框分组，不再铺第二层填充块。
+ * 1) 卡片内边距用同一组数：16 / 20，标题下 12。
+ * 2) 编辑分组 / 编辑子规则改为顶栏、底栏容器色 + 中间画布色；范围标签弹窗仍整块容器色。
  * --------------------------------------------------------------------------- */
 
-#blai-rule-edit-modal.blai-modal-shell > .blai-edit-modal-card,
-#blai-subrule-edit-modal.blai-modal-shell > .blai-subrule-modal-card,
 #blai-scope-tag-editor-modal.blai-modal-shell > .blai-scope-tag-editor-card {
     padding: var(--blai-space-16) var(--blai-space-20) !important;
     background: var(--bg-surface) !important;
@@ -161,7 +140,8 @@
 
 /* 规则详情页的代码高亮开关与关闭按钮：去掉背景框与描边，控件直接落在弹窗底色上 */
 #blai-subrule-edit-modal .blai-regex-highlight-switch,
-#blai-subrule-edit-modal .blai-subrule-close-btn {
+#blai-subrule-edit-modal .blai-subrule-close-btn,
+#blai-subrule-edit-modal .blai-subrule-back-btn {
     padding: 0 !important;
     border: 0 !important;
     border-radius: 0 !important;
@@ -214,7 +194,8 @@
    只有字段里的输入框有底色与边框；标题直接落在弹窗底色上。 */
 #blai-subrule-edit-modal .blai-subrule-field {
     padding: 0 !important;
-    margin: 0 0 var(--blai-space-14) !important;
+    /* 字段间距交给标签 margin（--blai-field-label-gap-*）统一决定，这里不再叠加。 */
+    margin: 0 !important;
     background: none !important;
     border-radius: 0 !important;
 }
@@ -443,12 +424,12 @@
 }
 
 /* 底栏：与卡片同色，向下/左右顶到卡片边缘 */
-#blai-rule-edit-modal .blai-modal-actions,
 #blai-subrule-edit-modal .blai-subrule-footer {
-    margin: 0 calc(-1 * var(--blai-modal-pad-x)) calc(-1 * var(--blai-modal-pad-y)) !important;
-    padding: var(--blai-space-8) var(--blai-modal-pad-x) !important;
+    margin: 0;
+    padding: var(--blai-space-12);
     background: var(--bg-surface);
-    border-top: 0;
+    border: 0;
+    border-radius: var(--blai-radius-lg);
     box-sizing: border-box;
     flex-shrink: 0;
 }
@@ -474,4 +455,308 @@
     padding-left: var(--blai-space-12);
     padding-right: var(--blai-space-12);
 }
+}
+
+/* ---------------------------------------------------------------------------
+ * 编辑分组 / 编辑子规则：顶栏底栏容器色，中间画布色，模块容器色。
+ * 浅字标题裸排，只有下方控件与模块铺容器色；分组名滚出后，
+ * 「规则列表 + 分组·名称」并入顶栏，不能和顶栏标题之间夹一层灰底。
+ * --------------------------------------------------------------------------- */
+#blai-rule-edit-modal.blai-modal-shell > .blai-edit-modal-card,
+#blai-subrule-edit-modal.blai-modal-shell > .blai-subrule-modal-card {
+    gap: 0;
+    padding: var(--blai-space-16) var(--blai-modal-pad-x);
+    border: 0;
+    border-radius: var(--blai-radius-lg);
+    background: var(--bg-base);
+    box-shadow: var(--blai-shadow-lg);
+}
+
+#blai-rule-edit-modal .blai-edit-modal-head,
+#blai-subrule-edit-modal .blai-subrule-modal-header {
+    margin: calc(-1 * var(--blai-modal-pad-y)) calc(-1 * var(--blai-modal-pad-x)) 0;
+    padding: var(--blai-space-12) var(--blai-modal-pad-x);
+    border: 0;
+    border-bottom: 1px solid var(--blai-border-soft) !important;
+    background: var(--bg-surface);
+    box-shadow: none;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+#blai-rule-edit-modal .blai-modal-actions,
+#blai-subrule-edit-modal .blai-subrule-footer {
+    margin: 0 calc(-1 * var(--blai-modal-pad-x)) calc(-1 * var(--blai-modal-pad-y));
+    padding: var(--blai-space-12) var(--blai-modal-pad-x);
+    border: 0;
+    border-top: 1px solid var(--blai-border-soft) !important;
+    background: var(--bg-surface);
+    box-shadow: none;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+#blai-rule-edit-modal .blai-edit-modal-head,
+#blai-subrule-edit-modal .blai-subrule-modal-header {
+    border-radius: var(--blai-radius-lg) var(--blai-radius-lg) 0 0;
+}
+
+#blai-rule-edit-modal .blai-modal-actions,
+#blai-subrule-edit-modal .blai-subrule-footer {
+    border-radius: 0 0 var(--blai-radius-lg) var(--blai-radius-lg);
+}
+
+#blai-rule-edit-modal .blai-edit-modal-body,
+#blai-subrule-edit-modal .blai-subrule-modal-body {
+    /* 字段间距由标签 margin（--blai-field-label-gap-*）唯一决定，body 不再叠加 gap/上下 padding。 */
+    gap: 0;
+    /* 内容区自身铺满卡片宽度，否则 overflow-x 会把吸顶行的负边距裁掉。 */
+    margin-inline: calc(-1 * var(--blai-modal-pad-x));
+    padding: 0 var(--blai-modal-pad-x);
+    background: transparent;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 两个编辑弹窗内容区隐藏滚动条，滚动能力保留；吸顶行因此不再需要滚动条补偿。 */
+#blai-rule-edit-modal .blai-edit-modal-body::-webkit-scrollbar,
+#blai-subrule-edit-modal .blai-subrule-modal-body::-webkit-scrollbar {
+    display: none;
+}
+
+#blai-rule-edit-modal .blai-edit-modal-body,
+#blai-subrule-edit-modal .blai-subrule-modal-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* 浅字标题不铺容器色；它下面的输入框才用容器色 + 1px 边框。 */
+#blai-rule-edit-modal .blai-edit-field {
+    gap: var(--blai-space-6);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+#blai-rule-edit-modal #blai-edit-name,
+#blai-subrule-edit-modal .blai-input,
+#blai-subrule-edit-modal .blai-textarea {
+    background-color: var(--bg-surface);
+    border: var(--blai-border-1) solid var(--border-color);
+}
+
+/* 「规则列表」是普通字段标签，随内容一起滚动，不再吸顶。 */
+#blai-rule-edit-modal .blai-edit-list-head {
+    display: flex;
+    align-items: center;
+    min-height: var(--blai-size-28);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+/* 表单字段标签统一节奏（分组名称 / 规则列表 / 备注 / 处理方式 / 查找内容 / 替换为）：
+   距上方控件 15px、距下方控件 10px，全部由标签 margin 唯一决定。
+   为此先把字段容器的 gap / margin 归零，避免散落各处的容器间距叠加进来；
+   这样所有同类标签只靠下面这一条规则 + token 管住，不再挨个写。 */
+/* 注意：#blai-edit-subrules-container 不在此列——它的 gap 是卡片之间的间距，
+   归零会让规则卡片直角粘连。标签间距只靠字段自身的 margin 决定。 */
+:is(#blai-rule-edit-modal, #blai-subrule-edit-modal)
+    :is(.blai-edit-field, .blai-subrule-field) {
+    gap: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+:is(#blai-rule-edit-modal, #blai-subrule-edit-modal) .blai-field-label {
+    font-size: var(--blai-field-label-fs);
+    font-weight: var(--blai-weight-normal);
+    line-height: 1.35;
+    margin-top: var(--blai-field-label-gap-above);
+    margin-bottom: var(--blai-field-label-gap-below);
+}
+
+/* 「替换为」标签与右侧操作按钮同排：间距落在同排容器上，
+   标签自身边距归零，避免把按钮顶歪；容器仍读同一组 token。 */
+#blai-subrule-edit-modal .blai-subrule-replacement-head {
+    margin-top: var(--blai-field-label-gap-above);
+    margin-bottom: var(--blai-field-label-gap-below);
+}
+#blai-subrule-edit-modal .blai-subrule-replacement-head .blai-field-label {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+/* 编辑子规则顶栏：返回箭头与「编辑规则」标题成组，其余控件顺次排列。 */
+#blai-subrule-edit-modal .blai-subrule-heading {
+    flex: 0 0 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--blai-space-6);
+}
+#blai-subrule-edit-modal .blai-subrule-modal-title {
+    margin: 0;
+    color: var(--text-main);
+    font-size: var(--blai-fs-title);
+    font-weight: var(--blai-weight-bold);
+    line-height: 1.3;
+    white-space: nowrap;
+}
+#blai-subrule-edit-modal .blai-subrule-back-btn {
+    width: var(--blai-size-28);
+    min-width: var(--blai-size-28);
+    height: var(--blai-size-28);
+    min-height: var(--blai-size-28);
+    padding: 0;
+    font-size: var(--blai-fs-control-icon);
+    line-height: 1;
+}
+
+/* 手机端顶栏多出标题组：标题与两个图标走第一行，模式下拉与提示各占一行。 */
+@media screen and (max-width: 600px) {
+#blai-subrule-edit-modal .blai-subrule-modal-header {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-rows: auto auto auto;
+}
+#blai-subrule-edit-modal .blai-subrule-heading {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+}
+#blai-subrule-edit-modal .blai-regex-highlight-switch {
+    grid-column: 2;
+    grid-row: 1;
+}
+#blai-subrule-edit-modal .blai-subrule-close-btn {
+    grid-column: 3;
+    grid-row: 1;
+}
+#blai-subrule-edit-modal .blai-subrule-mode-select-wrap {
+    grid-column: 1 / -1;
+    grid-row: 2;
+}
+#blai-subrule-edit-modal .blai-subrule-mode-hint {
+    grid-column: 1 / -1;
+    grid-row: 3;
+}
+}
+
+#blai-rule-edit-modal #blai-edit-subrules-container {
+    flex: 0 0 auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+}
+
+#blai-rule-edit-modal #blai-edit-subrules-container .blai-subrule-card,
+#blai-rule-edit-modal #blai-edit-subrules-container .blai-subrule-empty,
+#blai-subrule-edit-modal .blai-subrule-rewrite-segment,
+#blai-subrule-edit-modal .blai-regex-replacement-list {
+    border: 0;
+    border-radius: var(--blai-radius-lg);
+    background: var(--bg-surface);
+    box-shadow: none;
+}
+
+#blai-subrule-edit-modal .blai-regex-replacement-list {
+    padding: var(--blai-space-10);
+}
+
+/* 匹配测试区展开后只保留多行输入框自身底色，框外容器不再铺容器色。 */
+#blai-subrule-edit-modal .blai-regex-test-panel {
+    margin-top: var(--blai-space-8);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+#blai-rule-edit-modal #blai-edit-subrules-container .blai-subrule-remark {
+    margin-top: var(--blai-space-6);
+    padding-top: 0;
+    border-top: 0;
+    color: var(--text-secondary);
+    font-size: var(--blai-fs-note);
+}
+
+@media screen and (max-width: 600px) {
+    #blai-rule-edit-modal.blai-modal-shell > .blai-edit-modal-card,
+    #blai-subrule-edit-modal.blai-modal-shell > .blai-subrule-modal-card {
+        --blai-modal-pad-x: var(--blai-space-14);
+    }
+}
+
+/* 编辑规则顶栏：手机与桌面统一两行网格。
+   第一行「返回箭头 | 编辑规则 | 语法高亮 | 关闭」；第二行模式下拉与说明横跨整行。
+   标题组用 contents 拆开，箭头与模式下拉共用同一条左边界，不再错开。 */
+#blai-subrule-edit-modal .blai-subrule-modal-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+        "blai-back blai-heading blai-highlight blai-close"
+        "blai-mode blai-mode blai-mode blai-mode";
+    align-items: center;
+    column-gap: var(--blai-space-8);
+    row-gap: var(--blai-space-6);
+    /* 第二行下边距由正文内容区的 10px 上内边距统一提供，顶栏不再叠一层。 */
+    padding-bottom: 0;
+}
+#blai-subrule-edit-modal .blai-subrule-heading {
+    display: contents;
+}
+#blai-subrule-edit-modal .blai-subrule-back-btn {
+    grid-area: blai-back;
+    /* 34px 触点里的 10px 图标默认内缩 12px；用负外边距把图标推到与正文、
+       模式下拉同一条内容左边界，同时让标题紧跟图标，不再隔着整个按钮盒。 */
+    justify-content: flex-start;
+    margin-left: calc(-1 * var(--blai-space-12));
+    margin-right: -14px;
+}
+#blai-subrule-edit-modal .blai-subrule-modal-title {
+    grid-area: blai-heading;
+}
+#blai-subrule-edit-modal .blai-regex-highlight-switch {
+    grid-area: blai-highlight;
+    justify-self: end;
+}
+#blai-subrule-edit-modal .blai-subrule-close-btn {
+    grid-area: blai-close;
+    justify-self: end;
+}
+#blai-subrule-edit-modal .blai-subrule-mode-block {
+    grid-area: blai-mode;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--blai-space-8);
+    min-width: 0;
+}
+#blai-subrule-edit-modal .blai-subrule-mode-select-wrap {
+    flex: 0 0 auto;
+    align-self: center;
+}
+#blai-subrule-edit-modal .blai-subrule-mode-hint {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+}
+
+/* 返回箭头一律无边框：公用 .blai-icon-btn 会给所有图标按钮加描边，
+   这里用同等特异性的后置规则抵消，只作用于箭头，不影响关闭叉号。 */
+#blai-subrule-edit-modal .blai-icon-btn.blai-subrule-back-btn {
+    border: 0 !important;
+    background: transparent !important;
 }

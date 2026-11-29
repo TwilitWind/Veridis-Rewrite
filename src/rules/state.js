@@ -31,6 +31,8 @@ export const rulesUiState = {
     currentEditingSubrules: [],
     // 打开分组编辑弹窗时的原始快照（名称 + 规则），用于关闭前判断是否有未保存改动。
     editGroupBaseline: null,
+    // 打开子规则弹窗时的表单快照，用于叉号关闭前判断是否动过内容。
+    subruleFormBaseline: null,
     currentSubruleEditIndex: -1,
     batchSelectedRuleIds: [],
     currentTransferRuleIndexes: [],
@@ -98,4 +100,32 @@ export function hasUnsavedEditGroupChanges() {
 /** 关闭弹窗后清空基线，避免影响下一次打开。 */
 export function clearEditGroupBaseline() {
     rulesUiState.editGroupBaseline = null;
+}
+
+function readSubruleFormSnapshot() {
+    const mode = String($('#blai-modal-sub-mode').val() || '');
+    const rewriteMode = String($('#blai-modal-sub-rewrite-mode').val() || '');
+    const target = String($('#blai-modal-sub-target').val() || '');
+    const remark = String($('#blai-modal-sub-remark').val() || '');
+    const aiPrompt = String($('#blai-modal-sub-ai-prompt').val() || '');
+    const replacements = mode === 'regex'
+        ? $('#blai-modal-sub-regex-list').children('.blai-regex-replacement-chip').map(function () { return String($(this).data('value') ?? ''); }).get()
+        : String($('#blai-modal-sub-rep').val() || '');
+    return JSON.stringify({ mode, rewriteMode, target, remark, aiPrompt, replacements });
+}
+
+/** 打开子规则弹窗并填完表单后调用，记录关闭前对比用的基线。 */
+export function captureSubruleFormBaseline() {
+    rulesUiState.subruleFormBaseline = readSubruleFormSnapshot();
+}
+
+/** 子规则表单相对打开时是否改过。 */
+export function hasUnsavedSubruleChanges() {
+    if (rulesUiState.subruleFormBaseline === null) return false;
+    return rulesUiState.subruleFormBaseline !== readSubruleFormSnapshot();
+}
+
+/** 关闭子规则弹窗后清空基线。 */
+export function clearSubruleFormBaseline() {
+    rulesUiState.subruleFormBaseline = null;
 }

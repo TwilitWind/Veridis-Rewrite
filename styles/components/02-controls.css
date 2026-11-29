@@ -104,10 +104,15 @@
     outline: none !important;
 }
 
-#blai-purifier-popup select:focus, #blai-purifier-popup input:focus, #blai-purifier-popup textarea:focus,
-.blai-modal-shell input:focus, .blai-modal-shell textarea:focus, .blai-modal-shell select:focus {
+/* 焦点态统一到当前主题高亮色：border 与内描边同源。
+   宿主酒馆对裸 input/textarea:focus 下了 `border-color:主题色 !important`（实测反馈页
+   #blai-feedback-details 聚焦后边框变紫 rgb(157,137,255)），这里用容器 id + !important
+   覆盖成 --blai-border-highlight，避免出现"强调色内环 + 宿主紫外框"两种颜色叠加。
+   选择器覆盖插件内所有输入框/下拉/文本域（含无 .blai-input 类的表单字段）。 */
+#blai-purifier-popup :is(input:not([type=checkbox]):not([type=radio]), textarea, select):focus,
+.blai-modal-shell :is(input:not([type=checkbox]):not([type=radio]), textarea, select):focus {
     outline: none !important;
-    /* 输入框本身无边框，焦点态一律用内阴影描边，不再改 border-color */
+    border-color: var(--blai-border-highlight) !important;
     box-shadow: var(--blai-ring-inset) var(--blai-border-highlight) !important;
 }
 
@@ -414,6 +419,7 @@
    弹出的最终层，必须压在所有插件弹窗之上，否则「备注/删除/移动」这类对话框会被
    打开它的编辑弹窗盖住、点不到。放在 10000020 留出一段余量给后续新增的弹窗层级。 */
 .blai-modal-shell {
+    /* --blai-scrim-color 统一在 tokens/03-scale.css 定义（纯黑 40%），这里只引用。 */
     display: none;
     position: fixed;
     inset: 0;
@@ -433,9 +439,11 @@
     z-index: var(--blai-z-modal);
 }
 
-.blai-modal-shell:not(#blai-tour-layer) {
-    background: color-mix(in srgb, var(--bg-base) 12%, transparent);
-    backdrop-filter: blur(9px);
+/* 次级弹窗（raised）与对话框由基础层排除压暗，避免叠第二层遮罩。 */
+.blai-modal-shell:not(#blai-tour-layer):not(.blai-modal-shell-raised):not(.blai-no-scrim):not(.blai-plugin-dialog):not(#blai-risk-confirm-modal):not(#blai-risk-info-modal) {
+    background: var(--blai-scrim-color);
+    backdrop-filter: blur(var(--blai-scrim-blur));
+    -webkit-backdrop-filter: blur(var(--blai-scrim-blur));
 }
 
 .blai-modal-shell.blai-is-open {
@@ -457,6 +465,41 @@
     background: var(--bg-surface);
     color: var(--text-main);
     box-shadow: var(--blai-shadow-lg);
+}
+
+/* 语义尺寸层：基础壳负责定位 / 显示 / 层级 / 遮罩，这两个类只决定卡片尺寸。 */
+.blai-dialog > .blai-modal-card {
+    width: min(var(--blai-dialog-w), calc(100vw - var(--blai-modal-h-offset)));
+    max-width: var(--blai-dialog-w);
+    height: auto;
+    max-height: calc(var(--blai-viewport-h) - var(--blai-modal-h-offset));
+    box-sizing: border-box;
+}
+
+/* 大弹窗外壳不占内边距：留白交给卡片自身的 width/height（视口减 offset）+ flex 居中，
+   与深度清理工作区同构。双类选择器确保压过桌面 media 的单类 padding:clamp(...)。 */
+.blai-modal.blai-modal-shell {
+    padding: 0;
+}
+.blai-modal > .blai-modal-card {
+    width: min(var(--blai-modal-w), calc(100vw - var(--blai-modal-h-offset)));
+    max-width: var(--blai-modal-w);
+    height: calc(var(--blai-viewport-h) - var(--blai-modal-h-offset));
+    max-height: calc(var(--blai-viewport-h) - var(--blai-modal-h-offset));
+    border-radius: var(--blai-radius-lg);
+    box-sizing: border-box;
+}
+
+/* 从其他弹窗里弹出的次级对话框 / 编辑子规则只抬层级，不再叠第二层压暗。
+   子规则弹窗由编辑分组弹窗内打开，底层已有遮罩；再叠一层会让四周明显更暗。 */
+.blai-modal-shell.blai-no-scrim,
+.blai-modal-shell.blai-modal-shell-raised,
+.blai-modal-shell.blai-plugin-dialog,
+.blai-modal-shell#blai-risk-confirm-modal,
+.blai-modal-shell#blai-risk-info-modal {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
 }
 
 .blai-modal-actions {
@@ -718,7 +761,7 @@
     width: var(--blai-switch-track-width);
     height: var(--blai-switch-track-height);
     padding: 0 var(--blai-space-2);
-    border: var(--blai-border-1) solid color-mix(in srgb, var(--text-secondary) 42%, var(--border-color));
+    border: 0;
     border-radius: var(--blai-radius-full);
     background: color-mix(in srgb, var(--text-secondary) 16%, var(--bg-surface));
     transition: background-color var(--blai-duration-fast) var(--blai-ease-out), border-color var(--blai-duration-fast) var(--blai-ease-out);
@@ -745,6 +788,5 @@
 .blai-tools-switch[aria-pressed="true"] .blai-tools-switch-track {
     --blai-switch-knob: color-mix(in srgb, white 94%, var(--bg-surface));
     --blai-switch-offset: calc(100% - var(--blai-switch-knob-size));
-    border-color: var(--blai-border-highlight);
     background: var(--accent-color);
 }

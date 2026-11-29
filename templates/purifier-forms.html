@@ -9,9 +9,13 @@
         </div>
 
 
-        <div id="blai-subrule-edit-modal" class="blai-modal-shell blai-modal-shell-raised">
+        <div id="blai-subrule-edit-modal" class="blai-modal-shell blai-modal-shell-raised blai-modal">
             <div class="blai-modal-card blai-edit-modal-card blai-subrule-modal-card">
                 <div class="blai-subrule-modal-header">
+                    <div class="blai-subrule-heading">
+                        <button id="blai-modal-sub-back" type="button" class="blai-icon-btn blai-subrule-back-btn" title="返回分组" aria-label="返回分组"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                        <h3 class="blai-subrule-modal-title">编辑规则</h3>
+                    </div>
                     <div class="blai-subrule-mode-block">
                         <div class="blai-subrule-mode-select-wrap">
                             <select id="blai-modal-sub-mode" class="blai-input blai-subrule-mode-select">
@@ -24,20 +28,20 @@
                     </div>
                     <label id="blai-regex-highlight-switch" class="blai-ai-switch blai-regex-highlight-switch" title="在「查找内容」中高亮语法符号；普通文本模式没有语法符号。">
                         <input type="checkbox" id="blai-regex-highlight-toggle">
-                        <span class="blai-ai-switch-track" aria-hidden="true"></span>
                         <span>语法高亮</span>
+                        <span class="blai-ai-switch-track" aria-hidden="true"></span>
                     </label>
-                    <button id="blai-modal-sub-cancel" type="button" class="blai-icon-btn blai-subrule-close-btn blai-modal-close-x" title="关闭规则" aria-label="关闭规则"><i class="fas fa-times"></i></button>
+                    <button id="blai-modal-sub-cancel" type="button" class="blai-icon-btn blai-subrule-close-btn blai-modal-close-x" title="关闭编辑" aria-label="关闭编辑"><i class="fas fa-times"></i></button>
                 </div>
 
                 <div class="blai-subrule-modal-body">
-                    <div class="blai-subrule-field" style="margin-bottom: 12px;">
-                        <label class="blai-field-label" style="margin-bottom: 6px;">备注（可选）</label>
+                    <div class="blai-subrule-field">
+                        <label class="blai-field-label">备注（可选）</label>
                         <input type="text" id="blai-modal-sub-remark" class="blai-input" placeholder="例如：弱化某角色的口头禅" style="background: var(--blai-input-bg); border-radius: 8px; font-size: var(--blai-fs-sub);">
                     </div>
 
-                    <div class="blai-subrule-field" style="margin-bottom: 12px;">
-                        <span id="blai-modal-sub-rewrite-mode-label" class="blai-field-label" style="margin-bottom: 6px;">处理方式</span>
+                    <div class="blai-subrule-field">
+                        <span id="blai-modal-sub-rewrite-mode-label" class="blai-field-label">处理方式</span>
                         <!-- 保留 select 作数据锚点：业务代码仍用 .val() / change 读写，视觉由下方分段按钮承担。 -->
                         <select id="blai-modal-sub-rewrite-mode" class="blai-input blai-visually-hidden" aria-hidden="true" tabindex="-1">
                             <option value="program">程序改写</option>
@@ -49,14 +53,14 @@
                         </div>
                     </div>
 
-                    <div id="blai-modal-sub-ai-prompt-field" class="blai-subrule-field" style="margin-bottom: 12px;" hidden>
-                        <label class="blai-field-label" style="margin-bottom: 6px;">改写要求（可选）</label>
+                    <div id="blai-modal-sub-ai-prompt-field" class="blai-subrule-field" hidden>
+                        <label class="blai-field-label">改写要求（可选）</label>
                         <textarea id="blai-modal-sub-ai-prompt" class="blai-textarea" rows="4" placeholder="只写这条规则的特殊要求。例如：只弱化语气，不删除原文；留空则使用全局提示词。" style="background: var(--blai-input-bg); border-radius: 8px; font-size: var(--blai-fs-sub);"></textarea>
                         <div id="blai-modal-sub-ai-prompt-hint" class="blai-subrule-mode-hint" aria-live="polite"></div>
                     </div>
 
-                    <div class="blai-subrule-field" style="margin-bottom: 12px;">
-                        <label class="blai-field-label" style="margin-bottom: 6px;">查找内容</label>
+                    <div class="blai-subrule-field">
+                        <label class="blai-field-label">查找内容</label>
                         <div id="blai-regex-flags-hint" class="blai-regex-flags-hint" hidden>
                             <span class="blai-regex-flags-chip">gmu</span>
                             <span>默认使用 gmu；如需其他标志，请写成 /pattern/flags。</span>
@@ -83,9 +87,9 @@
                         </div>
                     </div>
 
-                    <div class="blai-subrule-field" style="margin-bottom: 15px;">
+                    <div class="blai-subrule-field">
                         <div class="blai-subrule-replacement-head">
-                            <label id="blai-modal-sub-rep-label" class="blai-field-label" style="margin-bottom: 0;">替换为</label>
+                            <label id="blai-modal-sub-rep-label" class="blai-field-label">替换为</label>
                             <div id="blai-modal-sub-regex-actions" class="blai-regex-replacement-actions" hidden>
                                 <button id="blai-modal-sub-regex-recognize" type="button" class="blai-subrule-mini-btn" aria-label="识别为替换项" title="识别为替换项">识别替换</button>
                             </div>

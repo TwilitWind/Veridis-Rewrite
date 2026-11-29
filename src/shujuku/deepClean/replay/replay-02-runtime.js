@@ -82,7 +82,7 @@ export function materializeRuntime(runtime, state) {
 
 export async function createSqlRuntime(state) {
     const SQL = await initSqlJs({
-        locateFile: () => new URL('../../../vendor/sql.js/sql-wasm.wasm', import.meta.url).href,
+        locateFile: () => new URL('../../../../vendor/sql.js/sql-wasm.wasm', import.meta.url).href,
     });
     return hydrateState(SQL, state);
 }

@@ -109,7 +109,7 @@ export function renderFeedbackForm(slots = {}) {
                         <div class="blai-feedback-area-options" hidden>
                         ${feedbackAreas.map((area) => `
                             <button type="button" class="blai-feedback-area-option" data-area="${escapeHtml(area)}" role="checkbox" aria-checked="false">
-                                <i class="fa-regular fa-square blai-feedback-area-check" aria-hidden="true"></i>
+                                <span class="blai-feedback-area-check" aria-hidden="true"></span>
                                 <span>${escapeHtml(feedbackAreaDisplayLabel(area))}</span>
                             </button>
                         `).join('')}

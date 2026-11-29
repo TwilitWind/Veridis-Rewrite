@@ -2,7 +2,7 @@
 import { extensionName } from './settings/defaults.js';
 import { getAppContext } from './host/appContext.js';
 import { clearPendingShujukuRewrite } from './shujuku/realtime.js';
-import { showResponsivePage, updateLegacyPurifierWarning } from './ui/shell.js';
+import { showResponsivePage, updateLegacyPurifierWarning, getResponsivePageSession, restoreResponsivePageSession } from './ui/shell.js';
 import { refreshCharacterBindingUI, updateToolbarUI } from './presets/view.js';
 import { bindPresetEvents } from './presets/events.js';
 import { bindRuleEvents } from './rules/events.js';
@@ -28,11 +28,17 @@ import { bindTourEvents, offerMainTourFirstUse } from './ui/tour.js';
 
 export function bindEvents() {
     const { extension_settings, saveSettingsDebounced, eventSource } = getAppContext();
-    // 工具栏入口与悬浮球入口共用同一套首屏刷新，避免球态刷新启动后列表空白。
-    const refreshPurifierUi = () => {
+    // 工具栏入口与悬浮球入口共用刷新；仅球态展开恢复上次的页与滚动位置。
+    const refreshPurifierUi = (options = {}) => {
         updateToolbarUI();
         updateLegacyPurifierWarning();
-        showResponsivePage('overview');
+        if (options.restorePage === true) {
+            const session = getResponsivePageSession();
+            if (session) restoreResponsivePageSession(session);
+            else showResponsivePage('overview', { restore: true });
+        } else {
+            showResponsivePage('overview');
+        }
         renderTags();
         renderScopeTagsModal();
     };
@@ -49,7 +55,7 @@ export function bindEvents() {
         offerMainTourFirstUse();
     };
     bindComposerButtonAiRewriteEvent(eventSource);
-    setMiniModeExpandHandler(refreshPurifierUi);
+    setMiniModeExpandHandler(() => refreshPurifierUi({ restorePage: true }));
     bindMiniModeEvents();
     bindFeedbackEvents();
     bindInfoPopoverEvents();

@@ -1,6 +1,7 @@
 # 临时与验证产物（不进版本库）
 dist/
 tmp/
+temp/
 test/tmp/
 dev/
 screenshots/

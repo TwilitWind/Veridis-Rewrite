@@ -284,7 +284,7 @@ export function renderTags() {
                     </div>
                     <div class="blai-home-card-actions">
                         ${riskIndicatorHtml}
-                        <button class="blai-rule-edit blai-home-card-pencil" type="button" data-index="${i}" title="编辑规则分组" aria-label="编辑规则分组"><i class="fas fa-pen" aria-hidden="true"></i></button>
+                        <button class="blai-rule-edit blai-home-card-pencil" type="button" data-index="${i}" title="编辑分组" aria-label="编辑分组"><i class="fas fa-pen" aria-hidden="true"></i></button>
                         <div class="blai-home-card-menu-wrap">
                             <button class="blai-home-card-menu-toggle" type="button" data-index="${i}" title="更多操作" aria-label="更多操作" aria-haspopup="true" aria-expanded="false"><i class="fas fa-ellipsis-vertical" aria-hidden="true"></i></button>
                             <div class="blai-home-card-menu" hidden>

@@ -157,10 +157,20 @@
     height: var(--blai-size-34);
     display: flex;
     align-items: center;
-    border: var(--blai-border-1) solid var(--border-color);
+    /* 默认无边框：焦点态由下方 :focus-within 单独给一圈高亮，
+       避免与内层 input 的 focus 内描边叠成两条线。 */
+    border: 0;
     border-radius: var(--blai-radius-5);
-    /* 只留一个背景框，底色用容器色，不再给图标格和输入框各铺一层底色。 */
     background: var(--bg-surface);
+}
+
+#blai-deep-clean-workspace .blai-deep-clean-search-field:focus-within {
+    box-shadow: var(--blai-ring-inset) var(--blai-border-highlight);
+}
+
+/* 关掉全局 input:focus 的内描边，焦点信号只由外层搜索框给出一层。 */
+#blai-deep-clean-workspace .blai-deep-clean-search-field .blai-deep-clean-input:focus {
+    box-shadow: none !important;
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-search-field i {
@@ -179,7 +189,7 @@
     min-width: 0;
     padding: 0 var(--blai-space-10) 0 var(--blai-size-34);
     border: 0;
-    /* 与外框同圆角：focus 内阴影描边也跟着变圆，不会出现外框圆、高亮直角的割裂。 */
+    /* 与外框同圆角：焦点高亮画在外层 search-field 上，圆角保持一致。 */
     border-radius: var(--blai-radius-5);
     background: var(--bg-surface);
 }

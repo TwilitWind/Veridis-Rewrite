@@ -6,7 +6,6 @@ import { getAppContext } from '../../host/appContext.js';
 import { showConfirmModal, showPromptModal, showToast } from '../../ui/notifications.js';
 import { openMenuPopover, closeMenuPopover } from '../../ui/popover.js';
 import { injectDiffButtons } from '../../diff/view.js';
-import { fadeOutThen } from '../../ui/motion.js';
 
 function bindAiApiPresetActionsMenu() {
     const toggle = document.getElementById('blai-ai-preset-actions-toggle');
@@ -256,14 +255,17 @@ export function bindAiSettingHandlers(core) {
         });
     };
     const closeManualModelManage = () => {
-        const $modal = $('#blai-ai-model-manage-modal');
-        fadeOutThen($modal, () => $modal.hide().attr('aria-hidden', 'true'));
+        $('#blai-ai-model-manage-modal')
+            .removeClass('blai-is-open')
+            .attr('aria-hidden', 'true');
     };
 
     $(document).off('click', '#blai-ai-model-manage').on('click', '#blai-ai-model-manage', (e) => {
         e.preventDefault();
         renderManualModelManageList();
-        $('#blai-ai-model-manage-modal').show().attr('aria-hidden', 'false');
+        $('#blai-ai-model-manage-modal')
+            .addClass('blai-is-open')
+            .attr('aria-hidden', 'false');
     });
     $(document).off('click', '#blai-ai-model-manage-close, #blai-ai-model-manage-done').on('click', '#blai-ai-model-manage-close, #blai-ai-model-manage-done', (e) => {
         e.preventDefault();

@@ -70,13 +70,29 @@ const responsivePageMetadata = {
 // 只保留一个待办切换；快速连点时旧任务作废，最终只留下最后一次的目标页。
 let pendingPageSwap = null;
 
-export function showResponsivePage(pageId = 'overview') {
+// 悬浮球收起→展开之间只留在内存里的页面会话：刷新浏览器自然清零，
+// 不写 localStorage，也不影响球位置/开关那套镜像。
+let rememberedPage = null;
+const scrollByPage = new Map();
+
+export function showResponsivePage(pageId = 'overview', options = {}) {
     const normalizedPage = responsivePageMetadata[pageId] ? pageId : 'overview';
+    const restore = options.restore === true;
     const { title, description } = responsivePageMetadata[normalizedPage];
     const $popup = $('#blai-purifier-popup');
     if (!$popup.length) return;
 
     const $panels = $popup.find('.page-panel');
+    $panels.each((_, panel) => {
+        if (panel.dataset.blaiScrollBound === '1') return;
+        panel.dataset.blaiScrollBound = '1';
+        panel.addEventListener('scroll', () => {
+            if (panel.dataset.page) scrollByPage.set(panel.dataset.page, panel.scrollTop || 0);
+        }, { passive: true });
+    });
+    const current = $panels.filter('.active').get(0);
+    if (current?.dataset.page) scrollByPage.set(current.dataset.page, current.scrollTop || 0);
+
     const $target = $panels.filter((_, node) => String(node.dataset.page || '') === normalizedPage);
     const previous = $panels.filter('.active').not($target).get(0) || null;
 
@@ -86,6 +102,14 @@ export function showResponsivePage(pageId = 'overview') {
     }
     $panels.removeClass('blai-is-leaving blai-is-entering active');
     $target.addClass('active');
+    if (restore) {
+        // 恢复分支不改记忆，只把保存的滚动位置写回目标面板。
+        if (rememberedPage?.page === normalizedPage) {
+            $target.get(0).scrollTop = Number(rememberedPage.scrollTop) || 0;
+        }
+    } else {
+        rememberedPage = { page: normalizedPage, scrollTop: scrollByPage.get(normalizedPage) || 0 };
+    }
     $popup.find('.rail-btn, .nav-item').each(function() {
         $(this).toggleClass('active', String($(this).attr('data-page-target') || '') === normalizedPage);
     });
@@ -105,6 +129,31 @@ export function showResponsivePage(pageId = 'overview') {
         // .active 已在点击当帧切走，退场结束只清掉淡出类即可让旧页退出布局。
         previous.classList.remove('blai-is-leaving');
     });
+}
+
+/** 悬浮球收起时调用：拿到当前页与最后滚动位置（隐藏面板的 scrollTop 可能归零，优先取滚动监听缓存）。 */
+export function getResponsivePageSession() {
+    if (!rememberedPage) return null;
+    const active = document.querySelector('#blai-purifier-popup .page-panel.active');
+    if (active?.dataset.page) {
+        const saved = scrollByPage.get(active.dataset.page);
+        rememberedPage = {
+            ...rememberedPage,
+            scrollTop: Number.isFinite(saved) ? saved : (active.scrollTop || 0),
+        };
+    }
+    return { ...rememberedPage };
+}
+
+/** 悬浮球展开时调用：有会话就回到原页原位置，没有就回首页。 */
+export function restoreResponsivePageSession(session) {
+    if (!session || !responsivePageMetadata[session.page]) {
+        showResponsivePage('overview', { restore: true });
+        return;
+    }
+    showResponsivePage(session.page, { restore: true });
+    const target = document.querySelector(`#blai-purifier-popup .page-panel[data-page="${session.page}"]`);
+    if (target) target.scrollTop = Number(session.scrollTop) || 0;
 }
 
 export async function setupUI(renderTemplate, templateDirectory) {

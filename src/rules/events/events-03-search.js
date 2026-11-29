@@ -116,7 +116,10 @@ export function bindRuleSearchEvents() {
         e.preventDefault();
         e.stopPropagation();
         const nextKey = String($(this).data('key') || '');
-        const alreadyOpen = rulesUiState.ruleSearchExpandedMenuKey === nextKey;
+        // 以真实 DOM 展开状态为准：菜单被 popover.js 静默关闭后 key 会残留，
+        // 只认 key 会把下一次点击当成「收起」吞掉，要点两次才展开。
+        const visibleMenu = document.querySelector('.blai-rule-search-menu.blai-portal-menu:not([hidden])');
+        const alreadyOpen = !!visibleMenu && rulesUiState.ruleSearchExpandedMenuKey === nextKey;
         rulesUiState.ruleSearchExpandedMenuKey = alreadyOpen ? '' : nextKey;
         renderRuleSearchModal();
     });

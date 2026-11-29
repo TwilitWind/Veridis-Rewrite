@@ -8,7 +8,7 @@ import {
     listRevertedBlocks,
     revertedBlockCount,
 } from '../preview.js';
-import { deepCleanSafeHtml, setDeepCleanWorkspaceHeader } from './view-00-selection.js';
+import { deepCleanSafeHtml, setDeepCleanWorkspaceHeader, deepCleanHeaderBackAction, deepCleanHeaderCloseAction } from './view-00-selection.js';
 import { renderDiffChangeTag } from '../../diff/compare.js';
 import { deepCleanRuntimeState } from '../state.js';
 import { resolveReviewRunsText } from '../review.js';
@@ -153,13 +153,17 @@ export function renderDeepCleanPreview(preview) {
     const currentRevertedCount = getRevertedBlockSet(preview, preview.currentItemIndex)?.size || 0;
     const revertedEntries = listRevertedBlocks(preview);
 
-    setDeepCleanWorkspaceHeader(`预览并筛选 · ${characterName(preview.run)}`, '');
+    setDeepCleanWorkspaceHeader(
+        '预览并筛选',
+        `角色卡: ${characterName(preview.run)}`,
+        deepCleanHeaderCloseAction(),
+        deepCleanHeaderBackAction('data-deep-clean-preview-back', '返回扫描结果'),
+    );
     if (items.length === 0) {
         $('#blai-deep-clean-content').html(`
             <section class="blai-deep-clean-preview-preview-empty">
                 <p class="blai-deep-clean-empty">当前筛选下没有条目。</p>
                 <div class="blai-deep-clean-actions">
-                    <button class="blai-deep-clean-secondary-action" type="button" data-deep-clean-preview-back aria-label="返回扫描结果" title="返回扫描结果">返回</button>
                     <button class="blai-deep-clean-secondary-action" type="button" data-deep-clean-preview-filter="all">查看全部</button>
                 </div>
             </section>
@@ -226,14 +230,13 @@ export function renderDeepCleanPreview(preview) {
                 </div>
             </main>
             <div class="blai-deep-clean-preview-toolbar">
+                ${revertedEntries.length ? `<button class="blai-deep-clean-preview-reverted-open" type="button" data-deep-clean-preview-reverted-open aria-label="查看已撤销改写（${revertedEntries.length}）" title="查看已撤销改写（${revertedEntries.length}）"><i class="fas fa-rotate-left" aria-hidden="true"></i>已撤销 ${revertedEntries.length}</button>` : ''}
                 <div class="blai-deep-clean-preview-nav-strip">
                     ${changeNavHtml}
                 </div>
             </div>
             <footer class="blai-deep-clean-preview-actions">
-                ${revertedEntries.length ? `<button class="blai-deep-clean-preview-reverted-open" type="button" data-deep-clean-preview-reverted-open aria-label="查看已撤销改写（${revertedEntries.length}）" title="查看已撤销改写（${revertedEntries.length}）"><i class="fas fa-rotate-left" aria-hidden="true"></i>已撤销 ${revertedEntries.length}</button>` : ''}
                 <span class="blai-deep-clean-preview-actions-spacer"></span>
-                <button class="blai-deep-clean-secondary-action" type="button" data-deep-clean-preview-back aria-label="返回扫描结果" title="返回扫描结果">返回</button>
                 <button class="blai-deep-clean-secondary-action" type="button" data-deep-clean-preview-run-all aria-label="清理全部（${preview.itemIndexes.length}）" title="清理全部（${preview.itemIndexes.length}）">清理全部（${preview.itemIndexes.length}）</button>
                 <button class="blai-deep-clean-primary-action" type="button" data-deep-clean-preview-run aria-label="清理所选（${selectedCount}）" title="清理所选（${selectedCount}）" ${selectedCount === 0 ? 'disabled' : ''}>清理所选（${selectedCount}）</button>
             </footer>

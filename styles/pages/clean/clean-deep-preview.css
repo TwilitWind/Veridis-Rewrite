@@ -438,7 +438,7 @@
     color: var(--text-main);
 }
 
-/* 底栏左下角「已撤销」入口：点击打开独立弹窗，不再用正文浮层。 */
+/* 「已撤销」入口放在改写导航行左侧：纯文字，不加边框/背景，不占底栏高度。 */
 #blai-deep-clean-workspace .blai-deep-clean-preview-actions-spacer {
     flex: 1 1 auto;
 }
@@ -446,10 +446,9 @@
     display: inline-flex;
     align-items: center;
     gap: var(--blai-space-4);
-    min-height: var(--blai-size-32);
-    padding: 0 var(--blai-space-8);
-    border: var(--blai-border-1) solid var(--blai-border-soft);
-    border-radius: var(--blai-radius-sm);
+    flex: 0 0 auto;
+    padding: 0;
+    border: 0;
     background: transparent;
     color: var(--blai-diff-source-manual-color);
     font-size: var(--blai-fs-control);
@@ -457,7 +456,7 @@
     cursor: pointer;
 }
 #blai-deep-clean-workspace .blai-deep-clean-preview-reverted-open:hover {
-    background: color-mix(in srgb, var(--accent-color) 8%, transparent);
+    color: var(--accent-ink);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-preview-diff :is(del, ins) {
@@ -517,115 +516,4 @@
         padding: var(--blai-space-10) var(--blai-space-12);
         gap: var(--blai-space-4);
     }
-}
-
-/* 「已撤销改写」独立弹窗：挂在 body 上，不依赖工作区作用域。
-   列表区吃掉剩余高度并自行滚动，条目多也不会挤在正文浮层里放不下。 */
-.blai-deep-clean-reverted-modal .blai-deep-clean-reverted-card {
-    display: flex;
-    flex-direction: column;
-    max-width: var(--blai-size-560) !important;
-}
-.blai-deep-clean-reverted-head h3 {
-    margin: 0;
-}
-.blai-deep-clean-reverted-head p {
-    margin: var(--blai-space-4) 0 0;
-    color: var(--text-secondary);
-    font-size: var(--blai-fs-note);
-}
-.blai-deep-clean-reverted-list {
-    min-height: 0;
-    margin-top: var(--blai-space-12);
-    display: flex;
-    flex-direction: column;
-    gap: var(--blai-space-8);
-    overflow-x: hidden;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--blai-scrollbar-thumb) var(--blai-scrollbar-track);
-}
-.blai-deep-clean-reverted-row {
-    min-width: 0;
-    padding: var(--blai-space-8) var(--blai-space-10);
-    border: var(--blai-border-1) solid var(--blai-border-soft);
-    border-radius: var(--blai-radius-sm);
-}
-.blai-deep-clean-reverted-row-head {
-    display: flex;
-    align-items: center;
-    gap: var(--blai-space-6);
-}
-.blai-deep-clean-reverted-index {
-    flex: 0 0 auto;
-    width: var(--blai-size-20);
-    height: var(--blai-size-20);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--blai-radius-full);
-    background: color-mix(in srgb, var(--blai-diff-source-manual-color) 16%, transparent);
-    color: var(--blai-diff-source-manual-color);
-    font-size: var(--blai-fs-note);
-    font-variant-numeric: tabular-nums;
-}
-.blai-deep-clean-reverted-source {
-    min-width: 0;
-    flex: 1 1 auto;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--blai-space-4);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: var(--accent-ink);
-    font-size: var(--blai-fs-control);
-}
-.blai-deep-clean-reverted-locate {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--blai-space-2);
-    min-height: var(--blai-size-28);
-    padding: 0 var(--blai-space-6);
-    border: 0;
-    border-radius: var(--blai-radius-sm);
-    background: transparent;
-    color: var(--text-secondary);
-    font-size: var(--blai-fs-note);
-    cursor: pointer;
-}
-.blai-deep-clean-reverted-locate:hover {
-    background: color-mix(in srgb, var(--accent-color) 8%, transparent);
-    color: var(--accent-ink);
-}
-.blai-deep-clean-reverted-texts {
-    margin-top: var(--blai-space-6);
-    display: flex;
-    flex-direction: column;
-    gap: var(--blai-space-4);
-}
-.blai-deep-clean-reverted-text {
-    display: flex;
-    align-items: baseline;
-    gap: var(--blai-space-6);
-    font-size: var(--blai-fs-deep-preview-body);
-    line-height: 1.6;
-}
-.blai-deep-clean-reverted-label {
-    flex: 0 0 auto;
-    color: var(--text-secondary);
-    font-size: var(--blai-fs-note);
-}
-.blai-deep-clean-reverted-value {
-    min-width: 0;
-    overflow-wrap: anywhere;
-    white-space: pre-wrap;
-}
-.blai-deep-clean-reverted-value.is-new {
-    color: var(--blai-diff-source-ai-color);
-    text-decoration: line-through;
-}
-.blai-deep-clean-reverted-value.is-old {
-    color: var(--text-main);
 }
