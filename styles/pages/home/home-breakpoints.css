@@ -423,12 +423,13 @@
     flex-shrink: 0;
 }
 
-/* 手机端两个编辑弹窗：底栏保持单行，但上下留白和按钮高度不能压到失去手感。
-   8px + 32px + 8px = 48px，比旧版 52px 只低 4px，却不再像把按钮贴死在边线上。 */
+/* 手机端两个编辑弹窗：底栏按钮上下留白一致（各 12px，底部含安全区），
+   同时清掉叠加在栏上的 margin-top，避免上方 = margin + padding、下方只剩 padding。 */
 @media screen and (max-width: 600px) {
 #blai-rule-edit-modal .blai-modal-actions,
 #blai-subrule-edit-modal .blai-subrule-footer {
-    padding: var(--blai-space-8) var(--blai-modal-pad-x) !important;
+    padding: var(--blai-space-12) var(--blai-modal-pad-x) max(var(--blai-space-12), env(safe-area-inset-bottom)) !important;
+    margin-top: 0 !important;
 }
 
 #blai-rule-edit-modal .blai-modal-actions > button,
@@ -479,8 +480,8 @@
 
 #blai-rule-edit-modal .blai-modal-actions,
 #blai-subrule-edit-modal .blai-subrule-footer {
-    /* 顶边距同上，不靠边框分隔；底部负边距仍让底栏贴到卡片下沿。 */
-    margin: var(--blai-space-12) calc(-1 * var(--blai-modal-pad-x)) calc(-1 * var(--blai-modal-pad-y));
+    /* 顶边距归零：留白只由 padding 提供，按钮上下都是 12px；底部负边距仍让底栏贴到卡片下沿。 */
+    margin: 0 calc(-1 * var(--blai-modal-pad-x)) calc(-1 * var(--blai-modal-pad-y));
     padding: var(--blai-space-12) var(--blai-modal-pad-x);
     border: 0;
     background: var(--bg-base);

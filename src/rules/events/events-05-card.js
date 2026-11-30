@@ -6,7 +6,7 @@ import { markRulesDataDirty } from '.././state.js';
 import { getRuleActivationWarning, isRuleActivationWarningEnabled } from '.././model.js';
 import { deepClone } from '../../presets/model.js';
 import { showRiskInfoModal, showToast } from '../../ui/notifications.js';
-import { closeMenuPopover, openMenuPopover } from '../../ui/popover.js';
+import { closeMenuPopover, getPortalMenu, openMenuPopover } from '../../ui/popover.js';
 import { openEditModal, openTransferModal } from '.././view.js';
 
 export function bindRuleCardEvents() {
@@ -42,16 +42,16 @@ export function bindRuleCardEvents() {
         event.preventDefault();
         event.stopPropagation();
         const $toggle = $(this);
-        const $menu = $toggle.closest('.blai-home-card-menu-wrap').find('.blai-home-card-menu');
-        if (!$menu.length) return;
-        const menu = $menu.get(0);
+        // 菜单首次打开会被搬到 body，不能只从原卡片容器里找（第二次就找不到了）。
+        const menu = getPortalMenu(this, '.blai-home-card-menu-wrap', '.blai-home-card-menu');
+        if (!menu) return;
         const isOpen = !menu.hasAttribute('hidden');
         closeRuleCardMenu();
         if (isOpen) return;
         menu.removeAttribute('hidden');
         menu.id = 'blai-rule-card-menu-active';
         $toggle.attr('aria-expanded', 'true');
-        openMenuPopover($toggle.get(0), menu);
+        openMenuPopover(this, menu);
     });
 
     $(document).off('click', '.blai-rule-menu-item').on('click', '.blai-rule-menu-item', async function(event) {

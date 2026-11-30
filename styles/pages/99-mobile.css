@@ -333,20 +333,15 @@
 }
 
 /* ---------------------------------------------------------------------------
- * 触控热区：视觉尺寸不变，只把可点区域补到 44px。
- * 菜单项用 padding + 负 margin 撑开点击区，背景裁剪回内容盒，视觉行高不变；
- * 小图标按钮用透明伪元素向外扩，不改变布局与主题给的 28/30px 视觉尺寸。
+ * 触控热区：可点区域补到 44px。
+ * 菜单项直接给 44px 真实行高——点击区即视觉行高。此前用 padding + 负 margin 撑开，
+ * 相邻项会重叠 14px（点到上一项的下缘会命中下一项），末项还会溢出容器 2px 触发滚动条。
+ * 小图标按钮仍用透明伪元素向外扩，不改变布局与主题给的 28/30px 视觉尺寸。
  * --------------------------------------------------------------------------- */
 @media (pointer: coarse) {
     :is(#blai-purifier-popup, .blai-modal-shell, body) .blai-portal-menu :is(button, [role="menuitem"], [role="option"]) {
         box-sizing: border-box;
         min-height: var(--blai-size-44);
-        padding-top: var(--blai-space-8);
-        padding-bottom: var(--blai-space-8);
-        margin-top: calc(-1 * var(--blai-space-8));
-        margin-bottom: calc(-1 * var(--blai-space-8));
-        background-clip: content-box;
-        -webkit-background-clip: content-box;
     }
 
     :is(#blai-purifier-popup, .blai-modal-shell, body) :is(.blai-icon-btn, .blai-preset-actions-toggle, .blai-subrule-mini-btn, .blai-global-icon-button, .blai-home-card-pencil, .blai-home-card-menu-toggle) {

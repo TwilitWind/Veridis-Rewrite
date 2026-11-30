@@ -72,18 +72,18 @@
     #blai-tour-layer,
     #blai-mini-ball
 ):is([data-theme="dark"], [data-theme="dim"]) {
-    /* 墨夜取 ayu dark 的深蓝灰层次，但整体往中性灰蓝偏：上一版 G-R（绿-红）差偏大，
-       在深底上泛青冷、不适合久读；这一版把底/卡/正文/浅字的 G-R 压到 1~3，只留极小蓝偏，
-       正文仍保持 12:1 以上对比度，观感由「冷青蓝」转为「中性灰蓝」。 */
-    --bg-base: #171920;
-    --bg-surface: #20232C;
+    /* 墨夜取 VSCode Dark+ 的中性灰分层：画布/容器靠明度差拉开约 13 级，
+        容器能一眼看出边界，又不像纯灰那样在深底上泛脏。蓝偏只留极小量（G-R 差 2~3），
+        正文与浅字对比度仍 >12:1，久读不刺眼。 */
+    --bg-base: #1B1D23;
+    --bg-surface: #262A33;
     /* 强调蓝同步去青：降绿通道、保留蓝的主色相，实心块上的深字同步调整。 */
     --accent-color: #8AA2CE;
     --accent-ink: #ADBEDC;
     --accent-contrast: #121722;
     --text-main: #E0E2E6;
     --text-secondary: #ABAEB7;
-    --border-color: #3A3F4B;
+    --border-color: #383E4A;
     /* 输入框底色已统一走 --blai-input-bg（= --bg-surface），不再覆盖酒馆的 --field-bg。 */
     --status-danger: #D95757;
     --status-success: #70BF56;
@@ -283,7 +283,7 @@
     #blai-feedback-workspace,
     .blai-home-card-menu, .blai-subrule-menu, .blai-preset-menu,
     .blai-rule-search-menu, .blai-edit-filter-menu,
-    .blai-clean-tag-menu, .blai-clean-group-menu, .blai-diff-actions-menu,
+    .blai-clean-tag-menu, .blai-clean-group-menu, .blai-clean-add-menu, .blai-diff-actions-menu,
     .blai-theme-menu, .blai-portal-menu,
     .blai-feedback-area-options, .blai-native-select-menu
 ) {

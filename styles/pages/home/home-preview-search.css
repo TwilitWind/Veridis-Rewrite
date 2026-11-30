@@ -209,9 +209,9 @@
 }
 
 #blai-purifier-popup .blai-home-card {
-    /* 手机端每组规则用边框收成完整卡片，避免白卡在浅色画布上显得散。 */
+    /* 每个分组只靠容器底色表达边界，不画外边框。 */
     box-sizing: border-box;
-    border: var(--blai-border-1) solid var(--border-color);
+    border: 0;
     border-radius: var(--blai-radius-lg);
     background: var(--bg-surface);
     box-shadow: none;

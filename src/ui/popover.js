@@ -169,6 +169,19 @@ function bindDocumentClose() {
     }, true);
 }
 
+// 菜单首次打开会被永久搬到 body（见下方 openMenuPopover），之后从锚点原来的容器里
+// 再也 find 不到它——这正是「第一次能展开、之后点不动」的根因。
+// 因此在 portal 时把菜单引用记到锚点上，getPortalMenu 优先从这里取，容器查找只作首次兜底。
+const MENU_REF_KEY = '__blaiPortalMenu';
+export function getPortalMenu(anchor, wrapSelector, menuSelector) {
+    if (!anchor) return null;
+    const cached = anchor[MENU_REF_KEY];
+    if (cached && cached.isConnected) return cached;
+    const found = anchor.closest(wrapSelector)?.querySelector(menuSelector) || null;
+    if (found) anchor[MENU_REF_KEY] = found;
+    return found;
+}
+
 export function openMenuPopover(anchor, menu) {
     if (!anchor || !menu) return;
     bindDocumentClose();
@@ -183,6 +196,8 @@ export function openMenuPopover(anchor, menu) {
     }
     menu.hidden = false;
     menu.classList.add(PORTAL_CLASS);
+    // 锚点记住它控制的菜单：菜单搬到 body 后，开关各方仍能通过这个引用找回它。
+    anchor[MENU_REF_KEY] = menu;
     anchor.setAttribute(ANCHOR_MARK, 'true');
     copyThemeVars(anchor, menu);
     menu.style.setProperty('position', 'fixed', 'important');

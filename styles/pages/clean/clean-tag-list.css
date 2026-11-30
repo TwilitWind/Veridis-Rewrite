@@ -385,3 +385,78 @@
     margin-top: var(--blai-space-10);
 }
 }
+
+/* 手机端「新建」加号菜单：两个文字按钮收进一个浮层，桌面端维持原样。 */
+#blai-purifier-popup .blai-clean-add-menu-wrap {
+    position: relative;
+    display: none;
+}
+
+#blai-purifier-popup .blai-clean-add-toggle {
+    min-width: var(--blai-size-32);
+    padding: 0;
+    justify-content: center;
+}
+
+#blai-purifier-popup .blai-clean-add-toggle > i {
+    width: auto;
+}
+
+/* 菜单会 portal 到 body，必须用无 ID 前缀的类选择器，样式才跟得过去。 */
+.blai-clean-add-menu {
+    z-index: var(--blai-z-menu);
+    min-width: var(--blai-size-148);
+    display: grid;
+    gap: var(--blai-dropdown-gap);
+    padding: var(--blai-dropdown-pad);
+    position: fixed;
+    max-height: var(--blai-dropdown-max-height);
+    overflow-y: auto;
+    border: var(--blai-border-1) solid var(--blai-dropdown-border);
+    border-radius: var(--blai-dropdown-radius);
+    background: var(--blai-dropdown-bg);
+    box-shadow: var(--blai-dropdown-shadow);
+}
+
+.blai-clean-add-menu[hidden] {
+    display: none;
+}
+
+.blai-clean-add-menu-item {
+    display: flex;
+    align-items: center;
+    gap: var(--blai-space-8);
+    width: 100%;
+    min-height: var(--blai-dropdown-item-height);
+    padding: 0 var(--blai-dropdown-item-pad-x);
+    border: 0;
+    border-radius: var(--blai-dropdown-item-radius);
+    background: transparent;
+    color: var(--blai-dropdown-ink);
+    font: inherit;
+    font-size: var(--blai-dropdown-item-font);
+    font-weight: var(--blai-dropdown-item-weight);
+    text-align: left;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.blai-clean-add-menu-item > i {
+    width: var(--blai-size-14);
+    font-size: var(--blai-font-12);
+    text-align: center;
+}
+
+.blai-clean-add-menu-item:hover {
+    background: var(--blai-dropdown-active-bg);
+    color: var(--blai-dropdown-active-ink);
+}
+
+@media (max-width: 600px) {
+    #blai-purifier-popup .blai-clean-list-actions > :is(#blai-scope-tag-new, #blai-scope-group-add) {
+        display: none;
+    }
+    #blai-purifier-popup .blai-clean-add-menu-wrap {
+        display: block;
+    }
+}

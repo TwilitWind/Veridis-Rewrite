@@ -3,7 +3,7 @@ import { extensionName } from '../settings/defaults.js';
 import { getAppContext } from '../host/appContext.js';
 import { showConfirmModal, showPromptModal, showToast } from '../ui/notifications.js';
 import { closeScopeTagsModal, openScopeTagsModal, renderScopeTagsModal } from './view.js';
-import { closeMenuPopover, openMenuPopover, focusOnFinePointer } from '../ui/popover.js';
+import { closeMenuPopover, getPortalMenu, openMenuPopover, focusOnFinePointer } from '../ui/popover.js';
 import { DEFAULT_SCOPE_TAG_GROUP_ID, SCOPE_TAG_MODES, createScopeTagGroupId, createScopeTagId, formatScopeTagInput, getBuiltinStartTagKey, getCotScopeTagBuiltinKeys, isCotScopeTagEntry, mergeScopeTagsWithBuiltins, normalizeScopeTagBuiltinDismissedList, normalizeCollapsedGroupList, normalizeScopeTagGroupList, normalizeScopeTagList, normalizeScopeTagMode, parseScopeTagInput } from './model.js';
 
 export function bindScopeEvents() {
@@ -105,6 +105,35 @@ export function bindScopeEvents() {
         showToast('分组已创建', undefined, 'success');
     });
     $(document).off('click', '#blai-scope-tag-new').on('click', '#blai-scope-tag-new', () => { closeScopeTagActionMenu(); closeScopeGroupMenus(); openScopeTagEditor(null); });
+
+    // 手机端「新建」加号菜单：把「新建标签 / 新建分组」收进一个浮层，点选后复用原有按钮逻辑。
+    const cleanAddToggle = document.getElementById('blai-clean-add-toggle');
+    const cleanAddMenu = document.getElementById('blai-clean-add-menu');
+    if (cleanAddToggle && cleanAddMenu) {
+        $(document).off('click', '#blai-clean-add-toggle').on('click', '#blai-clean-add-toggle', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const isOpen = !cleanAddMenu.hasAttribute('hidden');
+            if (isOpen) {
+                cleanAddMenu.setAttribute('hidden', '');
+                cleanAddToggle.setAttribute('aria-expanded', 'false');
+                return;
+            }
+            cleanAddMenu.removeAttribute('hidden');
+            cleanAddToggle.setAttribute('aria-expanded', 'true');
+            openMenuPopover(cleanAddToggle, cleanAddMenu);
+        });
+        $(document).off('click', '.blai-clean-add-menu-item').on('click', '.blai-clean-add-menu-item', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            cleanAddMenu.setAttribute('hidden', '');
+            cleanAddToggle.setAttribute('aria-expanded', 'false');
+            closeMenuPopover(cleanAddMenu);
+            const action = String($(this).attr('data-blai-clean-add') || '');
+            const target = document.getElementById(action === 'group' ? 'blai-scope-group-add' : 'blai-scope-tag-new');
+            if (target && !target.disabled) target.click();
+        });
+    }
     $(document).off('click', '.blai-clean-tag-group-header').on('click', '.blai-clean-tag-group-header', function(e) { e.preventDefault(); if ($(e.target).closest('.blai-clean-group-controls').length > 0) return; if ($(e.target).closest('.blai-clean-group-edit').length > 0) return; const groupId = String($(this).closest('.blai-clean-tag-group').attr('data-group-id') || ''); if (!groupId) return; const groups = getScopeTagGroups(); const collapsed = new Set(normalizeCollapsedGroupList(settings.scopeTagCollapsedGroups, groups)); if (collapsed.has(groupId)) collapsed.delete(groupId); else collapsed.add(groupId); settings.scopeTagCollapsedGroups = normalizeCollapsedGroupList([...collapsed], groups); saveSettingsDebounced(); renderScopeTagsModal(); });
     $(document).off('click', '.blai-clean-group-switch').on('click', '.blai-clean-group-switch', function(e) { e.preventDefault(); e.stopPropagation(); const groupId = String($(this).attr('data-group-id') || ''); if (!groupId || $(this).prop('disabled')) return; const nextEnabled = $(this).attr('aria-pressed') !== 'true'; const currentScopeTags = mergeScopeTagsWithBuiltins(settings.scopeTags, settings.scopeTagBuiltinDismissed); let changed = false; const scopeTags = currentScopeTags.map((tag) => { if (resolveScopeTagGroupId(tag.groupId) !== groupId) return tag; if ((tag.enabled !== false) === nextEnabled) return tag; changed = true; return { ...tag, enabled: nextEnabled }; }); if (!changed) return; persistScopeTags(scopeTags); });
     $(document).off('click', '.blai-clean-group-menu-open').on('click', '.blai-clean-group-menu-open', function(e) {
@@ -112,8 +141,8 @@ export function bindScopeEvents() {
         e.stopPropagation();
         closeScopeTagActionMenu();
         const trigger = this;
-        const $menu = $(this).closest('.blai-clean-group-menu-wrap').find('.blai-clean-group-menu');
-        const menu = $menu.get(0);
+        // 菜单首次打开会被搬到 body，优先用锚点引用取回。
+        const menu = getPortalMenu(this, '.blai-clean-group-menu-wrap', '.blai-clean-group-menu');
         if (!menu) return;
         // 以菜单自身 hidden 为唯一真源：popover.js 在 mousedown 捕获阶段静默关闭浮层时
         // 不会通知本模块，openGroupMenu 残留会让下一次点击被当成「收起」吞掉，要点两次。
@@ -144,7 +173,8 @@ export function bindScopeEvents() {
         closeScopeTagActionMenu();
         closeScopeGroupMenus();
         const trigger = this;
-        const menu = $(this).closest('.blai-clean-tag-menu-wrap').find('.blai-clean-tag-menu').get(0);
+        // 菜单首次打开会被搬到 body，优先用锚点引用取回。
+        const menu = getPortalMenu(this, '.blai-clean-tag-menu-wrap', '.blai-clean-tag-menu');
         if (!menu) return;
         // 同上：用 hidden 真源，避免浮层被外部点击静默关闭后状态残留导致要点两次。
         const isOpen = !menu.hasAttribute('hidden');

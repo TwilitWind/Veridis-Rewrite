@@ -6,7 +6,7 @@ import { getAppContext } from '../../host/appContext.js';
 import { rulesUiState } from '.././state.js';
 import { showConfirmModal, showPromptModal, showToast } from '../../ui/notifications.js';
 import { closeSubruleTransferModal, openSingleRuleModal, openSubruleTransferModal, runSubruleTransfer, goSubruleTransferGroupStep, backSubruleTransferPresetStep, recognizeRegexReplacementInput, removeRegexReplacementInput, renderSubrulesToModal, startEditingRegexReplacementInput, setupSubruleModeSheet, syncSubruleModeSheetUi } from '.././view.js';
-import { closeMenuPopover, openMenuPopover } from '../../ui/popover.js';
+import { closeMenuPopover, getPortalMenu, openMenuPopover } from '../../ui/popover.js';
 import { deepClone } from '../../presets/model.js';
 
 export function bindRuleSubruleEditorEvents() {
@@ -51,17 +51,17 @@ export function bindRuleSubruleEditorEvents() {
         e.preventDefault();
         e.stopPropagation();
         const $toggle = $(this);
-        const $menu = $toggle.closest('.blai-subrule-menu-wrap').find('.blai-subrule-menu');
-        if (!$menu.length) return;
+        // 菜单首次打开会被搬到 body，优先从锚点引用取回，避免第二次点不到。
+        const menu = getPortalMenu(this, '.blai-subrule-menu-wrap', '.blai-subrule-menu');
+        if (!menu) return;
         const rowIndex = String($toggle.attr('data-index') || '');
         const active = closeSubruleMenu();
         if (active && active.rowIndex === rowIndex) return;
-        const menu = $menu.get(0);
         menu.removeAttribute('hidden');
         menu.id = SUBRULE_MENU_ACTIVE_ID;
         menu.dataset.rowIndex = rowIndex;
         $toggle.attr('aria-expanded', 'true');
-        openMenuPopover($toggle.get(0), menu);
+        openMenuPopover(this, menu);
     });
 
     $(document).off('click', '.blai-subrule-menu-item').on('click', '.blai-subrule-menu-item', async function(e) {

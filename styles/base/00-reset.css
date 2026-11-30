@@ -1,6 +1,6 @@
 /* 全局重置：隐藏辅助类、滚动条、命中高亮动画。 */
 
-/* 可见滚动条统一细条 + 中性灰拇指。粗细走 --blai-scrollbar-size（桌面 7px / 手机 5px）。
+/* 可见滚动条统一细条 + 中性灰拇指。粗细走 --blai-scrollbar-size（桌面 12px / 手机 10px）。
    Firefox 的 scrollbar-width/color 必须包在 @supports 里：Chrome 121+ 一旦看到这两个标准属性，
    就会整页忽略 ::-webkit-scrollbar，导致伪元素里的宽度变量失效（此前写死 7px 却实测 16px 就是这个原因）。
    刻意隐藏的滚动条（后代显式 scrollbar-width: none / ::-webkit-scrollbar display:none）不受影响。 */
@@ -159,13 +159,13 @@
     background: var(--blai-scrollbar-track) !important;
 }
 
-/* 手机端滚动条统一 5px：只改变量，粗细规则在上面共用一份。
+/* 手机端滚动条统一 10px：只改变量，粗细规则在上面共用一份。
    注意这里不能用 :where()——它的特异性是 0，压不过 tokens 里带 ID 的定义。 */
 @media (max-width: 600px) {
     #blai-purifier-popup, .blai-modal-shell, #blai-scope-tag-editor-modal, #blai-rule-transfer-modal, #blai-diff-modal, #blai-rule-search-modal, #blai-preset-import-choice-modal, .blai-toast, #blai-loading-overlay, #blai-tour-layer, .blai-portal-menu, .blai-feedback-area-options, .blai-native-select-menu {
-        --blai-scrollbar-size: 5px;
-        /* 手机轨道只有 5px，内缩收到 1px，避免可见灰条被两侧透明边挤没。 */
-        --blai-scrollbar-inset: 1px;
+        --blai-scrollbar-size: 10px;
+        /* 手机轨道 10px，内缩 2px 与桌面一致，可见灰条 6px 不显粗。 */
+        --blai-scrollbar-inset: 2px;
     }
 }
 

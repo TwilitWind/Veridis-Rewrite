@@ -45,11 +45,11 @@
     /* 结构分隔线（顶栏下沿、左侧栏、底栏、工具栏）专用：低对比半透明，
        与控件描边 --border-color 分开，避免跟随主题/暗色下边框显得过重。 */
     --blai-border-soft: color-mix(in srgb, var(--text-main) 10%, transparent);
-    /* 滚动条统一细条 + 中性灰拇指：不用强调色，避免紫色竖条抢眼；夜色在 02-themes.css 加深。
-       粗细走 --blai-scrollbar-size：桌面 7px、手机 5px（窄屏覆盖见 base/00-reset.css）。
+    /* 滚动条 + 中性灰拇指：不用强调色，避免紫色竖条抢眼；夜色在 02-themes.css 加深。
+       粗细走 --blai-scrollbar-size：桌面 12px、手机 10px（窄屏覆盖见 base/00-reset.css）。
        portal 到 body 的菜单不继承面板变量，故上面选择器列表把菜单类也接进来了。 */
-    --blai-scrollbar-size: 7px;
-    --blai-scrollbar-radius: var(--blai-radius-full);
+    --blai-scrollbar-size: 12px;
+    --blai-scrollbar-radius: 6px;
     /* 拇指在轨道内的透明内缩：让滚动条"浮"起来，不贴住左侧内容/边框，也不贴容器右边。
        桌面 2px；手机轨道仅 5px，覆盖为 1px（见 base/00-reset.css）以免缩到看不见。 */
     --blai-scrollbar-inset: 2px;

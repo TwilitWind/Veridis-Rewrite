@@ -277,9 +277,10 @@
     text-align: center;
 }
 
+/* 底栏按钮上下留白统一由 home-breakpoints.css 的 padding 提供（各 12px），
+   这里只保留 gap，不再单独压 padding-top，否则桌面会变成上 10 / 下 12。 */
 #blai-rule-edit-modal .blai-modal-actions, #blai-subrule-edit-modal .blai-subrule-footer {
     gap: var(--blai-space-8) !important;
-    padding-top: var(--blai-space-10) !important;
 }
 
 /* 保存规则按钮：用 flex 中线替代 inline-block 基线，文字在底色块内严格垂直居中。 */
@@ -328,10 +329,6 @@
     margin-bottom: var(--blai-space-6);
 }
 
-#blai-subrule-edit-modal .blai-subrule-footer {
-    margin-top: var(--blai-space-6) !important;
-    padding-top: 0 !important;
-}
 
 #blai-subrule-edit-modal .blai-subrule-modal-header {
     margin-bottom: var(--blai-space-6);
