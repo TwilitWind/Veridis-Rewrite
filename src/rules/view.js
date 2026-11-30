@@ -8,3 +8,4 @@ export { clearRuleSearchEditFlow, syncRuleSearchInputUi, RULE_SEARCH_HISTORY_LIM
 export { renderRuleSearchModal, openRuleSearchModal, closeRuleSearchModal, removeRegexReplacementInput, startEditingRegexReplacementInput, recognizeRegexReplacementInput, hasPendingRegexReplacementInput, setSingleRuleReplacementEditor, getSingleRuleReplacementValues, renderTags } from './view/view-01-modal.js';
 export { renderSubrulesToModal, openSingleRuleModal, openEditModal } from './view/view-02-panels.js';
 export { openSubruleTransferModal, closeSubruleTransferModal, runSubruleTransfer, goSubruleTransferGroupStep, backSubruleTransferPresetStep } from './view/view-03-subrule-transfer.js';
+export { setupSubruleModeSheet, syncSubruleModeSheetUi, openSubruleModeSheet, closeSubruleModeSheet } from './view/view-04-mode-sheet.js';

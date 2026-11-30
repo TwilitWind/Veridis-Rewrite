@@ -136,6 +136,26 @@ export function bindPresetEvents() {
         $('#blai-binding-history-modal').removeClass('blai-is-open').attr('aria-hidden', 'true');
     });
 
+    // 绑定记录里的叉号：先二次确认再按原始映射键解绑，避免误触清掉历史绑定。
+    $(document).off('click', '#blai-binding-history-list .blai-binding-history-delete').on('click', '#blai-binding-history-list .blai-binding-history-delete', async function(e) {
+        e.preventDefault();
+        const $button = $(this);
+        const type = String($button.attr('data-binding-type') || '');
+        const key = String($button.attr('data-binding-key') || '');
+        if (!key || !['character', 'chatPreset'].includes(type)) return;
+        const name = String($button.attr('data-binding-name') || '未命名');
+        const preset = String($button.attr('data-binding-preset') || '');
+        if (!await showConfirmModal(`确定解除「${name}」与预设「${preset}」的绑定吗？`, { danger: true, okText: '解除' })) return;
+        const settings = extension_settings[extensionName];
+        const bindings = type === 'character' ? settings?.characterBindings : settings?.chatCompletionPresetBindings;
+        if (!bindings) return;
+        delete bindings[key];
+        presetsRuntimeState.lastPresetBindingSignature = '';
+        saveSettingsDebounced();
+        refreshCharacterBindingUI();
+        showToast('已解除绑定', undefined, 'success');
+    });
+
     $(document).off('click', '#blai-preset-rename').on('click', '#blai-preset-rename', async function() {
         const settings = extension_settings[extensionName];
         const oldName = settings.activePreset;

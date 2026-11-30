@@ -44,7 +44,9 @@
     align-items: stretch;
     justify-content: stretch;
     overflow: hidden;
-    background: var(--bg-base);
+    /* 基础 .blai-modal-shell 的 :not(#id) 链特异性高于普通 ID 规则，
+       必须锁住画布底，否则顶栏与正文之间的空隙会漏出遮罩色。 */
+    background: var(--bg-base) !important;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     color: var(--text-main);
@@ -70,7 +72,7 @@
 
 #blai-deep-clean-workspace.blai-modal-shell {
     padding: 0;
-    background: var(--bg-base);
+    background: var(--bg-base) !important;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
 }
@@ -85,13 +87,15 @@
 
 #blai-deep-clean-workspace .blai-deep-clean-header {
     min-height: var(--blai-size-58);
+    /* 与画布同色、不画分隔线；下方 12px 是固定空隙，滚动内容不会贴到顶栏。 */
+    margin-bottom: var(--blai-space-12);
     padding: var(--blai-space-12) var(--blai-space-24);
     display: flex;
     align-items: center;
     justify-content: flex-start;
     gap: var(--blai-space-8);
-    border-bottom: var(--blai-border-1) solid var(--border-color);
-    background: var(--bg-surface);
+    border: 0;
+    background: var(--bg-base);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-heading {

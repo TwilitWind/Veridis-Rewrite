@@ -152,16 +152,20 @@
     box-shadow: none;
 }
 
+/* 首页 / 反馈页内顶栏的 padding-top 与全局头底部留白（11px）相加，
+   共同构成「全局标题 → 下方首行控件」的空白。目标固定 15px：
+   桌面 = 15 - 11 = 4px；手机全局头留白约 12.4px，取 3px 凑整。
+   这里只收紧页内顶栏，不动全局头，避免影响 AI / 净化 / 工具页。 */
 @media (min-width: 601px) {
     #blai-purifier-popup .blai-home-page .blai-home-topbar,
     #blai-purifier-popup .blai-feedback-page .blai-feedback-workspace-header {
-        padding-top: var(--blai-space-12);
+        padding-top: var(--blai-space-4);
     }}
 
 @media (max-width: 600px) {
     #blai-purifier-popup .blai-home-page .blai-home-topbar,
     #blai-purifier-popup .blai-feedback-page .blai-feedback-workspace-header {
-        padding-top: var(--blai-space-10);
+        padding-top: 3px;
     }}
 
 #blai-purifier-popup .blai-home-page .blai-home-rules {

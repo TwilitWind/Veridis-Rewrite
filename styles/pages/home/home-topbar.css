@@ -107,14 +107,17 @@
 }
 
 @media (max-width: 1120px) {
-    #blai-purifier-popup .blai-home-topbar-row {
+    /* 只有行一（预设 / 统计 / 五个操作）在窄屏纵向堆叠；
+       行二「规则分组」标题 + 四个按钮在 600~1120px 仍放得下，必须保持同一行，
+       否则标题右侧的工具会被挤到下一行。 */
+    #blai-purifier-popup .blai-home-topbar-row-primary {
         align-items: stretch;
         flex-direction: column;
         gap: var(--blai-space-10);
     }
 
     #blai-purifier-popup .blai-home-topbar .blai-home-toolbar-actions {
-        margin-left: 0;
+        margin-left: auto;
     }}
 
 @media (max-width: 600px) {

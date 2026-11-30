@@ -32,7 +32,7 @@ export function applySubruleModeUI(rawMode) {
             .removeData('regex-default-placeholder')
             .removeData('regex-edit-placeholder');
     }
-    $('#blai-modal-sub-mode-hint').text(config.hint);
+    // 语法说明已移到顶栏胶囊的顶部下拉面板，由面板选项直接展示（文案仍取自 subruleModeUIMap）。
     validateRegexTargetField();
     syncRegexAssistUi();
 }

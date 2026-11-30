@@ -249,7 +249,7 @@
     flex: 0 1 auto;
     max-width: 60%;
     padding: var(--blai-space-2) var(--blai-space-8);
-    border-radius: var(--blai-radius-sm);
+    border-radius: var(--blai-radius-full);
     background: var(--bg-surface);
     color: var(--text-secondary);
     font-size: var(--blai-font-10);
@@ -289,7 +289,7 @@
     border: var(--blai-border-1) dashed var(--border-color);
     border-radius: var(--blai-radius-8);
     color: var(--text-secondary);
-    background: color-mix(in srgb, var(--bg-surface) 72%, transparent);
+    background: transparent;
     font-size: var(--blai-font-12);
     box-sizing: border-box;
 }

@@ -162,9 +162,9 @@ export function showUnsavedChangesModal(message = '规则分组有未保存的�
         // 三个按钮的返回值用 data-choice 显式声明，不靠 blai-danger-btn / blai-primary-btn
         // 这类样式类反推——「放弃改动」此前只挂了 secondary 类，被误判成 cancel（继续编辑），
         // 导致点了放弃却不关闭分组弹窗。样式与结果解耦后，改样式不会再改变行为。
-        $('<button type="button" class="blai-secondary-btn" data-choice="cancel"></button>').text('继续编辑').appendTo($actions);
-        $('<button type="button" class="blai-secondary-btn" data-choice="discard"></button>').text('不保存并关闭').appendTo($actions);
-        $('<button type="button" class="blai-primary-btn" data-choice="save"></button>').text('保存并关闭').appendTo($actions);
+        $('<button type="button" class="blai-secondary-btn" data-choice="cancel"></button>').text('继续').appendTo($actions);
+        $('<button type="button" class="blai-secondary-btn" data-choice="discard"></button>').text('放弃').appendTo($actions);
+        $('<button type="button" class="blai-primary-btn" data-choice="save"></button>').text('保存').appendTo($actions);
 
         let settled = false;
         const close = (result) => {

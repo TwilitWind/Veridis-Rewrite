@@ -211,6 +211,16 @@
     place-items: center !important;
 }
 
+/* 方案 B（聚焦输入框避让）需要一个 overflow-y:auto 的滚动容器才能生效。
+   其他弹窗的输入框都嵌在正文滚动区里，全屏提示词的 textarea 原先直接挂在
+   overflow:hidden 的锁高 grid 上，容器识别不到。这里补一层滚动包装，
+   JS 的 getScrollContainer 从 textarea 的父元素即可命中，无需改动通用逻辑。 */
+#blai-ai-prompt-modal .blai-ai-prompt-scroll {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
 #blai-ai-prompt-modal .blai-ai-prompt-expanded {
     width: 100% !important;
     height: 100% !important;

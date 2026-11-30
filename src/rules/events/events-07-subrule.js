@@ -1,18 +1,16 @@
 /** 规则事件：subruleEditor。实现从原 events.js 拆出，对外仍从 events.js 的 bindRuleEvents 进入。 */
-import { validateRegexTargetField, syncRegexHighlightScroll, renderRegexHighlightPreview, syncRegexBracketPairHighlight, runRegexTestPreview, syncRegexTestScroll } from './events-00-shared.js';
+import { validateRegexTargetField, syncRegexHighlightScroll, renderRegexHighlightPreview, syncRegexBracketPairHighlight, runRegexTestPreview, syncRegexTestScroll, subruleModeUIMap } from './events-00-shared.js';
 import { applySubruleModeUI, applySubruleRewriteModeUI } from './events-01-ui.js';
 import { extensionName } from '../../settings/defaults.js';
 import { getAppContext } from '../../host/appContext.js';
 import { rulesUiState } from '.././state.js';
 import { showConfirmModal, showPromptModal, showToast } from '../../ui/notifications.js';
-import { closeSubruleTransferModal, openSingleRuleModal, openSubruleTransferModal, runSubruleTransfer, goSubruleTransferGroupStep, backSubruleTransferPresetStep, recognizeRegexReplacementInput, removeRegexReplacementInput, renderSubrulesToModal, startEditingRegexReplacementInput } from '.././view.js';
+import { closeSubruleTransferModal, openSingleRuleModal, openSubruleTransferModal, runSubruleTransfer, goSubruleTransferGroupStep, backSubruleTransferPresetStep, recognizeRegexReplacementInput, removeRegexReplacementInput, renderSubrulesToModal, startEditingRegexReplacementInput, setupSubruleModeSheet, syncSubruleModeSheetUi } from '.././view.js';
 import { closeMenuPopover, openMenuPopover } from '../../ui/popover.js';
 import { deepClone } from '../../presets/model.js';
 
 export function bindRuleSubruleEditorEvents() {
-    const { extension_settings, saveSettingsDebounced } = getAppContext();
-
-
+    setupSubruleModeSheet(subruleModeUIMap);
 
     $(document).off('click', '#blai-add-subrule-btn').on('click', '#blai-add-subrule-btn', () => openSingleRuleModal(-1));
 
@@ -111,15 +109,10 @@ export function bindRuleSubruleEditorEvents() {
 
     $(document).off('click', '#blai-subrule-transfer-back').on('click', '#blai-subrule-transfer-back', () => backSubruleTransferPresetStep());
 
-    $(document).off('change', '#blai-modal-sub-mode').on('change', '#blai-modal-sub-mode', function(e) {
+    $(document).off('change', '#blai-modal-sub-mode').on('change', '#blai-modal-sub-mode', function() {
         const mode = String($(this).val() || 'simple');
         applySubruleModeUI(mode);
-        // 只在用户主动切换时记忆（排除开弹窗时的程序 trigger），新建条目时沿用。
-        const settings = extension_settings[extensionName];
-        if (e.originalEvent && settings && settings.subruleEditorMode !== mode) {
-            settings.subruleEditorMode = mode;
-            saveSettingsDebounced();
-        }
+        syncSubruleModeSheetUi();
     });
 
     $(document).off('change', '#blai-modal-sub-rewrite-mode').on('change', '#blai-modal-sub-rewrite-mode', function() {

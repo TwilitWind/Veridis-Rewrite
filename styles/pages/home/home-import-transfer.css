@@ -446,18 +446,6 @@
     min-width: var(--blai-size-104) !important;
 }
 
-.blai-subrule-mode-block, .blai-subrule-mode-select-wrap {
-    min-width: 0;
-}
-
-.blai-subrule-mode-select {
-    width: 100%;
-    min-height: var(--blai-size-40);
-    font-size: var(--blai-font-16);
-    padding: var(--blai-space-8) var(--blai-space-20) var(--blai-space-8) 0;
-    line-height: 1.3;
-}
-
 #blai-modal-sub-target-error {
     margin-bottom: var(--blai-space-7);
 }

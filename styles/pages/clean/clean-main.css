@@ -58,7 +58,7 @@
     min-width: 0;
 }
 
-/* 左栏「标签作用范围」卡：标签列表吃掉卡片剩余高度，白卡填满不留灰底 */
+/* 左栏「净化范围」卡：标签列表吃掉卡片剩余高度，白卡填满不留灰底 */
 #blai-purifier-popup .blai-clean-primary-column > .blai-clean-section {
     display: grid;
     /* 5 个子元素：页头 / 净化模式标题 / 模式卡片 / 标签列表标题 / 标签列表。

@@ -49,6 +49,8 @@ export function getPresetBindingHistory() {
         if (!preset) return;
         entries.push({
             type: 'character',
+            // 保留原始映射键：显示名可能是角色快照解析出来的，删除时必须按真键操作。
+            key,
             name: resolveCharacterName(key),
             presetName: preset,
             valid: !!presets[preset],
@@ -59,6 +61,7 @@ export function getPresetBindingHistory() {
         if (!preset) return;
         entries.push({
             type: 'chatPreset',
+            key: String(name || '').trim(),
             name: String(name || '').trim(),
             presetName: preset,
             valid: !!presets[preset],

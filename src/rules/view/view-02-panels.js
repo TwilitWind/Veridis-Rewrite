@@ -6,6 +6,7 @@ import { extensionName } from '../../settings/defaults.js';
 import { getAppContext } from '../../host/appContext.js';
 import { formatReplacementPreview, getRewriteMode, getRuleSourcePreviewText, syncRuleEditFilterUi, clearRuleSearchEditFlow } from './view-00-search.js';
 import { setSingleRuleReplacementEditor } from './view-01-modal.js';
+import { closeSubruleModeSheet } from './view-04-mode-sheet.js';
 
 export function renderSubrulesToModal() {
     const container = $('#blai-edit-subrules-container');
@@ -101,6 +102,7 @@ export function renderSubrulesToModal() {
 export function openSingleRuleModal(index, options = {}) {
     const { extension_settings } = getAppContext();
     const settings = extension_settings[extensionName] || {};
+    closeSubruleModeSheet();
     rulesUiState.currentSubruleEditIndex = index;
     let mode = 'simple';
     let tStr = '';
@@ -118,9 +120,8 @@ export function openSingleRuleModal(index, options = {}) {
         rewriteMode = getRewriteMode(sub);
         aiPromptTemplate = String(sub.aiPromptTemplate || '');
     } else {
-        // 新建条目沿用上次使用的语法模式，减少反复切换；编辑已有条目仍用条目自身模式。
-        const remembered = String(settings.subruleEditorMode || 'simple');
-        mode = ['simple', 'text', 'regex'].includes(remembered) ? remembered : 'simple';
+        // 新建条目固定从「简易组合」开始，不记忆上次选择；编辑已有条目仍用条目自身模式。
+        mode = 'simple';
     }
 
     $('#blai-modal-sub-mode').val(mode).data('current-mode', mode);

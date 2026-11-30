@@ -32,11 +32,12 @@ export function renderBindingHistory() {
         const items = entries.filter((entry) => entry.type === group.type);
         const $group = $('<section>', { class: 'blai-binding-history-group' });
         $('<h4>', { class: 'blai-binding-history-group-title', text: `${group.title}（${items.length}）` }).appendTo($group);
+        const $groupBody = $('<div>', { class: 'blai-binding-history-group-body' });
         if (!items.length) {
             const $empty = $('<p>', { class: 'blai-binding-history-empty' });
             $('<i>', { class: 'fas fa-inbox', 'aria-hidden': 'true' }).appendTo($empty);
             $('<span>', { text: group.empty }).appendTo($empty);
-            $empty.appendTo($group);
+            $empty.appendTo($groupBody);
         } else {
             items.forEach((entry) => {
                 const $row = $('<div>', { class: 'blai-binding-history-row' });
@@ -46,9 +47,22 @@ export function renderBindingHistory() {
                 if (!entry.valid) {
                     $('<span>', { class: 'blai-binding-history-badge', text: '预设已删除' }).appendTo($row);
                 }
-                $group.append($row);
+                $('<button>', {
+                    type: 'button',
+                    class: 'blai-binding-history-delete',
+                    title: '解除绑定',
+                    'aria-label': `解除「${entry.name || '未命名'}」与预设「${entry.presetName}」的绑定`,
+                    'data-binding-type': entry.type,
+                    'data-binding-key': entry.key,
+                    'data-binding-name': entry.name || '未命名',
+                    'data-binding-preset': entry.presetName,
+                })
+                    .append($('<i>', { class: 'fas fa-xmark', 'aria-hidden': 'true' }))
+                    .appendTo($row);
+                $groupBody.append($row);
             });
         }
+        $group.append($groupBody);
         $list.append($group);
     });
 }

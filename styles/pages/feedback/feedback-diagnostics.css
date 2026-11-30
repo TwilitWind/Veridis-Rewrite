@@ -225,9 +225,10 @@
     }
 
     /* 页内顶栏的上内边距另有一条高特异性规则（layouts/01-responsive.css），
-       这里用同样的完整选择器压回去，只收紧手机端反馈页，首页顶栏不变。 */
+       这里用同样的完整选择器压回去，与首页顶栏一起把「标题→首行控件」收紧到 15px。
+       3px + 全局头底部留白约 12.4px ≈ 15px；不要改回 2px，否则反馈页会比首页多空 1px。 */
     #blai-purifier-popup .blai-feedback-page .blai-feedback-workspace-header {
-        padding-top: var(--blai-space-2);
+        padding-top: 3px;
     }
 
     #blai-feedback-workspace .blai-feedback-workspace-nav {

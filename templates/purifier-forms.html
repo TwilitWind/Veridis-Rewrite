@@ -13,25 +13,24 @@
             <div class="blai-modal-card blai-edit-modal-card blai-subrule-modal-card">
                 <div class="blai-subrule-modal-header">
                     <div class="blai-subrule-heading">
-                        <button id="blai-modal-sub-back" type="button" class="blai-icon-btn blai-subrule-back-btn" title="返回分组" aria-label="返回分组"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                        <button id="blai-modal-sub-back" type="button" class="blai-icon-btn blai-subrule-back-btn" title="返回" aria-label="返回"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
                         <h3 class="blai-subrule-modal-title">编辑规则</h3>
-                    </div>
-                    <div class="blai-subrule-mode-block">
-                        <div class="blai-subrule-mode-select-wrap">
-                            <select id="blai-modal-sub-mode" class="blai-input blai-subrule-mode-select">
-                                <option value="simple" data-blai-icon="fa-puzzle-piece">简易组合</option>
-                                <option value="text" data-blai-icon="fa-file-lines">普通文本</option>
-                                <option value="regex" data-blai-icon="fa-gears">正则表达式</option>
-                            </select>
-                        </div>
-                        <div id="blai-modal-sub-mode-hint" class="blai-subrule-mode-hint" aria-live="polite"></div>
+                        <button id="blai-modal-sub-mode-pill" type="button" class="blai-subrule-mode-pill" aria-haspopup="dialog" aria-expanded="false" aria-controls="blai-modal-sub-mode-sheet" title="选择语法模式">
+                            <span id="blai-modal-sub-mode-label">简易组合</span>
+                            <i class="fa-solid fa-chevron-down blai-subrule-mode-pill-arrow" aria-hidden="true"></i>
+                        </button>
+                        <select id="blai-modal-sub-mode" class="blai-visually-hidden" aria-hidden="true" tabindex="-1">
+                            <option value="simple" data-blai-icon="fa-puzzle-piece">简易组合</option>
+                            <option value="text" data-blai-icon="fa-file-lines">普通文本</option>
+                            <option value="regex" data-blai-icon="fa-gears">正则表达式</option>
+                        </select>
                     </div>
                     <label id="blai-regex-highlight-switch" class="blai-ai-switch blai-regex-highlight-switch" title="在「查找内容」中高亮语法符号；普通文本模式没有语法符号。">
                         <input type="checkbox" id="blai-regex-highlight-toggle">
                         <span>语法高亮</span>
                         <span class="blai-ai-switch-track" aria-hidden="true"></span>
                     </label>
-                    <button id="blai-modal-sub-cancel" type="button" class="blai-icon-btn blai-subrule-close-btn blai-modal-close-x" title="关闭编辑" aria-label="关闭编辑"><i class="fas fa-times"></i></button>
+                    <button id="blai-modal-sub-cancel" type="button" class="blai-icon-btn blai-subrule-close-btn blai-modal-close-x" title="关闭" aria-label="关闭"><i class="fas fa-times"></i></button>
                 </div>
 
                 <div class="blai-subrule-modal-body">
@@ -101,6 +100,14 @@
 
                 <div class="blai-subrule-footer">
                     <button id="blai-modal-sub-save" type="button" class="blai-primary-btn blai-subrule-footer-save">保存规则</button>
+                </div>
+            </div>
+
+            <div id="blai-modal-sub-mode-sheet" class="blai-mode-sheet" role="presentation" aria-hidden="true">
+                <div id="blai-modal-sub-mode-scrim" class="blai-mode-sheet-scrim"></div>
+                <div class="blai-mode-sheet-panel" role="dialog" aria-modal="true" aria-label="选择语法模式">
+                    <div class="blai-mode-sheet-handle" aria-hidden="true"></div>
+                    <div id="blai-modal-sub-mode-options" class="blai-mode-sheet-options"></div>
                 </div>
             </div>
         </div>

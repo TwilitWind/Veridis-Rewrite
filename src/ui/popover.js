@@ -18,6 +18,11 @@ function resolvePortalZIndex() {
 const VIEWPORT_PADDING = 8;
 const openMenus = new Set();
 let documentBound = false;
+// 菜单自然尺寸缓存：同一份菜单在视口 / 主题不变时内容不会变，
+// 重复打开不必再写 left/top/max-height 去强制同步布局重新量一遍。
+const geometryCache = new WeakMap();
+const dirtyGeometry = new WeakSet();
+const geometryObservers = new WeakMap();
 
 // 手机/触屏打开弹窗时不自动聚焦输入框，避免软键盘意外弹出。
 export function focusOnFinePointer(target) {
@@ -66,33 +71,67 @@ export function computeMenuPlacement({
     return { left, top, height, maxHeight: height, flipUp, available, spaceAbove, spaceBelow };
 }
 
-function positionManually(anchor, menu) {
-    // 菜单从原 wrap（inline-flex）移出后布局才回稳；此时重读锚点，避免量到被菜单撑开的位置。
-    const anchorRect = anchor.getBoundingClientRect();
-    // 菜单已 portal 到 body，但此时仍带着原父容器给的约束（inline-flex 宽度 / min-width 继承），
-    // offsetWidth 会把这些约束算进去，得到比实际宽一倍的值，菜单因此左偏一个身位。
-    // 先归位到视口左上角并解除高度上限，再从渲染后的几何读真实尺寸。
+function geometryKey(menu) {
+    // 只读属性，不读计算样式：打开菜单时任何 getComputedStyle 都会触发一次样式重算，
+    // 对「点了要等一下」的体感反而更明显。主题 / 字号变化都会反映在这些属性上。
+    const theme = menu.getAttribute('data-theme') || document.body?.dataset?.theme || '';
+    const rootState = `${document.documentElement.className || ''}|${document.documentElement.getAttribute('style') || ''}`;
+    return `${window.innerWidth}x${window.innerHeight}|${theme}|${rootState}`;
+}
+
+function observeMenuGeometry(menu) {
+    if (geometryObservers.has(menu)) return;
+    const observer = new MutationObserver((records) => {
+        for (const record of records) {
+            // 菜单自身的 hidden/class 是每次开关都会变的，不算内容变化；
+            // 子项增删、文案改动、子项 hidden 切换才让缓存失效。
+            if (record.type !== 'attributes' || record.target !== menu) {
+                dirtyGeometry.add(menu);
+                return;
+            }
+        }
+    });
+    observer.observe(menu, {
+        childList: true,
+        subtree: true,
+        characterData: true,
+        attributes: true,
+        attributeFilter: ['hidden', 'class'],
+    });
+    geometryObservers.set(menu, observer);
+}
+
+function measureNaturalSize(menu) {
+    // 菜单已 portal 到 body，但仍带着原父容器的宽度 / min-width 约束。
+    // 只在缓存失效时归位并解除高度上限，量到真实尺寸后立即写回终态。
     menu.style.setProperty('left', '0px', 'important');
     menu.style.setProperty('top', '0px', 'important');
     menu.style.setProperty('max-height', 'none', 'important');
-    const menuRect = menu.getBoundingClientRect();
-    const menuWidth = menuRect.width;
-    const naturalHeight = menuRect.height;
+    const rect = menu.getBoundingClientRect();
+    return { width: rect.width, height: rect.height };
+}
+
+function positionManually(anchor, menu) {
+    // 菜单从原 wrap 移出后布局才回稳；重读锚点，避免量到被菜单撑开的位置。
+    const anchorRect = anchor.getBoundingClientRect();
+    observeMenuGeometry(menu);
+    const key = geometryKey(menu);
+    let size = geometryCache.get(menu);
+    if (!size || size.key !== key || dirtyGeometry.has(menu)) {
+        size = { ...measureNaturalSize(menu), key };
+        geometryCache.set(menu, size);
+        dirtyGeometry.delete(menu);
+    }
     const placement = computeMenuPlacement({
         anchorRect,
         viewportWidth: window.innerWidth,
         viewportHeight: window.innerHeight,
-        naturalWidth: menuWidth,
-        naturalHeight,
+        naturalWidth: size.width,
+        naturalHeight: size.height,
     });
+    menu.dataset.menuDirection = placement.flipUp ? 'up' : 'down';
     // 内联锁定实际高度：空间够就展开全部内容，不够才让菜单自身滚动。
     menu.style.setProperty('max-height', `${placement.maxHeight}px`, 'important');
-    // 方向感交给菜单项错峰（离锚点最近的一项先出现），定位元素本身不叠 transform。
-    menu.dataset.menuDirection = placement.flipUp ? 'up' : 'down';
-    Array.from(menu.children).forEach((child, index) => {
-        child.style.setProperty('--blai-menu-item-index', String(index));
-        child.style.setProperty('--blai-menu-item-count', String(menu.children.length));
-    });
     menu.style.setProperty('position', 'fixed', 'important');
     menu.style.setProperty('left', `${Math.round(placement.left)}px`, 'important');
     menu.style.setProperty('top', `${Math.round(placement.top)}px`, 'important');
@@ -134,9 +173,14 @@ export function openMenuPopover(anchor, menu) {
     if (!anchor || !menu) return;
     bindDocumentClose();
     closeAllMenuPopovers();
-    const placeholder = document.createComment('blai-menu-anchor');
-    if (menu.parentNode) menu.parentNode.insertBefore(placeholder, menu);
-    menu.__blaiPlaceholder = placeholder;
+    // 首次打开留一个注释占位，菜单本身之后一直留在 body，只在隐藏/显示间切换。
+    // 原先每次关闭都把菜单搬回原父容器、下次再搬出来，手机上这段 DOM 迁移是明显延迟。
+    if (!menu.__blaiPortalized) {
+        const placeholder = menu.parentNode ? document.createComment('blai-menu-anchor') : null;
+        if (placeholder) menu.parentNode.insertBefore(placeholder, menu);
+        menu.__blaiPlaceholder = placeholder;
+        menu.__blaiPortalized = true;
+    }
     menu.hidden = false;
     menu.classList.add(PORTAL_CLASS);
     anchor.setAttribute(ANCHOR_MARK, 'true');
@@ -146,11 +190,10 @@ export function openMenuPopover(anchor, menu) {
     menu.style.setProperty('bottom', 'auto', 'important');
     menu.style.setProperty('margin', '0', 'important');
     menu.style.setProperty('z-index', resolvePortalZIndex(), 'important');
-    document.body.appendChild(menu);
+    if (menu.parentNode !== document.body) document.body.appendChild(menu);
     const instance = applyPosition(anchor, menu);
-    // 只定位一次：弹窗/切页入场动画不动 translate，菜单自身的入场只加在子元素上，
-    // 锚点不再位移，无需二次重定位。原先 animationend + 200ms 的补偿会在锚点归位后重算，
-    // 导致菜单「弹出后又往上跳」，与用户期望的稳定位置冲突。
+    // 只定位一次：锚点不随菜单位移，无需二次重定位。原先 animationend + 200ms 的补偿
+    // 会在锚点归位后重算，导致菜单「弹出后又往上跳」，与用户期望的稳定位置冲突。
     const entry = { anchor, menu, instance };
     openMenus.add(entry);
 }
@@ -175,10 +218,7 @@ export function closeMenuPopover(menu) {
     }
     menu.classList.remove(PORTAL_CLASS);
     menu.hidden = true;
-    const placeholder = menu.__blaiPlaceholder;
-    if (placeholder && placeholder.parentNode) placeholder.parentNode.replaceChild(menu, placeholder);
-    else if (menu.parentNode) menu.parentNode.removeChild(menu);
-    menu.__blaiPlaceholder = null;
+    // 不再搬回原父容器：菜单已 portal 化，下次打开只切 hidden 与定位。
     CLEARED_STYLES.forEach((name) => menu.style.removeProperty(name));
     // 主题变量保留在菜单上：菜单下次展开时只需覆盖变化项，不必每轮重写 19 个属性。
 }

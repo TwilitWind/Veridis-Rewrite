@@ -440,7 +440,7 @@
 }
 
 /* 次级弹窗（raised）与对话框由基础层排除压暗，避免叠第二层遮罩。 */
-.blai-modal-shell:not(#blai-tour-layer):not(.blai-modal-shell-raised):not(.blai-no-scrim):not(.blai-plugin-dialog):not(#blai-risk-confirm-modal):not(#blai-risk-info-modal) {
+.blai-modal-shell:not(#blai-tour-layer):not(.blai-modal-shell-raised):not(.blai-no-scrim):not(.blai-plugin-dialog):not(#blai-risk-confirm-modal):not(#blai-risk-info-modal):not(.blai-scrim-suppressed) {
     background: var(--blai-scrim-color);
     backdrop-filter: blur(var(--blai-scrim-blur));
     -webkit-backdrop-filter: blur(var(--blai-scrim-blur));

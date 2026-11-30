@@ -7,6 +7,7 @@ import { markRulesUiDirty } from '../rules/state.js';
 import { logger } from '../log.js';
 import { fadeOutThen } from './motion.js';
 import { startNativeSelectEnhancer } from './nativeSelectMenu.js';
+import { initModalScrimSync } from './modalScrim.js';
 
 function applyTauriMobileSurface(selector, surface) {
     $(selector).attr('data-tt-mobile-surface', surface);
@@ -113,6 +114,11 @@ export function showResponsivePage(pageId = 'overview', options = {}) {
     $popup.find('.rail-btn, .nav-item').each(function() {
         $(this).toggleClass('active', String($(this).attr('data-page-target') || '') === normalizedPage);
     });
+    // 手机底栏最右侧按钮获得焦点时，浏览器会把外壳横向滚几像素来“露出”按钮，
+    // 即便 overflow:hidden 也会留下 scrollLeft，让整页内容看起来少了一截左边距。
+    // 切页时显式归零，五页画布的四向留白才真正一致。
+    $popup[0].scrollLeft = 0;
+
     // 当前页写到外壳属性上：样式据此把「全局顶栏 + 页内顶栏」合成一层
     // （首页与反馈页的两条分隔线中间夹着页内顶栏，视觉上是双层顶栏）。
     $popup.attr('data-active-page', normalizedPage);
@@ -222,4 +228,5 @@ export async function setupUI(renderTemplate, templateDirectory) {
     markPresetsUiDirty(true);
     annotateTauriMobileSurfaces();
     startNativeSelectEnhancer();
+    initModalScrimSync();
 }

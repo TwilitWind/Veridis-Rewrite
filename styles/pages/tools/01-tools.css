@@ -362,28 +362,58 @@
     gap: var(--blai-space-12);
 }
 
+/* 两个分组框之间留出明确间距，避免背景框上下紧贴。 */
+#blai-binding-history-modal .blai-binding-history-list {
+    display: grid;
+    gap: var(--blai-space-16);
+    min-width: 0;
+}
+
+/* 每种绑定只画一个外框：标题与条目都落在同一张卡里，条目之间用缩进分隔线分组。 */
 #blai-binding-history-modal .blai-binding-history-group {
     display: grid;
-    gap: var(--blai-space-5);
+    gap: 0;
+    min-width: 0;
+    border: var(--blai-border-1) solid var(--border-color);
+    border-radius: var(--blai-radius-10);
+    background-color: var(--bg-surface);
+    overflow: hidden;
 }
 
 #blai-binding-history-modal .blai-binding-history-group-title {
+    margin: 0;
+    padding: var(--blai-space-10) var(--blai-space-12) var(--blai-space-6);
     color: var(--text-secondary);
     font-size: var(--blai-font-11);
     font-weight: var(--blai-weight-bold);
     letter-spacing: .02em;
 }
 
+#blai-binding-history-modal .blai-binding-history-group-body {
+    display: grid;
+    min-width: 0;
+}
+
 #blai-binding-history-modal .blai-binding-history-row {
+    position: relative;
     display: flex;
     align-items: center;
     gap: var(--blai-space-8);
-    padding: var(--blai-space-8) var(--blai-space-10);
-    border: var(--blai-border-1) solid var(--border-color);
-    border-radius: var(--blai-radius-8);
-    background-color: var(--bg-surface);
+    min-width: 0;
+    padding: var(--blai-space-8) var(--blai-space-12);
     font-size: var(--blai-font-12);
     line-height: 1.4;
+}
+
+/* 分隔线从文字左缘起，不到卡片两边，避免把整张卡切成两半。 */
+#blai-binding-history-modal .blai-binding-history-row + .blai-binding-history-row::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: var(--blai-space-12);
+    right: var(--blai-space-12);
+    height: var(--blai-border-1);
+    background: var(--border-color);
 }
 
 #blai-binding-history-modal .blai-binding-history-name {
@@ -409,7 +439,32 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     color: var(--accent-ink);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-normal);
+}
+
+/* 每行右端的解绑叉号：纯图标按钮，无边框、无底色，悬停才给危险色提示。 */
+#blai-binding-history-modal .blai-binding-history-delete {
+    flex: 0 0 auto;
+    min-width: var(--blai-size-24);
+    height: var(--blai-size-24);
+    margin-left: auto;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: var(--blai-radius-sm);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: var(--blai-font-11);
+    line-height: 1;
+    cursor: pointer;
+}
+
+#blai-binding-history-modal .blai-binding-history-delete:hover,
+#blai-binding-history-modal .blai-binding-history-delete:focus-visible {
+    color: var(--status-danger);
+    background: color-mix(in srgb, var(--status-danger) 10%, transparent);
 }
 
 #blai-binding-history-modal .blai-binding-history-badge {
@@ -428,10 +483,8 @@
     display: flex;
     align-items: center;
     gap: var(--blai-space-8);
-    padding: var(--blai-space-9) var(--blai-space-10);
-    border: var(--blai-border-1) dashed var(--border-color);
-    border-radius: var(--blai-radius-8);
-    background-color: var(--bg-base);
+    margin: 0;
+    padding: var(--blai-space-4) var(--blai-space-12) var(--blai-space-10);
     color: var(--text-secondary);
     font-size: var(--blai-font-11);
     line-height: 1.4;
@@ -443,13 +496,13 @@
     opacity: .72;
 }
 
-/* 「关闭」贴右侧，不再拉满整行；与其它弹窗的主按钮同高。 */
+/* 「关闭」贴右侧，不再拉满整行；上方不画分隔线，避免把按钮区与列表切开。 */
 #blai-binding-history-modal .blai-binding-history-actions {
     flex: 0 0 auto;
     justify-content: flex-end !important;
     margin-top: 0 !important;
     padding-top: var(--blai-space-12);
-    border-top: var(--blai-border-1) solid var(--border-color);
+    border-top: 0;
 }
 
 #blai-binding-history-modal .blai-binding-history-actions .blai-primary-btn {

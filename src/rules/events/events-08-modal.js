@@ -6,7 +6,7 @@ import { rulesUiState, hasUnsavedEditGroupChanges, clearEditGroupBaseline, hasUn
 import { parseInputToWords } from '.././model.js';
 import { showToast, showUnsavedChangesModal } from '../../ui/notifications.js';
 import { getFadeDuration } from '../../ui/motion.js';
-import { clearRuleSearchEditFlow, closeTransferModal, getSingleRuleReplacementValues, hasPendingRegexReplacementInput, openRuleSearchModal, renderSubrulesToModal } from '.././view.js';
+import { clearRuleSearchEditFlow, closeTransferModal, getSingleRuleReplacementValues, hasPendingRegexReplacementInput, openRuleSearchModal, renderSubrulesToModal, closeSubruleModeSheet } from '.././view.js';
 
 /** 从子规则表单读取并校验规则；校验失败时已给出提示，返回 null。 */
 function collectSubruleFromForm() {
@@ -70,6 +70,7 @@ function writeSubruleToDraft(subRule) {
 export function bindRuleModalActionEvents() {
 
     $(document).off('click', '#blai-modal-sub-save').on('click', '#blai-modal-sub-save', function() {
+        closeSubruleModeSheet();
         const subRule = collectSubruleFromForm();
         if (!subRule) return;
         const isDirectSearchFlow = isSearchDirectSubruleFlow();
@@ -103,6 +104,7 @@ export function bindRuleModalActionEvents() {
     // 返回箭头：只关子规则弹窗，回到编辑分组。搜索直编 / 关联流程原本就搭了一层临时分组壳，
     // 「上一级」实际是搜索页或对比页，仍沿用原分支整条链回退。
     $(document).off('click', '#blai-modal-sub-back').on('click', '#blai-modal-sub-back', () => {
+        closeSubruleModeSheet();
         clearRegexTargetValidationState();
         clearRegexTestArea();
         clearSubruleFormBaseline();
@@ -120,6 +122,7 @@ export function bindRuleModalActionEvents() {
 
     // 叉号：关掉整条编辑链（子规则 + 编辑分组）。有改动时先走三选一提醒，没改动直接关。
     $(document).off('click', '#blai-modal-sub-cancel').on('click', '#blai-modal-sub-cancel', async () => {
+        closeSubruleModeSheet();
         const hasChanges = hasUnsavedSubruleChanges() || hasUnsavedEditGroupChanges();
         if (hasChanges) {
             const choice = await showUnsavedChangesModal('规则或分组有未保存的改动。');
