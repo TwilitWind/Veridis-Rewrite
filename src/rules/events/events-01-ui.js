@@ -45,7 +45,6 @@ export function applySubruleRewriteModeUI() {
         .attr('title', isAiMode ? '用于流式预览，并作为 API 改写时的参考候选。' : '');
     $('#blai-modal-sub-ai-prompt-field').prop('hidden', !isAiMode);
     $('#blai-modal-sub-ai-prompt').prop('disabled', !isAiMode);
-    $('#blai-modal-sub-ai-prompt-hint').text('只写这条规则的特殊要求；整体风格仍由全局提示词决定。');
 
     // 分段按钮只做视觉态；真实值仍在隐藏 select 上，业务读写路径保持不变。
     // 选中底色由 .is-active 一处定义；手机端粘滞 :hover 不抹选中态的例外在 99-mobile.css。

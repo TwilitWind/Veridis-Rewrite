@@ -58,8 +58,10 @@
     cursor: pointer;
 }
 
+/* 齿轮按钮本身不需要底色或描边框：悬停只靠图标颜色反馈。 */
 #blai-subrule-edit-modal .blai-subrule-pref-toggle:hover {
-    background: var(--bg-base);
+    background: transparent;
+    color: var(--accent-ink);
 }
 
 /* 高亮状态只由齿轮菜单呈现；隐藏的数据锚点不能被主题 checkbox 样式翻出来。 */

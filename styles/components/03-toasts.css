@@ -73,7 +73,7 @@
 
 /* 搜索弹窗的返回/清空/⋯ 按钮走自己的无边框样式，不套用这里的描边方块。 */
 #blai-purifier-popup .blai-icon-btn,
-.blai-modal-shell:not(#blai-rule-search-modal) .blai-icon-btn
+.blai-modal-shell:not(#blai-rule-search-modal) .blai-icon-btn:not(.blai-subrule-pref-toggle)
 {
     min-width: var(--blai-size-34);
     width: var(--blai-size-34);
@@ -94,7 +94,7 @@
 }
 
 #blai-purifier-popup .blai-icon-btn:hover,
-.blai-modal-shell .blai-icon-btn:hover
+.blai-modal-shell .blai-icon-btn:not(.blai-subrule-pref-toggle):hover
 {
     background: var(--bg-surface) !important;
     transform: none !important;

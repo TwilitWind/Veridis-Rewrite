@@ -10,9 +10,11 @@
     gap: var(--blai-space-4);
     min-height: var(--blai-size-28);
     padding: 0 var(--blai-space-8);
-    border: var(--blai-border-1) solid var(--blai-border-soft);
-    border-radius: var(--blai-radius-full);
-    background: color-mix(in srgb, var(--accent-color) 12%, var(--bg-surface));
+    /* 语法模式只是文字+箭头按钮，不需要选中底色或描边框：
+       当前模式由标签文字本身表达，颜色保留强调色区分于普通文本。 */
+    border: 0;
+    border-radius: var(--blai-radius-sm);
+    background: transparent;
     color: var(--accent-ink);
     font-family: inherit;
     font-size: var(--blai-fs-control-compact);
