@@ -100,7 +100,7 @@
 .blai-rule-search-input {
     height: var(--blai-size-44);
     padding: 0 var(--blai-space-40) 0 var(--blai-space-40);
-    border-radius: var(--blai-radius-sm);
+    border-radius: var(--blai-radius-10);
     font-size: var(--blai-font-15);
     line-height: 44px;
     white-space: nowrap;
@@ -209,6 +209,15 @@
     display: flex;
     flex-direction: column;
     gap: var(--blai-space-12);
+}
+
+/* 搜索命中高亮：强调色淡底 + 强调色文字，不用浏览器默认黄底。 */
+.blai-search-mark {
+    background: color-mix(in srgb, var(--accent-color) 26%, transparent);
+    color: var(--accent-color);
+    border-radius: var(--blai-radius-3);
+    padding: 0 var(--blai-space-2);
+    font-weight: var(--blai-weight-bold);
 }
 
 .blai-rule-search-result-card {

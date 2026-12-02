@@ -40,9 +40,9 @@
     height: var(--blai-size-42);
     box-sizing: border-box;
     padding: 0 var(--blai-space-38) 0 var(--blai-space-14) !important;
-    /* 与全站输入框同一套：1px 边框 + 弱填充，悬停时边框提亮一档 */
+    /* 与全站输入框/下拉框同一套：1px 边框 + 弱填充 + 10px 圆角 */
     border: var(--blai-border-1) solid var(--border-color) !important;
-    border-radius: var(--blai-radius-sm);
+    border-radius: var(--blai-radius-10);
     appearance: none;
     -webkit-appearance: none;
     background-color: var(--blai-input-bg) !important;
@@ -447,7 +447,8 @@
     border-radius: var(--blai-radius-10);
     background: transparent;
     color: var(--text-main);
-    font-size: var(--blai-font-14);
+    /* 分组标题行右侧工具栏：图标跟着控件图标档走，桌面 16px / 手机 18px。 */
+    font-size: var(--blai-fs-control-icon);
 }
 
 #blai-purifier-popup .blai-home-card-menu-toggle:hover, #blai-purifier-popup .blai-home-card-pencil:hover {

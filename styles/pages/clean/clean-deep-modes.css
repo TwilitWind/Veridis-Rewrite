@@ -160,7 +160,7 @@
     /* 默认无边框：焦点态由下方 :focus-within 单独给一圈高亮，
        避免与内层 input 的 focus 内描边叠成两条线。 */
     border: 0;
-    border-radius: var(--blai-radius-5);
+    border-radius: var(--blai-radius-10);
     background: var(--bg-surface);
 }
 
@@ -190,7 +190,7 @@
     padding: 0 var(--blai-space-10) 0 var(--blai-size-34);
     border: 0;
     /* 与外框同圆角：焦点高亮画在外层 search-field 上，圆角保持一致。 */
-    border-radius: var(--blai-radius-5);
+    border-radius: var(--blai-radius-10);
     background: var(--bg-surface);
 }
 
@@ -312,7 +312,8 @@
     display: flex;
     align-items: center;
     border-top: var(--blai-border-1) solid var(--border-color);
-    background: var(--bg-surface);
+    /* 初始选择页底栏与正文同用画布色，模块卡片才用容器色浮出。 */
+    background: var(--bg-base);
 }
 
 /* 当前角色卡弱化为一行元数据：标签与值都不加粗，异常提示才换行。 */

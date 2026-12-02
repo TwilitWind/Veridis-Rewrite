@@ -2,7 +2,7 @@
 // 从 events.js 拆出；主流程通过 startDeepCleanProcessing 回调接回执行阶段。
 import { logger } from '../../log.js';
 import { showAlertModal, showConfirmModal } from '../../ui/notifications.js';
-import { openMenuPopover, closeMenuPopover } from '../../ui/popover.js';
+import { openMenuPopover, closeMenuPopover, getPortalMenu } from '../../ui/popover.js';
 import { deepCleanRuntimeState } from '../state.js';
 import { applyDeepCleanPreviewSelection } from '../lifecycle.js';
 import { cancelDeepCleanReviewComparisons } from '../review.js';
@@ -89,8 +89,10 @@ $(document).off('click', '#blai-deep-clean-preview').on('click', '#blai-deep-cle
 
 $(document).off('click', '[data-deep-clean-preview-filter-trigger]').on('click', '[data-deep-clean-preview-filter-trigger]', function(event) {
     event.preventDefault();
-    const menu = this.parentElement?.querySelector('.blai-deep-clean-preview-filter-menu');
+    // 菜单首次打开会被 portal 到 body，改从锚点引用取回，否则第二次点击找不到菜单。
+    const menu = getPortalMenu(this, '.blai-deep-clean-preview-filter-wrap', '.blai-deep-clean-preview-filter-menu');
     if (!menu) return;
+    // 以菜单自身 hidden 为唯一真源：浮层被外部点击静默关闭后，第二次点击应重新展开。
     if (!menu.hidden) {
         closeMenuPopover(menu);
         return;
@@ -123,7 +125,7 @@ $(document).off('click', '[data-deep-clean-preview-item]').on('click', '[data-de
     const preview = currentPreviewSession();
     if (!preview) return;
     preview.currentItemIndex = Number($(this).attr('data-deep-clean-preview-item'));
-    preview.listOpen = false;
+    // 点条目只切换高亮与正文，列表保持展开；收起只由列表入口按钮负责。
     preview.changeIndex = 0;
     loadPreviewEntry(preview);
 });

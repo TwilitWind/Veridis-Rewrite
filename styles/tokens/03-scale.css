@@ -326,6 +326,10 @@
   --blai-modal-btn-height: var(--blai-size-32);
   /* 弹窗底栏左右留白：按钮距卡片边缘的统一距离，深度清理底栏也读这里。 */
   --blai-modal-pad-x: var(--blai-space-20);
+  /* 弹窗顶栏上下内边距：标题到顶栏上/下边缘的唯一来源。
+     所有大弹窗顶栏共用同一档，且顶栏下方不再叠加 margin——留白只由这份 padding 提供，
+     杜绝「上方 12px 下方 24px」的视觉不对称。 */
+  --blai-modal-head-pad-y: var(--blai-space-12);
 
   /* 开关与同排文字/图标之间的横向间距：全站只有一个值，避免各行疏密不一。 */
   --blai-switch-gap: var(--blai-space-8);

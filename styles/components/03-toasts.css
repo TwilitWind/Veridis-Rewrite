@@ -17,7 +17,8 @@
     background: var(--blai-toast-info-bg);
     color: var(--blai-toast-ink);
     font-size: var(--blai-font-14);
-    font-weight: var(--blai-weight-bold);
+    /* 吐司统一常规字重；只有标题 + 副标题同时存在时才分层加粗标题。 */
+    font-weight: var(--blai-weight-normal);
     line-height: 1.5;
     text-align: center;
     display: flex;
@@ -48,6 +49,12 @@
 
 .blai-toast-title {
     display: block;
+    font-weight: var(--blai-weight-normal);
+}
+
+/* 双行吐司才拉开主次：标题加粗、副标题保持常规；单行提示一律 400。 */
+.blai-toast.blai-toast-has-description .blai-toast-title {
+    font-weight: var(--blai-weight-bold);
 }
 
 .blai-toast-description {
@@ -98,7 +105,7 @@
     /* 单行输入框/下拉框统一 13px：.blai-input 基线的 18px 只该留给多行文本域，
        否则提示语（placeholder）会比同排控件大一整号。 */
     font-size: var(--blai-font-13) !important;
-    border-radius: var(--blai-radius-sm) !important;
+    border-radius: var(--blai-radius-10) !important;
     /* 弹窗里的输入框与主界面同一套：1px 边框 + 弱填充，焦点态另描内阴影 */
     border: var(--blai-border-1) solid var(--border-color) !important;
     padding: var(--blai-input-pad-inline);
@@ -229,7 +236,7 @@
    不能被这条通用规则撑高（否则在窄屏变细长条）。 */
 .blai-modal-shell :is(input:not([type="checkbox"]):not([type="radio"]), select) {
     min-height: var(--blai-size-38);
-    border-radius: var(--blai-radius-sm);
+    border-radius: var(--blai-radius-10);
 }
 
 /* 弹窗正文（.blai-dialog-body-text）不压到 note 档，否则说明文字比按钮还小、主次颠倒。 */

@@ -50,7 +50,7 @@
 
 .blai-scope-tag-input {
     height: var(--blai-size-58);
-    border-radius: var(--blai-radius-sm);
+    border-radius: var(--blai-radius-10);
     font-size: var(--blai-font-18);
     background: var(--bg-surface);
     color: var(--text-main);

@@ -3,7 +3,7 @@
 
 @media (max-width: 900px) {
 #blai-deep-clean-workspace .blai-deep-clean-header {
-    min-height: var(--blai-size-54);
+    min-height: var(--blai-size-44);
     padding-inline: var(--blai-space-16);
 }
 
@@ -14,7 +14,7 @@
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-selection-scroll {
-    padding: var(--blai-space-10) var(--blai-space-14);
+    padding: var(--blai-space-6) var(--blai-space-16);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-processing {
@@ -95,6 +95,20 @@
     line-height: 1.25;
 }
 
+/* 扫描结果的说明很短，手机端也同行省略；两行会把标题顶到顶栏上沿、把正文推远。 */
+#blai-deep-clean-workspace:has(> .blai-deep-clean-content > .blai-deep-clean-result) .blai-deep-clean-heading {
+    flex-direction: row;
+    align-items: center;
+}
+
+#blai-deep-clean-workspace:has(> .blai-deep-clean-content > .blai-deep-clean-result) .blai-deep-clean-header #blai-deep-clean-description {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 #blai-deep-clean-workspace .blai-deep-clean-selection-scroll {
     padding: var(--blai-space-10) var(--blai-space-12);
 }
@@ -162,7 +176,7 @@
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-result {
-    padding: var(--blai-space-16) var(--blai-space-14);
+    padding: var(--blai-space-6) var(--blai-space-16) var(--blai-space-16);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-complete-state {

@@ -15,14 +15,17 @@
         box-sizing: border-box;
     }
 
-    #blai-purifier-popup.blai-app-shell .blai-home-page .blai-home-rules,
-    #blai-purifier-popup.blai-app-shell .blai-feedback-page .blai-feedback-workspace-content {
+    #blai-purifier-popup.blai-app-shell .blai-home-page .blai-home-rules {
         --blai-mobile-content-margin: var(--blai-mobile-canvas-inset);
     }
 
-    /* 反馈页自己的手机规则会把正文内边距压成 14/10/24，单独拉回同一档。 */
+    /* 反馈页每个标签页只有一个模块，正文直接铺满容器色，不再露出画布灰边；
+       内边距沿用五个页签共用的画布留白，视觉上内容与容器同色。 */
     #blai-purifier-popup.blai-app-shell .blai-feedback-page .blai-feedback-workspace-content {
+        --blai-mobile-content-margin: 0;
         padding: var(--blai-mobile-canvas-inset);
+        border-radius: 0;
+        background: var(--bg-surface);
         box-sizing: border-box;
     }
 
@@ -247,7 +250,9 @@
     }
     :is(#blai-rule-edit-modal .blai-edit-modal-head, #blai-subrule-edit-modal .blai-subrule-modal-header) {
         border-radius: 0;
-        padding-top: max(var(--blai-space-12), env(safe-area-inset-top));
+        /* 上下对齐：顶部含安全区，底部用同一 token 基准，不让下方多出一截。 */
+        padding-top: max(var(--blai-modal-head-pad-y), env(safe-area-inset-top));
+        padding-bottom: var(--blai-modal-head-pad-y);
     }
     :is(#blai-rule-edit-modal .blai-modal-actions, #blai-subrule-edit-modal .blai-subrule-footer) {
         border-radius: 0;
@@ -333,15 +338,15 @@
 }
 
 /* ---------------------------------------------------------------------------
- * 触控热区：可点区域补到 44px。
- * 菜单项直接给 44px 真实行高——点击区即视觉行高。此前用 padding + 负 margin 撑开，
- * 相邻项会重叠 14px（点到上一项的下缘会命中下一项），末项还会溢出容器 2px 触发滚动条。
- * 小图标按钮仍用透明伪元素向外扩，不改变布局与主题给的 28/30px 视觉尺寸。
+ * 触控热区：可点区域补到 44px，但不改变视觉尺寸。
+ * 菜单项用 32px 真实行高（贴近电脑端 28px，间距不空），不再用伪元素向外扩——
+ * 绝对定位伪元素会超出菜单项、把 scrollHeight 撑大约 4px，即便内容装得下也会冒出滚动条。
+ * 32px 在手机上足够点击，且 7 项菜单远低于 max-height，不会触发滚动。
  * --------------------------------------------------------------------------- */
 @media (pointer: coarse) {
     :is(#blai-purifier-popup, .blai-modal-shell, body) .blai-portal-menu :is(button, [role="menuitem"], [role="option"]) {
         box-sizing: border-box;
-        min-height: var(--blai-size-44);
+        min-height: var(--blai-size-32);
     }
 
     :is(#blai-purifier-popup, .blai-modal-shell, body) :is(.blai-icon-btn, .blai-preset-actions-toggle, .blai-subrule-mini-btn, .blai-global-icon-button, .blai-home-card-pencil, .blai-home-card-menu-toggle) {

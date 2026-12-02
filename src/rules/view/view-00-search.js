@@ -4,7 +4,7 @@ import { rulesUiState } from '../state.js';
 import { extensionName } from '../../settings/defaults.js';
 import { getAppContext } from '../../host/appContext.js';
 import { showAlertModal } from '../../ui/notifications.js';
-import { closeMenuPopover, openMenuPopover } from '../../ui/popover.js';
+import { closeMenuPopover, getPortalMenu, openMenuPopover } from '../../ui/popover.js';
 import { fadeOutThen } from '../../ui/motion.js';
 
 export function formatReplacementCandidatePreview(value) {
@@ -223,9 +223,10 @@ export function mountRuleSearchMenu() {
         return String($(this).attr('data-key') || '') === expandedKey;
     });
     if (!$toggle.length) return;
-    const $menu = $toggle.closest('.blai-rule-search-menu-wrap').find('.blai-rule-search-menu');
-    if (!$menu.length) return;
-    activeSearchMenu = $menu.get(0);
+    // 结果重渲染后这里是新 DOM，但统一走锚点引用，避免将来脱离重渲染路径时找不到菜单。
+    const menu = getPortalMenu($toggle.get(0), '.blai-rule-search-menu-wrap', '.blai-rule-search-menu');
+    if (!menu) return;
+    activeSearchMenu = menu;
     openMenuPopover($toggle.get(0), activeSearchMenu);
 }
 
@@ -235,6 +236,25 @@ export function formatReplacementPreview(replacements, mode = 'text') {
         return replacements.map((value) => `〔${formatReplacementCandidatePreview(value)}〕`).join(' / ');
     }
     return replacements.map(formatReplacementCandidatePreview).join(', ');
+}
+
+/** 在已转义的预览文本里高亮命中的关键词：先转义关键词再切分，避免破坏 HTML。 */
+export function highlightSearchPreview(escapedText, keyword) {
+    const raw = String(keyword || '').trim();
+    if (!raw) return escapedText;
+    const needle = safeHtml(raw).toLowerCase();
+    const text = String(escapedText || '');
+    if (!needle) return text;
+    const lower = text.toLowerCase();
+    let out = '';
+    let cursor = 0;
+    let hit = lower.indexOf(needle, cursor);
+    while (hit !== -1) {
+        out += text.slice(cursor, hit) + '<mark class="blai-search-mark">' + text.slice(hit, hit + needle.length) + '</mark>';
+        cursor = hit + needle.length;
+        hit = lower.indexOf(needle, cursor);
+    }
+    return out + text.slice(cursor);
 }
 
 export function buildRuleSearchResults(keyword, scope = 'all') {

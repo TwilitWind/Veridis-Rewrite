@@ -324,14 +324,11 @@
     padding: var(--blai-modal-btn-pad) !important;
 }
 
-/* 两个编辑弹窗：顶栏与底栏各压 4~8px，内容区得到更多高度。 */
-#blai-rule-edit-modal .blai-edit-modal-head {
-    margin-bottom: var(--blai-space-6);
-}
-
-
+/* 两个编辑弹窗顶栏：内部上下 padding 对称（--blai-modal-head-pad-y），
+   下方不再叠 margin，标题到弹窗顶与到正文等距。 */
+#blai-rule-edit-modal .blai-edit-modal-head,
 #blai-subrule-edit-modal .blai-subrule-modal-header {
-    margin-bottom: var(--blai-space-6);
+    margin-bottom: 0;
 }
 }
 

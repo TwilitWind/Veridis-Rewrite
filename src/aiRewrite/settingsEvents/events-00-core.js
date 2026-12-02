@@ -239,17 +239,21 @@ export function createAiSettingsCore() {
         const aiSettings = ensureAiRewriteSettings();
         if (aiSettings.enabled !== true) {
             setAiApiCheckState('disabled', AI_API_CHECK_MESSAGES.disabled);
+            showToast(AI_API_CHECK_MESSAGES.disabled, undefined, 'error');
             return false;
         }
         const apiurl = String(aiSettings.baseUrl || '').trim();
         const key = String(aiSettings.apiKey || '');
         if (!apiurl || !key) {
             setAiApiCheckState('missing', AI_API_CHECK_MESSAGES.missing);
+            showToast(AI_API_CHECK_MESSAGES.missing, undefined, 'error');
             return false;
         }
         const tavernHelper = getTavernHelperApi();
         if (typeof tavernHelper?.getModelList !== 'function') {
-            setAiApiCheckState('failed', 'TavernHelper.getModelList 不可用，请更新或启用酒馆助手。');
+            const reason = 'TavernHelper.getModelList 不可用，请更新或启用酒馆助手。';
+            setAiApiCheckState('failed', reason);
+            showToast(reason, undefined, 'error');
             return false;
         }
         const requestId = ++aiApiCheckSequence;
@@ -266,11 +270,14 @@ export function createAiSettingsCore() {
                 ? `已拉取 ${modelIds.length} 个模型。`
                 : `模型列表已拉取，但其中没有当前模型 ${selectedModel}。`;
             setAiApiCheckState('ok', title);
+            showToast(title, undefined, 'success');
             return true;
         } catch (error) {
             if (requestId !== aiApiCheckSequence) return false;
             const reason = error?.message || '请求失败';
-            setAiApiCheckState('failed', `模型列表拉取失败：${reason}`);
+            const message = `模型列表拉取失败：${reason}`;
+            setAiApiCheckState('failed', message);
+            showToast(message, undefined, 'error');
             logger.warn('酒馆助手模型列表拉取失败', reason);
             return false;
         }

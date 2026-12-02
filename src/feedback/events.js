@@ -136,15 +136,16 @@ export function openFeedbackPage(view = 'runtime-log') {
     showWorkspaceView(view);
 }
 
-import { openMenuPopover, closeMenuPopover } from '../ui/popover.js';
+import { openMenuPopover, closeMenuPopover, getPortalMenu } from '../ui/popover.js';
 
 export function bindFeedbackEvents() {
     $(document).off('click', '#blai-feedback-workspace [data-blai-area-select] .blai-feedback-area-trigger').on('click', '#blai-feedback-workspace [data-blai-area-select] .blai-feedback-area-trigger', function(e) {
         e.preventDefault();
         e.stopPropagation();
-        const wrap = this.closest('[data-blai-area-select]');
-        const menu = wrap?.querySelector('.blai-feedback-area-options');
+        // 菜单打开后被 portal 到 body，不能只从原 wrap 里找（第二次会找不到）。
+        const menu = getPortalMenu(this, '[data-blai-area-select]', '.blai-feedback-area-options');
         if (!menu) return;
+        // 浮层被外部点击静默关闭时只改 hidden，这里以 hidden 为唯一真源。
         if (!menu.hidden) {
             closeMenuPopover(menu);
             menu.hidden = true;

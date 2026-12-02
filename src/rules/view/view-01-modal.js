@@ -6,7 +6,7 @@ import { parseInputToWords, isRuleActivationWarningEnabled } from '../model.js';
 import { extensionName } from '../../settings/defaults.js';
 import { getAppContext } from '../../host/appContext.js';
 import { safeHtml } from '../../ui/html.js';
-import { buildRuleSearchResults, syncRuleSearchInputUi, renderRuleSearchHistoryHtml, getRuleSearchScopeEmptyHint, syncRuleSearchScopeUi, closeRuleSearchPopover, mountRuleSearchMenu, hydrateRuleSearchHistory, resetRuleSearchState, getRegexReplacementEditIndex, syncRegexReplacementInputState, getRegexReplacementChipValues, formatReplacementCandidatePreview, appendRegexReplacementInputs, normalizeReplacementList, formatReplacementPreview, getRewriteMode, getRulePreviewTagText, getRuleSourcePreviewText } from './view-00-search.js';
+import { buildRuleSearchResults, syncRuleSearchInputUi, renderRuleSearchHistoryHtml, getRuleSearchScopeEmptyHint, syncRuleSearchScopeUi, closeRuleSearchPopover, mountRuleSearchMenu, hydrateRuleSearchHistory, resetRuleSearchState, getRegexReplacementEditIndex, syncRegexReplacementInputState, getRegexReplacementChipValues, formatReplacementCandidatePreview, appendRegexReplacementInputs, normalizeReplacementList, formatReplacementPreview, getRewriteMode, getRulePreviewTagText, getRuleSourcePreviewText, highlightSearchPreview } from './view-00-search.js';
 
 export function renderRuleSearchModal() {
     const $body = $('#blai-rule-search-body');
@@ -64,7 +64,7 @@ export function renderRuleSearchModal() {
                 <div class="blai-rule-search-result-head">
                     <div class="blai-rule-search-result-group">
                         <i class="fas fa-folder-open"></i>
-                        所属分组：${item.groupName}
+                        所属分组：${highlightSearchPreview(item.groupName, keyword)}
                     </div>
                     <div class="blai-rule-search-menu-wrap">
                         <button type="button" class="blai-icon-btn blai-rule-search-menu-toggle" data-key="${item.key}" title="更多操作">
@@ -75,9 +75,9 @@ export function renderRuleSearchModal() {
                 </div>
                 <div class="blai-rule-search-result-preview">
                     <span class="blai-tag">${item.tagText}</span>
-                    <span class="blai-source">${item.sourcePreview}</span>
+                    <span class="blai-source">${highlightSearchPreview(item.sourcePreview, keyword)}</span>
                     <i class="fas fa-arrow-right blai-arrow"></i>
-                    <span class="blai-target">${item.replacementPreview}</span>
+                    <span class="blai-target">${highlightSearchPreview(item.replacementPreview, keyword)}</span>
                 </div>
             </div>
         `;

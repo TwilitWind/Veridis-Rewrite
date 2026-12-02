@@ -210,11 +210,11 @@ export function renderDeepCleanPreview(preview) {
         <div class="blai-deep-clean-preview ${listOpen ? 'is-list-open' : ''}">
             <header class="blai-deep-clean-preview-header">
                 <div class="blai-deep-clean-preview-bar">
-                    <button type="button" class="blai-deep-clean-preview-list-toggle" data-deep-clean-preview-list-toggle aria-expanded="${listOpen}" aria-label="条目列表（${items.length}）" title="条目列表（${items.length}）"><i class="fas fa-list" aria-hidden="true"></i><span>${items.length}</span></button>
+                    <button type="button" class="blai-deep-clean-preview-list-toggle" data-deep-clean-preview-list-toggle aria-expanded="${listOpen}" aria-label="${listOpen ? '收起' : '展开'}条目列表（${items.length}）" title="${listOpen ? '收起' : '展开'}条目列表（${items.length}）"><i class="fas fa-list" aria-hidden="true"></i><span class="blai-deep-clean-preview-list-label-full">条目列表（${items.length}）</span><span class="blai-deep-clean-preview-list-label-short">列表（${items.length}）</span></button>
                     <div class="blai-deep-clean-preview-bar-trailing">
                         ${itemNavHtml()}
                         <div class="blai-deep-clean-preview-filter-wrap">
-                            <button type="button" class="blai-deep-clean-preview-filter-trigger" data-deep-clean-preview-filter-trigger aria-haspopup="true" aria-expanded="false" aria-label="筛选：${activeFilter[1]} ${activeFilter[2]}"><span class="blai-deep-clean-preview-filter-trigger-label">${activeFilter[1]}</span><span class="blai-deep-clean-preview-filter-trigger-count">${activeFilter[2]}</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                            <button type="button" class="blai-deep-clean-preview-filter-trigger" data-deep-clean-preview-filter-trigger aria-haspopup="true" aria-expanded="false" aria-label="筛选：${activeFilter[1]} ${activeFilter[2]}"><i class="fas fa-filter" aria-hidden="true"></i><span class="blai-deep-clean-preview-filter-trigger-label">${activeFilter[1]}</span><span class="blai-deep-clean-preview-filter-trigger-count">${activeFilter[2]}</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
                             <div class="blai-deep-clean-preview-filter-menu" hidden>
                                 ${filters.map(([value, label, count]) => `<button type="button" class="blai-deep-clean-preview-filter-option" data-deep-clean-preview-filter="${value}" aria-pressed="${preview.filter === value}"><span>${label}</span><span class="blai-deep-clean-preview-filter-option-count">${count}</span></button>`).join('')}
                             </div>

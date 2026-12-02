@@ -86,10 +86,11 @@
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-header {
-    min-height: var(--blai-size-58);
-    /* 与画布同色、不画分隔线；下方 12px 是固定空隙，滚动内容不会贴到顶栏。 */
-    margin-bottom: var(--blai-space-12);
-    padding: var(--blai-space-12) var(--blai-space-24);
+    min-height: var(--blai-size-44);
+    /* 与画布同色、不画分隔线；顶栏上下 padding 对称、左右与预览顶栏同为 16px，
+       标题到顶栏上/下边缘等距；下方不再叠 margin。 */
+    margin-bottom: 0;
+    padding: var(--blai-space-8) var(--blai-space-16);
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -291,7 +292,7 @@
     height: var(--blai-size-34);
     padding: var(--blai-input-pad-inline-compact);
     border: var(--blai-border-1) solid var(--border-color);
-    border-radius: var(--blai-radius-sm);
+    border-radius: var(--blai-radius-10);
     background: var(--bg-surface);
     color: var(--text-main);
     font: inherit;

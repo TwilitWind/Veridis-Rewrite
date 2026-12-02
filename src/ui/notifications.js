@@ -18,6 +18,8 @@ export function showToast(message, description, type = 'info') {
     $toast.find('.blai-toast-text').text(String(message || ''));
     const hasDescription = description !== undefined && description !== null && String(description);
     if (hasDescription) {
+        // 双行结构才分层字重：标题 600 / 副标题 400；单行提示保持默认 400。
+        $toast.addClass('blai-toast-has-description');
         const $content = $('<div class="blai-toast-content"></div>');
         const $title = $toast.find('.blai-toast-text').detach().addClass('blai-toast-title');
         const $description = $('<span class="blai-toast-description"></span>').text(String(description));

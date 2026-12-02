@@ -110,8 +110,8 @@
 #blai-diff-modal .blai-diff-modal-header {
     flex-wrap: nowrap;
     gap: var(--blai-space-2);
-    /* 上下留白比工具行紧，线不画在顶栏下方后内容顺势上移。 */
-    padding: var(--blai-space-4) var(--blai-diff-inline-pad) var(--blai-space-2);
+    /* 上下留白等距：统一走 --blai-modal-head-pad-y，标题不掉在上沿。 */
+    padding: var(--blai-modal-head-pad-y) var(--blai-diff-inline-pad);
 }
 
 #blai-diff-modal .blai-diff-modal-title {
@@ -347,10 +347,10 @@
 #blai-diff-modal .blai-diff-modal-title > i {
     display: none;
 }
-/* 手机端顶栏收紧：标题、主操作与 ⋮/关闭共用同一组间距，行高也对齐工具行。 */
+/* 手机端顶栏：标题、主操作与 ⋮/关闭共用同一组间距；上下留白用同一 token 对齐。 */
 #blai-diff-modal .blai-diff-modal-header {
-    padding-top: var(--blai-space-3);
-    padding-bottom: var(--blai-space-2);
+    padding-top: var(--blai-modal-head-pad-y);
+    padding-bottom: var(--blai-modal-head-pad-y);
 }
 
 #blai-diff-modal :is(.blai-diff-header-actions, .blai-diff-header-primary, .blai-diff-header-trailing) {

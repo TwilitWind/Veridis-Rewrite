@@ -231,7 +231,8 @@
 .blai-input, .blai-textarea {
     width: 100%;
     padding: var(--blai-input-pad-inline);
-    border-radius: var(--blai-radius-sm);
+    /* 与自绘下拉触发器同一档圆角，输入框/文本域/下拉框视觉统一。 */
+    border-radius: var(--blai-radius-10);
     /* 输入框用 1px 边框表达「这里能输入」，填充只做弱区分。
        边框色取 --border-color，三套主题各自给值，日间 / 夜间 / 跟随酒馆同为边框式。
        border-box 已声明，加边框不会顶开布局。 */
@@ -323,7 +324,7 @@
     min-width: 0;
     background-color: var(--blai-input-bg);
     padding: var(--blai-input-pad-inline-wide);
-    border-radius: var(--blai-radius-sm);
+    border-radius: var(--blai-radius-10);
     font-size: var(--blai-font-14);
     color: var(--text-main);
     cursor: pointer;
@@ -577,7 +578,7 @@
     border: var(--blai-border-1) solid var(--border-color);
     color: var(--text-main);
     padding: var(--blai-input-pad-dialog);
-    border-radius: var(--blai-radius-sm);
+    border-radius: var(--blai-radius-10);
     font-size: var(--blai-font-14);
 }
 

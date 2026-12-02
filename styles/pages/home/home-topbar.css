@@ -338,12 +338,27 @@
     padding-left: var(--blai-space-40);
 }
 
-#blai-rule-search-modal .blai-rule-search-clear {
+/* 搜索框内的叉号必须绝对定位在输入框右端。手机端 99-mobile.css 的 44px 热区规则
+   把 .blai-icon-btn 改成 position:relative，与这里特异性并列且后加载，曾把叉号
+   挤到框外并让 field 从 44px 撑到 72px（放大镜/叉号一起错位）。这里用更高特异性
+   把绝对定位抢回来；热区伪元素仍保留，点击手感不变。 */
+#blai-rule-search-modal .blai-rule-search-field .blai-rule-search-clear {
     position: absolute;
     right: var(--blai-space-8);
     top: 50%;
     transform: translateY(-50%);
     z-index: var(--blai-z-inner);
+}
+
+/* field 高度只跟输入框一致，绝不被绝对定位的叉号/图标撑高。 */
+#blai-rule-search-modal .blai-rule-search-field {
+    height: var(--blai-size-44);
+}
+
+@media (max-width: 600px) {
+    #blai-rule-search-modal .blai-rule-search-field {
+        height: var(--blai-size-42);
+    }
 }
 
 #blai-rule-search-modal .blai-rule-search-clear[hidden] {

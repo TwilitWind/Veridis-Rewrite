@@ -29,6 +29,8 @@
     border-radius: var(--blai-radius-12);
     background-image: none;
     color: var(--blai-toast-ink);
+    /* 与插件通用吐司同档：默认 400，只有标题 + 副标题同时存在时才分层。 */
+    font-weight: var(--blai-weight-normal);
     box-shadow: var(--blai-shadow-sm);
     pointer-events: auto;
 }
@@ -70,6 +72,7 @@
 #blai-ai-toast-container > .blai-ai-rewrite-toast > .toast-title {
     margin: 0;
     font-size: var(--blai-fs-title);
+    font-weight: var(--blai-weight-normal);
     line-height: 1.2;
     text-align: left;
     white-space: nowrap;
@@ -81,6 +84,7 @@
     min-width: 0;
     margin: 0;
     font-size: var(--blai-fs-sub);
+    font-weight: var(--blai-weight-normal);
     line-height: 1.2;
     white-space: normal;
     overflow-wrap: anywhere;
@@ -88,6 +92,11 @@
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     overflow: hidden;
+}
+
+/* 双行吐司才拉开主次：标题加粗、消息保持常规；单行提示一律 400。 */
+#blai-ai-toast-container > .blai-ai-rewrite-toast.blai-ai-toast-has-message > .toast-title {
+    font-weight: var(--blai-weight-bold);
 }
 
 #blai-ai-toast-container > .blai-ai-rewrite-toast.blai-ai-rewrite-progress-toast > .toast-title {
@@ -378,7 +387,7 @@
     padding: var(--blai-input-pad-inline) !important;
     box-sizing: border-box !important;
     border: var(--blai-border-1) solid var(--border-color) !important;
-    border-radius: var(--blai-radius-sm) !important;
+    border-radius: var(--blai-radius-10) !important;
     background: var(--blai-input-bg) !important;
     color: var(--text-main) !important;
     font-family: inherit !important;

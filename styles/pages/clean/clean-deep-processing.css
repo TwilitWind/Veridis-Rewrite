@@ -352,6 +352,8 @@
     gap: var(--blai-space-6);
     border: var(--blai-border-1) solid var(--border-color);
     border-radius: var(--blai-radius-sm);
+    /* 计数沿用容器色，不用画布色，和上方三项扫描指标保持同一层级。 */
+    background: var(--bg-surface);
 }
 
 #blai-deep-clean-workspace :is(.blai-deep-clean-scan-metrics, .blai-deep-clean-scan-categories) span {

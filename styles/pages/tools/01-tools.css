@@ -7,7 +7,7 @@
     margin: 0 !important;
     padding: 0 var(--blai-space-2) !important;
     border: var(--blai-border-1) solid var(--border-color) !important;
-    border-radius: var(--blai-radius-sm) !important;
+    border-radius: var(--blai-radius-10) !important;
     background: var(--blai-input-bg) !important;
     box-shadow: none !important;
     color: var(--text-main);

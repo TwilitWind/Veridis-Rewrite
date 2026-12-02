@@ -194,12 +194,17 @@ function createAiRewriteToastElement({ type, sticky, title, message, showCloseBu
     toastElement.setAttribute('role', 'status');
     toastElement.setAttribute('aria-live', sticky ? 'polite' : 'assertive');
 
+    const titleText = String(title || 'AI 改写');
+    const messageText = String(message || '');
+    // 只有标题与副标题都在时才让标题加粗；单行提示统一 400 字重。
+    if (titleText && messageText) toastElement.classList.add('blai-ai-toast-has-message');
+
     const titleElement = document.createElement('div');
     titleElement.className = 'toast-title';
-    titleElement.textContent = String(title || 'AI 改写');
+    titleElement.textContent = titleText;
     const messageElement = document.createElement('div');
     messageElement.className = 'toast-message';
-    messageElement.textContent = String(message || '');
+    messageElement.textContent = messageText;
     toastElement.append(titleElement, messageElement);
 
     let closeButtonElement = null;

@@ -58,7 +58,7 @@
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-preview-header {
-    padding: var(--blai-space-8) var(--blai-space-16);
+    padding: var(--blai-space-6) var(--blai-space-16);
     border-bottom: var(--blai-border-1) solid var(--border-color);
 }
 
@@ -127,8 +127,14 @@
     background: var(--bg-surface);
     color: var(--text-main);
     font-size: var(--blai-fs-control);
-    font-weight: var(--blai-weight-medium);
+    font-weight: var(--blai-weight-normal);
     white-space: nowrap;
+}
+
+/* 漏斗是筛选的语义图标，不靠加粗区分入口；用次色避免和文字抢层级。 */
+#blai-deep-clean-workspace .blai-deep-clean-preview-filter-trigger > .fa-filter {
+    color: var(--text-secondary);
+    font-size: var(--blai-fs-note);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-preview-filter-trigger-count {
@@ -201,7 +207,7 @@
     color: var(--text-secondary);
     font: inherit;
     font-size: var(--blai-fs-control);
-    font-weight: var(--blai-weight-medium);
+    font-weight: var(--blai-weight-normal);
     box-shadow: none;
 }
 
@@ -233,7 +239,7 @@
     gap: var(--blai-space-4);
     color: var(--text-main);
     font-size: var(--blai-fs-control);
-    font-weight: var(--blai-weight-medium);
+    font-weight: var(--blai-weight-normal);
     white-space: nowrap;
 }
 
@@ -249,6 +255,20 @@
     display: inline-flex;
     align-items: center;
     gap: var(--blai-space-4);
+}
+
+/* 窄屏把「条目列表」缩成「列表」，给右侧导航和筛选让位。 */
+#blai-deep-clean-workspace .blai-deep-clean-preview-list-label-short {
+    display: none;
+}
+
+@container (max-width: 480px) {
+    #blai-deep-clean-workspace .blai-deep-clean-preview-list-label-full {
+        display: none;
+    }
+    #blai-deep-clean-workspace .blai-deep-clean-preview-list-label-short {
+        display: inline;
+    }
 }
 
 /* 条目列表默认收起；展开后只占内容区一部分高度，永远纵向滚动。 */
