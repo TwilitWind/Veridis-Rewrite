@@ -240,13 +240,22 @@
 /* ---- 预览顶栏：标题与角色卡说明同行居中；标题字号与扫描结果一致 ---- */
 #blai-deep-clean-workspace:has(> .blai-deep-clean-content > .blai-deep-clean-preview) > .blai-deep-clean-header {
     min-height: var(--blai-size-44);
-    padding: var(--blai-space-8) var(--blai-space-16);
+    /* 预览页有两行顶栏：标题到工具栏只留 row-gap，顶栏到正文靠下方 pad 收口。
+       原先上下都给 pad-y 又叠 preview-header 的 6px，实际变成 19px 空档。 */
+    padding: var(--blai-modal-head-pad-y) var(--blai-modal-head-pad-x) var(--blai-modal-head-row-gap);
+}
+
+#blai-deep-clean-workspace .blai-deep-clean-preview-header {
+    /* 上方留白已由 workspace 顶栏的 row-gap 给足，这里不再补 top padding；
+       第二行工具行到正文仍只留一处 row-gap。 */
+    padding-top: 0;
+    padding-bottom: var(--blai-modal-head-row-gap);
 }
 
 #blai-deep-clean-workspace:has(> .blai-deep-clean-content > .blai-deep-clean-preview) .blai-deep-clean-heading {
     flex-direction: row;
     align-items: center;
-    gap: var(--blai-space-8);
+    gap: var(--blai-modal-head-row-gap);
 }
 
 #blai-deep-clean-workspace:has(> .blai-deep-clean-content > .blai-deep-clean-preview) .blai-deep-clean-header h2 {

@@ -169,7 +169,7 @@
     height: min(var(--blai-size-640), calc(var(--blai-viewport-h) - var(--blai-size-40)));
     max-width: var(--blai-size-420);
     max-height: calc(var(--blai-viewport-h) - var(--blai-size-40));
-    padding: var(--blai-space-18);
+    padding: var(--blai-modal-pad-x);
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
     gap: var(--blai-space-14);
@@ -290,7 +290,7 @@
     height: calc(var(--blai-viewport-h) - var(--blai-size-28)) !important;
     max-width: var(--blai-size-560) !important;
     max-height: calc(var(--blai-viewport-h) - var(--blai-size-28)) !important;
-    padding: var(--blai-space-18) !important;
+    padding: var(--blai-modal-pad-x) !important;
     border-radius: var(--blai-radius-lg) !important;
 }}
 
@@ -365,7 +365,7 @@
 #blai-ai-additional-modal .blai-ai-additional-modal-card {
     width: min(var(--blai-size-640), 100%);
     max-height: calc(var(--blai-viewport-h) - var(--blai-size-40));
-    padding: var(--blai-space-18);
+    padding: var(--blai-modal-pad-x);
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
     gap: var(--blai-space-14);
@@ -446,7 +446,7 @@
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
     gap: var(--blai-space-12);
-    padding: var(--blai-space-18);
+    padding: var(--blai-modal-pad-x);
     border-radius: var(--blai-radius-lg);
     overflow: hidden;
 }

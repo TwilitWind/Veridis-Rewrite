@@ -392,7 +392,7 @@
 #blai-rule-edit-modal .blai-edit-modal-head,
 #blai-subrule-edit-modal .blai-subrule-modal-header {
     margin: calc(-1 * var(--blai-modal-pad-y)) calc(-1 * var(--blai-modal-pad-x)) 0;
-    padding: var(--blai-space-8) var(--blai-modal-pad-x);
+    padding: var(--blai-modal-head-pad-y) var(--blai-modal-head-pad-x);
     background: var(--bg-surface);
     border-bottom: 0;
     box-sizing: border-box;
@@ -457,7 +457,8 @@
 #blai-rule-edit-modal.blai-modal-shell > .blai-edit-modal-card,
 #blai-subrule-edit-modal.blai-modal-shell > .blai-subrule-modal-card {
     gap: 0;
-    padding: var(--blai-space-16) var(--blai-modal-pad-x);
+    /* 卡片纵向 padding 与顶栏/底栏的负 margin 必须同源，否则留白会叠成两层。 */
+    padding: var(--blai-modal-pad-y) var(--blai-modal-pad-x);
     border: 0;
     border-radius: var(--blai-radius-lg);
     background: var(--bg-base);
@@ -472,7 +473,7 @@
        下方不再叠 margin：标题到弹窗顶 = 标题到正文，两段留白由同一 token 决定。
        负的左右 margin 让顶栏顶到卡片两侧。 */
     margin: calc(-1 * var(--blai-modal-pad-y)) calc(-1 * var(--blai-modal-pad-x)) 0;
-    padding: var(--blai-modal-head-pad-y) var(--blai-modal-pad-x);
+    padding: var(--blai-modal-head-pad-y) var(--blai-modal-head-pad-x);
     border: 0;
     background: var(--bg-base);
     box-shadow: none;

@@ -87,14 +87,14 @@
 
 #blai-deep-clean-workspace .blai-deep-clean-header {
     min-height: var(--blai-size-44);
-    /* 与画布同色、不画分隔线；顶栏上下 padding 对称、左右与预览顶栏同为 16px，
-       标题到顶栏上/下边缘等距；下方不再叠 margin。 */
+    /* 与画布同色、不画分隔线；顶栏几何与其它大弹窗共用同一组 token，
+       pad-y 12 > row-gap 8，标题到上下边缘等距，行距不再由子元素 padding 叠加。 */
     margin-bottom: 0;
-    padding: var(--blai-space-8) var(--blai-space-16);
+    padding: var(--blai-modal-head-pad-y) var(--blai-modal-head-pad-x);
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    gap: var(--blai-space-8);
+    gap: var(--blai-modal-head-row-gap);
     border: 0;
     background: var(--bg-base);
 }
@@ -103,7 +103,8 @@
     min-width: 0;
     display: flex;
     align-items: center;
-    gap: var(--blai-space-8);
+    /* 标题与说明的间距跟随顶栏 row-gap，单一来源。 */
+    gap: var(--blai-modal-head-row-gap);
 }
 
 /* 标题左侧返回箭头插槽：无内容时不占位，有内容时与标题垂直居中。 */

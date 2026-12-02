@@ -2,7 +2,7 @@
 
 .blai-zh-dict-card {
     width: min(var(--blai-size-480), 94vw);
-    padding: var(--blai-space-22);
+    padding: var(--blai-modal-pad-x);
     border-radius: var(--blai-radius-lg);
     text-align: left;
 }
@@ -36,15 +36,16 @@
     color: var(--text-main);
 }
 
+/* 词典包信息只是上端说明的补充，用浅色小字即可。
+   旧版给它画了边框+底色+内边距：文案还没注入或为空时，就是一个包着空白的框。 */
 .blai-zh-dict-stats {
-    margin: 0 0 var(--blai-space-14) 0;
-    padding: var(--blai-space-10) var(--blai-space-12);
-    border-radius: var(--blai-radius-8);
-    border: var(--blai-border-1) solid var(--border-color);
-    background: var(--bg-surface);
+    margin: 0 0 var(--blai-space-12) 0;
     color: var(--text-secondary);
     font-size: var(--blai-font-13);
     line-height: 1.45;
+}
+.blai-zh-dict-stats:empty {
+    display: none;
 }
 
 .blai-zh-dict-options {
@@ -256,9 +257,16 @@
     border-bottom: var(--blai-border-1) solid color-mix(in srgb, var(--border-color) 72%, transparent);
 }
 
-#blai-purifier-popup .blai-tools-binding-main-action:focus-visible, #blai-purifier-popup .blai-tools-switch:focus-visible, #blai-purifier-popup .blai-tools-primary-button:focus-visible, #blai-purifier-popup #blai-diff-limit-input:focus-visible {
+#blai-purifier-popup .blai-tools-switch:focus-visible, #blai-purifier-popup .blai-tools-primary-button:focus-visible, #blai-purifier-popup #blai-diff-limit-input:focus-visible {
     outline: var(--blai-border-2) solid color-mix(in srgb, var(--blai-border-highlight) 78%, transparent);
     outline-offset: var(--blai-focus-offset);
+}
+
+/* 绑定项是整行无边框按钮：键盘焦点改用底色反馈，不画直角外框。
+   02-controls.css 的全局 outline 已排除本按钮，这里不需要 !important。 */
+#blai-purifier-popup .blai-tools-binding-main-action:focus-visible {
+    outline: none;
+    background: color-mix(in srgb, var(--accent-color) 14%, var(--bg-surface));
 }
 
 #blai-purifier-popup .blai-tools-binding-row {

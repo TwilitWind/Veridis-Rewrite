@@ -45,8 +45,9 @@
 /* 顶栏：四个视图直接作为标签页铺满整条，标题已由全局顶栏承担。 */
 #blai-feedback-workspace .blai-feedback-workspace-header {
     min-width: 0;
-    /* 缩进对齐全局标题的 20px：原先 clamp + 按钮左 padding 把首个标签推到约 44px。 */
-    padding: var(--blai-space-2) var(--blai-space-16) 0;
+    /* 左右与全局页头、首页顶栏、正文卡片共用 --blai-canvas-pad，
+       三行左边缘同线；首标签的 padding-left 已在下方归零，不会二次叠加。 */
+    padding: var(--blai-space-2) var(--blai-canvas-pad) 0;
     /* 顶栏底边分隔线由 layouts/01-responsive.css 提供，此处不再声明第二条。 */
     display: grid;
     gap: 0;

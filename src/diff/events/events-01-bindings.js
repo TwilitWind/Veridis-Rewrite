@@ -51,6 +51,13 @@ export function bindDiffEventHandlers(core) {
         closeDiffRelatedModal();
         renderDiffModalContent(index);
         closeDiffActionsMenu();
+        // 吸顶保险：清掉上一次可能残留的卡片/遮罩滚动位移，标题行始终从顶部开始。
+        const modalEl = document.getElementById('blai-diff-modal');
+        if (modalEl) {
+            modalEl.scrollTop = 0;
+            const card = modalEl.querySelector('.blai-diff-modal-card');
+            if (card) card.scrollTop = 0;
+        }
         $('#blai-diff-modal').css('display', 'flex');
     });
 

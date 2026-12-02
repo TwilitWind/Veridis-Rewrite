@@ -324,12 +324,15 @@
   --blai-modal-btn-pad: var(--blai-btn-pad);
   --blai-modal-btn-margin: var(--blai-space-0);
   --blai-modal-btn-height: var(--blai-size-32);
-  /* 弹窗底栏左右留白：按钮距卡片边缘的统一距离，深度清理底栏也读这里。 */
+  /* 弹窗卡片左右留白：底栏按钮、中小弹窗卡片共用同一来源。
+     以前中小弹窗散落 18/22/14 三档，改一处要翻多个 ID 规则，这里统一收口。 */
   --blai-modal-pad-x: var(--blai-space-20);
-  /* 弹窗顶栏上下内边距：标题到顶栏上/下边缘的唯一来源。
-     所有大弹窗顶栏共用同一档，且顶栏下方不再叠加 margin——留白只由这份 padding 提供，
-     杜绝「上方 12px 下方 24px」的视觉不对称。 */
+  /* 弹窗顶栏几何：pad-y 是顶栏上下留白，也是顶栏到正文的唯一距离；
+     row-gap 是顶栏内多行之间的距离。结构保证 row-gap < pad-y，
+     且顶栏到正文不再额外叠 margin / 正文 padding，避免出现 24~36px 的大空档。 */
   --blai-modal-head-pad-y: var(--blai-space-12);
+  --blai-modal-head-pad-x: var(--blai-modal-pad-x);
+  --blai-modal-head-row-gap: var(--blai-space-8);
 
   /* 开关与同排文字/图标之间的横向间距：全站只有一个值，避免各行疏密不一。 */
   --blai-switch-gap: var(--blai-space-8);
@@ -382,6 +385,14 @@
   --blai-modal-btn-pad: var(--blai-btn-pad);
   /* 手机端只关模糊，压暗值仍与桌面共用。 */
   --blai-scrim-blur: 0px;
+}
+
+/* 手机端弹窗卡片与全局页头同档（14px）。必须与桌面 token 用同一选择器列表，
+   否则 .blai-modal-shell 自身的 20px 声明特异性高于 :root，卡片仍读桌面值。 */
+@media (max-width: 600px) {
+#blai-purifier-popup, .blai-modal-shell, #blai-scope-tag-editor-modal, #blai-rule-transfer-modal, #blai-diff-modal, #blai-rule-search-modal, #blai-preset-import-choice-modal, .blai-toast, #blai-loading-overlay, #blai-tour-layer {
+  --blai-modal-pad-x: var(--blai-space-14);
+}
 }
 
 /* 语义令牌定义在 #blai-diff-modal 自身上，手机端覆盖也必须落在同一元素；

@@ -4,8 +4,10 @@
 /* 遮罩用中性黑，不用 --bg-base（它可能是接近白的表面色，混出来就是发灰的“怪色”）。 */
 #blai-diff-modal {
     background: var(--blai-scrim);
-    /* 滚动只允许发生在正文里；遮罩自身不接滚动，避免整卡被顶出视口。 */
+    /* 滚动只允许发生在正文里；遮罩自身不接滚动，避免整卡被顶出视口。
+       clip 不能被程序化滚动，切断 scrollIntoView 顶出整卡的路径。 */
     overflow: hidden;
+    overflow: clip;
 }
 
 /* 卡片用画布底做「底色」，顶栏与内部模块同色，只靠留白分层。 */
@@ -21,13 +23,19 @@
    正文是唯一的滚动容器。flex-shrink:0 + 正文 min-height:0 是双端可靠的
    关键：只给正文加 overflow 而正文保留 min-height:auto 时，卡片会被正文
    撑到超过 max-height，于是整卡跟着外层滚，顶栏就“吸不住”。
-   顶栏回画布底、不画边线，下方 12px 固定空隙隔开滚动正文。 */
+   留白只由这里给：pad-y 是顶栏上下内边距（也负责顶栏到正文的距离），
+   row-gap 是内部行距。顶栏组不再叠 margin，正文顶 padding 归零，
+   杜绝工具栏到正文叠成 24~36px。 */
 #blai-diff-modal .blai-diff-sticky-head {
     flex: 0 0 auto;
     position: relative;
     z-index: var(--blai-z-inner-raised);
     min-height: 0;
-    margin-bottom: var(--blai-space-12);
+    display: flex;
+    flex-direction: column;
+    gap: var(--blai-modal-head-row-gap);
+    padding: var(--blai-modal-head-pad-y) var(--blai-modal-head-pad-x);
+    margin-bottom: 0;
     background: var(--bg-base);
 }
 
@@ -110,8 +118,8 @@
 #blai-diff-modal .blai-diff-modal-header {
     flex-wrap: nowrap;
     gap: var(--blai-space-2);
-    /* 上下留白等距：统一走 --blai-modal-head-pad-y，标题不掉在上沿。 */
-    padding: var(--blai-modal-head-pad-y) var(--blai-diff-inline-pad);
+    /* 顶栏组统一给留白，本行不再自带纵向 padding，避免行距叠加。 */
+    padding: 0;
 }
 
 #blai-diff-modal .blai-diff-modal-title {
@@ -182,7 +190,8 @@
    顶栏与工具行是一组，不再画分隔线；与正文的分离交给吸顶组的固定 margin。 */
 #blai-diff-modal .blai-diff-toolbar {
     gap: var(--blai-space-4);
-    padding: var(--blai-space-4) var(--blai-diff-inline-pad);
+    /* 顶栏组统一给留白，工具行不再自带上下 padding。 */
+    padding: 0;
     border-bottom: 0;
 }
 
@@ -226,18 +235,20 @@
     height: var(--blai-viewport-h);
     max-height: var(--blai-viewport-h);
     /* 卡片自身不滚动：顶栏组作为 flex 项固定在顶部，滚动只发生在正文，
-       避免手机浏览器把 sticky 顶栏连同卡片一起推出可视区。 */
+       clip 让卡片不能被程序化滚动，避免手机浏览器把顶栏连同卡片推出可视区。 */
     overflow: hidden;
+    overflow: clip;
     border: 0;
     border-radius: 0;
     box-shadow: none;
-    padding: max(var(--blai-space-10), env(safe-area-inset-top)) env(safe-area-inset-right) max(var(--blai-space-10), env(safe-area-inset-bottom)) env(safe-area-inset-left);
+    /* 卡片只留安全区；标题到顶的 12px 由顶栏组的 pad-y 给，避免两层留白相加。 */
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
 /* 手机端工具行贴顶、内边距收紧；来源区可横滑，筛选与定位保留触摸区。 */
 #blai-diff-modal .blai-diff-toolbar {
     gap: var(--blai-space-2);
-    padding: var(--blai-space-2) var(--blai-diff-inline-pad);
+    padding: 0;
     flex-shrink: 0;
 }
 
@@ -262,7 +273,8 @@
 }
 
 #blai-diff-modal .blai-diff-filter-panel {
-    padding: 0 var(--blai-diff-inline-pad) var(--blai-space-6);
+    /* 展开行与工具行之间只留顶栏组的 row-gap，不再叠自己的下 padding。 */
+    padding: 0;
 }
 
 #blai-diff-modal .blai-diff-nav-btn {
@@ -272,7 +284,8 @@
 
 #blai-diff-modal .blai-diff-modal-content {
     margin: 0;
-    padding: var(--blai-space-8) var(--blai-space-12);
+    /* 顶栏 pad-y 已负责正文上方 12px，正文自身不再补 top padding。 */
+    padding: 0 var(--blai-space-12) var(--blai-space-8);
     flex: 1 1 auto;
     min-height: 0;
     max-height: none;
@@ -347,11 +360,7 @@
 #blai-diff-modal .blai-diff-modal-title > i {
     display: none;
 }
-/* 手机端顶栏：标题、主操作与 ⋮/关闭共用同一组间距；上下留白用同一 token 对齐。 */
-#blai-diff-modal .blai-diff-modal-header {
-    padding-top: var(--blai-modal-head-pad-y);
-    padding-bottom: var(--blai-modal-head-pad-y);
-}
+/* 手机端纵向留白由顶栏组的 pad-y 统一给，标题行不再自带上下 padding。 */
 
 #blai-diff-modal :is(.blai-diff-header-actions, .blai-diff-header-primary, .blai-diff-header-trailing) {
     gap: var(--blai-space-3);
@@ -360,5 +369,44 @@
    菜单镜像项的显隐由 openDiffActionsMenu 按顶栏实际可见性处理，不在此用祖先选择器。 */
 #blai-diff-modal #blai-diff-mode-toggle {
     display: none;
+}
+}
+
+/* 桌面端：标题眼睛图标与来源图例圆点共用一条左侧槽位。
+   两行第一项的图标左缘、文字左缘都从同一条竖线起，不再靠字号差“碰巧对齐”。 */
+@media screen and (min-width: 601px) {
+#blai-diff-modal {
+    --blai-diff-head-icon-slot: var(--blai-size-16);
+}
+#blai-diff-modal .blai-diff-modal-title {
+    gap: var(--blai-diff-head-gap);
+}
+#blai-diff-modal .blai-diff-modal-title > i {
+    flex: 0 0 var(--blai-diff-head-icon-slot);
+    width: var(--blai-diff-head-icon-slot);
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+#blai-diff-modal .blai-diff-source {
+    padding-left: 0;
+}
+#blai-diff-modal .blai-diff-source > i {
+    position: relative;
+    flex: 0 0 var(--blai-diff-head-icon-slot);
+    width: var(--blai-diff-head-icon-slot);
+    height: var(--blai-size-9);
+    background: none;
+}
+#blai-diff-modal .blai-diff-source > i::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: var(--blai-size-9);
+    height: var(--blai-size-9);
+    border-radius: var(--blai-radius-full);
+    background-color: currentColor;
+    transform: translateY(-50%);
 }
 }

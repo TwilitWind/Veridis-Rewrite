@@ -1,8 +1,8 @@
 /* 全局重置：隐藏辅助类、滚动条、命中高亮动画。 */
 
-/* 可见滚动条统一细条 + 中性灰拇指。粗细走 --blai-scrollbar-size（桌面 12px / 手机 10px）。
+/* 可见滚动条统一细条 + 中性灰拇指。粗细走 --blai-scrollbar-size（桌面 10px / 手机 8px）。
    Firefox 的 scrollbar-width/color 必须包在 @supports 里：Chrome 121+ 一旦看到这两个标准属性，
-   就会整页忽略 ::-webkit-scrollbar，导致伪元素里的宽度变量失效（此前写死 7px 却实测 16px 就是这个原因）。
+   就会整页忽略 ::-webkit-scrollbar，导致伪元素里的宽度变量失效（此前变量失效却实测 16px 就是这个原因）。
    刻意隐藏的滚动条（后代显式 scrollbar-width: none / ::-webkit-scrollbar display:none）不受影响。 */
 @supports (-moz-appearance: none) {
     :where(#blai-purifier-popup, .blai-modal-shell, #blai-scope-tag-editor-modal, #blai-rule-transfer-modal, #blai-diff-modal, #blai-rule-search-modal, #blai-preset-import-choice-modal, .blai-toast, #blai-loading-overlay, #blai-tour-layer, .blai-portal-menu, .blai-feedback-area-options, .blai-native-select-menu) {
@@ -12,7 +12,7 @@
 }
 /* 下面四条伪元素规则刻意不用 :where() 包裹：:where 特异性为 0，
    会与酒馆全局的 ::-webkit-scrollbar{width:.7rem} 同分而被后者（后加载）压掉。
-   用真实 ID 列表提升特异性，确保 7px/5px 变量生效。 */
+   用真实 ID 列表提升特异性，确保双端变量生效。 */
 #blai-purifier-popup ::-webkit-scrollbar,
 .blai-modal-shell ::-webkit-scrollbar,
 #blai-scope-tag-editor-modal ::-webkit-scrollbar,
@@ -26,18 +26,18 @@
 .blai-portal-menu ::-webkit-scrollbar,
 .blai-feedback-area-options ::-webkit-scrollbar,
 .blai-native-select-menu ::-webkit-scrollbar {
-    width: var(--blai-scrollbar-size, 7px);
-    height: var(--blai-scrollbar-size, 7px);
+    width: var(--blai-scrollbar-size, 10px);
+    height: var(--blai-scrollbar-size, 10px);
 }
 /* 浮层挂到 body 时自身就是滚动容器，上面带空格的后代选择器匹配不到它，
-   酒馆全局 ::-webkit-scrollbar{width:.7rem} 会接管。实测浮层宽度曾变成 5px
-   （目标桌面 7px）。无空格选择器特异性高于全局伪元素，不需要 !important。
-   手机端变量在下方媒体查询里覆盖为 5px，同一条规则自动生效。 */
+   酒馆全局 ::-webkit-scrollbar{width:.7rem} 会接管。实测浮层宽度曾变成宿主值
+   而非插件变量。无空格选择器特异性高于全局伪元素，不需要 !important。
+   手机端变量在下方媒体查询里覆盖为 8px，同一条规则自动生效。 */
 .blai-feedback-area-options::-webkit-scrollbar,
 .blai-portal-menu::-webkit-scrollbar,
 .blai-native-select-menu::-webkit-scrollbar {
-    width: var(--blai-scrollbar-size, 7px);
-    height: var(--blai-scrollbar-size, 7px);
+    width: var(--blai-scrollbar-size, 10px);
+    height: var(--blai-scrollbar-size, 10px);
 }
 /* 【浮层自身滚动条】portal / popover 挂到 body，滚动容器就是元素本身（overflow:auto），
    必须用无空格的 `元素::-webkit-scrollbar-thumb`；上面带空格的后代选择器匹配不到自身。
@@ -159,13 +159,13 @@
     background: var(--blai-scrollbar-track) !important;
 }
 
-/* 手机端滚动条统一 10px：只改变量，粗细规则在上面共用一份。
+/* 手机端滚动条统一 8px：只改变量，粗细规则在上面共用一份。
    注意这里不能用 :where()——它的特异性是 0，压不过 tokens 里带 ID 的定义。 */
 @media (max-width: 600px) {
     #blai-purifier-popup, .blai-modal-shell, #blai-scope-tag-editor-modal, #blai-rule-transfer-modal, #blai-diff-modal, #blai-rule-search-modal, #blai-preset-import-choice-modal, .blai-toast, #blai-loading-overlay, #blai-tour-layer, .blai-portal-menu, .blai-feedback-area-options, .blai-native-select-menu {
-        --blai-scrollbar-size: 10px;
-        /* 手机轨道 10px，内缩 2px 与桌面一致，可见灰条 6px 不显粗。 */
-        --blai-scrollbar-inset: 2px;
+        --blai-scrollbar-size: 8px;
+        /* 手机轨道 8px、内缩 1px，可见灰条仍是 6px：占位更窄但不细到看不见。 */
+        --blai-scrollbar-inset: 1px;
     }
 }
 

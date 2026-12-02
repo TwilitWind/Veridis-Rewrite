@@ -31,7 +31,10 @@
     box-shadow: 0 12px 30px color-mix(in srgb, var(--bg-base) 12%, transparent);
     display: flex;
     flex-direction: column;
+    /* clip 不能被程序化滚动：scrollIntoView 曾借 overflow:hidden 的滚动能力
+       把卡片顶出视口，连累吸顶标题。clip 保留裁剪、切断这条路径。 */
     overflow: hidden;
+    overflow: clip;
 }
 
 .blai-diff-modal-header {
@@ -39,7 +42,8 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--blai-space-10);
-    padding: var(--blai-space-12) var(--blai-diff-inline-pad);
+    /* 顶栏组统一给留白，标题行不再自带上下 padding。 */
+    padding: 0;
     /* 顶栏不再单独画分隔线：与工具行视为一组，线落在工具行下方。 */
 }
 
@@ -75,7 +79,8 @@
 }
 
 .blai-diff-modal-content {
-    padding: var(--blai-space-12) var(--blai-space-16) var(--blai-space-16);
+    /* 顶栏 pad-y 已经给了正文上方留白，这里不能再叠 top padding。 */
+    padding: 0 var(--blai-space-16) var(--blai-space-16);
     overflow-y: auto;
     max-height: min(70vh, var(--blai-size-760));
     color: var(--text-main);
@@ -88,7 +93,8 @@
     display: flex;
     align-items: center;
     gap: var(--blai-space-8);
-    padding: var(--blai-space-6) var(--blai-diff-inline-pad);
+    /* 顶栏组统一给留白，工具行不再自带上下 padding。 */
+    padding: 0;
     color: var(--text-secondary);
     font-size: var(--blai-font-12);
 }
@@ -203,7 +209,8 @@
     justify-content: flex-end;
     flex-wrap: wrap;
     gap: var(--blai-space-4);
-    padding: 0 var(--blai-diff-inline-pad) var(--blai-space-6);
+    /* 展开行与工具行之间只留顶栏组的 row-gap。 */
+    padding: 0;
     color: var(--text-secondary);
     font-size: var(--blai-font-12);
 }
@@ -283,7 +290,10 @@
     align-items: center;
     flex-wrap: wrap;
     gap: var(--blai-space-8);
-    padding: var(--blai-space-8) var(--blai-space-16);
+    /* 背景条通栏、文字与其它行对齐：负 margin 抵消顶栏组左右 padding，
+       纵向留白只由 row-gap 给，不再叠自己的上下 padding。 */
+    margin-inline: calc(-1 * var(--blai-modal-head-pad-x));
+    padding: 0 var(--blai-modal-head-pad-x);
     border-bottom: var(--blai-border-1) solid var(--border-color);
     background: color-mix(in srgb, var(--accent-color) 8%, var(--bg-surface));
 }
@@ -468,7 +478,7 @@
 .blai-diff-related-card {
     width: min(var(--blai-size-520), 94vw);
     max-height: min(78vh, var(--blai-size-720));
-    padding: var(--blai-space-14);
+    padding: var(--blai-modal-pad-x);
     border-radius: var(--blai-radius-lg);
     display: flex;
     flex-direction: column;
@@ -715,7 +725,8 @@
     flex-shrink: 0;
     flex-grow: 0;
     gap: var(--blai-space-8);
-    padding: var(--blai-space-12);
+    /* 顶栏组统一给留白，标题行不再自带上下 padding。 */
+    padding: 0;
 }
 
 .blai-diff-modal-content {
@@ -748,6 +759,7 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    overflow: clip;
 }}
 
 @media screen and (max-width: 600px) {

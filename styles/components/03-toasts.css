@@ -140,7 +140,7 @@
 #blai-risk-confirm-modal .blai-risk-confirm-card, #blai-risk-info-modal .blai-risk-info-card {
     width: min(var(--blai-size-440), calc(100vw - var(--blai-size-28)));
     max-height: calc(var(--blai-viewport-h) - var(--blai-size-28));
-    padding: var(--blai-space-18);
+    padding: var(--blai-modal-pad-x);
 }
 
 #blai-risk-confirm-text, #blai-risk-info-text {
@@ -220,7 +220,7 @@
     width: 100% !important;
     max-width: var(--blai-size-420) !important;
     max-height: calc(var(--blai-viewport-h) - var(--blai-size-40)) !important;
-    padding: var(--blai-space-18) !important;
+    padding: var(--blai-modal-pad-x) !important;
     border: var(--blai-border-1) solid var(--border-color) !important;
     border-radius: var(--blai-radius-lg) !important;
     background: var(--bg-surface) !important;

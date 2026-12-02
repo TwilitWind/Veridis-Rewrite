@@ -4,7 +4,8 @@
 @media (max-width: 900px) {
 #blai-deep-clean-workspace .blai-deep-clean-header {
     min-height: var(--blai-size-44);
-    padding-inline: var(--blai-space-16);
+    /* 左右留白统一走 --blai-modal-head-pad-x，不再按断点写死 16px。 */
+    padding-inline: var(--blai-modal-head-pad-x);
 }
 
 /* 窄屏把左右两栏改为上下堆叠，设置在上、处理文件在下。 */
@@ -83,11 +84,12 @@
     border-radius: 0;
 }
 
-/* 手机端标题与说明改为上下两行：标题独占一行不换行，说明退到浅字小字。 */
+/* 手机端标题与说明改为上下两行：标题独占一行不换行，说明退到浅字小字。
+   行距仍走顶栏 row-gap（8px < pad-y 12px），不因换行改成 2px 而破坏规则。 */
 #blai-deep-clean-workspace .blai-deep-clean-heading {
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--blai-space-2);
+    gap: var(--blai-modal-head-row-gap);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-header #blai-deep-clean-description {

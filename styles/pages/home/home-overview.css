@@ -49,7 +49,7 @@
 
 /* 卡片自身提供统一内边距；里面的 .blai-transfer-content 只是内容层，不再画第二层框。 */
 #blai-subrule-transfer-modal > .blai-subrule-transfer-card {
-    padding: var(--blai-space-22);
+    padding: var(--blai-modal-pad-x);
 }
 
 /* 操作区按内容宽度右对齐，避免两个等宽按钮看起来像分段控件。 */

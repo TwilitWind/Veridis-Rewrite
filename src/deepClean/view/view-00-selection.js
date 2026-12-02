@@ -278,8 +278,8 @@ export function renderDeepCleanScanResult(scanResult = {}) {
             <div class="blai-deep-clean-scan-metrics">
                 ${metrics.map(([label, value]) => `<div><span>${deepCleanSafeHtml(label)}</span><strong>${Number(value) || 0}</strong></div>`).join('')}
             </div>
-            <p class="blai-deep-clean-scan-note">内容项指聊天消息与世界书条目，不是书籍或脚本数量。命中次数按规则计，同一内容项可多次命中；待处理字符只统计命中项的原文长度。</p>
-            ${Number(scanResult.deduplicatedEmbeddedCount) > 0 ? `<p class="blai-deep-clean-scan-note blai-deep-clean-scan-dedupe">已跳过 ${Number(scanResult.deduplicatedEmbeddedCount)} 条角色卡内嵌世界书副本：绑定世界书已勾选时，只扫描并改写绑定世界书，不重复匹配内嵌副本；执行后会把绑定世界书的正文覆盖回同名内嵌条目。</p>` : ''}
+            <p class="blai-deep-clean-scan-note">内容项包括聊天消息和世界书条目。同一内容项可多次命中；待处理字符只计命中内容的原文。</p>
+            ${Number(scanResult.deduplicatedEmbeddedCount) > 0 ? `<p class="blai-deep-clean-scan-note blai-deep-clean-scan-dedupe">已跳过 ${Number(scanResult.deduplicatedEmbeddedCount)} 条内嵌世界书副本，避免重复处理。执行时会覆盖同名内嵌条目。</p>` : ''}
             <section class="blai-deep-clean-scan-categories" aria-labelledby="blai-deep-clean-scan-categories-title">
                 <h3 id="blai-deep-clean-scan-categories-title">命中内容项分布</h3>
                 ${categories.map(([key, label]) => `<div><span>${deepCleanSafeHtml(label)}</span><strong>${Number(affectedByType[key]) || 0}</strong></div>`).join('')}

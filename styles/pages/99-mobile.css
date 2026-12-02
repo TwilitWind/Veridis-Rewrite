@@ -166,8 +166,10 @@
         outline: none !important;
     }
 
-    :is(#blai-purifier-popup, .blai-modal-shell) .blai-proxy-field:is(:focus-visible, :active),
-    :is(#blai-purifier-popup, .blai-modal-shell) .field.blai-proxy-field.is-active,
+    /* 只有本身带 .field（有边框）的 proxy-field 才保留内描边选中态。
+       绑定页的 .blai-tools-binding-main-action 只有 .blai-proxy-field，没有 .field，
+       过去这条会给它画出无边框元素的直角框；排除后点击只留底色与按下位移。 */
+    :is(#blai-purifier-popup, .blai-modal-shell) .field.blai-proxy-field:is(:focus-visible, :active, .is-active),
     .blai-regex-replacement-chip.is-active {
         border-color: var(--blai-border-highlight) !important;
         background-color: var(--bg-surface) !important;

@@ -3,7 +3,7 @@
 .blai-import-choice-card {
     width: min(var(--blai-size-460), 94vw);
     max-height: calc(var(--blai-viewport-h) - var(--blai-size-36));
-    padding: var(--blai-space-18);
+    padding: var(--blai-modal-pad-x);
     display: flex;
     flex-direction: column;
     gap: var(--blai-space-12);
@@ -62,7 +62,8 @@
     display: flex;
     align-items: center;
     gap: var(--blai-space-10);
-    padding: var(--blai-space-14) var(--blai-space-16);
+    /* 顶栏留白与大弹窗同源；卡片不再另给一层，避免叠加。 */
+    padding: var(--blai-modal-head-pad-y) var(--blai-modal-head-pad-x);
     border-bottom: var(--blai-border-1) solid var(--border-color);
     flex-shrink: 0;
 }
@@ -361,7 +362,8 @@
 
 .blai-rule-search-header {
     gap: var(--blai-space-8);
-    padding: var(--blai-space-12);
+    /* 同上：顶栏留白只有这一处来源。 */
+    padding: var(--blai-modal-head-pad-y) var(--blai-modal-head-pad-x);
 }
 
 .blai-rule-search-back {
@@ -537,12 +539,24 @@
     height: var(--blai-viewport-h) !important;
     max-height: var(--blai-viewport-h) !important;
     margin: 0 !important;
-    padding: max(var(--blai-space-14), env(safe-area-inset-top)) max(var(--blai-space-14), env(safe-area-inset-right)) max(var(--blai-space-14), env(safe-area-inset-bottom)) max(var(--blai-space-14), env(safe-area-inset-left)) !important;
+    /* 两种卡片留白来源不同：导入预设靠卡片给留白，规则搜索靠 header 给留白。
+       用局部变量分流，避免为两者各写一条带 !important 的 padding。 */
+    padding: var(--blai-dialog-card-pad) !important;
     border: 0 !important;
     border-radius: 0 !important;
     display: flex !important;
     flex-direction: column !important;
     box-sizing: border-box !important;
+}
+
+/* 导入预设：顶栏就是卡片内容本身，留白只能由卡片给。 */
+#blai-preset-import-choice-modal > .blai-import-choice-card {
+    --blai-dialog-card-pad: max(var(--blai-space-14), env(safe-area-inset-top)) max(var(--blai-space-14), env(safe-area-inset-right)) max(var(--blai-space-14), env(safe-area-inset-bottom)) max(var(--blai-space-14), env(safe-area-inset-left));
+}
+
+/* 规则搜索：顶栏 header 已有 pad-y/x，卡片再给 14px 会叠成双层留白，这里只留安全区。 */
+#blai-rule-search-modal > .blai-rule-search-card {
+    --blai-dialog-card-pad: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
 .blai-edit-modal-title, .blai-edit-field, .blai-edit-modal-body > .blai-field-label, .blai-subrule-field, #blai-add-subrule-btn {

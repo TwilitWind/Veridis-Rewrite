@@ -165,7 +165,18 @@ export function createDiffInteractions({
         clearNavHighlight();
         const target = items[next];
         target.nodes.forEach(node => node.classList.add('blai-diff-nav-current'));
-        target.nodes[0]?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        // 只滚正文容器，不用 scrollIntoView：后者会连带滚动祖先与手机 visualViewport，
+        // 每次定位累积一点偏移，最终把整块顶栏推出屏幕（净化对比吸顶失效的根因）。
+        const content = document.getElementById('blai-diff-modal-content');
+        const node = target.nodes[0];
+        if (content && node) {
+            const nodeRect = node.getBoundingClientRect();
+            const contentRect = content.getBoundingClientRect();
+            const nodeTop = nodeRect.top - contentRect.top + content.scrollTop;
+            const center = nodeTop - (content.clientHeight - nodeRect.height) / 2;
+            const max = Math.max(0, content.scrollHeight - content.clientHeight);
+            content.scrollTo({ top: Math.min(Math.max(0, center), max), behavior: 'smooth' });
+        }
         syncDiffNavState();
     };
 

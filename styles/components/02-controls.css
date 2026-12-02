@@ -88,7 +88,8 @@
     transform: translateY(1px) scale(0.985) !important;
 }
 
-#blai-purifier-popup button:focus-visible, #blai-modal-shell button:focus-visible {
+/* 绑定项是整行无边框按钮，焦点态由 00-tools.css 改用底色反馈，不画直角外框。 */
+#blai-purifier-popup button:not(.blai-tools-binding-main-action):focus-visible, #blai-modal-shell button:focus-visible {
     outline: var(--blai-border-2) solid color-mix(in srgb, var(--blai-border-highlight) 62%, transparent) !important;
     outline-offset: var(--blai-focus-offset) !important;
 }
@@ -553,7 +554,7 @@
     gap: var(--blai-space-14);
     width: min(92vw, var(--blai-size-420));
     max-width: var(--blai-size-420);
-    padding: var(--blai-space-22);
+    padding: var(--blai-modal-pad-x);
     text-align: left;
 }
 

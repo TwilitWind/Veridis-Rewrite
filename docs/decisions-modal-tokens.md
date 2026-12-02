@@ -22,3 +22,29 @@
 - **编辑子规则不叠第二层遮罩**：基础遮罩选择器 `:not(...)` 直接排除 `.blai-modal-shell-raised` 等次级弹窗（`:not()` 内 id 参与特异性，必须排除而非后置覆盖）。
 - **字段标签统一 token**：6 个字段标签字号 / 间距收进 `--blai-field-label-*`，清掉模板内联 margin；关键是同时把 body gap、字段容器 margin 归零，让标签 margin 成为唯一间距来源（一条规则管住全部标签，不挨个写）。
 - **取消编辑分组吸顶**：移除 `syncEditGroupHint()` 及 scroll / input 监听、`is-stuck` 样式、模板 hint 节点，「规则列表」回归普通标签。
+
+## 落地修正（2026-12-02：顶栏几何收口）
+
+从「语义类 + token」推进到「顶栏几何只由 token 决定」。原因是各弹窗顶栏内部仍有自己的行 padding / gap / margin，只统一外层 padding 会叠加：净化对比实测标题行底 12px + 工具行顶 4px = 16px，展开筛选后到正文 22px。
+
+**结论**：顶栏结构契约——
+
+- `--blai-modal-head-pad-y` / `--blai-modal-head-pad-x`：顶栏上下/左右留白；**正文上方距离也由 pad-y 单独承担**，顶栏后不再叠 margin 或正文 top padding。
+- `--blai-modal-head-row-gap`：顶栏内多行之间的唯一间距；内部行一律不写纵向 padding。
+- 硬约束 `row-gap < pad-y`：8px < 12px，结构保证「内边距 > 行间距」，不靠人工记。
+
+2026-12-02 二次修正：预览页标题到工具栏原为 workspace pad-y 12 + preview-header 6 = 19px，改为 workspace 底部 row-gap 8 + preview-header top 0；净化对比工具栏到正文原为 sticky-head pad-y 12 + margin 12 + content padding 12 = 36px，改为只留 pad-y 12。两处都回到「一个距离一个来源」。
+
+落地范围：编辑分组 / 编辑子规则、净化对比吸顶组（标题行 / 工具行 / 筛选行 / 勾选条）、深度清理顶栏（含预览 `:has` 分支与手机 column 分支）。中小对话框里真正双层的只有手机端规则搜索：卡片与 header 各给一层，拆开后卡片只留安全区、header 读 token。
+
+**不机械补齐语义类**：17 个 modal shell 里目前只有 3 个挂 `.blai-dialog` / `.blai-modal`。其余按 ID 写死尺寸，ID 选择器特异性高于语义类——只加类不生效，删 ID 规则则必然改变多个弹窗的宽度并回归。集中管理的收益改由 token 与统一选择器承担：以后调整顶栏 / 滚动条 / 遮罩只改 token，不再逐个弹窗翻 ID 规则。
+
+## 现状清单（改哪个弹窗先查这里）
+
+| 层 | 弹窗 | 尺寸来源 |
+| --- | --- | --- |
+| 大弹窗（手机全屏） | 编辑分组、编辑子规则 | `.blai-modal` 语义类 + 顶栏 token |
+| 大弹窗（手机全屏） | 净化对比、深度清理工作区 | 自己的整屏规则 + 顶栏 token |
+| 中小对话框 | 新增标签、绑定历史、AI 生成/附加/模型管理/提示词、风险确认/说明、中文字典、子规则转移、相关规则 | 按 ID 写死，顶栏 / 按钮 / 滚动条走 token |
+| 中小对话框 | 导入预设、规则搜索 | 按 ID 写死；顶栏已收口到 token |
+| 浮层 | 吐司、加载层、导览、portal 菜单、原生下拉菜单、info 气泡、模式选择 | 各自组件文件，滚动条走 token |
