@@ -14,7 +14,8 @@
     .blai-rule-search-menu,
     .blai-preset-menu,
     .blai-home-card-menu,
-    .blai-subrule-menu
+    .blai-subrule-menu,
+    .blai-subrule-pref-menu
 )[class] > :is([class], [role]) {
     border-radius: var(--blai-dropdown-item-radius);
 }

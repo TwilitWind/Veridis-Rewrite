@@ -221,6 +221,125 @@ function getDifferencePairOperations(pair) {
     return runs;
 }
 
+// 全文模式把多个阶段的差异合成一段时，需要把上一段的差异坐标映射到新阶段文本。
+function sliceComposeOperation(op, from, to, offset = 0) {
+    const isInsert = op.type === 'insert';
+    const isDelete = op.type === 'delete';
+    return {
+        ...op,
+        text: op.text.slice(from, to),
+        oldStart: isInsert ? op.oldStart : op.oldStart + from,
+        oldEnd: isInsert ? op.oldEnd : op.oldStart + to,
+        newStart: op.newStart + (isDelete ? 0 : from) + offset,
+        newEnd: op.newEnd + (isDelete ? 0 : to) + offset,
+    };
+}
+
+function collectComposeRange(baseOps, state, start, end, output) {
+    while (state.index < baseOps.length) {
+        const op = baseOps[state.index];
+        if (op.type === 'delete') {
+            if (op.newStart < start) { state.index++; state.offset = 0; continue; }
+            if (op.newStart > end) break;
+            output.push(sliceComposeOperation(op, 0, op.text.length, state.mapping));
+            state.index++; state.offset = 0;
+            continue;
+        }
+        const opStart = op.newStart;
+        const opEnd = op.newEnd;
+        if (opEnd <= start) { state.index++; state.offset = 0; continue; }
+        if (opStart >= end) break;
+        const from = Math.max(state.offset, start - opStart);
+        const to = Math.min(op.text.length, end - opStart);
+        if (to > from) output.push(sliceComposeOperation(op, from, to, state.mapping));
+        if (to >= op.text.length) { state.index++; state.offset = 0; }
+        else { state.offset = to; break; }
+    }
+}
+
+// 把下一阶段的差异作为 delta 叠加到当前差异流上，坐标始终落在该阶段文本。
+function applyComposeDelta(baseOps, deltaOps, section) {
+    const result = [];
+    const state = { index: 0, offset: 0, mapping: 0 };
+    let oldCursor = 0;
+    let newCursor = 0;
+    const emit = (start, end) => collectComposeRange(baseOps, state, start, end, result);
+    for (const delta of deltaOps) {
+        const start = delta.oldStart;
+        const end = delta.oldEnd;
+        emit(oldCursor, start);
+        oldCursor = start;
+        if (delta.type === 'insert') {
+            result.push({
+                type: 'insert', text: delta.text, section,
+                oldStart: start, oldEnd: start,
+                newStart: newCursor, newEnd: newCursor + delta.text.length,
+            });
+            newCursor += delta.text.length;
+        } else if (delta.type === 'delete') {
+            const removed = [];
+            collectComposeRange(baseOps, state, start, end, removed);
+            if (removed.length) {
+                const first = removed[0];
+                const last = removed[removed.length - 1];
+                result.push({
+                    type: 'delete', text: removed.map(op => op.text).join(''), section,
+                    oldStart: first.oldStart, oldEnd: last.oldEnd,
+                    newStart: start, newEnd: end,
+                });
+            }
+        } else {
+            emit(start, end);
+            oldCursor = end;
+            newCursor = delta.newEnd;
+        }
+        state.mapping = newCursor - oldCursor;
+    }
+    emit(oldCursor, Infinity);
+    return result;
+}
+
+/** 全文模式专用的多阶段合成：原文 → AI → 程序 → 当前正文，只输出一段。 */
+export function composeFullDiffOperations(stageOperations) {
+    if (!stageOperations.length) return [];
+    let composed = stageOperations[0].operations.map(op => ({ ...op, section: stageOperations[0].section }));
+    for (let i = 1; i < stageOperations.length; i++) {
+        composed = applyComposeDelta(composed, stageOperations[i].operations, stageOperations[i].section);
+    }
+    return composed;
+}
+
+/** 把相邻的 del/ins 包进同一个来源 span，筛选可隐藏单项，撤回配对仍在同一父节点。 */
+function groupComposedOperations(operations) {
+    const grouped = [];
+    for (let i = 0; i < operations.length;) {
+        const op = operations[i];
+        if (op.type === 'equal') {
+            grouped.push(op);
+            i++;
+            continue;
+        }
+        const section = op.section;
+        const group = [op];
+        let j = i + 1;
+        while (j < operations.length && operations[j].type !== 'equal' && operations[j].section === section) {
+            group.push(operations[j]);
+            j++;
+        }
+        const attr = section ? ` data-diff-section="${section}"` : '';
+        const html = `<span class="blai-diff-change-group"${attr}>${group.map(item => renderDiffOperation(item, item.section)).join('')}</span>`;
+        grouped.push({
+            type: group.some(item => item.type === 'insert') ? 'insert' : 'delete',
+            text: group.map(item => item.text).join(''),
+            html, section, atomic: true,
+            oldStart: group[0].oldStart, oldEnd: group[group.length - 1].oldEnd,
+            newStart: group[0].newStart, newEnd: group[group.length - 1].newEnd,
+        });
+        i = j;
+    }
+    return grouped;
+}
+
 function sliceDisplayRun(run, start, end) {
     return {
         ...run,
@@ -277,28 +396,30 @@ function getSnippetPairOperations(pair, operations) {
 /** 现有的整段/片段渲染器，现在消费各自独立记录的配对。 */
 export function renderDiffDocument(pairs, mode) {
     const blocks = [];
-    for (const pair of pairs) {
-        const operations = getDifferencePairOperations(pair);
-        const hasChange = operations.some(operation => operation.type !== 'equal');
-        const runs = (mode === 'full'
-            ? operations
-            : getSnippetPairOperations(pair, operations))
+    const stageOperations = pairs.map(pair => ({
+        section: pair.section,
+        operations: getDifferencePairOperations(pair),
+    }));
+
+    if (mode === 'full') {
+        // 全文模式把各阶段差异合成同一段正文：程序改动与用户手改不再各起一段。
+        const composed = composeFullDiffOperations(stageOperations);
+        if (!composed.some(operation => operation.type !== 'equal')) return blocks;
+        const grouped = groupComposedOperations(composed);
+        blocks.push(...renderFullTextDiffBlocks(
+            grouped,
+            (operation) => operation.html ?? renderDiffOperation(operation, operation.section),
+            {},
+            '',
+        ));
+        return blocks;
+    }
+
+    for (let index = 0; index < pairs.length; index++) {
+        const pair = pairs[index];
+        const operations = stageOperations[index].operations;
+        const runs = getSnippetPairOperations(pair, operations)
             .map(operation => ({ ...operation, section: pair.section }));
-        if (mode === 'full') {
-            // 无变化的 pair（典型：当前正文与程序结果一致时的手改对比）
-            // 不能整段输出，否则全文模式会把同一段正文再显示一遍。
-            if (!hasChange) continue;
-            // 按换行拆成独立段落块，段落间距（flex gap）才能作用到段落之间。
-            // 旧实现每个 pair 只出一个 div、换行靠 white-space:pre-wrap，
-            // 导致整段文本只有一个子块，三档段距设置完全看不出变化。
-            blocks.push(...renderFullTextDiffBlocks(
-                operations,
-                (operation) => renderDiffOperation(operation, pair.section),
-                {},
-                pair.section,
-            ));
-            continue;
-        }
         // 句子边界只提供局部上下文；被省略的换行间隔
         // 会作为整体还原，因此纯空白变更绝不会被丢弃。
         const displayText = runs.map(run => run.text).join('');

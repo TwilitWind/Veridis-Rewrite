@@ -19,6 +19,8 @@ export function renderSubrulesToModal() {
     }
 
     const activeFilter = rulesUiState.currentEditingFilter || 'all';
+    const { extension_settings } = getAppContext();
+    const moveCollapsed = extension_settings[extensionName]?.subruleMoveActionsCollapsed !== false;
     const visibleSubrules = rulesUiState.currentEditingSubrules
         .map((sub, index) => ({ sub, index }))
         .filter((entry) => activeFilter === 'all' || getRewriteMode(entry.sub) === activeFilter);
@@ -38,9 +40,11 @@ export function renderSubrulesToModal() {
         const checkedAttr = subEnabled ? 'checked' : '';
         const moveUpDisabled = i === 0 ? 'disabled' : '';
         const moveDownDisabled = i === rulesUiState.currentEditingSubrules.length - 1 ? 'disabled' : '';
-        // 上移/下移只在「全部」筛选下显示：筛选后列表是子集，按原始下标移动会挪到看不见的位置。
-        // AI 改写 / 程序改写下隐藏，避免误操作。
-        const moveMenuHidden = activeFilter === 'all' ? '' : ' hidden';
+        // 上移/下移只在「全部」筛选下可用：筛选后列表是子集，按原始下标移动会挪到看不见的位置。
+        // 偏好选择「收进菜单」时只留在省略号里，否则在条目顶栏外显。
+        const moveVisible = activeFilter === 'all';
+        const moveInlineHidden = moveCollapsed || !moveVisible ? ' hidden' : '';
+        const moveMenuHidden = !moveCollapsed || !moveVisible ? ' hidden' : '';
 
         const badgeText = mode === 'regex' ? '正则' : mode === 'simple' ? '简易' : '文本';
         const badgeHTML = `<span class="blai-mapping-badge">${badgeText}</span>`;
@@ -72,6 +76,8 @@ export function renderSubrulesToModal() {
                         ${rewriteBadge}
                     </div>
                     <div class="blai-subrule-actions">
+                        <button class="blai-subrule-move-btn blai-subrule-action-btn" type="button" data-subrule-action="up" data-index="${i}" title="上移" aria-label="上移" ${moveUpDisabled}${moveInlineHidden}><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+                        <button class="blai-subrule-move-btn blai-subrule-action-btn" type="button" data-subrule-action="down" data-index="${i}" title="下移" aria-label="下移" ${moveDownDisabled}${moveInlineHidden}><i class="fas fa-arrow-down" aria-hidden="true"></i></button>
                         <button class="blai-edit-subrule-btn blai-subrule-action-btn" type="button" data-index="${i}" title="编辑规则" aria-label="编辑规则"><i class="fas fa-pen" aria-hidden="true"></i></button>
                         <div class="blai-subrule-menu-wrap">
                             <button class="blai-subrule-menu-toggle blai-subrule-action-btn" type="button" data-index="${i}" title="更多操作" aria-label="更多操作" aria-haspopup="true" aria-expanded="false"><i class="fas fa-ellipsis-vertical" aria-hidden="true"></i></button>

@@ -1,5 +1,5 @@
 /** 规则事件：subruleEditor。实现从原 events.js 拆出，对外仍从 events.js 的 bindRuleEvents 进入。 */
-import { validateRegexTargetField, syncRegexHighlightScroll, renderRegexHighlightPreview, syncRegexBracketPairHighlight, runRegexTestPreview, syncRegexTestScroll, subruleModeUIMap } from './events-00-shared.js';
+import { validateRegexTargetField, syncRegexHighlightScroll, renderRegexHighlightPreview, syncRegexBracketPairHighlight, runRegexTestPreview, syncRegexTestScroll, syncSubrulePrefMenuUi, subruleModeUIMap } from './events-00-shared.js';
 import { applySubruleModeUI, applySubruleRewriteModeUI } from './events-01-ui.js';
 import { extensionName } from '../../settings/defaults.js';
 import { getAppContext } from '../../host/appContext.js';
@@ -11,6 +11,7 @@ import { deepClone } from '../../presets/model.js';
 
 export function bindRuleSubruleEditorEvents() {
     setupSubruleModeSheet(subruleModeUIMap);
+    syncSubrulePrefMenuUi();
 
     $(document).off('click', '#blai-add-subrule-btn').on('click', '#blai-add-subrule-btn', () => openSingleRuleModal(-1));
 
@@ -64,12 +65,7 @@ export function bindRuleSubruleEditorEvents() {
         openMenuPopover(this, menu);
     });
 
-    $(document).off('click', '.blai-subrule-menu-item').on('click', '.blai-subrule-menu-item', async function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        const $item = $(this);
-        const action = String($item.attr('data-subrule-action') || '');
-        const index = Number($item.attr('data-index'));
+    const runSubruleAction = async (action, index) => {
         const list = rulesUiState.currentEditingSubrules;
         closeSubruleMenu();
         if (!Number.isInteger(index) || index < 0 || index >= list.length) return;
@@ -99,6 +95,19 @@ export function bindRuleSubruleEditorEvents() {
             renderSubrulesToModal();
             showToast('已删除该条规则', undefined, 'success');
         }
+    };
+
+    $(document).off('click', '.blai-subrule-menu-item').on('click', '.blai-subrule-menu-item', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        runSubruleAction(String($(this).attr('data-subrule-action') || ''), Number($(this).attr('data-index')));
+    });
+
+    // 外显的上移/下移按钮与省略号菜单共用同一套动作，避免两处规则顺序逻辑漂移。
+    $(document).off('click', '.blai-subrule-move-btn').on('click', '.blai-subrule-move-btn', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        runSubruleAction(String($(this).attr('data-subrule-action') || ''), Number($(this).attr('data-index')));
     });
 
     $(document).off('click', '#blai-subrule-transfer-confirm').on('click', '#blai-subrule-transfer-confirm', () => runSubruleTransfer());
@@ -149,7 +158,51 @@ export function bindRuleSubruleEditorEvents() {
         if (!settings) return;
         settings.regexHighlightEnabled = $(this).prop('checked') !== false;
         saveSettingsDebounced();
+        syncSubrulePrefMenuUi();
         renderRegexHighlightPreview();
+    });
+
+    const PREF_MENU_ACTIVE_ID = 'blai-subrule-pref-active';
+    const closePrefMenu = () => {
+        const menu = document.getElementById(PREF_MENU_ACTIVE_ID);
+        if (!menu) return false;
+        const wasOpen = !menu.hasAttribute('hidden');
+        menu.id = '';
+        menu.setAttribute('hidden', '');
+        closeMenuPopover(menu);
+        $('#blai-subrule-pref-toggle').attr('aria-expanded', 'false');
+        return wasOpen;
+    };
+
+    $(document).off('click', '#blai-subrule-pref-toggle').on('click', '#blai-subrule-pref-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const menu = getPortalMenu(this, '.blai-subrule-pref-wrap', '.blai-subrule-pref-menu');
+        if (!menu) return;
+        const active = closePrefMenu();
+        if (active) return;
+        menu.id = PREF_MENU_ACTIVE_ID;
+        menu.removeAttribute('hidden');
+        $(this).attr('aria-expanded', 'true');
+        openMenuPopover(this, menu);
+    });
+
+    $(document).off('click', '.blai-subrule-pref-item').on('click', '.blai-subrule-pref-item', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const pref = String($(this).attr('data-blai-subrule-pref') || '');
+        const { extension_settings, saveSettingsDebounced } = getAppContext();
+        const settings = extension_settings[extensionName];
+        if (!settings || !['highlight', 'moveMenu'].includes(pref)) return;
+        if (pref === 'highlight') {
+            $('#blai-regex-highlight-toggle').prop('checked', settings.regexHighlightEnabled === false).trigger('change');
+        } else {
+            settings.subruleMoveActionsCollapsed = settings.subruleMoveActionsCollapsed === false;
+            saveSettingsDebounced();
+            syncSubrulePrefMenuUi();
+            renderSubrulesToModal();
+        }
+        closePrefMenu();
     });
 
     $(document).off('click', '#blai-regex-test-toggle').on('click', '#blai-regex-test-toggle', function() {

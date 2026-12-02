@@ -34,46 +34,37 @@
         max-height: none;
     }}
 
-/* 代码高亮开关：子规则弹窗挂在 body 下、不在 #blai-purifier-popup 作用域内，
-   .blai-ai-switch 的那套样式够不到，这里自带一份同样的滑动开关。 */
-#blai-subrule-edit-modal .blai-regex-highlight-switch {
+/* 编辑器设置齿轮：顶栏只留一个入口，两项偏好收进勾选菜单。 */
+#blai-subrule-edit-modal .blai-subrule-pref-wrap {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: var(--blai-space-7);
-    flex: 0 0 auto;
-    /* 开关盒与同排 28px 控件等高：上下不再留 6px 内边距，
-       否则它独自把整条顶栏撑高 6px。 */
-    padding: 0 var(--blai-space-8);
-    box-sizing: border-box;
-    border: var(--blai-border-1) solid var(--border-color);
-    border-radius: var(--blai-radius-10);
-    background: var(--bg-surface);
+    justify-self: end;
+}
+
+#blai-subrule-edit-modal .blai-subrule-pref-toggle {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 var(--blai-size-28);
+    width: var(--blai-size-28);
+    height: var(--blai-size-28);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--blai-radius-sm);
+    background: transparent;
     color: var(--text-main);
-    font-size: var(--blai-fs-control);
-    font-weight: var(--blai-weight-bold);
-    line-height: 1;
-    white-space: nowrap;
+    font-size: var(--blai-font-13);
     cursor: pointer;
 }
 
-#blai-subrule-edit-modal .blai-regex-highlight-switch[hidden] {
+#blai-subrule-edit-modal .blai-subrule-pref-toggle:hover {
+    background: var(--bg-base);
+}
+
+/* 高亮状态只由齿轮菜单呈现；隐藏的数据锚点不能被主题 checkbox 样式翻出来。 */
+#blai-subrule-edit-modal #blai-regex-highlight-toggle[hidden] {
     display: none;
-}
-
-#blai-subrule-edit-modal .blai-regex-highlight-switch input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-}
-
-#blai-subrule-edit-modal .blai-regex-highlight-switch .blai-ai-switch-track {
-    display: inline-flex;
-    align-items: center;
-    justify-content: flex-start;
-    flex: 0 0 auto;
-    font-size: var(--blai-font-16);
-    line-height: 1;
-    color: var(--text-secondary);
 }
 
 /* ---------------------------------------------------------------------------
@@ -690,13 +681,13 @@
     }
 }
 
-/* 编辑规则顶栏：单行网格「返回 | 编辑规则 | 模式胶囊 | 语法高亮 | 关闭」。
+/* 编辑规则顶栏：单行网格「返回 | 编辑规则 | 模式胶囊 | 设置齿轮 | 关闭」。
    原整行下拉 + 说明块已删除；说明文字随胶囊面板呈现。标题组用 contents 拆开，
    让返回箭头与正文标签共用同一条左边界。 */
 #blai-subrule-edit-modal .blai-subrule-modal-header {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto auto auto;
-    grid-template-areas: "blai-back blai-heading blai-pill blai-highlight blai-close";
+    grid-template-areas: "blai-back blai-heading blai-pill blai-pref blai-close";
     align-items: center;
     column-gap: var(--blai-space-8);
     row-gap: 0;
@@ -723,9 +714,8 @@
     grid-area: blai-pill;
     justify-self: start;
 }
-#blai-subrule-edit-modal .blai-regex-highlight-switch {
-    grid-area: blai-highlight;
-    justify-self: end;
+#blai-subrule-edit-modal .blai-subrule-pref-wrap {
+    grid-area: blai-pref;
 }
 #blai-subrule-edit-modal .blai-subrule-close-btn {
     grid-area: blai-close;

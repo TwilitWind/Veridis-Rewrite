@@ -512,13 +512,22 @@ function escapeRegexTestHtml(value) {
         .replace(/>/g, '&gt;');
 }
 
+export function syncSubrulePrefMenuUi() {
+    const { extension_settings } = getAppContext();
+    const settings = extension_settings[extensionName] || {};
+    const highlight = settings.regexHighlightEnabled !== false;
+    const moveCollapsed = settings.subruleMoveActionsCollapsed !== false;
+    $('#blai-regex-highlight-toggle').prop('checked', highlight).prop('disabled', false);
+    $('#blai-subrule-pref-menu [data-blai-subrule-pref="highlight"]').toggleClass('is-on', highlight);
+    $('#blai-subrule-pref-menu [data-blai-subrule-pref="moveMenu"]').toggleClass('is-on', moveCollapsed);
+}
+
 export function syncRegexAssistUi() {
     const mode = String($('#blai-modal-sub-mode').val() || 'simple');
     $('#blai-regex-flags-hint').prop('hidden', mode !== 'regex');
-    // 测试区与代码高亮开关三个模式都显示；开关状态由各自 setter 记忆，不随模式重置。
+    // 测试区三个模式都显示；代码高亮与折叠偏好由齿轮菜单记忆，不随模式重置。
     $('#blai-regex-test-block').prop('hidden', false);
-    $('#blai-regex-highlight-switch').prop('hidden', false);
-    $('#blai-regex-highlight-toggle').prop('checked', isRegexHighlightEnabled()).prop('disabled', false);
+    syncSubrulePrefMenuUi();
     // 打开/切模式时先清掉配对底纹：此时光标是浏览器默认位置，贴到开头符号上并非用户意图。
     activeBracketPairKey = '';
     renderRegexHighlightPreview();
