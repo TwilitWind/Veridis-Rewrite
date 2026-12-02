@@ -633,7 +633,9 @@
 .blai-diff-modal-content del {
     background: transparent;
     text-decoration: line-through;
+    text-decoration-color: var(--status-danger);
     text-decoration-thickness: 2px;
+    text-decoration-skip-ink: none;
 }
 
 .blai-diff-modal-content ins {
@@ -662,6 +664,14 @@
     white-space: pre-wrap;
     word-break: break-word;
     opacity: 0.85;
+}
+
+/* 全文模式的改动段落沿用片段模式的卡片轮廓，便于快速扫到变更位置。 */
+#blai-diff-modal .blai-diff-full-modified {
+    padding: var(--blai-space-12) var(--blai-space-14);
+    background: var(--bg-surface);
+    border-left: var(--blai-border-3) solid var(--border-color);
+    border-radius: var(--blai-radius-8);
 }
 
 .blai-diff-full-modified {

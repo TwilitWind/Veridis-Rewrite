@@ -969,11 +969,12 @@ body.blai-mode-sheet-open{overflow: hidden}
 .blai-diff-snippet{display: block;font-size: var(--blai-diff-body-font-size);line-height: var(--blai-diff-body-line-height);white-space: pre-wrap;word-break: break-word;padding: var(--blai-space-12) var(--blai-space-14);background: var(--bg-surface);border-radius: var(--blai-radius-8);border-left: var(--blai-border-3) solid var(--border-color)}
 #blai-diff-modal .blai-diff-divider{height: 0;border: 0;margin: calc(var(--blai-diff-body-paragraph-gap) / 2) 0;background: none}
 .blai-diff-modal-content del,.blai-diff-modal-content ins{color: var(--blai-diff-stage-color,var(--text-main));font-weight: var(--blai-weight-normal)}
-.blai-diff-modal-content del{background: transparent;text-decoration: line-through;text-decoration-thickness: 2px}
+.blai-diff-modal-content del{background: transparent;text-decoration: line-through;text-decoration-color: var(--status-danger);text-decoration-thickness: 2px;text-decoration-skip-ink: none}
 .blai-diff-modal-content ins{background: var(--blai-diff-stage-background,transparent);text-decoration: none}
 .blai-diff-snippet :is(del,ins){padding: var(--blai-space-2) var(--blai-space-4);border-radius: var(--blai-radius-4);margin: 0 var(--blai-space-2)}
 .blai-diff-full-text{color: var(--text-main);padding: var(--blai-space-8);display: flex;flex-direction: column;gap: var(--blai-diff-body-paragraph-gap)}
 .blai-diff-full-normal{font-size: var(--blai-diff-body-font-size);line-height: var(--blai-diff-body-line-height);white-space: pre-wrap;word-break: break-word;opacity: 0.85}
+#blai-diff-modal .blai-diff-full-modified{padding: var(--blai-space-12) var(--blai-space-14);background: var(--bg-surface);border-left: var(--blai-border-3) solid var(--border-color);border-radius: var(--blai-radius-8)}
 .blai-diff-full-modified{font-size: var(--blai-diff-body-font-size);line-height: var(--blai-diff-body-line-height);white-space: pre-wrap;word-break: break-word}
 .blai-diff-btn-bottom{position: absolute;bottom: var(--blai-diff-bottom-offset,6px);right: var(--blai-diff-swipe-offset,48px);z-index: var(--blai-z-page);display: inline-flex;align-items: center;justify-content: center;opacity: 0.45;cursor: pointer;transition: opacity var(--blai-duration-fast) var(--blai-ease-out),color var(--blai-duration-fast) var(--blai-ease-out);color: var(--text-main)}
 .blai-diff-btn-bottom:hover{opacity: 1 !important;color: var(--accent-ink) !important}

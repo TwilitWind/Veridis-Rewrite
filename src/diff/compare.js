@@ -279,11 +279,15 @@ export function renderDiffDocument(pairs, mode) {
     const blocks = [];
     for (const pair of pairs) {
         const operations = getDifferencePairOperations(pair);
+        const hasChange = operations.some(operation => operation.type !== 'equal');
         const runs = (mode === 'full'
             ? operations
             : getSnippetPairOperations(pair, operations))
             .map(operation => ({ ...operation, section: pair.section }));
         if (mode === 'full') {
+            // 无变化的 pair（典型：当前正文与程序结果一致时的手改对比）
+            // 不能整段输出，否则全文模式会把同一段正文再显示一遍。
+            if (!hasChange) continue;
             // 按换行拆成独立段落块，段落间距（flex gap）才能作用到段落之间。
             // 旧实现每个 pair 只出一个 div、换行靠 white-space:pre-wrap，
             // 导致整段文本只有一个子块，三档段距设置完全看不出变化。
