@@ -25,7 +25,7 @@
 | 改滑动开关 | `styles/components/02-controls.css`：轨道和滑块全用 CSS 绘制，模板 / `scope/view.js` 只输出空 track；轨道 `inline-flex + align-items:center + justify-content:flex-start + padding:0 2px` 让圆点垂直居中且关闭态靠左，开启态只改 `--blai-switch-knob`（近白色，不用主题 `accent-contrast`）与 `--blai-switch-offset: calc(100% - 14px)`；页面级规则也必须写 `flex-start`，写 `center` 会把关闭态圆点推到中间 |
 | 改 API 手动模型 | `aiRewrite/settingsEvents/events-00-core.js` 的 `syncAiModelControl` / `removeManualAiModel`（手动在前），`events-01-bindings.js` 的管理弹窗绑定，模板 `#blai-ai-model-manage-modal` |
 | 给原生 select 选项加图标 | `ui/nativeSelectMenu.js` 读 `data-blai-icon`，自绘 trigger / menu 都渲染 `<i class="fas fa-*">`；图标类必须在 FA 6.5.2 存在 |
-| 改弹窗顶栏字号 | `styles/tokens/03-scale.css` 的 `--blai-fs-control` / `--blai-fs-control-icon`（桌面 13/16、手机 14/18）；子规则「代码高亮」在 `home-breakpoints.css`，两个规则弹窗的关闭叉号在 `home-rule-edit-modal.css`，按钮盒仍 28px |
+| 改弹窗顶栏字号 | `styles/tokens/03-scale.css` 的 `--blai-fs-control`（桌面 13 / 手机 14）：顶栏所有字形统一这一档，不再用 `--blai-fs-control-icon`；两弹窗顶栏几何在 `home-breakpoints.css`，关闭叉号在 `home-rule-edit-modal.css`，按钮盒仍 28px |
 | 改处理方式分段切换 | 模板 `#blai-modal-sub-rewrite-mode-segment` 是视觉层，`#blai-modal-sub-rewrite-mode` 仍是隐藏数据锚点（带 `.blai-visually-hidden`，不被自绘 select 接管）；`rules/events/events-01-ui.js` 的 `applySubruleRewriteModeUI()` 同步选中态与 AI 输入框显隐，点击绑定在 `events-07-subrule.js` |
 | 改正则语法高亮配色 | `styles/tokens/01-palette.css` 与 `02-themes.css` 的 `--re-*`：保留色相、`color-mix(..., var(--text-main))` 跟主题明度；`home-regex-highlight.css` 的覆盖层必须与 textarea 同字号/行高/字重，禁止加粗 |
 | 改模型行操作 | 模板 `#blai-ai-model-actions-toggle` / `#blai-ai-model-actions-menu` 复用 `.blai-preset-menu` 与 `popover.js`；菜单项保留原 `#blai-ai-model-manual-add` / `-manage` / `-fetch` 三个 id，业务绑定与禁用态不用改；绑定入口在 `aiRewrite/settingsEvents/events-01-bindings.js` |

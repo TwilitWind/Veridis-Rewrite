@@ -282,8 +282,8 @@
 #blai-rule-edit-modal .blai-edit-filter-trigger {
     display: inline-flex;
     align-items: center;
-    /* 「漏斗 全部 ⌄」是一个整体：内部 4px，到叉号才用控件间距 12/8px。
-       内部若也用 8/12px，「全部」和箭头会像两个独立项，产生歧义。 */
+    /* 「漏斗 全部 ⌄」是一个整体：内部 4px，到叉号才用控件间距 12px。
+       内部若也用 12px，「全部」和箭头会像两个独立项，产生歧义。 */
     gap: var(--blai-space-4);
     height: 100%;
     margin: 0;
@@ -706,9 +706,8 @@
     /* 酒馆主题的 .blai-icon-btn 给返回箭头 34px 高，把整条顶栏撑高；这里必须压回 28px。 */
     height: var(--blai-size-28) !important;
     min-height: var(--blai-size-28) !important;
-    /* 与编辑分组顶栏同一口径：相邻控件的图标字形间距桌面 12px、手机 8px。
-       负 margin 抵消 28px 按钮盒相对 10px 图标的左右留白，让 grid 的
-       column-gap 直接落在图标之间，不再出现左紧右松或某一对间距突兀。 */
+    /* 与编辑分组顶栏同一口径：相邻控件图标字形间距双端均为 12px。
+       负 margin 抵消 28px 按钮盒内留白，让 grid 的 column-gap 直接落在图标之间。 */
     justify-content: flex-start;
     margin-left: calc(-1 * var(--blai-space-12));
     margin-right: -9px;
@@ -728,11 +727,9 @@
     justify-self: end;
 }
 
-/* 两弹窗顶栏右侧 UI 的唯一字号来源：control 档（桌面 13 / 手机 14）。
-   文字、漏斗、箭头、齿轮、叉号、返回箭头全部用这一档，与下方规则行的
-   铅笔、⋯ 同档；不再各自用 note / control-icon / 数字 token 拼出一串大小。
-   28px 按钮盒居中图标，负 margin = (盒宽 - 字号) / 2，同一个公式覆盖所有
-   图标按钮，容器 gap 就直接等于字形间距；字号随断点变化时公式自动跟随。 */
+/* 两弹窗顶栏所有字形统一用 control 档（桌面 13 / 手机 14），与下方规则行的
+   铅笔、⋯ 同档。28px 按钮盒居中图标，负 margin = (盒宽 - 字号) / 2，
+   容器 gap 就直接等于字形间距；字号随断点变化时公式自动跟随。 */
 :is(#blai-rule-edit-modal, #blai-subrule-edit-modal) {
     --blai-topbar-icon-inset: calc((var(--blai-size-28) - var(--blai-fs-control)) / -2);
 }

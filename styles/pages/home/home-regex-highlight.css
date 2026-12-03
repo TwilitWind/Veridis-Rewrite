@@ -1,7 +1,5 @@
-/* 正则语法高亮、标志提示与测试区（子规则弹窗）。 */
-
-/* 正则语法高亮 / 标志提示 / 测试区（子规则弹窗） */
-/* 代码高亮：高亮层叠在查找输入框之上，输入框文字转透明，光标保留 —— 不再另起一个高亮框 */
+/* 正则语法高亮 / 标志提示 / 测试区（子规则弹窗）：高亮层叠在查找输入框之上，
+   输入框文字转透明、光标保留，不再另起一个高亮框。 */
 .blai-regex-input-wrap {
     position: relative;
     display: block;
@@ -11,9 +9,7 @@
     position: relative;
     z-index: var(--blai-z-inner);
     margin: 0;
-    /* 与高亮层都不带边框：两边同为 padding(--blai-input-pad-area) 12/14px，
-       文字起点天然重合。旧写法 textarea 留 1px 边框、高亮层补 1px padding，
-       宿主 DPR≠1 时边框缩成 0.51px，补偿多 0.49px 导致高亮字右下错位。 */
+    /* 与高亮层同为无边框 + --blai-input-pad-area，文字起点天然重合。 */
     border: 0;
     line-height: 1.55;
 }

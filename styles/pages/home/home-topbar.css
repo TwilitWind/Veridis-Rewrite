@@ -319,7 +319,7 @@
 }
 
 /* 编辑规则分组弹窗：筛选收进顶栏，做成下拉，省掉一整行高度。
-   与编辑规则顶栏统一口径：相邻控件字形间距桌面 12px、手机 8px（手机覆盖在 home-breakpoints.css 末尾）。 */
+   与编辑规则顶栏统一口径：相邻控件字形间距双端均为 12px。 */
 #blai-rule-edit-modal .blai-edit-head-actions {
     display: flex;
     align-items: center;

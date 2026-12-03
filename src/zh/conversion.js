@@ -145,22 +145,3 @@ export function buildChineseVariantPattern(value, options = {}) {
 export function getChineseTextVariantLengths(value, options = {}) {
     return uniqueValues(getChineseTextVariants(value, options).map((variant) => String(variant).length));
 }
-
-export function convertChineseText(value, direction) {
-    const source = String(value ?? '');
-    if (!source || !zhRuntimeState.zhVariantDictionary?.ready) return value;
-    const dictionary = zhRuntimeState.zhVariantDictionary;
-    const entries = direction === 't2s'
-        ? dictionary.index.groups.t2s
-        : dictionary.index.groups.s2t;
-    return convertByEntries(source, entries);
-}
-
-function convertStringArray(values, direction) {
-    return Array.isArray(values) ? values.map((value) => convertChineseText(String(value ?? ''), direction)) : [];
-}
-
-function convertOptionalString(value, direction) {
-    return typeof value === 'string' ? convertChineseText(value, direction) : value;
-}
-
