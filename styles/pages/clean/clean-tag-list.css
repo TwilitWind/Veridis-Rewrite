@@ -125,11 +125,14 @@
     gap: var(--blai-clean-tag-action-gap);
 }
 
+/* 标签行右侧操作：28px 盒装 14px 图标，负 margin 让 gap 落在图标边缘；
+   字号跟随全局 control 档。开关是贴边控件，不加 inset。 */
 #blai-purifier-popup .blai-clean-tag-action {
-    width: var(--blai-size-32);
-    min-width: var(--blai-size-32);
-    height: var(--blai-size-32);
-    min-height: var(--blai-size-32);
+    width: var(--blai-size-28);
+    min-width: var(--blai-size-28);
+    height: var(--blai-size-28);
+    min-height: var(--blai-size-28);
+    margin-inline: var(--blai-icon-action-inset);
     padding: 0;
     display: inline-grid;
     place-items: center;
@@ -137,7 +140,7 @@
     border-radius: var(--blai-radius-sm);
     background: transparent;
     color: var(--text-main);
-    font-size: var(--blai-font-14);
+    font-size: var(--blai-fs-control);
     line-height: 1;
     box-shadow: none;
 }
@@ -153,13 +156,9 @@
 
 #blai-purifier-popup .blai-clean-tag-action > i {
     width: var(--blai-size-14);
-    font-size: var(--blai-font-11);
-    text-align: center;
-}
-
-#blai-purifier-popup .blai-clean-tag-action i {
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-control);
     line-height: 1;
+    text-align: center;
     pointer-events: none;
 }
 

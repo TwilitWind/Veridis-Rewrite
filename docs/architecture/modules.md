@@ -21,6 +21,7 @@
 | `ui/popover.js` | `openMenuPopover` 等：菜单挂 body，纯手动按视口定位（不用 Popper.js）；关闭时复位锚点标记与活动 id |
 | `ui/infoPopover.js` | `bindInfoPopoverEvents`：所有 `data-blai-info-trigger` 说明按钮共用的点击展开/收起，复用 `ui/popover.js` 的 portal 定位 |
 | `ui/theme.js` | `bindThemeEvents`：主题清单 `THEME_MODES`（ auto/light/warm/dark/dim）、顶栏图标点开下拉选择、给容器写 `data-theme`；新增主题时同步 `migration.js` 的合法值 |
+| `ui/viewportHeight.js` | `initViewportHeightStabilizer`：统一 `--blai-viewport-h`（`100vh` 回退 / `100svh`），软键盘期间只给聚焦输入框的滚动容器补底部空间并滚到键盘上沿，顶栏、底栏与输入框高度不变 |
 | `ui/tour.js`、`ui/personaProtection.js`、`ui/html.js` | 导览定位、人设保护开关同步、`safeHtml` |
 
 ### 文本内核

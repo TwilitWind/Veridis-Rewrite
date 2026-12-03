@@ -190,6 +190,11 @@
   --blai-size-24: 24px;
   --blai-size-26: 26px;
   --blai-size-28: 28px;
+  /* 图标操作组：控件之间统一 20px 可见间距。纯图标按钮 28px 盒装 14px 图标，
+     负 margin 抵消盒内留白，让 gap 直接落在图标边缘；开关等贴边控件不加 inset。
+     带文字的复合控件（如筛选「漏斗 全部 ⌄」）不套 inset，内部仍用 --blai-space-4。 */
+  --blai-icon-action-gap: var(--blai-space-20);
+  --blai-icon-action-inset: calc((var(--blai-size-28) - var(--blai-size-14)) / -2);
   --blai-size-30: 30px;
   --blai-size-32: 32px;
   --blai-size-34: 34px;

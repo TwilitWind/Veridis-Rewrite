@@ -44,12 +44,13 @@ Veridis-Rewrite/
 ```
 resolveExtensionIdentity(import.meta.url)   → externalId / folderName / templateDirectory
 initAppContext({...})                       → 宿主能力槽位表
+setActivePresetSyncHook(syncActivePresetSnapshot)
 jQuery(() => { createDefaultSettings → 旧命名空间导入 → legacy 拷贝 → migrateOldData → ensureSettingsShape → boot() })
 ```
 
 `boot()` 顺序固定，调换会出问题：
 
-1. `waitForTauriTavernReady()`
+1. `waitForTauriTavernReady()` → `initViewportHeightStabilizer()`
 2. 三个兼容层就绪日志（TauriTavern / 柏宝箱 / LoreFrame）
 3. `setupUI(renderExtensionTemplateAsync, templateDirectory)`
 4. 自定义全局提示词迁移确认（需要时 `showRiskConfirmModal`）

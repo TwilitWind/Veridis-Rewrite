@@ -633,7 +633,8 @@
 .blai-diff-modal-content del {
     background: transparent;
     text-decoration: line-through;
-    text-decoration-color: var(--status-danger);
+    /* 删除线跟随来源色：程序 / AI / 手改各用图例同色，不再统一画红。 */
+    text-decoration-color: var(--blai-diff-stage-color, var(--status-danger));
     text-decoration-thickness: 2px;
     text-decoration-skip-ink: none;
 }
@@ -646,13 +647,6 @@
 /* 全文模式把同一处改动合成内联来源组，供筛选按来源隐藏，不改变排版。 */
 .blai-diff-change-group {
     display: inline;
-}
-
-/* 片段模式的 del/ins 额外留一点内边距与圆角；全文模式不加，避免行内撑开行高。 */
-.blai-diff-snippet :is(del, ins) {
-    padding: var(--blai-space-2) var(--blai-space-4);
-    border-radius: var(--blai-radius-4);
-    margin: 0 var(--blai-space-2);
 }
 
 .blai-diff-full-text {

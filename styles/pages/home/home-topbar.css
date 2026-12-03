@@ -319,11 +319,11 @@
 }
 
 /* 编辑规则分组弹窗：筛选收进顶栏，做成下拉，省掉一整行高度。
-   与编辑规则顶栏统一口径：相邻控件字形间距双端均为 12px。 */
+   与首页卡片、规则行、标签列表统一：控件之间 20px，筛选内部仍是 4px。 */
 #blai-rule-edit-modal .blai-edit-head-actions {
     display: flex;
     align-items: center;
-    gap: var(--blai-space-12);
+    gap: var(--blai-icon-action-gap);
     flex: 0 0 auto;
 }
 

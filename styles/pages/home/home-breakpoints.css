@@ -693,8 +693,8 @@
     grid-template-columns: auto minmax(0, 1fr) auto auto auto;
     grid-template-areas: "blai-back blai-heading blai-pill blai-pref blai-close";
     align-items: center;
-    /* 控件之间统一 12px（含手机），与编辑分组顶栏同口径。 */
-    column-gap: var(--blai-space-12);
+    /* 控件之间统一 20px（含手机），与首页卡片、规则行、标签列表同口径。 */
+    column-gap: var(--blai-icon-action-gap);
     row-gap: 0;
     /* 与编辑分组顶栏共用上下内边距，整条顶栏高度一致，控件也落在整条顶栏中线。 */
 }
@@ -706,11 +706,10 @@
     /* 酒馆主题的 .blai-icon-btn 给返回箭头 34px 高，把整条顶栏撑高；这里必须压回 28px。 */
     height: var(--blai-size-28) !important;
     min-height: var(--blai-size-28) !important;
-    /* 与编辑分组顶栏同一口径：相邻控件图标字形间距双端均为 12px。
-       负 margin 抵消 28px 按钮盒内留白，让 grid 的 column-gap 直接落在图标之间。 */
+    /* 与编辑分组顶栏同一口径：负 margin 抵消 28px 按钮盒内留白，
+       让 grid 的 column-gap 直接落在图标之间。 */
     justify-content: flex-start;
-    margin-left: calc(-1 * var(--blai-space-12));
-    margin-right: -9px;
+    margin-inline: var(--blai-topbar-icon-inset);
 }
 #blai-subrule-edit-modal .blai-subrule-modal-title {
     grid-area: blai-heading;
@@ -727,11 +726,20 @@
     justify-self: end;
 }
 
-/* 两弹窗顶栏所有字形统一用 control 档（桌面 13 / 手机 14），与下方规则行的
-   铅笔、⋯ 同档。28px 按钮盒居中图标，负 margin = (盒宽 - 字号) / 2，
-   容器 gap 就直接等于字形间距；字号随断点变化时公式自动跟随。 */
+/* 两弹窗顶栏所有图标统一 control 档、14px 图标盒；28px 盒的 inset 与
+   首页卡片、规则行、标签列表共用 --blai-icon-action-inset，容器 gap 即字形间距。 */
 :is(#blai-rule-edit-modal, #blai-subrule-edit-modal) {
-    --blai-topbar-icon-inset: calc((var(--blai-size-28) - var(--blai-fs-control)) / -2);
+    --blai-topbar-icon-inset: var(--blai-icon-action-inset);
+}
+:is(
+    #blai-rule-edit-modal .blai-edit-filter-trigger,
+    #blai-rule-edit-modal .blai-edit-pref-toggle,
+    #blai-subrule-edit-modal .blai-subrule-pref-toggle,
+    #blai-rule-edit-modal .blai-modal-close-x,
+    #blai-subrule-edit-modal .blai-modal-close-x
+) > i {
+    width: var(--blai-size-14);
+    text-align: center;
 }
 :is(
     #blai-subrule-edit-modal .blai-icon-btn.blai-subrule-pref-toggle,
@@ -749,15 +757,6 @@
     font-size: var(--blai-fs-control);
     line-height: 1;
 }
-/* fa-times 字形只有约 0.75em 宽，居中后左右各多出约 1.5px 空白，
-   左侧再多收 1.5px，齿轮到叉号才与其余控件同距。 */
-:is(
-    #blai-subrule-edit-modal .blai-icon-btn.blai-modal-close-x,
-    #blai-rule-edit-modal .blai-icon-btn.blai-modal-close-x
-) {
-    margin-left: calc(var(--blai-topbar-icon-inset) - var(--blai-space-2));
-}
-
 /* 编辑分组设置齿轮：裸图标按钮，不套 .blai-icon-btn，就没有主题给的 1px 描边
    和 34px 盒。按钮盒 28px，负 margin 抵消盒内留白，让 flex 的 gap 直接落在
    字形之间，与编辑规则顶栏齿轮、叉号同一口径。 */

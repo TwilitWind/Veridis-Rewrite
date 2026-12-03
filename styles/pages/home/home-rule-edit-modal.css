@@ -214,11 +214,12 @@
 }
 
 /* 子规则行右侧操作：铅笔 + 下拉菜单（与首页分组顶栏同一套交互） */
+/* 规则行操作组：与首页卡片、标签列表、弹窗顶栏共用 24px 图标间距与 inset 口径。 */
 #blai-edit-subrules-container .blai-subrule-actions {
     display: flex;
     align-items: center;
     flex: 0 0 auto;
-    gap: var(--blai-space-2);
+    gap: var(--blai-icon-action-gap);
     margin: 0;
     padding: 0;
 }
@@ -236,15 +237,20 @@
     width: var(--blai-size-28);
     min-width: var(--blai-size-28);
     height: var(--blai-size-28);
-    margin: 0;
+    margin-inline: var(--blai-icon-action-inset);
     padding: 0;
     border: 0;
     border-radius: var(--blai-radius-sm);
     background: transparent;
     box-shadow: none;
     color: var(--text-main);
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-control);
     cursor: pointer;
+}
+
+#blai-edit-subrules-container .blai-subrule-action-btn > i {
+    width: var(--blai-size-14);
+    text-align: center;
 }
 
 #blai-edit-subrules-container .blai-subrule-action-btn:hover {
