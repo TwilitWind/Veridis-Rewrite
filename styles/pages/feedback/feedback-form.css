@@ -64,12 +64,18 @@
     font-weight: var(--blai-weight-bold);
 }
 
-/* 提交预览是独立主操作，用胶囊；同组的文件选择与诊断按钮保持原档位。 */
+/* 提交预览是独立主操作，与深度清理等底栏主按钮共用 --blai-modal-btn-* 令牌：
+   字号/字重/高度/padding 同源，避免这里单独一档显得紧巴。
+   同组的文件选择与诊断按钮保持原档位。 */
 #blai-feedback-workspace .blai-feedback-primary {
-    padding: var(--blai-btn-pad);
+    min-height: var(--blai-modal-btn-height);
+    margin: var(--blai-modal-btn-margin);
+    padding: var(--blai-modal-btn-pad);
     background: var(--accent-color);
     color: var(--accent-contrast);
     border-radius: var(--blai-radius-sm);
+    font-size: var(--blai-modal-btn-font-size);
+    font-weight: var(--blai-modal-btn-font-weight);
 }
 
 #blai-feedback-workspace .blai-feedback-primary:hover:not(:disabled) {

@@ -203,8 +203,8 @@
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: var(--blai-space-10) var(--blai-space-18);
-    /* 上提一档，缩短提交按钮与上方附件区的空白；仍保留间距，不与 textarea 重叠。 */
-    margin-top: calc(var(--blai-space-2) - var(--blai-space-10));
+    /* 与上方附件区保持正常间距；负 margin 会把底栏压向附件区，显得紧巴。 */
+    margin-top: var(--blai-space-0);
 }
 
 #blai-feedback-workspace .blai-feedback-form-footer .blai-feedback-privacy {
