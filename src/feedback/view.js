@@ -147,16 +147,16 @@ export function renderFeedbackForm(slots = {}) {
                     </div>
                 </section>
 
+                <div class="blai-feedback-form-actions">
+                    <div id="blai-feedback-status" class="blai-feedback-status" aria-live="polite"></div>
+                    <button id="blai-feedback-preview-generate" class="blai-feedback-primary" type="button" aria-label="生成提交预览" title="生成提交预览">生成预览</button>
+                </div>
             </aside>
 
             <div class="blai-feedback-form-footer">
                 <p class="blai-feedback-privacy" role="note">
                     Veridis 不会自动读取或附加 API Key、聊天内容、提示词、AI 回复、角色卡正文或世界书正文。建议在详细说明和所选文件中不要包含敏感信息。
                 </p>
-                <div class="blai-feedback-form-actions">
-                    <div id="blai-feedback-status" class="blai-feedback-status" aria-live="polite"></div>
-                    <button id="blai-feedback-preview-generate" class="blai-feedback-primary" type="button" aria-label="生成提交预览" title="生成提交预览">生成预览</button>
-                </div>
             </div>
 
             <section id="blai-feedback-preview-section" class="blai-feedback-preview" hidden>

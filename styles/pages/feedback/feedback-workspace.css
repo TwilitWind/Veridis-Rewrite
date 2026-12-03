@@ -195,16 +195,14 @@
     gap: var(--blai-space-14);
 }
 
-/* 隐私说明与提交按钮移到表单底部横条，右列只留附件清单，两列高度对齐。 */
+/* 隐私说明独占表单底部横条；提交按钮组移入右列，紧贴附件区，
+   不再被左侧较长的 textarea 撑到底部、留出大片空白。 */
 #blai-feedback-workspace .blai-feedback-form-footer {
     grid-column: 1 / -1;
     min-width: 0;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
-    gap: var(--blai-space-10) var(--blai-space-18);
-    /* 与上方附件区保持正常间距；负 margin 会把底栏压向附件区，显得紧巴。 */
-    margin-top: var(--blai-space-0);
 }
 
 #blai-feedback-workspace .blai-feedback-form-footer .blai-feedback-privacy {
@@ -216,9 +214,11 @@
     align-self: center;
 }
 
+/* 按钮组在右列附件区下方，状态文字与按钮靠右对齐，不拉开与附件区的距离。 */
 #blai-feedback-workspace .blai-feedback-form-actions {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: var(--blai-space-10);
 }
 
