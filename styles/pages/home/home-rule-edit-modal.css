@@ -36,18 +36,19 @@
 }
 
 #blai-rule-edit-modal .blai-edit-modal-head #blai-edit-cancel-x {
-    font-size: var(--blai-fs-control-icon);
+    font-size: var(--blai-fs-control);
     line-height: 1;
 }
 
-/* 关闭叉号的实际字形单独放大：按钮盒保持 28px，不顶开顶栏。 */
+/* 顶栏右侧全部字形共用 control 档（桌面 13 / 手机 14），与下方规则行的
+   铅笔、⋯ 同一档；按钮盒仍是 28px，不因为换字号把顶栏撑高。 */
 :is(#blai-rule-edit-modal .blai-edit-head-actions, #blai-subrule-edit-modal .blai-subrule-modal-header) .blai-modal-close-x i {
-    font-size: var(--blai-fs-control-icon);
+    font-size: var(--blai-fs-control);
     line-height: 1;
 }
 
-/* 两个规则弹窗顶栏的关闭叉号统一：无边框、无背景，靠 flex 与顶栏内容垂直居中。
-   用 id+class 链提高特异性压过主题裸 button 的边框/尺寸强声明，不新增强声明。 */
+/* 两个规则弹窗顶栏的关闭叉号统一：尺寸与垂直居中在这里，字号由
+   home-breakpoints.css 的顶栏统一档给出；边框走 .blai-icon-btn 的基线（none）。 */
 :is(#blai-rule-edit-modal .blai-edit-head-actions, #blai-subrule-edit-modal .blai-subrule-modal-header) .blai-modal-close-x {
     width: var(--blai-size-28);
     min-width: var(--blai-size-28);
@@ -58,13 +59,10 @@
     align-items: center;
     justify-content: center;
     align-self: center;
-    /* 主题对裸 button 有 border 强声明，只能用同级强声明抵消（与既有 .blai-subrule-close-btn 一致）。 */
-    border: 0 !important;
     border-radius: var(--blai-radius-sm);
     background: transparent;
     box-shadow: none;
     color: var(--text-secondary);
-    font-size: var(--blai-font-16);
     line-height: 1;
 }
 

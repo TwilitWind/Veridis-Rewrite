@@ -11,6 +11,10 @@
     position: relative;
     z-index: var(--blai-z-inner);
     margin: 0;
+    /* 与高亮层都不带边框：两边同为 padding(--blai-input-pad-area) 12/14px，
+       文字起点天然重合。旧写法 textarea 留 1px 边框、高亮层补 1px padding，
+       宿主 DPR≠1 时边框缩成 0.51px，补偿多 0.49px 导致高亮字右下错位。 */
+    border: 0;
     line-height: 1.55;
 }
 
@@ -27,11 +31,11 @@
     position: absolute;
     inset: 0;
     z-index: var(--blai-z-inner-raised);
-    /* 与输入框逐像素对齐：textarea 是 1px 边框 + --blai-input-pad-area(12px 14px)，
-       文字起点距边框盒 = 13px(纵)/15px(横)。覆盖层无边框，故把 1px 补进 padding。
-       旧值用 10px 是更早的 padding 档，textarea 改 area 档后这里没跟，纵向差 2px。 */
-    padding: calc(var(--blai-space-12) + var(--blai-border-1)) calc(var(--blai-space-14) + var(--blai-border-1));
-    border: none;
+    /* 与输入框逐像素对齐：两层都无边框、padding 同为 --blai-input-pad-area，
+       文字起点自然重合。旧写法 textarea 留 1px 边框、这里补 1px padding，
+       宿主 DPR≠1 时边框缩成 0.51px，补偿多出约 0.49px，高亮字相对光标右下错位。 */
+    padding: var(--blai-input-pad-area);
+    border: 0;
     border-radius: var(--blai-radius-8);
     background: transparent;
     box-sizing: border-box;
@@ -47,7 +51,9 @@
     word-spacing: normal;
     white-space: pre-wrap;
     overflow-wrap: break-word;
-    word-break: break-word;
+    /* 与 textarea 的 word-break:normal 对齐：break-word 会让长串提前断行，
+       两次换行点不同，后续行整体错位。 */
+    word-break: normal;
     overflow: hidden;
     pointer-events: none;
 }

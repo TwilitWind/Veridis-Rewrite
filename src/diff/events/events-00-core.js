@@ -118,7 +118,7 @@ export function createDiffEventsCore() {
             // 若这里清空 style 会回退到基线而看不到，故放出时必须显式给 flex。
             item.style.display = headerVisible ? 'none' : 'flex';
 
-            // 镜像项文案跟随顶栏：撤回所选会切成「退出勾选」，全文模式会切成「切回片段」。
+            // 镜像项文案跟随顶栏：撤回所选会切成「退出勾选」，模式按钮显示当前模式。
             const labelId = item.getAttribute('data-blai-header-label');
             const text = labelId ? document.getElementById(labelId)?.textContent : null;
             const span = item.querySelector('span');
@@ -182,11 +182,13 @@ export function createDiffEventsCore() {
 
 
     const syncDiffModeToggleState = (mode) => {
+        // 与反馈界面的日期排序同一口径：按钮写当前状态，title 写点击后的动作。
+        // 图标也跟随当前模式（全文=文件，片段=列表），不要再拿它表示「下一个模式」。
         const isFullMode = mode === 'full';
-        const nextText = isFullMode ? '切回片段' : '全文模式';
-        const nextTitle = isFullMode ? '切回片段模式' : '切换到全文模式';
-        $('#blai-diff-mode-text').text(nextText);
-        $('#blai-diff-mode-icon').attr('class', isFullMode ? 'fa-solid fa-list-ul' : 'fa-solid fa-file-lines');
+        const currentText = isFullMode ? '全文模式' : '片段模式';
+        const nextTitle = isFullMode ? '点击切换为片段模式' : '点击切换为全文模式';
+        $('#blai-diff-mode-text').text(currentText);
+        $('#blai-diff-mode-icon').attr('class', isFullMode ? 'fa-solid fa-file-lines' : 'fa-solid fa-list-ul');
         $('#blai-diff-mode-toggle').attr('title', nextTitle).attr('aria-label', nextTitle);
     };
 

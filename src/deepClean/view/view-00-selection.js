@@ -268,7 +268,7 @@ export function renderDeepCleanScanResult(scanResult = {}) {
         && deepCleanRuntimeState.deepCleanSelection?.run?.input?.programApplyPolicy === 'direct';
     setDeepCleanWorkspaceHeader(
         '扫描结果',
-        directProgramApply ? '确认后按批处理并直接写入。' : '确认后逐批生成审核。',
+        '',
         deepCleanHeaderCloseAction(),
         deepCleanHeaderBackAction('id="blai-deep-clean-back-to-selection"', '上一步'),
     );

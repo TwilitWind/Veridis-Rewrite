@@ -144,6 +144,9 @@
   /* 语义档位：大组件（Modal 等承载内容的卡片）用 lg，输入类小控件（Button/Input）用 sm，全端同一档。 */
   --blai-radius-lg: var(--blai-radius-10);
   --blai-radius-sm: var(--blai-radius-6);
+  /* 输入类控件（输入框 / 文本域 / 下拉框）专用圆角：双端统一 8px，
+     不跟随 --blai-radius-lg 的卡片圆角，也不随手机断点变化。 */
+  --blai-control-radius: 8px;
   --blai-radius-2: 2px;
   --blai-radius-3: 3px;
   --blai-radius-4: 4px;

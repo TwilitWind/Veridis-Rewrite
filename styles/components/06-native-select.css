@@ -19,7 +19,7 @@
     --blai-dropdown-bg: var(--bg-surface);
     --blai-dropdown-ink: var(--text-main);
     --blai-dropdown-border: var(--border-color);
-    --blai-dropdown-radius: var(--blai-radius-10);
+    --blai-dropdown-radius: var(--blai-control-radius);
     --blai-dropdown-item-height: var(--blai-size-28);
     --blai-dropdown-item-font: var(--blai-font-13);
     display: flex;
@@ -83,7 +83,7 @@
     --blai-dropdown-bg: var(--bg-surface);
     --blai-dropdown-ink: var(--text-main);
     --blai-dropdown-border: var(--border-color);
-    --blai-dropdown-radius: var(--blai-radius-10);
+    --blai-dropdown-radius: var(--blai-control-radius);
     --blai-dropdown-shadow: var(--blai-shadow-sm);
     --blai-dropdown-item-font: var(--blai-font-13);
     --blai-dropdown-item-weight: var(--blai-weight-normal);

@@ -71,30 +71,23 @@
     transition-duration: var(--blai-duration-slow);
 }
 
-/* 搜索弹窗的返回/清空/⋯ 按钮走自己的无边框样式，不套用这里的描边方块。 */
+/* 弹窗图标按钮只统一尺寸与正文色，天然无边框（.blai-icon-btn 基线 border:none）。
+   早期这里给所有图标画 1px 描边方块，再用 :has()/border:0 逐个擦屁股，
+   特异性越堆越高才反复漏出 0.5px 边框。描边只该写在允许它的控件上，
+   图标按钮不属于白名单，这里不写 border / border-radius。 */
 #blai-purifier-popup .blai-icon-btn,
-.blai-modal-shell:not(#blai-rule-search-modal) .blai-icon-btn:not(.blai-subrule-pref-toggle)
+.blai-modal-shell:not(#blai-rule-search-modal) .blai-icon-btn:not(.blai-subrule-pref-toggle):not(.blai-subrule-back-btn)
 {
     min-width: var(--blai-size-34);
     width: var(--blai-size-34);
     height: var(--blai-size-34);
-    border-radius: var(--blai-radius-12) !important;
-    border: var(--blai-border-1) solid var(--border-color) !important;
     background: transparent !important;
     color: var(--text-main) !important;
     box-shadow: none;
 }
 
-/* 所有叉号按钮统一无边框：保留上面的尺寸与悬停底色，只去掉描边方块。
-   按按钮内的叉号图标精确匹配，不影响铅笔、箭头、⋯ 等其他图标按钮。 */
-#blai-purifier-popup .blai-icon-btn:has(> i.fa-times, > i.fa-xmark, > i.fa-circle-xmark),
-.blai-modal-shell:not(#blai-rule-search-modal) .blai-icon-btn:has(> i.fa-times, > i.fa-xmark, > i.fa-circle-xmark)
-{
-    border: 0 !important;
-}
-
 #blai-purifier-popup .blai-icon-btn:hover,
-.blai-modal-shell .blai-icon-btn:not(.blai-subrule-pref-toggle):hover
+.blai-modal-shell .blai-icon-btn:not(.blai-subrule-pref-toggle):not(.blai-subrule-back-btn):hover
 {
     background: var(--bg-surface) !important;
     transform: none !important;
@@ -105,7 +98,7 @@
     /* 单行输入框/下拉框统一 13px：.blai-input 基线的 18px 只该留给多行文本域，
        否则提示语（placeholder）会比同排控件大一整号。 */
     font-size: var(--blai-font-13) !important;
-    border-radius: var(--blai-radius-10) !important;
+    border-radius: var(--blai-control-radius) !important;
     /* 弹窗里的输入框与主界面同一套：1px 边框 + 弱填充，焦点态另描内阴影 */
     border: var(--blai-border-1) solid var(--border-color) !important;
     padding: var(--blai-input-pad-inline);
@@ -384,4 +377,13 @@
 #blai-preset-import-choice-modal select option:disabled,
 #blai-feedback-workspace select option:disabled {
     color: var(--text-secondary) !important;
+}
+
+/* 两弹窗顶栏按钮悬停只换颜色不缩放。03-toasts 的 none 覆盖曾漏掉齿轮和返回箭头。 */
+#blai-subrule-edit-modal .blai-subrule-back-btn {
+    color: var(--text-main);
+}
+#blai-rule-edit-modal .blai-edit-head-actions button:hover,
+#blai-subrule-edit-modal .blai-subrule-modal-header button:hover {
+    transform: none;
 }

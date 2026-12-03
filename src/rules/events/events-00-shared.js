@@ -518,8 +518,11 @@ export function syncSubrulePrefMenuUi() {
     const highlight = settings.regexHighlightEnabled !== false;
     const moveCollapsed = settings.subruleMoveActionsCollapsed !== false;
     $('#blai-regex-highlight-toggle').prop('checked', highlight).prop('disabled', false);
-    $('#blai-subrule-pref-menu [data-blai-subrule-pref="highlight"]').toggleClass('is-on', highlight);
-    $('#blai-subrule-pref-menu [data-blai-subrule-pref="moveMenu"]').toggleClass('is-on', moveCollapsed);
+    // 菜单 portal 到 body 后 id 会被临时改写，这里按 class + data 定位，
+    // 让编辑规则（语法高亮）与编辑分组（显示移动按钮）两处对勾都跟着设置走。
+    $('.blai-subrule-pref-menu [data-blai-subrule-pref="highlight"]').toggleClass('is-on', highlight);
+    // 对勾＝「显示移动按钮」已开启，与文案同义；存储字段仍记是否收纳。
+    $('.blai-subrule-pref-menu [data-blai-subrule-pref="moveMenu"]').toggleClass('is-on', !moveCollapsed);
 }
 
 export function syncRegexAssistUi() {

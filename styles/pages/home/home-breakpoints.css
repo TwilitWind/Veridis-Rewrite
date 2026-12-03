@@ -134,12 +134,12 @@
     font-weight: var(--blai-weight-normal);
 }
 
-/* 规则详情页的代码高亮开关与关闭按钮：去掉背景框与描边，控件直接落在弹窗底色上 */
+/* 规则详情页的代码高亮开关与关闭按钮：去掉内边距与背景，控件直接落在弹窗底色上。
+   .blai-icon-btn 基线已是 border:none，通用描边规则也删了，无需 border:0 兜底。 */
 #blai-subrule-edit-modal .blai-regex-highlight-switch,
 #blai-subrule-edit-modal .blai-subrule-close-btn,
 #blai-subrule-edit-modal .blai-subrule-back-btn {
     padding: 0 !important;
-    border: 0 !important;
     border-radius: 0 !important;
     background: none !important;
     box-shadow: none !important;
@@ -282,7 +282,9 @@
 #blai-rule-edit-modal .blai-edit-filter-trigger {
     display: inline-flex;
     align-items: center;
-    gap: var(--blai-space-6);
+    /* 「漏斗 全部 ⌄」是一个整体：内部 4px，到叉号才用控件间距 12/8px。
+       内部若也用 8/12px，「全部」和箭头会像两个独立项，产生歧义。 */
+    gap: var(--blai-space-4);
     height: 100%;
     margin: 0;
     padding: 0;
@@ -290,7 +292,7 @@
     border-radius: var(--blai-radius-sm);
     background: none;
     color: var(--text-main);
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-control);
     font-weight: var(--blai-weight-bold);
     line-height: 1.3;
     white-space: nowrap;
@@ -317,13 +319,13 @@
 
 #blai-rule-edit-modal .blai-edit-filter-icon {
     color: inherit;
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-control);
     pointer-events: none;
 }
 
 #blai-rule-edit-modal .blai-edit-filter-arrow {
     color: var(--text-secondary);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-control);
     pointer-events: none;
 }
 
@@ -618,7 +620,7 @@
     height: var(--blai-size-28);
     min-height: var(--blai-size-28);
     padding: 0;
-    font-size: var(--blai-fs-control-icon);
+    font-size: var(--blai-fs-control);
     line-height: 1;
 }
 
@@ -691,7 +693,8 @@
     grid-template-columns: auto minmax(0, 1fr) auto auto auto;
     grid-template-areas: "blai-back blai-heading blai-pill blai-pref blai-close";
     align-items: center;
-    column-gap: var(--blai-space-8);
+    /* 控件之间统一 12px（含手机），与编辑分组顶栏同口径。 */
+    column-gap: var(--blai-space-12);
     row-gap: 0;
     /* 与编辑分组顶栏共用上下内边距，整条顶栏高度一致，控件也落在整条顶栏中线。 */
 }
@@ -703,11 +706,12 @@
     /* 酒馆主题的 .blai-icon-btn 给返回箭头 34px 高，把整条顶栏撑高；这里必须压回 28px。 */
     height: var(--blai-size-28) !important;
     min-height: var(--blai-size-28) !important;
-    /* 34px 触点里的 10px 图标默认内缩 12px；用负外边距把图标推到与正文
-       同一条内容左边界，同时让标题紧跟图标，不再隔着整个按钮盒。 */
+    /* 与编辑分组顶栏同一口径：相邻控件的图标字形间距桌面 12px、手机 8px。
+       负 margin 抵消 28px 按钮盒相对 10px 图标的左右留白，让 grid 的
+       column-gap 直接落在图标之间，不再出现左紧右松或某一对间距突兀。 */
     justify-content: flex-start;
     margin-left: calc(-1 * var(--blai-space-12));
-    margin-right: -14px;
+    margin-right: -9px;
 }
 #blai-subrule-edit-modal .blai-subrule-modal-title {
     grid-area: blai-heading;
@@ -724,9 +728,60 @@
     justify-self: end;
 }
 
-/* 返回箭头一律无边框：公用 .blai-icon-btn 会给所有图标按钮加描边，
-   这里用同等特异性的后置规则抵消，只作用于箭头，不影响关闭叉号。 */
-#blai-subrule-edit-modal .blai-icon-btn.blai-subrule-back-btn {
-    border: 0 !important;
-    background: transparent !important;
+/* 两弹窗顶栏右侧 UI 的唯一字号来源：control 档（桌面 13 / 手机 14）。
+   文字、漏斗、箭头、齿轮、叉号、返回箭头全部用这一档，与下方规则行的
+   铅笔、⋯ 同档；不再各自用 note / control-icon / 数字 token 拼出一串大小。
+   28px 按钮盒居中图标，负 margin = (盒宽 - 字号) / 2，同一个公式覆盖所有
+   图标按钮，容器 gap 就直接等于字形间距；字号随断点变化时公式自动跟随。 */
+:is(#blai-rule-edit-modal, #blai-subrule-edit-modal) {
+    --blai-topbar-icon-inset: calc((var(--blai-size-28) - var(--blai-fs-control)) / -2);
+}
+:is(
+    #blai-subrule-edit-modal .blai-icon-btn.blai-subrule-pref-toggle,
+    #blai-subrule-edit-modal .blai-icon-btn.blai-modal-close-x,
+    #blai-rule-edit-modal .blai-icon-btn.blai-modal-close-x
+) {
+    display: inline-grid;
+    place-items: center;
+    width: var(--blai-size-28);
+    min-width: var(--blai-size-28);
+    height: var(--blai-size-28);
+    min-height: var(--blai-size-28);
+    margin-inline: var(--blai-topbar-icon-inset);
+    padding: 0;
+    font-size: var(--blai-fs-control);
+    line-height: 1;
+}
+/* fa-times 字形只有约 0.75em 宽，居中后左右各多出约 1.5px 空白，
+   左侧再多收 1.5px，齿轮到叉号才与其余控件同距。 */
+:is(
+    #blai-subrule-edit-modal .blai-icon-btn.blai-modal-close-x,
+    #blai-rule-edit-modal .blai-icon-btn.blai-modal-close-x
+) {
+    margin-left: calc(var(--blai-topbar-icon-inset) - var(--blai-space-2));
+}
+
+/* 编辑分组设置齿轮：裸图标按钮，不套 .blai-icon-btn，就没有主题给的 1px 描边
+   和 34px 盒。按钮盒 28px，负 margin 抵消盒内留白，让 flex 的 gap 直接落在
+   字形之间，与编辑规则顶栏齿轮、叉号同一口径。 */
+#blai-rule-edit-modal .blai-edit-pref-toggle {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 var(--blai-size-28);
+    width: var(--blai-size-28);
+    height: var(--blai-size-28);
+    margin-inline: var(--blai-topbar-icon-inset);
+    padding: 0;
+    border: 0;
+    border-radius: var(--blai-radius-sm);
+    background: transparent;
+    /* 与编辑规则齿轮、返回箭头统一正文色，不用浅色 secondary。 */
+    color: var(--text-main);
+    font-size: var(--blai-fs-control);
+    line-height: 1;
+    cursor: pointer;
+}
+#blai-rule-edit-modal .blai-edit-pref-toggle:hover {
+    background: transparent;
+    color: var(--accent-ink);
 }

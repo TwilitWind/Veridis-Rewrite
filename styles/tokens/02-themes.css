@@ -295,7 +295,7 @@
     --blai-dropdown-active-bg: var(--accent-color);
     --blai-dropdown-active-ink: var(--accent-contrast);
     --blai-dropdown-border: var(--border-color);
-    --blai-dropdown-radius: var(--blai-radius-10);
+    --blai-dropdown-radius: var(--blai-control-radius);
     /* 菜单四方向留白：上下左 6px、右侧再加 --blai-scrollbar-gutter，行间 2px，每行自带小圆角。
        高亮块不贴菜单边；右侧留白让滚动条不粘连文字（portal 菜单此前右侧没留，拇指会贴住选项）。 */
     --blai-dropdown-pad: var(--blai-space-6) calc(var(--blai-space-6) + var(--blai-scrollbar-gutter)) var(--blai-space-6) var(--blai-space-6);

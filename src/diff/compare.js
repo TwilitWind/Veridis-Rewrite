@@ -1,6 +1,7 @@
 /** 按需的差异文档呈现与共享的深度净化文本原语；不涉及消息状态。 */
 import { splitTextRangeIntoSentences } from '../text/sentences.js';
 import { collectVariableUpdateRanges } from '../text/variableUpdates.js';
+import { collectAiScopeSegments } from '../aiRewrite/matching.js';
 
 export function escapeHtml(value = '') {
     return String(value)
@@ -351,48 +352,6 @@ function sliceDisplayRun(run, start, end) {
     };
 }
 
-function getSnippetPairOperations(pair, operations) {
-    // 先对齐完整阶段，再选择正文。变化的作用域边界
-    // 不应把两个阶段都保留的散文变成插入/删除。
-    if (!pair.oldRanges?.length && !pair.newRanges?.length) {
-        return operations;
-    }
-    const sides = [
-        { ranges: pair.oldRanges || [], index: 0, start: 'oldStart', end: 'oldEnd', skip: 'insert' },
-        { ranges: pair.newRanges || [], index: 0, start: 'newStart', end: 'newEnd', skip: 'delete' },
-    ];
-    const selected = [];
-    for (const operation of operations) {
-        const intervals = [];
-        for (const side of sides) {
-            if (operation.type === side.skip) continue;
-            const start = operation[side.start];
-            const end = operation[side.end];
-            while (side.index < side.ranges.length && side.ranges[side.index].end <= start) side.index++;
-            for (let i = side.index; i < side.ranges.length && side.ranges[i].start < end; i++) {
-                const range = side.ranges[i];
-                const from = Math.max(start, range.start);
-                const to = Math.min(end, range.end);
-                if (from < to) intervals.push({ start: from - start, end: to - start });
-            }
-        }
-        // 相等的上下文可能被任一侧选中；每个区间只输出一次。
-        // 这只合并同一操作内的坐标，绝不合并重复文本。
-        intervals.sort((a, b) => a.start - b.start || a.end - b.end);
-        let current = null;
-        for (const interval of intervals) {
-            if (current && interval.start <= current.end) {
-                current.end = Math.max(current.end, interval.end);
-            } else {
-                if (current) selected.push(sliceDisplayRun(operation, current.start, current.end));
-                current = interval;
-            }
-        }
-        if (current) selected.push(sliceDisplayRun(operation, current.start, current.end));
-    }
-    return selected;
-}
-
 /** 现有的整段/片段渲染器，现在消费各自独立记录的配对。 */
 export function renderDiffDocument(pairs, mode) {
     const blocks = [];
@@ -415,54 +374,65 @@ export function renderDiffDocument(pairs, mode) {
         return blocks;
     }
 
-    for (let index = 0; index < pairs.length; index++) {
-        const pair = pairs[index];
-        const operations = stageOperations[index].operations;
-        const runs = getSnippetPairOperations(pair, operations)
-            .map(operation => ({ ...operation, section: pair.section }));
-        // 句子边界只提供局部上下文；被省略的换行间隔
-        // 会作为整体还原，因此纯空白变更绝不会被丢弃。
-        const displayText = runs.map(run => run.text).join('');
-        let units = [];
-        let cursor = 0;
-        for (const range of splitTextRangeIntoSentences(displayText, { start: 0, end: displayText.length })) {
-            if (cursor < range.start) units.push({ start: cursor, end: range.start });
-            units.push(range);
-            cursor = range.end;
+    // 片段模式与全文模式共用一次多阶段合成：程序改写与用户手改不再各起一段。
+    // 差异标签自带来源属性，筛选仍能单独隐藏；撤回坐标也来自合成后的同一次计算。
+    const composed = composeFullDiffOperations(stageOperations);
+    if (!composed.some(operation => operation.type !== 'equal')) return blocks;
+    const finalPair = pairs[pairs.length - 1];
+    const finalRanges = collectAiScopeSegments(finalPair.newText);
+    const runs = composed
+        .filter(operation => {
+            if (operation.type !== 'equal' || !finalRanges.length) return true;
+            const start = Number(operation.newStart);
+            const end = Number(operation.newEnd);
+            return !Number.isFinite(start) || !Number.isFinite(end)
+                || finalRanges.some(range => range.start < end && range.end > start);
+        })
+        .map(operation => ({ ...operation }));
+    // 句子边界只提供局部上下文；被省略的换行间隔
+    // 会作为整体还原，因此纯空白变更绝不会被丢弃。
+    const displayText = runs.map(run => run.text).join('');
+    let units = [];
+    let cursor = 0;
+    for (const range of splitTextRangeIntoSentences(displayText, { start: 0, end: displayText.length })) {
+        if (cursor < range.start) units.push({ start: cursor, end: range.start });
+        units.push(range);
+        cursor = range.end;
+    }
+    if (cursor < displayText.length) units.push({ start: cursor, end: displayText.length });
+    // 段末残句（如 "。*极其" 的星号闭合后追加的文本）不能单独成一条：
+    // 它没有句末标点，且与上一句同属一个段落，合回去才不会把手改项挤成独立行。
+    const mergedUnits = [];
+    for (const unit of units) {
+        const previous = mergedUnits[mergedUnits.length - 1];
+        const text = displayText.slice(unit.start, unit.end).trimEnd();
+        const gap = previous ? displayText.slice(previous.end, unit.start) : '';
+        if (previous && text && !/[。！？!?…]$/u.test(text)
+            && !/[\r\n]/.test(text) && !/[\r\n]/.test(gap)) {
+            previous.end = unit.end;
+        } else {
+            mergedUnits.push({ start: unit.start, end: unit.end });
         }
-        if (cursor < displayText.length) units.push({ start: cursor, end: displayText.length });
-        // 段末残句（如 "。*极其" 的星号闭合后追加的文本）不能单独成一条：
-        // 它没有句末标点，且与上一句同属一个段落，合回去才不会把手改项挤成独立行。
-        const mergedUnits = [];
-        for (const unit of units) {
-            const previous = mergedUnits[mergedUnits.length - 1];
-            const text = displayText.slice(unit.start, unit.end).trimEnd();
-            const gap = previous ? displayText.slice(previous.end, unit.start) : '';
-            if (previous && text && !/[。！？!?…]$/u.test(text)
-                && !/[\r\n]/.test(text) && !/[\r\n]/.test(gap)) {
-                previous.end = unit.end;
-            } else {
-                mergedUnits.push({ start: unit.start, end: unit.end });
+    }
+    units = mergedUnits;
+    let runIndex = 0;
+    let runStart = 0;
+    for (const unit of units) {
+        const parts = [];
+        while (runIndex < runs.length && runStart < unit.end) {
+            const run = runs[runIndex];
+            const runEnd = runStart + run.text.length;
+            if (runEnd > unit.start) {
+                parts.push(sliceDisplayRun(run, Math.max(0, unit.start - runStart), Math.min(run.text.length, unit.end - runStart)));
             }
+            if (runEnd > unit.end) break;
+            runStart = runEnd;
+            runIndex++;
         }
-        units = mergedUnits;
-        let runIndex = 0;
-        let runStart = 0;
-        for (const unit of units) {
-            const parts = [];
-            while (runIndex < runs.length && runStart < unit.end) {
-                const run = runs[runIndex];
-                const runEnd = runStart + run.text.length;
-                if (runEnd > unit.start) {
-                    parts.push(sliceDisplayRun(run, Math.max(0, unit.start - runStart), Math.min(run.text.length, unit.end - runStart)));
-                }
-                if (runEnd > unit.end) break;
-                runStart = runEnd;
-                runIndex++;
-            }
-            if (parts.some(part => part.type !== 'equal')) {
-                blocks.push(`<div class="blai-diff-snippet" data-diff-section="${pair.section}">${renderDiffOperations(parts)}</div>`);
-            }
+        if (parts.some(part => part.type !== 'equal')) {
+            // 一个片段里可能同时有程序与手改来源；整块不标 section，
+            // 由内部 del/ins 各自带来源属性供筛选隐藏。
+            blocks.push(`<div class="blai-diff-snippet">${renderDiffOperations(parts)}</div>`);
         }
     }
     return blocks;

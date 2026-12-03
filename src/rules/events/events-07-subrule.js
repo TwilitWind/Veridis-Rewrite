@@ -163,6 +163,9 @@ export function bindRuleSubruleEditorEvents() {
     });
 
     const PREF_MENU_ACTIVE_ID = 'blai-subrule-pref-active';
+    // 两个弹窗各有一个设置齿轮，共用一个 active 菜单；记下当前触发器，
+    // 关闭时才知道该把哪枚齿轮的 aria-expanded 复位（原来是写死编辑规则那枚）。
+    let activePrefToggle = null;
     const closePrefMenu = () => {
         const menu = document.getElementById(PREF_MENU_ACTIVE_ID);
         if (!menu) return false;
@@ -170,20 +173,23 @@ export function bindRuleSubruleEditorEvents() {
         menu.id = '';
         menu.setAttribute('hidden', '');
         closeMenuPopover(menu);
-        $('#blai-subrule-pref-toggle').attr('aria-expanded', 'false');
+        if (activePrefToggle) $(activePrefToggle).attr('aria-expanded', 'false');
+        activePrefToggle = null;
         return wasOpen;
     };
 
-    $(document).off('click', '#blai-subrule-pref-toggle').on('click', '#blai-subrule-pref-toggle', function(e) {
+    $(document).off('click', '#blai-subrule-pref-toggle, #blai-edit-pref-toggle')
+        .on('click', '#blai-subrule-pref-toggle, #blai-edit-pref-toggle', function(e) {
         e.preventDefault();
         e.stopPropagation();
-        const menu = getPortalMenu(this, '.blai-subrule-pref-wrap', '.blai-subrule-pref-menu');
+        const menu = getPortalMenu(this, '.blai-subrule-pref-wrap, .blai-edit-pref-wrap', '.blai-subrule-pref-menu');
         if (!menu) return;
         const active = closePrefMenu();
         if (active) return;
         menu.id = PREF_MENU_ACTIVE_ID;
         menu.removeAttribute('hidden');
         $(this).attr('aria-expanded', 'true');
+        activePrefToggle = this;
         openMenuPopover(this, menu);
     });
 

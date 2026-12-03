@@ -287,6 +287,13 @@
     color: var(--blai-dropdown-active-ink) !important;
 }
 
+/* 高亮态整行换成浅绿底深字；图标/对勾原本固定灰色，在绿底上几乎看不见。
+   跟随当前行文字色，高亮时整行都清晰。 */
+:is(.blai-rule-menu-item, .blai-subrule-menu-item, .blai-subrule-pref-item):hover:not(:disabled) i,
+:is(.blai-rule-menu-item, .blai-subrule-menu-item, .blai-subrule-pref-item):hover:not(:disabled) .blai-subrule-pref-check {
+    color: inherit;
+}
+
 .blai-rule-menu-item:disabled,
 .blai-subrule-menu-item:disabled {
     opacity: 0.42;
@@ -311,11 +318,12 @@
     color: var(--status-danger) !important;
 }
 
-/* 编辑规则分组弹窗：筛选收进顶栏，做成下拉，省掉一整行高度 */
+/* 编辑规则分组弹窗：筛选收进顶栏，做成下拉，省掉一整行高度。
+   与编辑规则顶栏统一口径：相邻控件字形间距桌面 12px、手机 8px（手机覆盖在 home-breakpoints.css 末尾）。 */
 #blai-rule-edit-modal .blai-edit-head-actions {
     display: flex;
     align-items: center;
-    gap: var(--blai-space-8);
+    gap: var(--blai-space-12);
     flex: 0 0 auto;
 }
 
