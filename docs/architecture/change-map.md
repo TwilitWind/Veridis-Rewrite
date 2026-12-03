@@ -24,6 +24,8 @@
 | 检查界面显隐时不要伪造外壳 display | `#blai-purifier-popup.blai-app-shell` 自身是 grid 布局；调试时写 `shell.style.display='flex'` 会覆盖 grid，让 `.rail` 变成整行竖排、页面内容塌到下方，看起来像「没显示完」。需要打开界面时走真实入口，或只清掉 inline `display:none`，不要强行设 `flex` |
 | 改滑动开关 | `styles/components/02-controls.css`：轨道和滑块全用 CSS 绘制，模板 / `scope/view.js` 只输出空 track；轨道 `inline-flex + align-items:center + justify-content:flex-start + padding:0 2px` 让圆点垂直居中且关闭态靠左，开启态只改 `--blai-switch-knob`（近白色，不用主题 `accent-contrast`）与 `--blai-switch-offset: calc(100% - 14px)`；页面级规则也必须写 `flex-start`，写 `center` 会把关闭态圆点推到中间 |
 | 改 API 手动模型 | `aiRewrite/settingsEvents/events-00-core.js` 的 `syncAiModelControl` / `removeManualAiModel`（手动在前），`events-01-bindings.js` 的管理弹窗绑定，模板 `#blai-ai-model-manage-modal` |
+| 改 AI 改写快捷入口位置 | `aiRewrite/composerButton.js` 的 `updateManagedComposerButtonTree`：canonical 脚本合法且已在树首才原样保留，否则 `unshift` 重排；只认树首，不绑定具体按钮 |
+| 改反馈页提交按钮位置 | `feedback/view.js` 的 `.blai-feedback-form-actions` 位于右列附件区之后；`feedback-workspace.css` 靠右、与附件区 10px，底栏只留隐私说明 |
 | 给原生 select 选项加图标 | `ui/nativeSelectMenu.js` 读 `data-blai-icon`，自绘 trigger / menu 都渲染 `<i class="fas fa-*">`；图标类必须在 FA 6.5.2 存在 |
 | 改弹窗顶栏字号 | `styles/tokens/03-scale.css` 的 `--blai-fs-control`（桌面 13 / 手机 14）：顶栏所有字形统一这一档，不再用 `--blai-fs-control-icon`；两弹窗顶栏几何在 `home-breakpoints.css`，关闭叉号在 `home-rule-edit-modal.css`，按钮盒仍 28px |
 | 改处理方式分段切换 | 模板 `#blai-modal-sub-rewrite-mode-segment` 是视觉层，`#blai-modal-sub-rewrite-mode` 仍是隐藏数据锚点（带 `.blai-visually-hidden`，不被自绘 select 接管）；`rules/events/events-01-ui.js` 的 `applySubruleRewriteModeUI()` 同步选中态与 AI 输入框显隐，点击绑定在 `events-07-subrule.js` |
