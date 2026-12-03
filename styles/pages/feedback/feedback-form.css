@@ -71,6 +71,9 @@
     min-height: var(--blai-modal-btn-height);
     margin: var(--blai-modal-btn-margin);
     padding: var(--blai-modal-btn-pad);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background: var(--accent-color);
     color: var(--accent-contrast);
     border-radius: var(--blai-radius-sm);

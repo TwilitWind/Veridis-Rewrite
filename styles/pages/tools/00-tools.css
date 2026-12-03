@@ -218,8 +218,11 @@
     background: var(--accent-color);
     color: var(--accent-contrast);
     font: inherit;
-    font-size: var(--blai-font-12);
-    font-weight: var(--blai-weight-bold);
+    font-size: var(--blai-modal-btn-font-size);
+    font-weight: var(--blai-modal-btn-font-weight);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
 }
 
