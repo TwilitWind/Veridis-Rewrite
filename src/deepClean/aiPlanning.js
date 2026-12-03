@@ -8,7 +8,7 @@ const completePromptLimit = 50_000;
 
 function getFrozenPromptSettings(input) {
     const aiSettings = getPresetAiRewriteSettings(input.preset);
-    if (!aiSettings) throw new Error('Deep Clean frozen preset has no AI Prompt settings');
+    if (!aiSettings) throw new Error('冻结的预设中没有 AI 提示词设置');
     return {
         ...aiSettings,
         protectXmlComments: input.processingSemantics?.aiProtectXmlComments === true,
@@ -87,7 +87,7 @@ export function renderDeepCleanAiRequest(run, request) {
 
 export function planDeepCleanAiRequests(run, itemIndexes = null) {
     if (run.input?.processingMode !== 'program-ai') {
-        throw new Error('Deep Clean AI planning requires Program + AI mode');
+        throw new Error('AI 规划需要「程序 + AI」模式');
     }
 
     const context = createPlanningContext(run);

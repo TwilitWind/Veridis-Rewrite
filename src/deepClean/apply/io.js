@@ -21,7 +21,7 @@ export async function postResponse(fetchImpl, context, path, body, label) {
         body: JSON.stringify(body),
         cache: 'no-cache',
     });
-    if (!response?.ok) throw new Error(`${label}: ${response?.status ?? 'request failed'}`);
+    if (!response?.ok) throw new Error(`${label}: ${response?.status ?? '请求失败'}`);
     return response;
 }
 
@@ -30,6 +30,6 @@ export async function postJson(fetchImpl, context, path, body, label) {
     try {
         return await response.json();
     } catch {
-        throw new Error(`${label}: invalid response body`);
+        throw new Error(`${label}: 响应内容无效`);
     }
 }

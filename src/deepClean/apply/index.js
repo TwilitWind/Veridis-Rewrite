@@ -14,7 +14,7 @@ function collectReviewedChanges(reviewSession) {
         const item = reviewSession.processedRun?.contentItems?.[itemIndex];
         const reviewedText = resolveDeepCleanReviewedText(reviewSession, itemIndex);
         if (!item || typeof item.originalText !== 'string' || reviewedText === null) {
-            throw new Error(`Deep Clean Review Item cannot be resolved: ${itemIndex}`);
+            throw new Error(`无法定位审查内容项：${itemIndex}`);
         }
         if (reviewedText === item.originalText) continue;
         changes.push({
@@ -34,7 +34,7 @@ function collectProposedChanges(processedRun, itemIndexes) {
     for (const itemIndex of itemIndexes) {
         const item = processedRun?.contentItems?.[itemIndex];
         if (!item || typeof item.originalText !== 'string') {
-            throw new Error(`Deep Clean proposed Item cannot be resolved: ${itemIndex}`);
+            throw new Error(`无法定位待应用内容项：${itemIndex}`);
         }
         const reviewedText = resolveFinalProposedText(processedRun, itemIndex);
         if (reviewedText === item.originalText) continue;
@@ -61,22 +61,22 @@ function groupReviewedChanges(changes) {
     };
     for (const change of changes) {
         if (change.kind.startsWith('character-') || change.kind === 'embedded-world-book-entry') {
-            if (!change.locator.characterKey) throw new Error(`Deep Clean Character Item has no owner: ${change.itemIndex}`);
+            if (!change.locator.characterKey) throw new Error(`角色卡内容项没有归属：${change.itemIndex}`);
             add(characters, change.locator.characterKey, change);
         } else if (change.kind === 'user-message' || change.kind === 'assistant-swipe' || change.kind === 'shujuku-cell') {
             const { characterKey, chatId } = change.locator;
-            if (!characterKey || !chatId) throw new Error(`Deep Clean Chat Item has no owner: ${change.itemIndex}`);
+            if (!characterKey || !chatId) throw new Error(`对话内容项没有归属：${change.itemIndex}`);
             add(branches, `${characterKey}\u0000${chatId}`, change);
         } else if (change.kind === 'persona-description') {
-            if (!change.locator.personaKey) throw new Error(`Deep Clean Persona Item has no owner: ${change.itemIndex}`);
+            if (!change.locator.personaKey) throw new Error(`人设内容项没有归属：${change.itemIndex}`);
             personas.push(change);
         } else if (change.kind === 'external-world-book-entry') {
             if (!change.locator.worldBookKey || change.locator.entryKey === undefined) {
-                throw new Error(`Deep Clean World Book Item has no owner: ${change.itemIndex}`);
+                throw new Error(`世界书内容项没有归属：${change.itemIndex}`);
             }
             add(worldBooks, change.locator.worldBookKey, change);
         } else {
-            throw new Error(`Deep Clean Apply Item kind is unsupported: ${change.kind}`);
+            throw new Error(`不支持的待应用内容项类型：${change.kind}`);
         }
     }
     return { characters, branches, personas, worldBooks };
@@ -88,7 +88,7 @@ function errorText(error) {
 
 async function persistDeepCleanChanges(changes, resultOwner, options = {}) {
     const fetchImpl = options.fetchImpl || globalThis.fetch?.bind(globalThis);
-    if (typeof fetchImpl !== 'function') throw new Error('Deep Clean Apply fetch is unavailable');
+    if (typeof fetchImpl !== 'function') throw new Error('当前环境无法执行清理请求');
     const context = options.context || getSillyTavernContextSnapshot();
     const grouped = groupReviewedChanges(changes);
     if (grouped.branches.size > 0) currentOpenCharacterBranch(getSillyTavernContextSnapshot());

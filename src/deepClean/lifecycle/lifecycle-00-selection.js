@@ -35,7 +35,7 @@ export function assertLateV1FitsOneApplyBatch(input, contentItems, affectedItemI
             const owner = `${locator.characterKey}\u0000${locator.chatId}\u0000${locator.isolationKey}`;
             const existingBatch = ownerBatch.get(owner);
             if (existingBatch !== undefined && existingBatch !== batchIndex) {
-                throw new Error(`Deep Clean Shujuku V1 Cells exceed one Apply batch: ${locator.characterKey}/${locator.chatId}/${locator.isolationKey}`);
+                throw new Error(`数据库 V1 单元超出单次应用上限：${locator.characterKey}/${locator.chatId}/${locator.isolationKey}`);
             }
             ownerBatch.set(owner, batchIndex);
         }
@@ -152,11 +152,11 @@ export function freezeValue(value) {
 
 function frozenRunInput(selection, settings) {
     const preset = settings?.presets?.[selection.presetName];
-    if (!preset) throw new Error('Deep Clean selected preset no longer exists');
+    if (!preset) throw new Error('所选预设已不存在');
     const globalAiSettings = { ...defaultAiRewriteSettings, ...(settings.aiRewrite || {}) };
     const chats = selection.chatKeys.map((key) => {
         const chat = selection.inventory.chats.find((item) => item.key === key);
-        if (!chat) throw new Error(`Deep Clean selected Chat no longer exists: ${key}`);
+        if (!chat) throw new Error(`所选对话已不存在：${key}`);
         return { characterKey: chat.characterKey, chatId: chat.chatId };
     });
     return freezeValue({
@@ -224,7 +224,7 @@ export function markDeepCleanStopped(lifecycle) {
 export function deriveDeepCleanCompletionSummary(lifecycle) {
     const run = lifecycle?.run;
     if (!run?.input || !run.scanResult || !Array.isArray(lifecycle.processedRuns)) {
-        throw new Error('Deep Clean completion summary state is unavailable');
+        throw new Error('无法获取清理完成摘要');
     }
 
     const appliedItemIndexes = new Set();

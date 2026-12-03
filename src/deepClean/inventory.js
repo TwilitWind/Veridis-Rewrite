@@ -34,9 +34,9 @@ async function loadPersonaKeys(context, fetchImpl) {
         method: 'POST',
         headers: requestHeaders(context, { omitContentType: true }),
     });
-    if (!response?.ok) throw new Error('Deep Clean Persona index request failed');
+    if (!response?.ok) throw new Error('获取人设列表失败');
     const identities = await response.json();
-    if (!Array.isArray(identities)) throw new Error('Deep Clean Persona index response is invalid');
+    if (!Array.isArray(identities)) throw new Error('人设列表数据无效');
     return identities.filter((identity) => typeof identity === 'string' && identity);
 }
 
@@ -46,7 +46,7 @@ async function loadCharacterChats(context, fetchImpl, characterKey) {
         headers: requestHeaders(context),
         body: JSON.stringify({ avatar_url: characterKey, metadata: true }),
     });
-    if (!response?.ok) throw new Error(`Deep Clean Character Chat index request failed for ${characterKey}`);
+    if (!response?.ok) throw new Error(`获取角色卡对话列表失败：${characterKey}`);
     const chats = await response.json();
     // 角色没有聊天目录时，SillyTavern 会返回 { error: true }。
     return Array.isArray(chats) ? chats : [];
@@ -95,7 +95,7 @@ function hasEmbeddedCharacterWorldBook(character) {
 export async function loadDeepCleanResourceInventory(options = {}) {
     const context = options.context ?? getSillyTavernContextSnapshot();
     const fetchImpl = options.fetchImpl ?? globalThis.fetch?.bind(globalThis);
-    if (typeof fetchImpl !== 'function') throw new Error('Deep Clean index fetch is unavailable');
+    if (typeof fetchImpl !== 'function') throw new Error('当前环境无法读取清理清单');
 
     const hostOwnership = getDeepCleanHostOwnershipSnapshot();
     const worldInfoState = Object.hasOwn(options, 'worldInfoState')

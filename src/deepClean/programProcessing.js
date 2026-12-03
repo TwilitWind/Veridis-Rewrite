@@ -74,13 +74,13 @@ export function processDeepCleanProgramCandidates(input, contentItems, scanResul
         );
         const resolved = resolveRewriteTrackedRanges(originalText, originalRewriteItems, aiSettings);
         if (!resolved.valid) {
-            throw new Error(`Deep Clean Original AI target identity is invalid: ${resolved.failedItemId}`);
+            throw new Error(`原始 AI 改写目标的标识无效：${resolved.failedItemId}`);
         }
         const execution = item.programEligible === true
             ? buildDeepCleanProgramExecution(input, item, compiledSemantics, originalText, resolved.ranges)
             : { text: originalText, ranges: resolved.ranges, projection: [], valid: true };
         if (!execution.valid) {
-            throw new Error(`Deep Clean Program projection failed for item ${itemIndex}`);
+            throw new Error(`程序改写投影失败：内容项 ${itemIndex}`);
         }
         const projected = materializeProjectedRewriteItems(
             execution.text,
@@ -88,7 +88,7 @@ export function processDeepCleanProgramCandidates(input, contentItems, scanResul
             execution.ranges,
         );
         if (!projected.valid) {
-            throw new Error(`Deep Clean Program AI target projection is invalid: ${projected.failedItemId}`);
+            throw new Error(`程序 AI 改写目标的投影无效：${projected.failedItemId}`);
         }
 
         if (execution.text !== originalText || projected.items.length > 0) {

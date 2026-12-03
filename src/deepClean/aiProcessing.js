@@ -23,7 +23,7 @@ async function callDeepCleanGenerateRaw(requestConfig) {
 
 function getFrozenAiSettings(run) {
     const presetSettings = getPresetAiRewriteSettings(run.input?.preset);
-    if (!presetSettings) throw new Error('Deep Clean frozen preset has no AI Prompt settings');
+    if (!presetSettings) throw new Error('冻结的预设中没有 AI 提示词设置');
     return {
         ...presetSettings,
         baseUrl: String(run.input?.aiConnection?.baseUrl || '').trim(),
@@ -43,7 +43,7 @@ function partitionResponseEntries(parsed, requestItems) {
         const ownerMatch = id.match(/^item-(\d+)(?:-|$)/);
         const itemIndex = ownerMatch ? Number(ownerMatch[1]) : -1;
         const ownedEntries = entriesByItemIndex.get(itemIndex);
-        if (!ownedEntries) throw new Error(`Deep Clean AI returned unowned id: ${id || '(empty)'}`);
+        if (!ownedEntries) throw new Error(`AI 返回了不属于本次任务的标识：${id || '(empty)'}`);
         ownedEntries.push(entry);
     }
     return entriesByItemIndex;
@@ -51,7 +51,7 @@ function partitionResponseEntries(parsed, requestItems) {
 
 function getRewriteRange(requestItem, rewriteItem) {
     const sourceSegment = requestItem.sourceSegments?.[rewriteItem.segmentIndex];
-    if (!sourceSegment) throw new Error(`Deep Clean AI target has no source segment: ${rewriteItem.id}`);
+    if (!sourceSegment) throw new Error(`AI 改写目标缺少对应的原始片段：${rewriteItem.id}`);
     const start = sourceSegment.start + rewriteItem.relativeStart;
     return { start, end: start + String(rewriteItem.text || '').length };
 }
@@ -60,7 +60,7 @@ function applyAcceptedItemRewrites(effectiveSource, requestItem, accepted) {
     const replacements = requestItem.rewriteItems.map((rewriteItem) => {
         const range = getRewriteRange(requestItem, rewriteItem);
         if (effectiveSource.slice(range.start, range.end) !== String(rewriteItem.text || '')) {
-            throw new Error(`Deep Clean AI target no longer matches source: ${rewriteItem.id}`);
+            throw new Error(`AI 改写目标与原始内容已不匹配：${rewriteItem.id}`);
         }
         return { ...range, rewritten: accepted.get(rewriteItem.id) };
     }).sort((left, right) => right.start - left.start);
@@ -176,7 +176,7 @@ export async function executeDeepCleanAiRequests(run, { onProgress, shouldStop, 
             const response = await callDeepCleanGenerateRaw(requestConfig);
             if (shouldStop?.()) return stoppedResult();
             const responseText = typeof response === 'string' ? response : String(response ?? '');
-            if (!responseText) throw new Error('Deep Clean AI returned an empty response');
+            if (!responseText) throw new Error('AI 返回了空响应');
             const parsed = parseAiRewriteResponseObject(responseText);
             const entriesByItemIndex = partitionResponseEntries(parsed, reconstructed.requestItems);
 

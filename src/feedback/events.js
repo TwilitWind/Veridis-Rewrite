@@ -61,7 +61,7 @@ export function invalidateFeedbackPreview() {
 }
 
 export function submitCurrentFeedbackPreview(fetchImpl) {
-    if (!previewPayloadJson) throw new Error('Generate a new preview before submitting.');
+    if (!previewPayloadJson) throw new Error('请先生成提交预览。');
     return submitFeedbackPayloadJson(previewPayloadJson, previewAttachments, fetchImpl);
 }
 

@@ -83,7 +83,7 @@ async function readCharacterItems(items, characterKey, fetchImpl, context, shoul
     );
     if (shouldStop?.()) return false;
     const data = character?.data;
-    if (!isRecord(data)) throw new Error(`Deep Clean Character response is invalid for ${characterKey}`);
+    if (!isRecord(data)) throw new Error(`角色卡数据无效：${characterKey}`);
     // 深度净化限定为当前角色世界书加当前聊天；角色卡正文不在范围内。
     if (options.includeCharacterText !== false) {
         addItem(items, 'character-description', stringValue(data.description), {
@@ -116,7 +116,7 @@ async function readCharacterItems(items, characterKey, fetchImpl, context, shoul
     entries.forEach((entry, entryIndex) => {
         if (typeof entry?.content !== 'string') return;
         if (!Number.isInteger(entry.id) || entryIdCounts.get(entry.id) !== 1) {
-            throw new Error(`Deep Clean embedded World Book entry has no unique stable id: ${characterKey}/${entryIndex}`);
+            throw new Error(`内置世界书条目没有唯一稳定标识：${characterKey}/${entryIndex}`);
         }
         addItem(items, 'embedded-world-book-entry', stringValue(entry?.content), {
             characterKey,
@@ -185,7 +185,7 @@ async function readChatItems(items, chatSelection, fetchImpl, context, shouldSto
         `Deep Clean Chat read failed for ${chatSelection.chatId}`,
     );
     if (shouldStop?.()) return false;
-    if (!Array.isArray(chat)) throw new Error(`Deep Clean Chat response is invalid for ${chatSelection.chatId}`);
+    if (!Array.isArray(chat)) throw new Error(`对话数据无效：${chatSelection.chatId}`);
     readChatMessageItems(items, chatSelection.characterKey, chatSelection.chatId, chat, options);
     if (shouldStop?.()) return false;
     if (options.includeShujuku !== true) return true;
@@ -218,13 +218,13 @@ function readPersonaItems(items, personaKeys, context) {
 }
 
 async function readWorldBookItems(items, worldBookKeys, context, options = {}) {
-    if (typeof context?.loadWorldInfo !== 'function') throw new Error('Deep Clean World Book reader is unavailable');
+    if (typeof context?.loadWorldInfo !== 'function') throw new Error('无法读取世界书');
     for (const worldBookKey of worldBookKeys) {
         if (options.shouldStop?.()) return false;
         const worldBook = await context.loadWorldInfo(worldBookKey);
         if (options.shouldStop?.()) return false;
         if (!isRecord(worldBook) || !isRecord(worldBook.entries)) {
-            throw new Error(`Deep Clean World Book read failed for ${worldBookKey}`);
+            throw new Error(`读取世界书失败：${worldBookKey}`);
         }
         Object.entries(worldBook.entries).forEach(([entryKey, entry]) => {
             addItem(items, 'external-world-book-entry', stringValue(entry?.content), {
@@ -281,7 +281,7 @@ function dedupeBoundEmbeddedEntries(items, input, context) {
 export async function readDeepCleanContentItems(frozenInput, options = {}) {
     const context = options.context;
     const fetchImpl = options.fetchImpl;
-    if (typeof fetchImpl !== 'function') throw new Error('Deep Clean reader fetch is unavailable');
+    if (typeof fetchImpl !== 'function') throw new Error('当前环境无法读取清理内容');
     const items = [];
     const total = frozenInput.characterKeys.length
         + frozenInput.chats.length

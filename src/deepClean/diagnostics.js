@@ -151,14 +151,14 @@ function writeStore(store, storage) {
 
 export function recordDeepCleanSuccess(record, storage = globalThis.localStorage) {
     const safeRecord = projectDeepCleanSafeDiagnostic(record);
-    if (!safeRecord || safeRecord.outcome !== 'success') throw new Error('A safe Deep Clean success diagnostic is required.');
+    if (!safeRecord || safeRecord.outcome !== 'success') throw new Error('缺少可用的清理成功诊断记录。');
     const store = readDeepCleanDiagnostics(storage);
     return writeStore({ ...store, lastSuccess: safeRecord }, storage);
 }
 
 export function recordDeepCleanFailure(record, storage = globalThis.localStorage) {
     const safeRecord = projectDeepCleanSafeDiagnostic(record);
-    if (!safeRecord || safeRecord.outcome !== 'failure') throw new Error('A safe Deep Clean failure diagnostic is required.');
+    if (!safeRecord || safeRecord.outcome !== 'failure') throw new Error('缺少可用的清理失败诊断记录。');
     const store = readDeepCleanDiagnostics(storage);
     return writeStore({
         ...store,
