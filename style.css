@@ -455,7 +455,7 @@ body.blai-mode-sheet-open{overflow: hidden}
 .blai-subrule-mini-btn{min-height: var(--blai-size-28);padding: var(--blai-btn-pad-compact);border-radius: var(--blai-radius-sm);border: var(--blai-border-1) solid var(--border-color);background: var(--bg-surface);color: var(--text-main);font-size: var(--blai-font-12);font-weight: var(--blai-weight-normal);line-height: 1.2;cursor: pointer;white-space: nowrap}
 .blai-subrule-mini-btn:hover{background: var(--bg-surface) !important;border-color: var(--blai-border-highlight) !important}
 .blai-regex-input-wrap{position: relative;display: block}
-.blai-regex-input-wrap .blai-textarea{position: relative;z-index: var(--blai-z-inner);margin: 0;border: 0;line-height: 1.55}
+.blai-regex-input-wrap .blai-textarea{position: relative;z-index: var(--blai-z-inner);margin: 0;border: 0 !important;line-height: 1.55}
 .blai-regex-input-wrap.is-highlighting .blai-textarea{color: transparent !important;caret-color: var(--text-main) !important}
 .blai-regex-input-wrap.is-highlighting .blai-textarea::selection{background: color-mix(in srgb,var(--accent-color) 32%,transparent) !important}
 .blai-regex-highlight{position: absolute;inset: 0;z-index: var(--blai-z-inner-raised);padding: var(--blai-input-pad-area);border: 0;border-radius: var(--blai-radius-8);background: transparent;box-sizing: border-box;font-family: inherit;font-size: var(--blai-font-13);font-weight: var(--blai-weight-normal);line-height: 1.55;letter-spacing: normal;word-spacing: normal;white-space: pre-wrap;overflow-wrap: break-word;word-break: normal;overflow: hidden;pointer-events: none}

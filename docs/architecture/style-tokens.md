@@ -50,7 +50,7 @@
 
 | 文件 | 选择器 / 属性 | 对抗对象 | 不能用 token / 特异性的原因 | 登记日期 |
 | --- | --- | --- | --- | --- |
-| `styles/pages/home/home-rule-edit-modal.css` | `.blai-modal-close-x { border: 0 !important }` | 主题对裸 `button` 的强声明 | 提高特异性仍压不过；叉号必须无边框 | 2026-11-24 |
+| `styles/pages/home/home-regex-highlight.css` | `.blai-regex-input-wrap .blai-textarea { border: 0 !important }` | `03-toasts.css` 给 `.blai-modal-shell .blai-textarea` 的 `border:var(--blai-border-1) solid var(--border-color) !important` | 同特异性，去掉 `!important` 就被基线压回 0.51px，与无边框高亮层差出 0.51px 偏移；token 会改到所有弹窗输入框 | 2026-12-03 |
 | `styles/pages/ai/01-ai.css` | `#blai-ai-model-manage-close, .blai-ai-model-manage-delete { border: none !important; box-shadow: none !important }` | 主题对裸 `button` 的边框/阴影强声明 | 与既有叉号同类，提高特异性仍压不过；管理弹窗两个叉号必须无边框 | 2026-11-24 |
 | `styles/components/01-entry.css` | `#qr--bar > .qr--buttons { width: auto !important }` | 酒馆 quick-reply 给脚本按钮组设 `width:100%` | 只改插件自身的组仍会被两侧满宽组挤到中间行；三组同属一行快捷按钮，必须统一按内容宽 | 2026-11-27 |
 | `styles/base/00-reset.css` | 滚动条 `::-webkit-scrollbar-thumb` 及 `:vertical`/`:horizontal` 变体 `{ background-color: var(--blai-scrollbar-thumb) !important; box-shadow:none !important }`；track `{ background: ... !important }` | 酒馆全局 `::-webkit-scrollbar-thumb:vertical{background:var(--grey7070a)}` + `:hover` 轨道灰底；浮到 body 的下拉菜单实测被染成蓝紫 | 已排除：仅加颜色声明（被 :vertical 高特异性压过）、仅提特异性（方向伪类同分后加载者胜）、token 重定向（酒馆用固定变量非插件 token）。9224 实测只有 `!important`+方向伪类能压住 | 2026-11-29 |

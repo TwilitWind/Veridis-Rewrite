@@ -9,8 +9,11 @@
     position: relative;
     z-index: var(--blai-z-inner);
     margin: 0;
-    /* 与高亮层同为无边框 + --blai-input-pad-area，文字起点天然重合。 */
-    border: 0;
+    /* 与高亮层同为无边框 + --blai-input-pad-area，文字起点天然重合。
+       !important 必须带：03-toasts.css 给 .blai-modal-shell .blai-textarea 设了带
+       !important 的 1px 边框，同特异性下靠本文件加载更晚压过；不带就会被它会写成
+       缩放后的 0.51px，与高亮层的 0px 差出 0.51px 偏移。 */
+    border: 0 !important;
     line-height: 1.55;
 }
 
