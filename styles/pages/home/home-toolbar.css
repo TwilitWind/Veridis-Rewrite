@@ -613,16 +613,25 @@
     cursor: grab;
 }
 
+/* 源卡片变成虚线占位，明确表示「这张卡正在移动」，不再靠半透明幽灵卡片猜位置。 */
 #blai-purifier-popup .blai-home-card.blai-is-sortable.is-dragging {
-    opacity: .48;
+    opacity: .38;
+    outline: var(--blai-border-2) dashed var(--accent-ink);
+    outline-offset: calc(-1 * var(--blai-space-4));
+}
+
+/* 落点目标整卡淡染，并在靠近落点的一侧画粗条：两列布局下也能一眼看出插到哪边。 */
+#blai-purifier-popup .blai-home-card.blai-is-sortable.is-drop-before,
+#blai-purifier-popup .blai-home-card.blai-is-sortable.is-drop-after {
+    background: color-mix(in srgb, var(--accent-color) 10%, var(--bg-surface));
 }
 
 #blai-purifier-popup .blai-home-card.blai-is-sortable.is-drop-before {
-    box-shadow: -3px 0 0 var(--accent-color);
+    box-shadow: inset var(--blai-border-4) 0 0 var(--accent-color);
 }
 
 #blai-purifier-popup .blai-home-card.blai-is-sortable.is-drop-after {
-    box-shadow: 3px 0 0 var(--accent-color);
+    box-shadow: inset calc(-1 * var(--blai-border-4)) 0 0 var(--accent-color);
 }
 
 #blai-purifier-popup .blai-home-empty-state #blai-home-filter-reset {

@@ -20,7 +20,8 @@
     /* 吐司统一常规字重；只有标题 + 副标题同时存在时才分层加粗标题。 */
     font-weight: var(--blai-weight-normal);
     line-height: 1.5;
-    text-align: center;
+    /* 吐司整体居中，但文本一律左对齐：长提示换行后各行从左边缘起，居中会显得零乱。 */
+    text-align: left;
     display: flex;
     align-items: center;
     justify-content: center;

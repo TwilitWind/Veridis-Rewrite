@@ -139,6 +139,10 @@ export function bindRuleSortEvents() {
     const sortableCardOf = (event) => event.target instanceof Element
         ? event.target.closest('.blai-home-card.blai-is-sortable')
         : null;
+    // 浏览器默认的拖拽幽灵是半透明快照，和卡片列表叠在一起很难看清要插到哪里。
+    // 用 1px 透明图替掉，位置只靠源卡片的虚线占位与目标卡片的插入条表达。
+    const transparentDragImage = new Image();
+    transparentDragImage.src = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 
     function onDragStart(event) {
         const card = sortableCardOf(event);
@@ -147,6 +151,7 @@ export function bindRuleSortEvents() {
         if (event.dataTransfer) {
             event.dataTransfer.effectAllowed = 'move';
             event.dataTransfer.setData('text/plain', String(dragSourceIndex));
+            event.dataTransfer.setDragImage(transparentDragImage, 0, 0);
         }
         card.classList.add('is-dragging');
     }
@@ -157,8 +162,9 @@ export function bindRuleSortEvents() {
         event.preventDefault();
         const rect = card.getBoundingClientRect();
         const after = event.clientX > rect.left + rect.width / 2;
-        card.classList.toggle('is-drop-after', after);
-        card.classList.toggle('is-drop-before', !after);
+        // 先清掉上一张卡片的指示，避免连续拖动时多处同时亮着。
+        $('.blai-home-card').removeClass('is-drop-before is-drop-after');
+        card.classList.add(after ? 'is-drop-after' : 'is-drop-before');
     }
 
     function onDragLeave(event) {

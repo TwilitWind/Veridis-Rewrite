@@ -58,12 +58,12 @@
     box-shadow: none !important;
 }
 
-/* 生成参数并入「API 连接」白卡：内部只留一条分隔线，不再自成一张卡。 */
+/* 生成参数并入「API 连接」白卡：不再画分隔线，靠块间距分区。 */
 #blai-purifier-popup.blai-app-shell .blai-ai-generation-host {
     min-width: 0;
     margin-top: var(--blai-space-16);
-    padding-top: var(--blai-space-14);
-    border-top: var(--blai-border-1) solid var(--border-color);
+    padding-top: 0;
+    border-top: 0;
 }
 
 #blai-purifier-popup.blai-app-shell .blai-ai-generation-host > .blai-ai-section {

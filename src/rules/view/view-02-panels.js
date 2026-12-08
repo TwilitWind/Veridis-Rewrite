@@ -23,12 +23,21 @@ export function renderSubrulesToModal() {
     const moveCollapsed = extension_settings[extensionName]?.subruleMoveActionsCollapsed !== false;
     const visibleSubrules = rulesUiState.currentEditingSubrules
         .map((sub, index) => ({ sub, index }))
-        .filter((entry) => activeFilter === 'all' || getRewriteMode(entry.sub) === activeFilter);
+        .filter(({ sub }) => {
+            if (activeFilter === 'all') return true;
+            if (activeFilter === 'enabled') return sub.enabled !== false;
+            if (activeFilter === 'disabled') return sub.enabled === false;
+            return getRewriteMode(sub) === activeFilter;
+        });
 
     if (visibleSubrules.length === 0) {
-        const emptyHint = activeFilter === 'ai'
-            ? '这个分组没有 AI 改写的规则。'
-            : '这个分组没有程序改写的规则。';
+        const emptyHints = {
+            ai: '这个分组没有 AI 改写的规则。',
+            program: '这个分组没有程序改写的规则。',
+            enabled: '这个分组没有已启用的规则。',
+            disabled: '这个分组没有未启用的规则。',
+        };
+        const emptyHint = emptyHints[activeFilter] || '这个分组没有符合筛选条件的规则。';
         container.html(`<div class="blai-subrule-empty">${emptyHint}</div>`);
         return;
     }
