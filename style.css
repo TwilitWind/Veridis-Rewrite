@@ -2118,7 +2118,8 @@ body.blai-mode-sheet-open{overflow: hidden}
 .blai-ai-guide-section{display: grid;gap: var(--blai-space-8)}
 .blai-ai-guide-section h4{margin: 0;color: var(--text-main);font-size: var(--blai-font-13);font-weight: var(--blai-weight-bold);line-height: 1.35}
 .blai-ai-guide-section p{margin: 0;color: var(--text-secondary)}
-.blai-ai-guide-section code{color: var(--accent-ink);font-family: var(--monoFontFamily,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace)}
+.blai-ai-guide-section code{color: var(--accent-ink);font-family: var(--monoFontFamily,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);font-size: inherit;line-height: inherit;background: var(--blai-surface-none);border: 0;border-radius: 0;padding: 0}
+.blai-ai-guide-code code{color: var(--text-main)}
 .blai-ai-guide-code{margin: 0;padding: var(--blai-space-10) var(--blai-space-12);border-radius: var(--blai-radius-8);background: var(--bg-surface);color: var(--text-main);font-family: var(--monoFontFamily,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);font-size: var(--blai-font-11-5);line-height: 1.55;white-space: pre-wrap;overflow-wrap: anywhere}
 .blai-ai-guide-formats{display: grid;grid-template-columns: repeat(2,minmax(0,1fr));gap: var(--blai-space-10)}
 .blai-ai-guide-format{min-width: 0;display: grid;gap: var(--blai-space-6);padding: var(--blai-space-10);border-radius: var(--blai-radius-8);background: var(--bg-surface)}
@@ -2126,7 +2127,6 @@ body.blai-mode-sheet-open{overflow: hidden}
 .blai-ai-guide-macros{display: grid;gap: var(--blai-space-8)}
 .blai-ai-guide-macro{display: grid;gap: var(--blai-space-4);padding: var(--blai-space-10);border-radius: var(--blai-radius-8);background: var(--bg-surface)}
 .blai-ai-guide-macro>code{font-size: var(--blai-font-12);font-weight: var(--blai-weight-bold)}
-.blai-ai-guide-note{padding: var(--blai-space-8) var(--blai-space-10);border-radius: var(--blai-radius-8);background: var(--bg-surface)}
 .blai-ai-guide-actions{display: flex;flex-wrap: wrap;gap: var(--blai-space-8)}
 #blai-ai-prompt-guide-modal .blai-ai-prompt-modal-actions{width: 100%;max-width: none;justify-self: end;justify-content: flex-end}
 @media screen and (max-width: 600px){.blai-ai-guide-formats{grid-template-columns: 1fr}

@@ -142,9 +142,22 @@
     color: var(--text-secondary);
 }
 
+/* 酒馆裸 code 规则会给所有 code 上黑底白字 + 描边；在浅色主题里，深色代码块
+   套在白卡上会变成看不清的黑块。说明弹窗内的 code 全部改读插件语义令牌，
+   保留等宽字形，但不继承宿主的底色、描边和内边距。 */
 .blai-ai-guide-section code {
     color: var(--accent-ink);
     font-family: var(--monoFontFamily, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+    font-size: inherit;
+    line-height: inherit;
+    background: var(--blai-surface-none);
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+}
+
+.blai-ai-guide-code code {
+    color: var(--text-main);
 }
 
 .blai-ai-guide-code {
@@ -197,12 +210,6 @@
 .blai-ai-guide-macro > code {
     font-size: var(--blai-font-12);
     font-weight: var(--blai-weight-bold);
-}
-
-.blai-ai-guide-note {
-    padding: var(--blai-space-8) var(--blai-space-10);
-    border-radius: var(--blai-radius-8);
-    background: var(--bg-surface);
 }
 
 .blai-ai-guide-actions {
