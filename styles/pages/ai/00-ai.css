@@ -232,11 +232,14 @@
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
+    /* textarea 焦点外环画在框外 1.5px；容器若与它四边贴合，外环会被 overflow 裁成
+       圆角处一小段蓝弧。留 2px 让外环完整落在容器内。 */
+    padding: var(--blai-space-2);
 }
 
 #blai-ai-prompt-modal .blai-ai-prompt-expanded {
-    width: 100% !important;
-    height: 100% !important;
+    width: calc(100% - var(--blai-space-4)) !important;
+    height: calc(100% - var(--blai-space-4)) !important;
     min-height: 0 !important;
     box-sizing: border-box !important;
     resize: none !important;

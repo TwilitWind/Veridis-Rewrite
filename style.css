@@ -1964,8 +1964,8 @@ body.blai-mode-sheet-open{overflow: hidden}
 #blai-ai-prompt-modal .blai-ai-prompt-modal-title h3{margin: 0 !important;color: var(--text-main) !important;font-size: var(--blai-fs-title) !important;font-weight: var(--blai-weight-bold) !important;line-height: 1.2 !important;display: inline-flex !important;align-items: center !important;gap: var(--blai-space-8) !important}
 #blai-ai-prompt-modal .blai-ai-prompt-modal-title p{margin: 0 !important;color: var(--text-secondary) !important;font-size: var(--blai-font-12) !important;font-weight: var(--blai-weight-bold) !important;line-height: 1.4 !important}
 #blai-ai-prompt-modal #blai-ai-prompt-modal-close{width: var(--blai-size-40) !important;min-width: var(--blai-size-40) !important;height: var(--blai-size-40) !important;min-height: var(--blai-size-40) !important;border-radius: var(--blai-radius-sm) !important;display: inline-grid !important;place-items: center !important}
-#blai-ai-prompt-modal .blai-ai-prompt-scroll{min-height: 0;overflow-y: auto;overscroll-behavior: contain}
-#blai-ai-prompt-modal .blai-ai-prompt-expanded{width: 100% !important;height: 100% !important;min-height: 0 !important;box-sizing: border-box !important;resize: none !important;padding: var(--blai-space-14) !important;font-size: var(--blai-font-14) !important;line-height: 1.55 !important}
+#blai-ai-prompt-modal .blai-ai-prompt-scroll{min-height: 0;overflow-y: auto;overscroll-behavior: contain;padding: var(--blai-space-2)}
+#blai-ai-prompt-modal .blai-ai-prompt-expanded{width: calc(100% - var(--blai-space-4)) !important;height: calc(100% - var(--blai-space-4)) !important;min-height: 0 !important;box-sizing: border-box !important;resize: none !important;padding: var(--blai-space-14) !important;font-size: var(--blai-font-14) !important;line-height: 1.55 !important}
 #blai-ai-prompt-modal .blai-ai-prompt-modal-actions{width: 100%;max-width: var(--blai-size-420);justify-self: end}
 #blai-purifier-popup.blai-app-shell .page-panel[data-page="ai"]{align-content: start}
 #blai-purifier-popup.blai-app-shell .blai-ai-settings{width: 100%;min-width: 0;display: grid;gap: var(--blai-panel-gap)}
