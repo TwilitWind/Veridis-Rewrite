@@ -20,7 +20,7 @@
     display: block;
 }
 
-/* 深度净化工作区：与「编辑规则集」弹窗同规格的居中大卡片——宽 560、
+/* 深度净化工作区：与「编辑规则」弹窗同规格的居中大卡片——宽 560、
    高 calc(var(--blai-viewport-h) - 28px)，层级紧贴遮罩之上。 */
 #blai-deep-clean-workspace {
     position: fixed;

@@ -460,6 +460,7 @@
 .blai-diff-empty > i:first-child {
     flex: 0 0 auto;
     color: var(--accent-ink);
+    line-height: inherit;
 }
 
 /* 正文中的图标动作：图标与文字同一 flex 行，间距由父级 gap 控制。 */
@@ -883,7 +884,7 @@
     justify-content: center;
 }}
 
-/* 电脑端与「规则分组」弹窗同一套固定尺寸：宽 560px、高 calc(var(--blai-viewport-h) - 28px)。
+/* 电脑端与「编辑规则」弹窗同一套固定尺寸：宽 560px、高 calc(var(--blai-viewport-h) - 28px)。
    内容区改为 flex 自适应，统计条 / 图例 / 操作条都固定，只有差异正文滚动。 */
 @media (min-width: 1025px) {
 #blai-diff-modal {

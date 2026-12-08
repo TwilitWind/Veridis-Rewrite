@@ -102,7 +102,7 @@
        否则提示语（placeholder）会比同排控件大一整号。 */
     font-size: var(--blai-font-13) !important;
     border-radius: var(--blai-control-radius) !important;
-    /* 弹窗里的输入框与主界面同一套：无边框，靠控件底色分层，焦点态另描内环 */
+    /* 弹窗里的输入框与主界面同一套：无边框，靠控件底色分层，焦点态另描外侧环 */
     border: 0 !important;
     padding: var(--blai-input-pad-inline);
     background: var(--blai-input-bg) !important;
@@ -314,7 +314,7 @@
     min-height: var(--blai-dialog-btn-height, var(--blai-size-32));
     height: var(--blai-dialog-btn-height, var(--blai-size-32));
     max-height: var(--blai-dialog-btn-height, var(--blai-size-32));
-    padding: var(--blai-dialog-btn-pad, var(--blai-modal-btn-pad));
+    padding: var(--blai-transfer-btn-pad);
     font-size: var(--blai-modal-btn-font-size);
 }
 

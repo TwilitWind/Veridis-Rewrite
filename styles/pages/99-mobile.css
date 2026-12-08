@@ -174,7 +174,7 @@
         box-shadow: var(--blai-ring-inset) var(--blai-border-highlight) !important;
     }
 
-    /* 输入框/文本域/下拉：字段无边框，焦点只出现一条 1.5px 内环。
+    /* 输入框/文本域/下拉：字段无边框，焦点环画在框外，不占内容区。
        复选框不走这条：否则已勾选的原生勾会被浅底盖成「空框」。 */
     :is(#blai-purifier-popup, .blai-modal-shell) :is(input:not([type="checkbox"]):not(.blai-ai-embedded-field), textarea, select:not(.blai-ai-embedded-field)):is(:focus, :focus-visible) {
         border-color: transparent !important;

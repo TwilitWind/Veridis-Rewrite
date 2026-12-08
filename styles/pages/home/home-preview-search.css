@@ -249,8 +249,8 @@
 }}
 
 @media (min-width: 601px) {#blai-rule-transfer-modal > .blai-transfer-content {
-    width: min(var(--blai-size-720), 100%);
-    max-width: var(--blai-size-720);
+    width: min(var(--blai-transfer-dialog-w), 100%);
+    max-width: var(--blai-transfer-dialog-w);
     max-height: calc(var(--blai-viewport-h) - clamp(var(--blai-size-48), 8vw, var(--blai-size-88)));
     border-radius: var(--blai-radius-lg);
 }}
@@ -277,7 +277,7 @@
 
 #blai-rule-transfer-modal > .blai-transfer-content {
     width: 100%;
-    max-width: var(--blai-size-420);
+    max-width: var(--blai-dialog-w);
     max-height: calc(var(--blai-viewport-h) - var(--blai-size-40));
     border: var(--blai-border-1) solid var(--border-color);
     border-radius: var(--blai-radius-lg);

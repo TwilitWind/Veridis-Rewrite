@@ -239,7 +239,7 @@
     padding: var(--blai-input-pad-inline);
     /* 与自绘下拉触发器同一档圆角，输入框/文本域/下拉框视觉统一。 */
     border-radius: var(--blai-control-radius);
-    /* 字段去边框：层级由 --blai-control-bg 承担，焦点只出现一条 1.5px 内环。 */
+    /* 字段去边框：层级由 --blai-control-bg 承担，焦点环画在框外。 */
     border: 0;
     background: var(--blai-input-bg);
     color: var(--text-main);
@@ -258,9 +258,9 @@
 
 .blai-input:focus, .blai-textarea:focus,
 :is(#blai-purifier-popup, .blai-modal-shell) :is(.blai-input, .blai-textarea):focus {
-    /* 无边框字段的 1.5px 内环由上面「所有输入控件」统一规则提供；
-       这里只把宿主 textarea:focus 的主题色边框压成透明。 */
-    border-color: transparent !important;
+    /* 无边框字段的 1.5px 焦点环画在框外；宿主 textarea:focus 会临时长出 1px 边框，
+       把 0.5px 吃进内容区并让文字位移，这里把边框宽度锁回 0。 */
+    border: 0 !important;
 }
 
 .blai-input.blai-invalid, .blai-textarea.blai-invalid {

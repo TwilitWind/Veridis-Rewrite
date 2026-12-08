@@ -49,9 +49,9 @@ export function mountDiffRewriteHelp() {
 export function buildBaselineEmptyHtml() {
     return '<div class="blai-diff-empty">'
         + '<i class="fa-solid fa-circle-info" aria-hidden="true"></i>'
-        + '这条消息还没有改写记录。确定正文写好后，可以把它记为原文并立即改写：'
+        + '<span class="blai-diff-empty-text">这条消息还没有改写记录。确定正文写好后，可以把它记为原文并立即改写：'
         + '<button id="blai-diff-baseline-btn" type="button" class="blai-icon-btn blai-diff-baseline-btn" aria-label="按当前正文建立净化基线" title="按当前正文建立净化基线">建立基线</button>'
-        + '</div>';
+        + '</span></div>';
 }
 
 export function buildRevertedEmptyHtml(currentText) {
@@ -60,23 +60,23 @@ export function buildRevertedEmptyHtml(currentText) {
         : '当前文本与保留原文不同。';
     return '<div class="blai-diff-empty">'
         + '<i class="fas fa-shield-halved" aria-hidden="true"></i>'
-        + `此消息已撤回并处于免净化保护状态，${state}重新净化会以当前正文为输入，保留你的手动改动。`
+        + `<span class="blai-diff-empty-text">此消息已撤回并处于免净化保护状态，${state}重新净化会以当前正文为输入，保留你的手动改动。`
         + '点击 <span class="blai-diff-inline-action"><i class="fas fa-wand-magic-sparkles blai-diff-inline-icon" aria-hidden="true"></i><span>重新净化文本</span></span>'
-        + '</div>';
+        + '</span></div>';
 }
 
 export function buildRevertedHistoryLostHtml() {
     return '<div class="blai-diff-empty">'
         + '<i class="fas fa-shield-halved" aria-hidden="true"></i>'
-        + '历史对比文本已超出保留范围。重新净化会以当前正文为输入，保留你的手动改动。'
+        + '<span class="blai-diff-empty-text">历史对比文本已超出保留范围。重新净化会以当前正文为输入，保留你的手动改动。'
         + '点击 <span class="blai-diff-inline-action"><i class="fas fa-wand-magic-sparkles blai-diff-inline-icon" aria-hidden="true"></i><span>重新净化文本</span></span>'
-        + '</div>';
+        + '</span></div>';
 }
 
 export function buildManualEditHintHtml() {
     return '<div class="blai-diff-empty" data-diff-section="manual">'
         + '<i class="fa-solid fa-pen" aria-hidden="true"></i>'
-        + '当前消息已被手动编辑；下方已标出手改内容。撤回会保留你的改动，与手改重叠或无法定位的改写项会跳过。'
+        + '<span class="blai-diff-empty-text">当前消息已被手动编辑；下方已标出手改内容。撤回会保留你的改动，与手改重叠或无法定位的改写项会跳过。</span>'
         + '</div>';
 }
 

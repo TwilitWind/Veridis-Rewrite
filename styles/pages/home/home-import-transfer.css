@@ -363,7 +363,7 @@
     flex: 1 1 0;
     min-width: 0;
     font-size: var(--blai-font-12);
-    padding: var(--blai-btn-pad);
+    padding: var(--blai-transfer-btn-pad);
 }
 
 .blai-rule-search-header {
@@ -494,7 +494,7 @@
 }
 
 #blai-rule-transfer-modal .blai-transfer-content {
-    width: min(var(--blai-size-480), 100%);
+    width: min(var(--blai-transfer-dialog-w), 100%);
     max-height: calc(var(--blai-viewport-h) - var(--blai-size-48));
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;

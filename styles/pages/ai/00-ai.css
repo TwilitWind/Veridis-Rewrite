@@ -443,7 +443,7 @@
     padding-right: var(--blai-input-pad-inline) !important;
 }
 
-/* 焦点内环画在输入框自身：外层是透明布局容器，若画 :focus-within 会把框外图标也圈进去。 */
+/* 焦点环画在输入框自身外侧：外层是透明布局容器，若画 :focus-within 会把框外图标也圈进去。 */
 #blai-purifier-popup.blai-app-shell :is(.blai-ai-control > .blai-input, .blai-ai-key-control > .blai-input, .blai-ai-prompt-input):focus {
     outline: none !important;
     outline-offset: 0 !important;

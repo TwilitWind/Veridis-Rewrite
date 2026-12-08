@@ -59,7 +59,7 @@ export function renderSubrulesToModal() {
         if (remark) {
             remarkHTML = `
                 <div class="blai-subrule-remark">
-                    <i class="fas fa-info-circle" aria-hidden="true"></i>${safeHtml(remark)}
+                    <i class="fas fa-info-circle" aria-hidden="true"></i><span class="blai-subrule-remark-text">${safeHtml(remark)}</span>
                 </div>
             `;
         }

@@ -124,7 +124,7 @@
   /* 交互控件的重复几何，收成单一出处：改写一处全站同步，避免各页写各自的字面量。 */
   --blai-focus-offset: 2px;       /* :focus-visible 描边与控件的间距（按钮/开关/菜单项一致） */
   --blai-ring-inset: inset 0 0 0 var(--blai-border-1); /* 1px 内描边环，颜色由使用处叠加 */
-  --blai-ring-focus: inset 0 0 0 1.5px; /* 无边框控件唯一焦点环，颜色由使用处叠加（design.md 1.5px 上限） */
+  --blai-ring-focus: 0 0 0 var(--blai-border-1-5); /* 焦点环画在边框外侧，不占内容区；原 inset 1.5px 会把基边框 1px 多出的 0.5px 压进文字 */
   /* 说明按钮与说明气泡：工具页与 API 页共用同一套几何。 */
   --blai-info-trigger-size: var(--blai-size-18);
   --blai-info-popover-width: var(--blai-size-280);
@@ -278,10 +278,12 @@
   --blai-scrim-color: color-mix(in srgb, black var(--blai-scrim-alpha), transparent);
   --blai-loading-blur: 5px;
 
-  /* 尺寸分两档：对话框由内容决定高度，大弹窗桌面定高、手机全屏。 */
+  /* 尺寸分两档：对话框由内容决定高度，大弹窗桌面定高、手机全屏。
+     分组转移只有一个下拉和三个按钮，不跟大弹窗一起放宽。 */
   --blai-dialog-w: var(--blai-size-420);
   --blai-modal-w: var(--blai-size-560);
   --blai-modal-h-offset: var(--blai-size-28);
+  --blai-transfer-dialog-w: var(--blai-size-480);
 
   /* 表单字段标签（分组名称 / 规则列表 / 备注 / 处理方式 / 查找内容 / 替换为 等）功能相同：
      字号与上下间距收成一组 token，双端一致，避免各弹窗各写内联 style。
@@ -338,6 +340,8 @@
   --blai-modal-btn-pad: var(--blai-btn-pad);
   --blai-modal-btn-margin: var(--blai-space-0);
   --blai-modal-btn-height: var(--blai-size-32);
+  /* 转移弹窗底栏按钮跟随所属弹窗的对话框按钮档，桌面/手机各有一处真源。 */
+  --blai-transfer-btn-pad: var(--blai-dialog-btn-pad, var(--blai-btn-pad));
   /* 弹窗卡片左右留白：底栏按钮、中小弹窗卡片共用同一来源。
      以前中小弹窗散落 18/22/14 三档，改一处要翻多个 ID 规则，这里统一收口。 */
   --blai-modal-pad-x: var(--blai-space-20);

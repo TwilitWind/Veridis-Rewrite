@@ -206,8 +206,7 @@
     margin: 0 0 var(--blai-space-12);
     padding: var(--blai-space-10) var(--blai-space-12);
     display: flex;
-    align-items: center;
-    flex-wrap: wrap;
+    align-items: flex-start;
     gap: var(--blai-space-6);
     border: var(--blai-border-1) solid color-mix(in srgb, var(--blai-border-highlight) 26%, var(--border-color));
     border-radius: var(--blai-radius-8);
@@ -215,6 +214,13 @@
     color: var(--text-secondary);
     font-size: var(--blai-font-12);
     line-height: 1.6;
+}
+
+/* 长文本必须由独立 flex 项承接换行：裸文本节点会被整段挤到下一行，
+   让左侧图标独占一行；span 可收缩后文本在图标右侧自然折行。 */
+#blai-diff-modal .blai-diff-modal-content .blai-diff-empty-text {
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
 #blai-diff-modal .blai-diff-modal-content > .blai-diff-empty:last-child {

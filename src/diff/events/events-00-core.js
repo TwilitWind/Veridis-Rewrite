@@ -322,13 +322,13 @@ export function createDiffEventsCore() {
         const controller = new AbortController();
         comparisonController = controller;
         const branchKey = getMessageDiffBranchKey(msg);
-        contentEl.html('<div class="blai-diff-empty"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>正在比较文本…</div>');
+        contentEl.html('<div class="blai-diff-empty"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i><span class="blai-diff-empty-text">正在比较文本…</span></div>');
         let rendered;
         try {
             rendered = await renderDiffDocumentInBackground(pairs, mode, { signal: controller.signal });
         } catch (error) {
             if (controller.signal.aborted) return;
-            contentEl.html(`<div class="blai-diff-empty"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>文本比较失败：${escapeHtml(error.message)}</div>`);
+            contentEl.html(`<div class="blai-diff-empty"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span class="blai-diff-empty-text">文本比较失败：${escapeHtml(error.message)}</span></div>`);
             syncDiffStats(msg);
             syncDiffNavState();
             return;

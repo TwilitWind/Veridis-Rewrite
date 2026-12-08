@@ -426,6 +426,11 @@
     gap: var(--blai-space-4);
 }
 
+/* 说明文字独立成 flex 项，长备注在图标右侧折行，不让图标独占一行。 */
+.blai-subrule-remark-text {
+    min-width: 0;
+}
+
 .blai-subrule-preview {
     display: flex;
     align-items: center;
@@ -502,7 +507,7 @@
 
 .blai-transfer-btn {
     flex: 1;
-    padding: var(--blai-btn-pad);
+    padding: var(--blai-transfer-btn-pad);
     border-radius: var(--blai-radius-sm);
     border: var(--blai-border-1) solid var(--border-color);
     background: var(--bg-surface);

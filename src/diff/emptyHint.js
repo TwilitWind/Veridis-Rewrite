@@ -14,5 +14,5 @@ export function buildEmptyRewriteHint() {
     const reason = !aiEnabled && aiModeCount > 0
         ? `已关闭 AI 改写，${aiModeCount} 条 AI 模式规则不参与程序净化；当前规则在这条原文上没有程序命中。开启 AI 改写后重新净化即可生效。`
         : '当前规则在这条原文上没有命中任何替换项，原文与净化结果一致。';
-    return `<div class="blai-diff-empty"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>本次净化没有产生改写。${reason}</div>`;
+    return `<div class="blai-diff-empty"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span class="blai-diff-empty-text">本次净化没有产生改写。${reason}</span></div>`;
 }
