@@ -12,7 +12,7 @@
 
 ## 焦点 / 高亮
 
-- 焦点 / 选中 / 悬停的边框高亮色统一走 `--blai-border-highlight`（= 当前主题 `--accent-color`）：带边框控件把边框与内描边染成同一色，不叠 outline / 外阴影；无边框控件只在 `focus-visible` 用一条 1.5px 内环，静态不画框（宿主原生 `textarea:focus` 会画自己的主题色边框，叠成两种颜色）。
+- 焦点 / 选中 / 悬停的边框高亮色统一走 `--blai-border-highlight`（= 当前主题 `--accent-color`）：带边框控件把边框与内描边染成同一色，不叠 outline / 外阴影；焦点环统一走 `--blai-ring-focus`（1.5px，画在边框外侧），只让描边变粗绝不挤占内容区，静态不画框（宿主原生 `textarea:focus` 会画自己的主题色边框，插件用 `border: 0 !important` 压掉，避免叠成两种颜色并挤压文字）。
 - 只有字段内 UI 图标按钮用 `--blai-focus-fill` 铺满自身方块，不画描边；通用按钮 outline 明确排除 `.blai-ai-icon-button`、`.blai-ai-embedded-button`、`.blai-native-select-trigger`、`.blai-preset-menu-item`（描边会被右侧图标截断成半截高亮框）。
 
 ## 改写反馈

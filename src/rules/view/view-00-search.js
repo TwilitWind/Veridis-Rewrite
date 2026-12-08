@@ -79,10 +79,10 @@ const RULE_SEARCH_HISTORY_STORAGE_KEY = 'blai-rule-search-history';
 
 export const RULE_EDIT_FILTER_LABELS = {
     all: '全部',
-    ai: 'AI 改写',
-    program: '程序改写',
     enabled: '已启用',
     disabled: '未启用',
+    ai: 'AI 改写',
+    program: '程序改写',
 };
 
 // 菜单打开时会被移到 body（逃出卡片 overflow: hidden），此时 closest('.blai-edit-filter-wrap') 找不到它，
