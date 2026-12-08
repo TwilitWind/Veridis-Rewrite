@@ -41,7 +41,7 @@
 #blai-feedback-workspace .blai-feedback-local-heading p {
     margin-top: var(--blai-space-5);
     color: var(--text-secondary);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-body);
     line-height: 1.55;
 }
 
@@ -191,18 +191,18 @@
     margin: 0;
 }
 
-/* 3 个诊断记录的次级标题：比主标题（15px）小一档，拉开层次。
+/* 3 个诊断记录的次级标题统一 sub 档：比主标题小一档，拉开层次。
    有记录时 h3 在 .diagnostic-heading 内，无记录时是 .diagnostic-record 直接子级，统一覆盖。 */
 #blai-feedback-workspace .blai-feedback-diagnostic-record h3 {
     margin: 0;
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-sub);
     line-height: 1.35;
 }
 
 #blai-feedback-workspace .blai-feedback-diagnostics-intro p {
     margin: var(--blai-space-5) 0 0;
     color: var(--text-secondary);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-body);
 }
 
 #blai-feedback-workspace .blai-feedback-diagnostic-record {

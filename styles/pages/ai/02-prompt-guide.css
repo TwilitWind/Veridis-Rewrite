@@ -76,12 +76,14 @@
 }
 }
 
+/* 格式说明是按问号展开的对话框，不是全屏大弹窗：卡片走容器色，
+   内部示例代码块退回画布色，仍靠一层明度差表达层级。 */
 #blai-ai-prompt-guide-modal .blai-modal-card {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
     gap: var(--blai-space-12);
     padding: var(--blai-modal-pad-x);
-    background: var(--bg-base);
+    background: var(--bg-surface);
     border: 0;
     box-shadow: none;
 }
@@ -132,7 +134,7 @@
 .blai-ai-guide-section h4 {
     margin: 0;
     color: var(--text-main);
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-sub);
     font-weight: var(--blai-weight-bold);
     line-height: 1.35;
 }
@@ -164,7 +166,7 @@
     margin: 0;
     padding: var(--blai-space-10) var(--blai-space-12);
     border-radius: var(--blai-radius-8);
-    background: var(--bg-surface);
+    background: var(--bg-base);
     color: var(--text-main);
     font-family: var(--monoFontFamily, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
     font-size: var(--blai-font-11-5);
@@ -185,7 +187,7 @@
     gap: var(--blai-space-6);
     padding: var(--blai-space-10);
     border-radius: var(--blai-radius-8);
-    background: var(--bg-surface);
+    background: var(--bg-base);
 }
 
 .blai-ai-guide-format > span {
@@ -204,7 +206,7 @@
     gap: var(--blai-space-4);
     padding: var(--blai-space-10);
     border-radius: var(--blai-radius-8);
-    background: var(--bg-surface);
+    background: var(--bg-base);
 }
 
 .blai-ai-guide-macro > code {

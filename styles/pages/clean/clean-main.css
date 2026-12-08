@@ -96,7 +96,7 @@
 #blai-purifier-popup .blai-clean-section-header p {
     margin-top: var(--blai-space-4);
     color: var(--text-secondary);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-body);
     line-height: 1.5;
     text-wrap: pretty;
 }
@@ -113,15 +113,15 @@
 #blai-purifier-popup :is(.blai-clean-subhead, .blai-clean-list-label) > i {
     width: var(--blai-size-16);
     flex: none;
-    /* 图标跟随标题文字色，不再单独用强调色，避免两个标题看起来像两个色块。 */
+    /* 图标与二级标题同档、同色，不再单独用强调色或正文档，避免图标比文字小一号。 */
     color: inherit;
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-sub);
     line-height: 1;
     text-align: center;
 }
 
 #blai-purifier-popup :is(.blai-clean-subhead, .blai-clean-list-label) > strong {
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-sub);
     font-weight: var(--blai-weight-bold);
 }
 

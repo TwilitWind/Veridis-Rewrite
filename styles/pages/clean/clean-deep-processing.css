@@ -31,7 +31,7 @@
 #blai-deep-clean-workspace .blai-deep-clean-processing-intro p {
     margin-top: var(--blai-space-7);
     color: var(--text-secondary);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-body);
     line-height: 1.5;
 }
 

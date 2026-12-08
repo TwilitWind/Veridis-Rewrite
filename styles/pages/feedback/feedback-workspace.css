@@ -330,13 +330,21 @@
     border: 0;
 }
 
+/* 字段名与子表单标签仍是正文信息，不加到标题档。 */
 #blai-feedback-workspace .blai-feedback-fieldset legend,
-#blai-feedback-workspace .blai-feedback-control > span,
+#blai-feedback-workspace .blai-feedback-control > span {
+    margin: 0;
+    color: var(--text-main);
+    font-size: var(--blai-font-12);
+    font-weight: var(--blai-weight-bold);
+}
+
+/* 附件区 / 预览区是容器内二级标题，统一 sub 档。 */
 #blai-feedback-workspace .blai-feedback-attachments h3,
 #blai-feedback-workspace .blai-feedback-preview h3 {
     margin: 0;
     color: var(--text-main);
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-sub);
     font-weight: var(--blai-weight-bold);
 }
 

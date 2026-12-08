@@ -481,6 +481,9 @@
     z-index: var(--blai-z-modal-raised);
 }
 
+/* 对话框卡片一律取当前主题容器色；手机端由 99-mobile.css 的同名规则补齐。
+   手机端全屏自适应的大弹窗（编辑规则、全局提示词、深度清理、净化对比等）
+   由各模块显式改用 --bg-base，不在这里翻转。 */
 .blai-modal-card {
     box-sizing: border-box;
     border-radius: var(--blai-radius-lg);

@@ -43,9 +43,11 @@
 | 改说明气泡 | 模板按钮加 `data-blai-info-trigger="<面板 id>"`，面板用 `.blai-info-popover`；交互在 `ui/infoPopover.js`，样式在 `styles/components/08-info-popover.css`，几何 token 在 `tokens/03-scale.css` |
 | 改主题配色 | `styles/tokens/02-themes.css` 对应主题的令牌段 + 该主题的特殊分区规则；新主题还要扩展 `select option` 与 `data-theme` 容器列表 |
 | 改弹窗尺寸 | `styles/pages/home/home-breakpoints.css` 的 `@media (min-width: 601px)` 段（四处同一把尺子） |
+| 改容器内字号层级 | `styles/tokens/03-scale.css` 的 `--blai-fs-*` 五档；主标题 title、次级标题 sub、标题下说明 body + `--text-secondary`、状态 / 计数 note。落点在 `pages/ai/00-ai.css`、`pages/clean/clean-main.css`、`pages/tools/00-tools.css`、`pages/feedback/feedback-*.css`、`pages/99-mobile.css`，手机端随五档整体 +1px |
 | 改手机端标题字号 / 提交反馈单列 | `styles/pages/99-mobile.css`（最后加载的跨页收尾） |
 | 改 AI 连接标题行 | `styles/pages/ai/01-ai.css` 的 `@media (max-width: 600px)` 段：开关绝对定位到最右，标题在整条栏里居中 |
 | 改手机端顶栏留白 | `styles/layouts/00-shell.css`、`styles/pages/home/home-topbar.css`、`styles/pages/feedback/feedback-diagnostics.css` 各自的窄屏段 |
+| 改弹窗 / 对话框背景 | `styles/components/02-controls.css` 的 `.blai-modal-card` 基线用 `--bg-surface`；中小对话框直接继承，手机端由 `pages/99-mobile.css` 的同名规则补齐。工作区型大弹窗各自显式 `--bg-base`（编辑分组 / 编辑子规则在 `home-breakpoints.css`，全局提示词在 `pages/ai/00-ai.css`，深度清理在 `clean-deep-shell.css`，净化对比在 `pages/diff/01-diff-polish.css`）；格式说明弹窗在 `pages/ai/02-prompt-guide.css` 按对话框用容器色、内部块用画布底 |
 | 改字段底色 / 输入框边框 | `styles/tokens/02-themes.css` 的 `--blai-field-bg / --blai-field-bg-hover / --blai-field-border` 白名单：默认容器表面 + 边框，只有 AI 页与 AI 弹窗把 `--blai-input-bg` 接进来并去边框；落点在 `components/02-controls.css`、`03-toasts.css`、`06-native-select.css`、`pages/99-mobile.css`。非 AI 不写 `background:transparent` |
 | 改跟随酒馆控件色 | `styles/tokens/02-themes.css` 的 auto 段：混少量 `--text-main` 决定明暗方向，浅色宿主比容器略深、深色略浅；不要再混 `--accent-color` |
 | 改 AI 返回格式兼容 | `aiRewrite/response.js` 的 `collectJsonObjectCandidates` / `getAiRewriteResponseFormat`；只放宽外层包装（裸 JSON、四种代码块、混合文字中的对象），id / 数量 / 值类型语义校验不放松 |

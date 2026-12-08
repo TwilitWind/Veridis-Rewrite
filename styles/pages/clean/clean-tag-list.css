@@ -322,7 +322,7 @@
 }
 
 #blai-purifier-popup .blai-clean-danger-content h3 {
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-sub);
     font-weight: var(--blai-weight-bold);
     line-height: 1.35;
 }

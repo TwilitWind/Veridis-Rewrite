@@ -168,7 +168,9 @@
     align-items: stretch;
 }
 
+/* 全屏提示词编辑器属于大弹窗：卡片走画布底，抬起面只留给输入控件。 */
 #blai-ai-prompt-modal .blai-ai-prompt-modal-card {
+    background: var(--bg-base);
     width: 100vw !important;
     height: var(--blai-viewport-h) !important;
     max-width: none !important;
@@ -276,7 +278,8 @@
     margin: 0 !important;
     margin-top: var(--blai-space-4) !important;
     color: var(--text-secondary) !important;
-    font-size: var(--blai-font-11) !important;
+    /* 标题下引导说明比次级标题小一档，用 body + 次级文字色，不再压到 note 档。 */
+    font-size: var(--blai-fs-body) !important;
     line-height: 1.45 !important;
 }
 

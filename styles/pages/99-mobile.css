@@ -39,11 +39,17 @@
         font-size: var(--blai-fs-title);
     }
 
+    /* 反馈页四个页签的内容标题与其他页容器主标题同档。 */
     #blai-purifier-popup.blai-app-shell :is(.blai-feedback-local-heading h2, .blai-feedback-diagnostics-intro h2) {
+        font-size: var(--blai-fs-title);
+    }
+
+    /* 附件 / 预览 / 诊断记录标题是容器内二级标题；字段名与文件说明仍是正文信息。 */
+    #blai-purifier-popup.blai-app-shell :is(.blai-feedback-attachments h3, .blai-feedback-preview h3, .blai-feedback-diagnostic-record h3) {
         font-size: var(--blai-fs-sub);
     }
 
-    #blai-purifier-popup.blai-app-shell :is(.blai-feedback-fieldset legend, .blai-feedback-control > span, .blai-feedback-attachments h3, .blai-feedback-preview h3, .blai-feedback-file-copy > span, .blai-feedback-diagnostic-record h3) {
+    #blai-purifier-popup.blai-app-shell :is(.blai-feedback-fieldset legend, .blai-feedback-control > span, .blai-feedback-file-copy > span) {
         font-size: var(--blai-mobile-type-small);
     }
 

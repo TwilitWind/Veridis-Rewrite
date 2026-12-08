@@ -134,7 +134,7 @@
 
 #blai-deep-clean-workspace .blai-deep-clean-header #blai-deep-clean-description {
     color: var(--text-secondary);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-body);
     line-height: 1.35;
 }
 
