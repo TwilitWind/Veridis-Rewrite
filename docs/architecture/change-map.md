@@ -46,6 +46,12 @@
 | 改手机端标题字号 / 提交反馈单列 | `styles/pages/99-mobile.css`（最后加载的跨页收尾） |
 | 改 AI 连接标题行 | `styles/pages/ai/01-ai.css` 的 `@media (max-width: 600px)` 段：开关绝对定位到最右，标题在整条栏里居中 |
 | 改手机端顶栏留白 | `styles/layouts/00-shell.css`、`styles/pages/home/home-topbar.css`、`styles/pages/feedback/feedback-diagnostics.css` 各自的窄屏段 |
+| 改字段底色 / 输入框边框 | `styles/tokens/02-themes.css` 的 `--blai-field-bg / --blai-field-bg-hover / --blai-field-border` 白名单：默认容器表面 + 边框，只有 AI 页与 AI 弹窗把 `--blai-input-bg` 接进来并去边框；落点在 `components/02-controls.css`、`03-toasts.css`、`06-native-select.css`、`pages/99-mobile.css`。非 AI 不写 `background:transparent` |
+| 改跟随酒馆控件色 | `styles/tokens/02-themes.css` 的 auto 段：混少量 `--text-main` 决定明暗方向，浅色宿主比容器略深、深色略浅；不要再混 `--accent-color` |
+| 改 AI 返回格式兼容 | `aiRewrite/response.js` 的 `collectJsonObjectCandidates` / `getAiRewriteResponseFormat`；只放宽外层包装（裸 JSON、四种代码块、混合文字中的对象），id / 数量 / 值类型语义校验不放松 |
+| 改提示词格式说明 / 宏 | `aiRewrite/promptGuide.js` + `templates/purifier-page-ai.html`、`purifier-modals.html`、`purifier-prompt-guide.html`；说明弹窗只读，不提供插入按钮；宏按钮用 `mousedown` 捕获 textarea 选区再 `setRangeText`。新增模板要登记 `ui/shell.js` 的 `templateIds` 与初始化清理选择器 |
+| 改编辑弹窗底距 / 替换项胶囊 | `styles/pages/home/home-breakpoints.css`：正文末尾留白只由滚动区 `padding-bottom` 提供，底栏不再叠 `padding-top`；替换项胶囊用容器色 `--bg-surface` |
+| 改日志显示 / 操作 | `aiRewrite/debugView.js` 管中文文案映射，`feedback/diagnosticsFormat.js` 是诊断时间 / 标题 / 摘要表 / 可复制文本的唯一真源；页签断言写 `button[data-feedback-view]`，复制 / 导出 / 清空统一纯图标 |
 
 ### 样式文件职责速查
 

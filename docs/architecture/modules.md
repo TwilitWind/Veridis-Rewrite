@@ -41,7 +41,8 @@
 | `runtime.js`（最大模块） | 自动/手动改写调度、目标校验、过期拒绝、终稿合并；总开关关闭返回空任务 |
 | `task.js` / `state.js` | 任务快照与新鲜度、运行时状态 |
 | `matching.js` | `collectAiScopeSegments`、`getAiScopeRequestText`、`compileAiMatchers`、`collectAiMatches`、`buildRewriteItems`、`resolveRewriteTrackedRanges`、`applyAiProgramFallbackMatches` |
-| `planning.js` / `generation.js` / `response.js` | 提示词渲染与分组、`generateRaw` 封装与错误分类、返回结构校验 |
+| `planning.js` / `generation.js` / `response.js` | 提示词渲染与分组、`generateRaw` 封装与错误分类、返回结构校验；`response.js` 接受裸 JSON、四种代码块与混合文字中的对象，只放宽外层包装，语义校验不变 |
+| `promptGuide.js` | 全局提示词格式说明弹窗（只读）与「宏」快速填入；在 `mousedown` 阶段捕获 textarea 选区，插入时恢复焦点与选区后 `setRangeText` |
 | `additionalParameters.js` | `parseYamlObject` / `parseYamlList` / `buildAdditionalApiParams` / `hasAdditionalParameters` |
 | `apply.js` | `applyAcceptedRewrites`、`applyProgramFallbackRewrites` |
 | `commentProtection.js` | XML 注释与 html 代码块范围不参与匹配 |
