@@ -69,10 +69,11 @@
        不再出现「强调色内环 + 宿主色外框」两种颜色叠在一起。 */
     --blai-border-highlight: var(--accent-color);
     /* 交互控件反馈态：hover 只在 @media (hover:hover) 生效（触屏不粘滞），
-       active 双端通用且只用底色，不再做点击缩放。 */
-    --blai-control-hover-bg: color-mix(in srgb, var(--accent-color) 12%, var(--bg-surface));
-    --blai-control-hover-ink: var(--accent-ink);
-    --blai-control-active-bg: color-mix(in srgb, var(--accent-color) 20%, var(--bg-surface));
+       active 双端通用且只用中性底色，不再做点击缩放。强调色块只留给「选中 / 展开」
+       的 --blai-focus-fill，避免悬停、按下、选中三种状态长得一样。 */
+    --blai-control-hover-bg: var(--blai-control-bg-hover);
+    --blai-control-hover-ink: var(--text-main);
+    --blai-control-active-bg: var(--blai-control-bg-pressed);
     /* AI 连接区复合字段里的图标按钮与左侧输入/下拉共用同一块底色，独立成语义 token。 */
     --blai-ai-embedded-button-bg: var(--blai-control-bg);
     /* 危险实心块（删除类按钮）上的文字色 */

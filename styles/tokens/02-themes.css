@@ -96,11 +96,11 @@
     --text-main: #E0E2E6;
     --text-secondary: #ABAEB7;
     --border-color: #383E4A;
-    /* 深色控件取深蓝灰：比容器色 #262A33 微亮一档，带蓝相但不抢强调蓝，
-       不再用中性灰——深底上中性灰会发黑发脏。 */
-    --blai-control-bg: #303A4A;
-    --blai-control-bg-hover: #39465B;
-    --blai-control-bg-pressed: #43536A;
+    /* 深色控件只比容器 #262A33 提亮一档，三通道同步上移，保留同一支冷灰蓝相；
+       不再单独加强蓝通道，否则在墨夜里像贴了一块跳色的蓝片。 */
+    --blai-control-bg: #31353E;
+    --blai-control-bg-hover: #3C4048;
+    --blai-control-bg-pressed: #474B53;
     --blai-input-bg: var(--blai-control-bg);
     --status-danger: #D95757;
     --status-success: #70BF56;
@@ -191,10 +191,11 @@
     --text-main: #D5D9E0;
     --text-secondary: #A3AAB6;
     --border-color: #454C57;
-    /* 柔灰控件也收进蓝灰系：比容器色 #31363E 微亮一档，保留冷色层次，不混浅正文。 */
-    --blai-control-bg: #3D4656;
-    --blai-control-bg-hover: #475369;
-    --blai-control-bg-pressed: #52617B;
+    /* 柔灰控件沿用本主题的冷灰相，只比容器 #31363E 微亮一档；
+       不再借墨夜的深蓝灰，两套深色主题各自成体系。 */
+    --blai-control-bg: #3B4048;
+    --blai-control-bg-hover: #454A51;
+    --blai-control-bg-pressed: #4E535B;
     --blai-input-bg: var(--blai-control-bg);
     --status-danger: #BF616A;
     --status-success: #7FBF86;

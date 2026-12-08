@@ -27,6 +27,8 @@
 | 改 AI 改写快捷入口位置 | `aiRewrite/composerButton.js` 的 `updateManagedComposerButtonTree`：canonical 脚本合法且已在树首才原样保留，否则 `unshift` 重排；只认树首，不绑定具体按钮 |
 | 改反馈页提交按钮位置 | `feedback/view.js` 的 `.blai-feedback-form-actions` 位于右列附件区之后；`feedback-workspace.css` 靠右、与附件区 10px，底栏只留隐私说明 |
 | 给原生 select 选项加图标 | `ui/nativeSelectMenu.js` 读 `data-blai-icon`，自绘 trigger / menu 都渲染 `<i class="fas fa-*">`；图标类必须在 FA 6.5.2 存在 |
+| 改交互反馈态 | `styles/tokens/01-palette.css` 的 `--blai-control-hover-bg / --blai-control-hover-ink / --blai-control-active-bg` 是语义入口；hover 落点在 `layouts/00-shell.css`、`components/03-toasts.css`、`pages/home/home-toolbar.css`、`pages/ai/00-ai.css`，按下在 `components/11-feedback-states.css`；选中 / 展开读 `--blai-focus-fill`，不要三态共用蓝块；新增底色按样式文件登记 `css-frame-guard: allow` |
+| 改深色控件底色 | `styles/tokens/02-themes.css` 的 dark / dim 段：墨夜 `#31353E / #3C4048 / #474B53`，柔灰 `#3B4048 / #454A51 / #4E535B`；只比容器微亮并沿用本主题色相，别再让柔灰借墨夜的深蓝灰 |
 | 改弹窗顶栏字号 | `styles/tokens/03-scale.css` 的 `--blai-fs-control`（桌面 13 / 手机 14）：顶栏所有字形统一这一档，不再用 `--blai-fs-control-icon`；两弹窗顶栏几何在 `home-breakpoints.css`，关闭叉号在 `home-rule-edit-modal.css`，按钮盒仍 28px |
 | 改处理方式分段切换 | 模板 `#blai-modal-sub-rewrite-mode-segment` 是视觉层，`#blai-modal-sub-rewrite-mode` 仍是隐藏数据锚点（带 `.blai-visually-hidden`，不被自绘 select 接管）；`rules/events/events-01-ui.js` 的 `applySubruleRewriteModeUI()` 同步选中态与 AI 输入框显隐，点击绑定在 `events-07-subrule.js` |
 | 改正则语法高亮配色 | `styles/tokens/01-palette.css` 与 `02-themes.css` 的 `--re-*`：保留色相、`color-mix(..., var(--text-main))` 跟主题明度；`home-regex-highlight.css` 的覆盖层必须与 textarea 同字号/行高/字重，禁止加粗 |

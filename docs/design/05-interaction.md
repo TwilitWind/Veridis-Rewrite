@@ -10,10 +10,19 @@
 - 同排小状态与操作按钮用同字号、胶囊圆角；空态提示只留虚线框不要底色且左缘对齐输入框。
 - 需收窄的对话框底栏按钮靠右、按内容收窄不铺满，几何以编辑规则弹窗为准；内边距走 `--blai-dialog-*` 双端令牌，手机再收一档；编辑规则 / 子规则底栏与深度清理动作条不在此列（全宽大按钮显空）。
 
+## 交互态分层
+
+- 悬停（仅桌面 `@media (hover: hover)`）：轻按钮统一 `--blai-control-hover-bg`（中性微底）+ `--blai-control-hover-ink`（正文色）；不缩放、不换强调色。危险项保留危险色文字，只换同一中性底。
+- 按下（双端）：统一 `--blai-control-active-bg`，它别名到 `--blai-control-bg-pressed`，比悬停再深一档；仍不缩放。
+- 选中 / 展开（持续态）：才用 `--blai-focus-fill` + `--blai-focus-ink`。选中规则写在 hover 之后，鼠标停在激活项上也不会被中性 hover 抹掉。
+- 键盘焦点：独立按钮用 `--blai-ring-focus` 外描边；字段内图标按钮因容器裁切改用 `--blai-focus-fill`，但 hover 不得再借这个强调色块。
+- 禁用：降透明度 + `pointer-events:none` + `aria-disabled`；手机端没有 hover，只保留按下 / 选中 / 焦点 / 禁用。
+- 主按钮与危险按钮保留自己的语义色，但按下仍走同一中性底，不为它们另造一套蓝色 hover 块。
+
 ## 焦点 / 高亮
 
-- 焦点 / 选中 / 悬停的边框高亮色统一走 `--blai-border-highlight`（= 当前主题 `--accent-color`）：带边框控件把边框与内描边染成同一色，不叠 outline / 外阴影；焦点环统一走 `--blai-ring-focus`（1.5px，画在边框外侧），只让描边变粗绝不挤占内容区，静态不画框（宿主原生 `textarea:focus` 会画自己的主题色边框，插件用 `border: 0 !important` 压掉，避免叠成两种颜色并挤压文字）。
-- 只有字段内 UI 图标按钮用 `--blai-focus-fill` 铺满自身方块，不画描边；通用按钮 outline 明确排除 `.blai-ai-icon-button`、`.blai-ai-embedded-button`、`.blai-native-select-trigger`、`.blai-preset-menu-item`（描边会被右侧图标截断成半截高亮框）。
+- 焦点 / 选中的强调色统一走 `--blai-border-highlight`（= 当前主题 `--accent-color`）：带边框控件把边框与内描边染成同一色，不叠 outline / 外阴影；焦点环统一走 `--blai-ring-focus`（1.5px，画在边框外侧），只让描边变粗绝不挤占内容区，静态不画框（宿主原生 `textarea:focus` 会画自己的主题色边框，插件用 `border: 0 !important` 压掉，避免叠成两种颜色并挤压文字）。
+- 只有字段内 UI 图标按钮的键盘焦点用 `--blai-focus-fill` 铺满自身方块，不画描边；通用按钮 outline 明确排除 `.blai-ai-icon-button`、`.blai-ai-embedded-button`、`.blai-native-select-trigger`、`.blai-preset-menu-item`（描边会被右侧图标截断成半截高亮框）。
 
 ## 改写反馈
 

@@ -554,8 +554,8 @@
 
 #blai-purifier-popup.blai-app-shell .blai-ai-icon-button:hover {
     border-color: transparent !important;
-    background: var(--blai-focus-fill) !important;
-    color: var(--blai-focus-ink) !important;
+    background: var(--blai-control-hover-bg) !important;
+    color: var(--blai-control-hover-ink) !important;
 }
 }
 
@@ -566,11 +566,20 @@
     box-shadow: none;
 }
 
-#blai-purifier-popup.blai-app-shell :is(.blai-ai-icon-button, .blai-ai-embedded-button):is(:focus-visible, :active) {
+/* 键盘焦点是「定位」，字段内图标用强调色块；按下是短暂反馈，回中性深色，
+   两者拆开后不再出现「一悬停就像已选中」的误读。 */
+#blai-purifier-popup.blai-app-shell :is(.blai-ai-icon-button, .blai-ai-embedded-button):focus-visible {
     outline: none;
     box-shadow: none;
     background: var(--blai-focus-fill);
     color: var(--blai-focus-ink);
+}
+
+#blai-purifier-popup.blai-app-shell :is(.blai-ai-icon-button, .blai-ai-embedded-button):active {
+    outline: none;
+    box-shadow: none;
+    background: var(--blai-control-active-bg);
+    color: var(--text-main);
 }
 
 #blai-purifier-popup.blai-app-shell .blai-ai-icon-button:disabled {
@@ -661,8 +670,8 @@
 
 
 #blai-purifier-popup.blai-app-shell .blai-ai-embedded-button:hover {
-    background: var(--blai-focus-fill) !important;
-    color: var(--blai-focus-ink) !important;
+    background: var(--blai-control-hover-bg) !important;
+    color: var(--blai-control-hover-ink) !important;
 }
 }
 

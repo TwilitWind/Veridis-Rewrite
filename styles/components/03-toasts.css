@@ -1,4 +1,5 @@
 /* css-frame-guard: allow .blai-input */
+/* css-frame-guard: allow .blai-icon-btn */
 /* 插件自有浮层提示：toast 容器与内容排版。宿主 toastr 不在此接管。 */
 
 .blai-toast {
@@ -92,7 +93,8 @@
 #blai-purifier-popup .blai-icon-btn:hover,
 .blai-modal-shell .blai-icon-btn:not(.blai-subrule-pref-toggle):not(.blai-subrule-back-btn):hover
 {
-    background: var(--bg-surface) !important;
+    background: var(--blai-control-hover-bg) !important;
+    color: var(--blai-control-hover-ink) !important;
     transform: none !important;
 }
 }

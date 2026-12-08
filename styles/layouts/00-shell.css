@@ -1,4 +1,5 @@
 /* 应用外壳：导航 rail、顶栏、页面容器、两栏等高。 */
+/* css-frame-guard: allow .blai-global-icon-button */
 
 /* 常驻的 Veridis 应用外壳及其响应式布局。 */
 
@@ -223,7 +224,7 @@
     display: inline-grid;
     place-items: center;
     border: 0;
-    border-radius: 0;
+    border-radius: var(--blai-radius-sm);
     background: transparent;
     color: var(--text-main);
     box-shadow: none;
@@ -233,8 +234,8 @@
 
 
 #blai-purifier-popup .blai-global-icon-button:hover {
-    background: transparent;
-    color: var(--accent-ink);
+    background: var(--blai-control-hover-bg);
+    color: var(--blai-control-hover-ink);
 }
 }
 

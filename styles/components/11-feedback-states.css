@@ -1,5 +1,6 @@
 /* css-frame-guard: allow .blai-app-shell */
-/* 交互反馈态：Active 双端通用微弱底色；Disabled 视觉置灰并彻底阻断交互。
+/* 交互反馈态：Active 双端通用中性微深底（--blai-control-active-bg），
+   与「选中 / 展开」的强调色块明确分开；Disabled 视觉置灰并阻断交互。
    放在层叠末端，避免被各页 hover 规则压过；不新增 !important。 */
 
 #blai-purifier-popup button:not(:disabled):not(.accent):not([class*="primary"]):not(.is-active):not([aria-pressed="true"]):active,

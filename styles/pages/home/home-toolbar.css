@@ -1,4 +1,7 @@
 /* 首页：页头、预设下拉、工具栏、批量面板、规则卡。与 02-home.css（弹窗）按页面 / 弹窗分区，保持合并顺序相邻。 */
+/* css-frame-guard: allow .blai-home-toolbar-button */
+/* css-frame-guard: allow .blai-home-card-menu-toggle */
+/* css-frame-guard: allow .blai-home-card-pencil */
 
 
 #blai-purifier-popup .blai-home-page {
@@ -263,19 +266,26 @@
 }@media (hover: hover) {
 
 
-#blai-purifier-popup .blai-home-toolbar-button:hover, #blai-purifier-popup .blai-home-toolbar-button.blai-active {
-    background: color-mix(in srgb, var(--text-main) 6%, transparent);
-    color: var(--accent-ink);
+#blai-purifier-popup .blai-home-toolbar-button:hover,
+#blai-purifier-popup .blai-home-toolbar-button-primary:hover {
+    background: var(--blai-control-hover-bg);
+    color: var(--blai-control-hover-ink);
 }
 }
 
+/* 激活筛选是持续态，用强调色块；放在 hover 之后，鼠标停在激活项上也不会被中性 hover 抹掉。 */
+#blai-purifier-popup .blai-home-toolbar-button.blai-active {
+    background: var(--blai-focus-fill);
+    color: var(--blai-focus-ink);
+}
+
+/* 主按钮保留强调色文字，但底色仍走统一的中性 hover，不用第二套蓝块。 */
 #blai-purifier-popup .blai-home-toolbar-button-primary {
     color: var(--accent-ink);
 }@media (hover: hover) {
 
 
 #blai-purifier-popup .blai-home-toolbar-button-primary:hover {
-    background: color-mix(in srgb, var(--accent-color) 10%, transparent);
     color: var(--accent-ink);
 }
 }
@@ -483,8 +493,8 @@
 
 
 #blai-purifier-popup .blai-home-card-menu-toggle:hover, #blai-purifier-popup .blai-home-card-pencil:hover {
-    background: var(--bg-surface);
-    color: var(--text-main);
+    background: var(--blai-control-hover-bg);
+    color: var(--blai-control-hover-ink);
 }
 }
 
