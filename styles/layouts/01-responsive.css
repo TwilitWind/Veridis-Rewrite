@@ -40,6 +40,24 @@
     padding-bottom: 0;
 }
 
+/* AI / 净化 / 工具 / 日志四页：滚动视口铺满 .pages，不再用固定上下留白夹住内容。
+   留白改放在页面根容器内部，随内容一起滚走；这与首页规则卡 / 日志正文的做法一致。 */
+#blai-purifier-popup.blai-app-shell .pages:has(> .page-panel.active:is([data-page="ai"], [data-page="clean"], [data-page="tools"], [data-page="feedback"])) {
+    padding: 0;
+}
+
+#blai-purifier-popup.blai-app-shell .page-panel:is([data-page="ai"], [data-page="clean"], [data-page="tools"], [data-page="feedback"]) {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+}
+
+#blai-purifier-popup.blai-app-shell :is(.blai-ai-settings, .blai-clean-page, .blai-tools-page) {
+    padding: var(--blai-canvas-pad);
+    box-sizing: border-box;
+}
+
 #blai-purifier-popup :is(.blai-ai-columns, .blai-clean-columns, .blai-tools-columns) {
     gap: var(--blai-column-gap) !important;
 }
@@ -192,17 +210,10 @@
 @media (max-width: 600px) {
     /* 手机端首页规则卡外边距 12px，与顶栏文字起点对齐；顶栏自身不动。
        反馈页仍沿用紧凑的 6px 边距。用变量合并为单条强制声明，不抬高闸门基线。 */
-    #blai-purifier-popup .blai-home-page .blai-home-rules {
-        --blai-mobile-content-margin: var(--blai-space-12);
-    }
-
-    #blai-purifier-popup .blai-feedback-page .blai-feedback-workspace-content {
-        --blai-mobile-content-margin: var(--blai-space-6);
-    }
-
+    /* 默认档在 tokens/03-scale.css，两个页面的实际档位由 99-mobile.css 覆盖。 */
     #blai-purifier-popup .blai-home-page .blai-home-rules,
     #blai-purifier-popup .blai-feedback-page .blai-feedback-workspace-content {
-        margin: var(--blai-mobile-content-margin, var(--blai-space-6)) !important;
+        margin: var(--blai-mobile-content-margin) !important;
     }
 
     /* 五页背景左右内边距统一：.pages 不留白，AI/净化/工具内容容器自己收 6px；

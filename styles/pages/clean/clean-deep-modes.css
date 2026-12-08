@@ -14,11 +14,13 @@
     color: var(--text-secondary);
     text-align: left;
     cursor: pointer;
-}
+}@media (hover: hover) {
+
 
 #blai-deep-clean-workspace .blai-deep-clean-mode-option:hover {
     background: var(--bg-surface);
     color: var(--text-main);
+}
 }
 
 /* 单选自绘：圆点用 background 画，不用伪元素，避免叠加。 */
@@ -225,10 +227,12 @@
     gap: var(--blai-space-9);
     border-radius: var(--blai-radius-sm);
     cursor: pointer;
-}
+}@media (hover: hover) {
+
 
 #blai-deep-clean-workspace .blai-deep-clean-choice:hover {
     background: color-mix(in srgb, var(--bg-base) 54%, var(--bg-surface));
+}
 }
 
 /* 复选框自绘：勾直接用 background-image 画，不用伪元素——避免与原生/其它勾叠加成两个。 */

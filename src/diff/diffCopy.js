@@ -61,7 +61,7 @@ export function buildRevertedEmptyHtml(currentText) {
     return '<div class="blai-diff-empty">'
         + '<i class="fas fa-shield-halved" aria-hidden="true"></i>'
         + `此消息已撤回并处于免净化保护状态，${state}重新净化会以当前正文为输入，保留你的手动改动。`
-        + '点击 <i class="fas fa-wand-magic-sparkles blai-diff-inline-icon"></i> 重新净化文本。'
+        + '点击 <span class="blai-diff-inline-action"><i class="fas fa-wand-magic-sparkles blai-diff-inline-icon" aria-hidden="true"></i><span>重新净化文本</span></span>'
         + '</div>';
 }
 
@@ -69,7 +69,7 @@ export function buildRevertedHistoryLostHtml() {
     return '<div class="blai-diff-empty">'
         + '<i class="fas fa-shield-halved" aria-hidden="true"></i>'
         + '历史对比文本已超出保留范围。重新净化会以当前正文为输入，保留你的手动改动。'
-        + '点击 <i class="fas fa-wand-magic-sparkles blai-diff-inline-icon"></i> 重新净化文本。'
+        + '点击 <span class="blai-diff-inline-action"><i class="fas fa-wand-magic-sparkles blai-diff-inline-icon" aria-hidden="true"></i><span>重新净化文本</span></span>'
         + '</div>';
 }
 

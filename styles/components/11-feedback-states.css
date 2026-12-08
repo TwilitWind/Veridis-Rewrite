@@ -1,0 +1,27 @@
+/* css-frame-guard: allow .blai-app-shell */
+/* 交互反馈态：Active 双端通用微弱底色；Disabled 视觉置灰并彻底阻断交互。
+   放在层叠末端，避免被各页 hover 规则压过；不新增 !important。 */
+
+#blai-purifier-popup button:not(:disabled):not(.accent):not([class*="primary"]):not(.is-active):not([aria-pressed="true"]):active,
+#blai-purifier-popup .field.blai-proxy-field:not(.is-disabled):not(.is-active):active,
+.blai-modal-shell button:not(:disabled):not(.accent):not([class*="primary"]):not(.is-active):not([aria-pressed="true"]):active,
+#blai-purifier-popup .blai-global-icon-button:active,
+#blai-purifier-popup .blai-home-dataset-actions button:active,
+#blai-purifier-popup .blai-home-toolbar-button:active,
+#blai-purifier-popup .blai-home-batch-actions button:active,
+#blai-purifier-popup .blai-home-card-menu-toggle:active,
+#blai-purifier-popup .blai-home-card-pencil:active,
+#blai-purifier-popup.blai-app-shell .text-btn:not(:disabled):active,
+#blai-purifier-popup.blai-app-shell .mini-btn:not(:disabled):active,
+#blai-purifier-popup.blai-app-shell .round-btn:not(:disabled):active,
+#blai-purifier-popup.blai-app-shell .rail-btn:not(:disabled):active,
+#blai-purifier-popup.blai-app-shell .nav-item:not(:disabled):active,
+#blai-purifier-popup.blai-app-shell .blai-icon-btn:not(:disabled):active,
+#blai-purifier-popup .blai-tools-primary-button:active {
+    background-color: var(--blai-control-active-bg);
+}
+
+:is(#blai-purifier-popup, .blai-modal-shell, #blai-tour-layer, #blai-feedback-workspace, .blai-portal-menu, .blai-native-select-menu, .blai-feedback-area-options)
+    :is(button, a, input, select, textarea, [role="button"], .blai-proxy-field):is(:disabled, .is-disabled, .blai-is-disabled) {
+    pointer-events: none;
+}

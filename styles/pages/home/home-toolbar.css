@@ -13,18 +13,20 @@
 
 #blai-purifier-popup .blai-home-preset-field {
     position: relative;
-    width: clamp(var(--blai-size-180), 20vw, var(--blai-size-240));
+    width: auto;
+    max-width: min(var(--blai-size-280), 32vw);
     min-width: 0;
-    flex: 0 1 clamp(var(--blai-size-180), 20vw, var(--blai-size-240));
+    flex: 0 1 auto;
+    display: inline-flex;
+    align-items: center;
 }
 
-/* 下拉箭头统一用 Font Awesome 字体图标（fa-chevron-down），不再用两条描边拼三角 */
+/* 下拉箭头是文字按钮的一部分：紧跟当前预设文本，不再绝对贴右留空槽。 */
 #blai-purifier-popup .blai-home-preset-field::after {
     content: '\f078';
-    position: absolute;
-    top: 50%;
-    right: var(--blai-space-12);
-    transform: translateY(-50%);
+    position: static;
+    margin-left: var(--blai-space-6);
+    flex: 0 0 auto;
     font-family: 'Font Awesome 6 Free';
     font-size: var(--blai-font-11);
     font-weight: var(--blai-weight-icon);
@@ -35,16 +37,18 @@
 
 #blai-purifier-popup .blai-home-preset-select,
 #blai-purifier-popup .blai-preset-select-trigger {
-    width: 100%;
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
     height: var(--blai-size-42);
     box-sizing: border-box;
-    padding: 0 var(--blai-space-38) 0 var(--blai-space-14) !important;
-    /* 与全站输入框/下拉框同一套：1px 边框 + 弱填充 + 10px 圆角 */
-    border: var(--blai-border-1) solid var(--border-color) !important;
-    border-radius: var(--blai-radius-10);
+    padding: 0 !important;
+    /* 顶栏预设是文字型切换入口，不是表单字段：静态无边框、无背景。 */
+    border: 0 !important;
+    border-radius: var(--blai-radius-sm);
     appearance: none;
     -webkit-appearance: none;
-    background-color: var(--blai-input-bg) !important;
+    background-color: var(--blai-surface-none) !important;
     background-image: none !important;
     color: var(--text-main);
     font: inherit;
@@ -55,10 +59,11 @@
     cursor: pointer;
 }
 
-/* 自绘触发按钮里的当前值：超出省略，给右侧箭头留空间 */
+/* 自绘触发按钮里的当前值：超长省略，箭头紧跟省略号；短名字不占固定宽。 */
 #blai-purifier-popup .blai-preset-select-trigger #blai-preset-select-label {
     display: block;
     min-width: 0;
+    max-width: var(--blai-size-240);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -125,18 +130,29 @@
     text-overflow: ellipsis;
     cursor: pointer;
     box-sizing: border-box;
-}
+}@media (hover: hover) {
+
 
 .blai-preset-menu .blai-preset-menu-item:hover,
-.blai-preset-menu .blai-preset-menu-item[aria-selected="true"] {
+.blai-preset-menu .blai-preset-menu-item[aria-selected="true"],
+.blai-preset-menu .blai-preset-menu-item:focus-visible {
+    outline: none;
     background: var(--blai-dropdown-active-bg);
     color: var(--blai-dropdown-active-ink);
     font-weight: var(--blai-dropdown-item-weight);
 }
+}@media (hover: hover) {
+
 
 /* 悬停只改文字色：底色已被强声明写死，这里再加一条强声明只会把层叠搞得更硬。 */
 #blai-purifier-popup .blai-home-preset-select:hover {
     color: var(--accent-ink);
+}
+}
+
+#blai-purifier-popup .blai-home-preset-select:focus-visible {
+    outline: none;
+    box-shadow: var(--blai-ring-focus) var(--blai-border-highlight);
 }
 
 #blai-purifier-popup .blai-home-metrics {
@@ -188,11 +204,13 @@
     font-size: var(--blai-font-12);
     font-weight: var(--blai-weight-normal);
     white-space: nowrap;
-}
+}@media (hover: hover) {
+
 
 #blai-purifier-popup .blai-home-dataset-actions button:hover {
-    background: var(--bg-surface);
+    background: var(--blai-control-bg-hover);
     color: var(--text-main);
+}
 }
 
 #blai-purifier-popup .blai-home-danger-action, #blai-purifier-popup .blai-home-dataset-actions .blai-home-danger-action {
@@ -242,20 +260,24 @@
     font-size: var(--blai-font-12);
     font-weight: var(--blai-weight-normal);
     white-space: nowrap;
-}
+}@media (hover: hover) {
+
 
 #blai-purifier-popup .blai-home-toolbar-button:hover, #blai-purifier-popup .blai-home-toolbar-button.blai-active {
     background: color-mix(in srgb, var(--text-main) 6%, transparent);
     color: var(--accent-ink);
 }
+}
 
 #blai-purifier-popup .blai-home-toolbar-button-primary {
     color: var(--accent-ink);
-}
+}@media (hover: hover) {
+
 
 #blai-purifier-popup .blai-home-toolbar-button-primary:hover {
     background: color-mix(in srgb, var(--accent-color) 10%, transparent);
     color: var(--accent-ink);
+}
 }
 
 /* 批量面板只留五个动作：不再嵌套卡片，也不放说明行；底部保留一档留白。 */
@@ -296,11 +318,13 @@
     font: inherit;
     font-size: var(--blai-font-12);
     white-space: nowrap;
-}
+}@media (hover: hover) {
+
 
 #blai-purifier-popup .blai-home-batch-actions button:hover {
     background: color-mix(in srgb, var(--text-main) 6%, transparent);
     color: var(--accent-ink);
+}
 }
 
 #blai-purifier-popup .blai-home-rules {
@@ -455,11 +479,13 @@
 #blai-purifier-popup :is(.blai-home-card-menu-toggle, .blai-home-card-pencil, .blai-home-card-risk) > i {
     width: var(--blai-size-14);
     text-align: center;
-}
+}@media (hover: hover) {
+
 
 #blai-purifier-popup .blai-home-card-menu-toggle:hover, #blai-purifier-popup .blai-home-card-pencil:hover {
     background: var(--bg-surface);
     color: var(--text-main);
+}
 }
 
 #blai-purifier-popup .blai-home-card-risk {

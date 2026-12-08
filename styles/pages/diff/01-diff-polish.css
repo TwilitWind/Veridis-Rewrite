@@ -58,12 +58,7 @@
 #blai-diff-modal[data-diff-font-size="small"] { --blai-diff-body-font-size: var(--blai-diff-font-small); }
 #blai-diff-modal[data-diff-font-size="large"] { --blai-diff-body-font-size: var(--blai-diff-font-large); }
 
-/* 两行顶栏共用的控件几何：第一行图标、第二行导航与筛选统一尺寸与右缘，
-   只在这里定义一次；桌面/手机各自换一个 token 值即可整体收紧。 */
-#blai-diff-modal {
-    --blai-diff-head-control: var(--blai-size-32);
-    --blai-diff-head-gap: var(--blai-space-4);
-}
+/* 两行顶栏控件几何的桌面默认值在 tokens/03-scale.css；手机端只覆盖同名令牌。 */
 
 /* 顶栏两行：标题独占一行；第二行四个功能按钮贴左，⋯ 与 × 贴右。 */
 #blai-diff-modal .blai-diff-modal-header {
@@ -96,12 +91,14 @@
 /* 悬停改为柔和底色渐显，取消整体放大（原来 scale(1.15) 显得笨重）。 */
 #blai-diff-modal :is(.blai-icon-btn, .blai-diff-modal-close) {
     transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
-}
+}@media (hover: hover) {
+
 
 #blai-diff-modal :is(.blai-icon-btn, .blai-diff-modal-close):hover {
     background-color: color-mix(in srgb, var(--accent-color) 14%, var(--bg-surface)) !important;
     color: var(--accent-ink) !important;
     transform: none;
+}
 }
 
 #blai-diff-modal .blai-diff-baseline-btn {
@@ -208,6 +205,10 @@
 #blai-diff-modal .blai-diff-modal-content .blai-diff-empty {
     margin: 0 0 var(--blai-space-12);
     padding: var(--blai-space-10) var(--blai-space-12);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--blai-space-6);
     border: var(--blai-border-1) solid color-mix(in srgb, var(--blai-border-highlight) 26%, var(--border-color));
     border-radius: var(--blai-radius-8);
     background: color-mix(in srgb, var(--accent-color) 6%, var(--bg-surface));
@@ -323,11 +324,7 @@
 }
 
 @media screen and (max-width: 600px) {
-/* 手机端两行控件一起收紧：保持同一 token、同一右缘，只是整体更小。 */
-#blai-diff-modal {
-    --blai-diff-head-control: var(--blai-size-28);
-    --blai-diff-head-gap: var(--blai-space-2);
-}
+/* 手机端两行控件一起收紧：同名令牌在 tokens/03-scale.css 的手机块里覆盖。 */
 #blai-diff-modal .blai-diff-header-primary,
 #blai-diff-modal .blai-diff-header-actions,
 #blai-diff-modal .blai-diff-toolbar {

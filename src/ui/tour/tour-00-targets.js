@@ -15,7 +15,7 @@ export function markGuidedTourSeen(kind) {
     const seen = extension_settings[extensionName].guidedTourSeen;
     if (kind === 'main') seen.main = true;
     else if (kind === 'deep-clean') seen.deepClean = true;
-    else throw new TypeError(`Unknown Veridis Rewrite guided tour: ${kind}`);
+    else throw new TypeError(`Unknown 本插件 guided tour: ${kind}`);
     saveSettingsDebounced();
 }
 
@@ -60,7 +60,7 @@ export function currentRulesetTourTarget() {
         || document.querySelector('.blai-home-topbar');
 }
 
-// 手机端五个规则集动作收进了省略号菜单，导览不能继续指向已隐藏的「导入」按钮。
+// 手机端五个预设动作收进了省略号菜单，导览不能继续指向已隐藏的「导入」按钮。
 export function presetImportTourTarget() {
     return isPhone()
         ? document.getElementById('blai-preset-actions-toggle')
@@ -99,7 +99,7 @@ export function createThemedTourLayer() {
     const rawTheme = document.getElementById('blai-purifier-popup')?.getAttribute('data-theme');
     const theme = normalizeThemeMode(rawTheme);
     if (theme !== rawTheme) {
-        throw new Error('Veridis Rewrite 主界面未提供有效主题，无法创建导览图层。');
+        throw new Error('本插件 主界面未提供有效主题，无法创建导览图层。');
     }
     const layer = document.createElement('div');
     layer.id = 'blai-tour-layer';

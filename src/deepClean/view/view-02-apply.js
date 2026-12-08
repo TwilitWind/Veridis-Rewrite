@@ -13,7 +13,7 @@ export function renderDeepCleanReview(session, lookaheadProgress = null) {
         $('#blai-deep-clean-content').html(`
             <section class="blai-deep-clean-review-shell" aria-label="深度清理审核">
                 <div class="blai-deep-clean-review-main">
-                    <section class="blai-deep-clean-review-area"><p class="blai-deep-clean-empty">所有最终候选均与冻结原文相同。</p></section>
+                    <section class="blai-deep-clean-review-area"><p class="blai-deep-clean-empty">所有最终结果均与冻结原文相同。</p></section>
                     <aside id="blai-deep-clean-lookahead" class="blai-deep-clean-batch-summary" aria-live="polite">${deepCleanLookaheadHtml(lookaheadProgress)}</aside>
                 </div>
                 <nav class="blai-deep-clean-review-navigation" aria-label="审核内容项导航"><span></span><strong>当前项 0 / 0</strong><span></span></nav>
@@ -142,7 +142,7 @@ export function renderDeepCleanInitialSelection(selection, presets = {}) {
                             <div class="blai-deep-clean-options">
                                 <label class="blai-deep-clean-option"><span>规则预设</span><select class="blai-deep-clean-select" data-deep-clean-option="presetName" aria-label="深度清理规则预设">${presetNames.length
         ? presetNames.map((name) => `<option value="${deepCleanSafeHtml(name)}" ${name === selection.presetName ? 'selected' : ''}>${deepCleanSafeHtml(name)}</option>`).join('')
-        : '<option value="">-- 当前规则 (未绑定存档) --</option>'}</select></label>
+        : '<option value="">-- 当前规则 (未绑定预设) --</option>'}</select></label>
                                 <fieldset class="blai-deep-clean-option">
                                     <legend>处理模式</legend>
                                     <div class="blai-deep-clean-mode-options" aria-label="深度清理处理模式">

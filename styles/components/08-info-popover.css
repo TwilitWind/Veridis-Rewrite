@@ -21,12 +21,14 @@
     cursor: pointer;
     transition: color var(--blai-duration-fast) var(--blai-ease-out),
         background-color var(--blai-duration-fast) var(--blai-ease-out);
-}
+}@media (hover: hover) {
+
 
 :is(#blai-purifier-popup, #blai-ai-generation-modal) .blai-info-trigger:hover,
 :is(#blai-purifier-popup, #blai-ai-generation-modal) .blai-info-trigger[aria-expanded="true"] {
     background: color-mix(in srgb, var(--accent-color) 12%, transparent);
     color: var(--accent-ink);
+}
 }
 
 :is(#blai-purifier-popup, #blai-ai-generation-modal) .blai-info-trigger:focus-visible {

@@ -93,15 +93,15 @@
     border: var(--blai-border-1) solid var(--blai-border-highlight);
     background: var(--accent-color);
     color: var(--accent-contrast);
-}
+}@media (hover: hover) {
+
 
 .blai-scope-tag-cancel:hover, .blai-scope-tag-confirm:hover {
     filter: brightness(1.03) !important;
 }
-
-.blai-scope-tag-cancel:active, .blai-scope-tag-confirm:active {
-    transform: scale(0.98) !important;
 }
+
+/* 点击反馈统一由 components/11-feedback-states.css 提供底色，不再做缩放。 */
 
 @media screen and (min-width: 601px) {
 #blai-scope-tag-editor-modal .blai-scope-tag-editor-card {

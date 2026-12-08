@@ -1,3 +1,4 @@
+/* css-frame-guard: allow .blai-regex-replacement-chip */
 /* 正则语法高亮 / 标志提示 / 测试区（子规则弹窗）：高亮层叠在查找输入框之上，
    输入框文字转透明、光标保留，不再另起一个高亮框。 */
 .blai-regex-input-wrap {
@@ -308,14 +309,14 @@
     display: inline-flex;
     align-items: center;
     max-width: 100%;
-    border-radius: var(--blai-radius-sm);
-    background: var(--bg-surface);
-    border: var(--blai-border-1) solid var(--border-color);
+    border-radius: var(--blai-radius-full);
+    background: var(--blai-control-bg);
+    border: 0;
 }
 
 .blai-regex-replacement-chip.is-active {
-    border-color: var(--blai-border-highlight);
-    box-shadow: var(--blai-ring-inset) color-mix(in srgb, var(--blai-border-highlight) 45%, transparent);
+    background: var(--blai-focus-fill);
+    color: var(--blai-focus-ink);
 }
 
 .blai-regex-replacement-chip-main {
@@ -324,7 +325,7 @@
     border: none;
     background: transparent;
     color: var(--text-main);
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-note);
     line-height: 1.35;
     white-space: nowrap;
     overflow: hidden;
@@ -337,13 +338,15 @@
     border: none;
     background: transparent;
     color: var(--text-secondary);
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-note);
     line-height: 1;
     cursor: pointer;
-}
+}@media (hover: hover) {
+
 
 .blai-regex-replacement-chip-remove:hover {
     color: var(--status-danger) !important;
+}
 }
 
 .blai-subrule-close-btn {
@@ -361,10 +364,12 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-}
+}@media (hover: hover) {
+
 
 .blai-subrule-close-btn:hover {
     color: var(--text-main) !important;
+}
 }
 
 .blai-subrule-footer {
@@ -393,11 +398,13 @@
     font-weight: var(--blai-weight-bold) !important;
     letter-spacing: 0 !important;
     box-shadow: none !important;
-}
+}@media (hover: hover) {
+
 
 .blai-subrule-footer-save:hover {
     background: color-mix(in srgb, var(--accent-color) 88%, var(--text-main) 12%) !important;
     border-color: color-mix(in srgb, var(--blai-border-highlight) 88%, var(--text-main) 12%) !important;
+}
 }
 
 .blai-subrule-card {
@@ -410,6 +417,34 @@
     padding: var(--blai-space-12) var(--blai-space-14);
     margin-bottom: var(--blai-space-12);
     box-shadow: 0 4px 10px color-mix(in srgb, var(--bg-base) 12%, transparent);
+}
+
+/* 图标与文字同处 flex 行，间距只由父级 gap 决定；图标不再写内联 margin。 */
+.blai-subrule-remark {
+    display: flex;
+    align-items: center;
+    gap: var(--blai-space-4);
+}
+
+.blai-subrule-preview {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--blai-space-6);
+}
+
+.blai-subrule-remark > i,
+.blai-subrule-preview > i {
+    flex: 0 0 auto;
+}
+
+.blai-subrule-remark > i {
+    color: var(--text-secondary);
+}
+
+.blai-subrule-preview > i {
+    color: var(--text-secondary);
+    font-size: var(--blai-fs-note);
 }
 
 .blai-subrule-field {
@@ -477,10 +512,12 @@
     white-space: nowrap;
     font-size: var(--blai-font-13);
     line-height: 1.2;
-}
+}@media (hover: hover) {
+
 
 .blai-transfer-btn:hover {
     background: var(--bg-surface) !important;
+}
 }
 
 #blai-preset-import-choice-modal {

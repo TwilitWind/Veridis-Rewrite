@@ -4,26 +4,58 @@ import { getMessageDomNode, resolveMessageIndexFromDomNode, isTrackableMessageDo
 import { isAssistantMessage, getLatestTrackableDiffIndices } from './tracking.js';
 
 // 只负责实时 Diff 按钮的 DOM 投影；可见性来自跟踪与设置。
-// 让尾部按钮永远贴在分支计数左侧：按实际渲染宽度让位，1/3 与 99/99 共用同一套算法。
-function syncBottomDiffButtonOffset(button, swipeBlock) {
+function isEffectivelyVisible(element) {
+    if (!element) return false;
+    const style = getComputedStyle(element);
+    if (style.display === 'none' || style.visibility === 'hidden') return false;
+    if ((Number(style.opacity) || 0) <= 0) return false;
+    const rect = element.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0;
+}
+
+/**
+ * 原生尾部行的实际锚点。
+ * 横向仍让开分支计数（1/3 与 99/99 共用同一套算法），
+ * 纵向改为对齐原生箭头中线，避免图标看着比箭头高/低半截。
+ */
+function resolveNativeBottomAnchors(swipeBlock) {
+    const arrow = swipeBlock?.querySelector('.swipe_right');
+    const counter = swipeBlock?.querySelector('.swipes-counter');
+    const horizontal = isEffectivelyVisible(counter) ? counter : (isEffectivelyVisible(arrow) ? arrow : null);
+    if (!horizontal) return null;
+    const vertical = isEffectivelyVisible(arrow) ? arrow : horizontal;
+    return { horizontal, vertical };
+}
+
+// 原生行存在时，把尾部按钮贴在该行左侧并与箭头垂直居中。
+function syncBottomDiffButtonOffset(button, anchors) {
     const apply = () => {
-        if (!button.isConnected) return;
-        const counter = swipeBlock?.querySelector('.swipes-counter') || swipeBlock;
-        if (!counter) return;
+        if (!button.isConnected || !anchors) return;
         const b = button.getBoundingClientRect();
-        const c = counter.getBoundingClientRect();
-        if (!b.width || !c.width) return;
+        const h = anchors.horizontal.getBoundingClientRect();
+        const v = anchors.vertical.getBoundingClientRect();
+        if (!b.width || !h.width || !v.height) return;
 
         const style = getComputedStyle(button);
         const currentRight = parseFloat(style.right) || 48;
         const currentBottom = parseFloat(style.bottom) || 6;
-        const nextRight = Math.max(8, currentRight + (b.right - (c.left - 8)));
-        const nextBottom = Math.max(0, currentBottom + ((b.top + b.height / 2) - (c.top + c.height / 2)));
+        const nextRight = Math.max(8, currentRight + (b.right - (h.left - 8)));
+        const nextBottom = Math.max(0, currentBottom + ((b.top + b.height / 2) - (v.top + v.height / 2)));
         button.style.setProperty('--blai-diff-swipe-offset', `${nextRight.toFixed(1)}px`);
         button.style.setProperty('--blai-diff-bottom-offset', `${nextBottom.toFixed(1)}px`);
     };
     apply();
     requestAnimationFrame(apply);
+}
+
+function createBottomDiffButton(index) {
+    const button = document.createElement('div');
+    button.className = 'blai-diff-btn blai-diff-btn-bottom fa-solid fa-clock-rotate-left interactable';
+    button.title = '查看净化对比（尾部触发）';
+    button.setAttribute('data-index', String(index));
+    button.setAttribute('tabindex', '0');
+    button.setAttribute('role', 'button');
+    return button;
 }
 
 export function ensureMessageDiffButton(index, messageNode) {
@@ -82,26 +114,46 @@ export function ensureMessageDiffButton(index, messageNode) {
     }
 
     const swipeBlock = messageNode.querySelector('.swipeRightBlock');
-    if (swipeBlock) {
-        const parent = swipeBlock.parentNode;
-        const existingBottom = parent?.querySelector('.blai-diff-btn-bottom');
+    if (!swipeBlock) return;
 
-        if (!shouldShow || !showBottomButton) {
-            if (existingBottom) existingBottom.remove();
-        } else if (!existingBottom && parent) {
-            const btnBottom = document.createElement('div');
-            btnBottom.className = 'blai-diff-btn blai-diff-btn-bottom fa-solid fa-clock-rotate-left interactable';
-            btnBottom.title = '查看净化对比（尾部触发）';
-            btnBottom.setAttribute('data-index', String(index));
-            btnBottom.setAttribute('tabindex', '0');
-            btnBottom.setAttribute('role', 'button');
-            parent.insertBefore(btnBottom, swipeBlock);
-            syncBottomDiffButtonOffset(btnBottom, swipeBlock);
-        } else if (existingBottom) {
-            existingBottom.setAttribute('data-index', String(index));
-            syncBottomDiffButtonOffset(existingBottom, swipeBlock);
-        }
+    const contentBlock = messageNode.querySelector('.mes_block') || messageNode;
+    const row = contentBlock.querySelector(':scope > .blai-diff-bottom-row');
+    let existingBottom = row?.querySelector('.blai-diff-btn-bottom')
+        || messageNode.querySelector('.blai-diff-btn-bottom');
+
+    if (!shouldShow || !showBottomButton) {
+        if (existingBottom) existingBottom.remove();
+        if (row && !row.querySelector('.blai-diff-btn-bottom')) row.remove();
+        return;
     }
+
+    const anchors = resolveNativeBottomAnchors(swipeBlock);
+    if (anchors) {
+        // 原生行可见：按钮回到消息根节点，保持原有的绝对定位锚点，
+        // 这样不会被 .mes_block 的 overflow 裁掉，也能和原生箭头同一行。
+        if (existingBottom && existingBottom.parentElement !== messageNode) messageNode.appendChild(existingBottom);
+        if (!existingBottom) {
+            existingBottom = createBottomDiffButton(index);
+            messageNode.appendChild(existingBottom);
+        }
+        if (row) row.remove();
+        existingBottom.setAttribute('data-index', String(index));
+        syncBottomDiffButtonOffset(existingBottom, anchors);
+        return;
+    }
+
+    // 原生行隐藏：在正文末尾生成插件专属行，图标静态右对齐，不再浮在 HTML 上。
+    let standaloneRow = row;
+    if (!standaloneRow) {
+        standaloneRow = document.createElement('div');
+        standaloneRow.className = 'blai-diff-bottom-row blai-diff-bottom-row--standalone';
+        contentBlock.appendChild(standaloneRow);
+    }
+    if (!existingBottom) existingBottom = createBottomDiffButton(index);
+    if (existingBottom.parentElement !== standaloneRow) standaloneRow.appendChild(existingBottom);
+    existingBottom.setAttribute('data-index', String(index));
+    existingBottom.style.removeProperty('--blai-diff-swipe-offset');
+    existingBottom.style.removeProperty('--blai-diff-bottom-offset');
 }
 
 function cleanupStrayDiffButtons(trackedSet) {
@@ -110,6 +162,9 @@ function cleanupStrayDiffButtons(trackedSet) {
         const mesNode = button.closest('.mes');
         const nodeIndex = resolveMessageIndexFromDomNode(mesNode);
         if (!trackedSet.has(index) || nodeIndex !== index || !isTrackableMessageDomNode(mesNode)) button.remove();
+    });
+    document.querySelectorAll('.blai-diff-bottom-row').forEach((row) => {
+        if (!row.querySelector('.blai-diff-btn-bottom')) row.remove();
     });
 }
 

@@ -1,3 +1,4 @@
+/* css-frame-guard: allow .blai-feedback-workspace-nav */
 /* 反馈页：工作区、视图标签、提交表单。 */
 
 /* 反馈工作区。 */
@@ -77,18 +78,20 @@
     border-radius: 0;
     background: transparent;
     color: var(--text-main);
-}
+}@media (hover: hover) {
+
 
 #blai-feedback-workspace .blai-feedback-workspace-header button:hover {
     color: var(--accent-ink);
+}
 }
 
 #blai-feedback-workspace .blai-feedback-workspace-nav {
     min-width: 0;
     flex: 1 1 auto;
     padding: 0;
-    /* 分隔线只保留顶栏一条；标签选中只用文字色，不再叠第二条线。 */
-    border-bottom: 0;
+    /* 标签指示条贴住这条低对比分隔线，与底边完全重合；不再另起一条重线。 */
+    border-bottom: var(--blai-border-1) solid var(--blai-border-soft);
     display: flex;
     align-items: flex-end;
     gap: var(--blai-space-2);
@@ -137,9 +140,10 @@
     padding-right: 0;
 }
 
-/* 选中态只用强调色，不再叠指示条：顶栏已有结构分隔线，两套信号会打架。 */
+/* 指示条画在文字 span 上，宽度与标题文字严格一致；span 的下内边距就是与分隔线的距离。 */
 #blai-feedback-workspace .blai-feedback-workspace-nav button > span {
     display: inline-block;
+    position: relative;
     padding-bottom: var(--blai-space-8);
     /* 上面 .blai-feedback-workspace-header span 把 header 内所有 span 染成强调色，
        会误伤这四个标签；这里显式继承按钮色，未选中保持浅色、选中才由按钮规则变强调色。 */
@@ -158,12 +162,25 @@
     font-weight: var(--blai-weight-bold);
 }
 
+#blai-feedback-workspace .blai-feedback-workspace-nav button.is-active > span::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--blai-border-1);
+    background: var(--accent-color);
+}
+
 /* 正文是一张白色圆角卡，与外层灰白底形成分区。 */
 #blai-feedback-workspace .blai-feedback-workspace-content {
     min-width: 0;
     min-height: 0;
     overflow-x: hidden;
     overflow-y: auto;
+    /* 日志表单很长；滚到底后不要把滚动链传给酒馆聊天页，
+       否则整块插件被顶上去，底栏下方露出宿主的黑色背景。 */
+    overscroll-behavior: contain;
     margin: var(--blai-space-12) var(--blai-space-12) var(--blai-space-14);
     padding: var(--blai-feedback-page-pad-y) var(--blai-feedback-page-pad-x) var(--blai-space-32);
     border-radius: var(--blai-radius-14);
@@ -424,7 +441,6 @@
     --blai-dropdown-shadow: var(--blai-shadow-sm);
     --blai-dropdown-item-radius: var(--blai-radius-sm);
     --blai-dropdown-item-pad-x: var(--blai-space-10);
-    --blai-dropdown-item-height: var(--blai-size-28);
     position: fixed;
     z-index: var(--blai-z-menu);
     display: grid;
@@ -458,12 +474,14 @@
     font-weight: var(--blai-weight-normal);
     text-align: left;
     cursor: pointer;
-}
+}@media (hover: hover) {
+
 
 .blai-feedback-area-option:hover,
 .blai-feedback-area-option.is-checked {
     background: var(--blai-dropdown-active-bg);
     color: var(--blai-dropdown-active-ink);
+}
 }
 
 /* 与右侧 .blai-check-native 同一套自绘描边复选框：酒馆没有 FA Regular 字体，

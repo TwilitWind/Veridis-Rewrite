@@ -111,10 +111,12 @@ export function bindDiffEventHandlers(core) {
     });
 
 
+    // 片段/全文与更多菜单里的偏好项共用 cycleDiffPreference：
+    // 取值、归一化、写回全部由 preferences.js 负责，切换后仍按原路径重渲染正文。
     $(document).off('click', '#blai-diff-mode-toggle').on('click', '#blai-diff-mode-toggle', function() {
-        const settings = extension_settings[extensionName];
-        settings.diffViewMode = settings.diffViewMode === 'full' ? 'snippet' : 'full';
+        if (cycleDiffPreference('diffViewMode') === null) return;
         saveSettingsDebounced();
+        syncDiffPreferenceMenuState();
         refreshDiffViewer();
     });
 

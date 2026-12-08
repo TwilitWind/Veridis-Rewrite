@@ -35,10 +35,18 @@ export function bindScopeEvents() {
     };
     const setScopeTagMode = (mode) => { const nextMode = normalizeScopeTagMode(mode); if (settings.scopeTagMode === nextMode) { renderScopeTagsModal(); return; } settings.scopeTagMode = nextMode; saveSettingsDebounced(); renderScopeTagsModal(); };
     const persistScopeTagGroups = (groups, options = {}) => {
+        // 新建/移动分组会整块重渲染列表；先记住滚动位置，渲染后原样放回。
+        // 手机端否则会因为新分组插到列表末尾而把当前视口带走。
+        const cleanPanel = document.querySelector('#blai-purifier-popup .page-panel[data-page="clean"]');
+        const list = document.getElementById('blai-scope-tags-list');
+        const panelScroll = cleanPanel?.scrollTop ?? 0;
+        const listScroll = list?.scrollTop ?? 0;
         const normalizedGroups = normalizeScopeTagGroupList(groups); settings.scopeTagGroups = normalizedGroups; settings.scopeTagCollapsedGroups = normalizeCollapsedGroupList(settings.scopeTagCollapsedGroups, normalizedGroups);
         const knownGroupIds = new Set(normalizedGroups.map((group) => group.id)); const currentScopeTags = mergeScopeTagsWithBuiltins(settings.scopeTags, settings.scopeTagBuiltinDismissed);
         settings.scopeTags = normalizeScopeTagList(currentScopeTags).map((tag) => { const groupId = String(tag.groupId || DEFAULT_SCOPE_TAG_GROUP_ID).trim() || DEFAULT_SCOPE_TAG_GROUP_ID; return knownGroupIds.has(groupId) ? tag : { ...tag, groupId: DEFAULT_SCOPE_TAG_GROUP_ID }; });
         saveSettingsDebounced(); renderScopeTagsModal({ animate: true }); renderScopeTagGroupOptions($('#blai-scope-tag-group-select').val() || DEFAULT_SCOPE_TAG_GROUP_ID);
+        if (cleanPanel) cleanPanel.scrollTop = panelScroll;
+        if (list) list.scrollTop = listScroll;
     };
     const persistScopeTags = (scopeTags, options = {}) => {
         settings.scopeTagGroups = getScopeTagGroups(); const sourceScopeTags = normalizeScopeTagsToKnownGroups(scopeTags); const representedBuiltinKeys = new Set(sourceScopeTags.map((tag) => tag.builtinKey).filter(Boolean));

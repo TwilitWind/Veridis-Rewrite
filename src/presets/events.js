@@ -28,7 +28,7 @@ import {
 export function bindPresetEvents() {
     const { extension_settings, saveSettingsDebounced } = getAppContext();
 
-    // 切换规则集的共用逻辑：原生 select 的 change 与自绘菜单的点击都走这里。
+    // 切换预设的共用逻辑：原生 select 的 change 与自绘菜单的点击都走这里。
     // 改动已由 markRulesDataDirty 的钩子实时写回预设快照，切换无需再弹「未保存」确认。
     const switchPreset = async (newPreset) => {
         applyPresetByName(newPreset, { skipRender: true });
@@ -41,7 +41,7 @@ export function bindPresetEvents() {
         await switchPreset($(this).val());
     });
 
-    // 自绘规则集下拉：浮层开合与选项切换（切换逻辑复用上面的 switchPreset）。
+    // 自绘预设下拉：浮层开合与选项切换（切换逻辑复用上面的 switchPreset）。
     bindPresetSelectMenu(switchPreset);
     bindPresetActionsMenu();
 
@@ -62,7 +62,7 @@ export function bindPresetEvents() {
         const chatCompletionPresetName = getCurrentChatCompletionPresetName();
         const activeUsage = getPresetBindingUsage(activePreset);
 
-        if (!activePreset) { await showAlertModal('当前为临时规则，请先新建或选择一个存档预设。'); refreshCharacterBindingUI(); return; }
+        if (!activePreset) { await showAlertModal('当前为临时规则，请先新建或选择一个预设。'); refreshCharacterBindingUI(); return; }
 
         if (bindingType === 'character') {
             if (!context.key) { await showAlertModal('当前没有打开角色卡，无法绑定到角色。'); refreshCharacterBindingUI(); return; }
@@ -159,10 +159,10 @@ export function bindPresetEvents() {
     $(document).off('click', '#blai-preset-rename').on('click', '#blai-preset-rename', async function() {
         const settings = extension_settings[extensionName];
         const oldName = settings.activePreset;
-        if (!oldName) { await showAlertModal('当前为临时规则，请先新建存档。'); return; }
-        const newName = await showPromptModal('输入新存档名称：', oldName, { okText: '重命名' });
+        if (!oldName) { await showAlertModal('当前为临时规则，请先新建预设。'); return; }
+        const newName = await showPromptModal('输入新预设名称：', oldName, { okText: '重命名' });
         if (!newName || newName === oldName) return;
-        if (settings.presets[newName]) { await showAlertModal('存档名称已存在。'); return; }
+        if (settings.presets[newName]) { await showAlertModal('预设名称已存在。'); return; }
         settings.presets[newName] = settings.presets[oldName];
         delete settings.presets[oldName];
         if (settings.defaultPreset === oldName) settings.defaultPreset = newName;
@@ -183,7 +183,7 @@ export function bindPresetEvents() {
         const settings = extension_settings[extensionName];
         const name = settings.activePreset;
         if (!name) { showToast('当前为临时预设，没有可删除内容。', undefined, 'warning'); return; }
-        if (await showConfirmModal(`确定删除存档 "${name}" 吗？`, { danger: true, okText: '删除' })) {
+        if (await showConfirmModal(`确定删除预设 "${name}" 吗？`, { danger: true, okText: '删除' })) {
             delete settings.presets[name];
             if (settings.defaultPreset === name) settings.defaultPreset = '';
             Object.keys(settings.characterBindings || {}).forEach((key) => {
@@ -204,9 +204,9 @@ export function bindPresetEvents() {
 
     $(document).off('click', '#blai-preset-new').on('click', '#blai-preset-new', async function() {
         const settings = extension_settings[extensionName];
-        const name = await showPromptModal('输入新存档名称：', '', { okText: '新建' });
+        const name = await showPromptModal('输入新预设名称：', '', { okText: '新建' });
         if (!name) return;
-        if (settings.presets[name]) { await showAlertModal('存档名称已存在。'); return; }
+        if (settings.presets[name]) { await showAlertModal('预设名称已存在。'); return; }
         settings.presets[name] = buildCurrentPresetEntry([]);
         settings.activePreset = name;
         settings.rules = [];

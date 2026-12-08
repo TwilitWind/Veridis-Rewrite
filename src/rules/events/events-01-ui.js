@@ -42,7 +42,7 @@ export function applySubruleRewriteModeUI() {
     const isAiMode = rewriteMode === 'ai';
     $('#blai-modal-sub-rep-label')
         .text(isAiMode ? 'AI 参考替换（可选）' : '替换为')
-        .attr('title', isAiMode ? '用于流式预览，并作为 API 改写时的参考候选。' : '');
+        .attr('title', isAiMode ? '用于流式预览，并作为 API 改写时的参考内容。' : '');
     $('#blai-modal-sub-ai-prompt-field').prop('hidden', !isAiMode);
     $('#blai-modal-sub-ai-prompt').prop('disabled', !isAiMode);
 

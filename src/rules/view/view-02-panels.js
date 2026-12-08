@@ -59,7 +59,7 @@ export function renderSubrulesToModal() {
         if (remark) {
             remarkHTML = `
                 <div class="blai-subrule-remark">
-                    <i class="fas fa-info-circle" style="margin-right: 4px;"></i>${safeHtml(remark)}
+                    <i class="fas fa-info-circle" aria-hidden="true"></i>${safeHtml(remark)}
                 </div>
             `;
         }
@@ -94,7 +94,7 @@ export function renderSubrulesToModal() {
                 </div>
                 <div class="blai-subrule-preview">
                     <span class="blai-subrule-preview-source">${tPreview}</span>
-                    <i class="fas fa-arrow-right" style="color: var(--text-secondary); font-size: var(--blai-fs-note); margin: 0 6px;"></i>
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
                     <span class="blai-subrule-preview-replacement">${rPreview}</span>
                 </div>
                 ${remarkHTML}

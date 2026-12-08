@@ -149,14 +149,14 @@ function openMenu(select, state) {
     state.menu.classList.remove('is-width-capped');
     state.menu.style.removeProperty('width');
     state.menu.hidden = false;
-    const triggerWidth = state.trigger.getBoundingClientRect().width;
+    const anchorWidth = state.anchor.getBoundingClientRect().width;
     const naturalWidth = naturalMenuWidth(state.menu);
     const cap = Math.max(120, window.innerWidth - 16);
-    const wanted = Math.max(triggerWidth, naturalWidth);
+    const wanted = Math.max(anchorWidth, naturalWidth);
     // 只有超出视口才退化成省略号；常规选项保持完整文案。
     state.menu.classList.toggle('is-width-capped', wanted > cap);
     state.menu.style.width = `${Math.round(Math.min(wanted, cap))}px`;
-    openMenuPopover(state.trigger, state.menu);
+    openMenuPopover(state.anchor, state.menu);
     state.trigger.setAttribute('aria-expanded', 'true');
 }
 
@@ -171,7 +171,7 @@ export function enhanceNativeSelect(select, options = {}) {
 
     const placeholder = options.placeholder ?? '';
     const ariaLabel = options.ariaLabel ?? select.getAttribute('aria-label') ?? '';
-    const state = { select, placeholder, ariaLabel, trigger: null, labelEl: null, menu: null, observer: null, menuSignature: '' };
+    const state = { select, placeholder, ariaLabel, trigger: null, anchor: null, labelEl: null, menu: null, observer: null, menuSignature: '' };
 
     const wrapper = document.createElement('div');
     wrapper.className = `${WRAPPER_CLASS}${options.className ? ` ${options.className}` : ''}`;
@@ -186,6 +186,9 @@ export function enhanceNativeSelect(select, options = {}) {
     trigger.innerHTML = `<span class="${LABEL_CLASS}"></span><i class="fa-solid fa-chevron-down blai-native-select-caret" aria-hidden="true"></i>`;
     wrapper.appendChild(trigger);
     state.trigger = trigger;
+    // AI 设置里的下拉与右侧图标同属一条复合字段：菜单对齐整条字段，
+    // 不再只对齐左半截 select，否则菜单旁边会露出下一行的眼睛/清空图标。
+    state.anchor = select.closest('.blai-ai-compound-control') || trigger;
     state.labelEl = trigger.querySelector(`.${LABEL_CLASS}`);
 
     const menu = document.createElement('div');

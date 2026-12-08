@@ -38,7 +38,7 @@
                 <div class="blai-subrule-modal-body">
                     <div class="blai-subrule-field">
                         <label class="blai-field-label">备注（可选）</label>
-                        <input type="text" id="blai-modal-sub-remark" class="blai-input" placeholder="例如：弱化某角色的口头禅" style="background: var(--blai-input-bg); border-radius: 8px; font-size: var(--blai-fs-sub);">
+                        <input type="text" id="blai-modal-sub-remark" class="blai-input" placeholder="例如：弱化某角色的口头禅">
                     </div>
 
                     <div class="blai-subrule-field">
@@ -56,7 +56,7 @@
 
                     <div id="blai-modal-sub-ai-prompt-field" class="blai-subrule-field" hidden>
                         <label class="blai-field-label">改写要求（可选）</label>
-                        <textarea id="blai-modal-sub-ai-prompt" class="blai-textarea" rows="4" placeholder="只写这条规则的特殊要求。例如：只弱化语气，不删除原文；留空则使用全局提示词。" style="background: var(--blai-input-bg); border-radius: 8px; font-size: var(--blai-fs-sub);"></textarea>
+                        <textarea id="blai-modal-sub-ai-prompt" class="blai-textarea" rows="4" placeholder="只写这条规则的特殊要求。例如：只弱化语气，不删除原文；留空则使用全局提示词。"></textarea>
                     </div>
 
                     <div class="blai-subrule-field">
@@ -67,7 +67,7 @@
                         </div>
                         <div id="blai-modal-sub-target-error" class="blai-field-error" aria-live="polite"></div>
                         <div class="blai-regex-input-wrap">
-                            <textarea id="blai-modal-sub-target" class="blai-textarea" rows="4" style="background: var(--blai-input-bg); border-radius: 8px;"></textarea>
+                            <textarea id="blai-modal-sub-target" class="blai-textarea" rows="4" placeholder="输入要查找的内容；可用正则，如 /pattern/flags"></textarea>
                             <div id="blai-regex-target-highlight" class="blai-regex-highlight" aria-hidden="true" hidden></div>
                         </div>
                         <div id="blai-regex-test-block" class="blai-regex-test-block" hidden>
@@ -94,7 +94,7 @@
                                 <button id="blai-modal-sub-regex-recognize" type="button" class="blai-subrule-mini-btn" aria-label="识别为替换项" title="识别为替换项">识别替换</button>
                             </div>
                         </div>
-                        <textarea id="blai-modal-sub-rep" class="blai-textarea" rows="4" style="background: var(--blai-input-bg); border-radius: 8px; font-size: var(--blai-fs-sub);"></textarea>
+                        <textarea id="blai-modal-sub-rep" class="blai-textarea" rows="4" placeholder="输入替换内容；留空表示删除命中内容"></textarea>
                         <div id="blai-modal-sub-regex-list" class="blai-regex-replacement-list" hidden></div>
                     </div>
                 </div>

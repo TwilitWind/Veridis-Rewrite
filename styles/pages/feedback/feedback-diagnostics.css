@@ -68,11 +68,13 @@
     color: var(--accent-ink);
     font-size: var(--blai-font-13);
     line-height: 1;
-}
+}@media (hover: hover) {
+
 
 #blai-feedback-workspace .blai-feedback-heading-action:hover {
     background: color-mix(in srgb, var(--text-main) 6%, transparent);
     color: var(--accent-ink);
+}
 }
 
 /* 运行日志标题行右侧动作：日期排序 + 清空日志，与另两个标签的「清空记录」同一行右对齐。
@@ -93,11 +95,13 @@
 
 #blai-feedback-workspace .blai-feedback-heading-action.is-danger i {
     color: var(--status-danger);
-}
+}@media (hover: hover) {
+
 
 #blai-feedback-workspace .blai-feedback-heading-action.is-danger:hover {
     background: color-mix(in srgb, var(--status-danger) 10%, transparent);
     color: var(--status-danger);
+}
 }
 
 /* 排序按钮按下去时保持可读的按下态：用图标方向 + 文字本身表达方向，
@@ -109,7 +113,7 @@
 /* 标题右侧的条数：与标题同一行、比标题轻，只在扫视时提供规模感。 */
 #blai-feedback-workspace .blai-feedback-log-badge {
     margin-left: var(--blai-space-8);
-    padding: 1px var(--blai-space-6);
+    padding: var(--blai-space-1) var(--blai-space-6);
     border-radius: var(--blai-space-6);
     background: color-mix(in srgb, var(--accent-color) 12%, transparent);
     color: var(--accent-ink);

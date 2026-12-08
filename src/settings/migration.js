@@ -309,6 +309,7 @@ export function migrateOldData() {
             normalizeRulesListShape(settings.rules);
 
             if (Object.keys(settings.presets).length === 0) {
+                // 历史数据键：界面已统一叫“预设”，但旧用户数据里的名称保持不变，避免迁移丢配置。
                 settings.presets["默认存档"] = buildPresetEntry(settings.rules, getActivePresetAiSettings(settings.aiRewrite));
                 settings.activePreset = "默认存档";
             }

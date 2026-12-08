@@ -7,7 +7,7 @@ export const defaultTrackedDiffMessages = 3;
 export const maxTrackedDiffMessages = 20;
 export const diffLineHeightOptions = [1.5, 1.8];
 export const diffParagraphGapOptions = [4, 8, 12];
-/* 字号存档位而非 px：桌面与手机各自映射到语义字号刻度，主题改字号时不会失真。 */
+/* 字号档位而非 px：桌面与手机各自映射到语义字号刻度，主题改字号时不会失真。 */
 export const diffFontSizeOptions = ['small', 'medium', 'large'];
 export const diffFontSizeLabels = { small: '小', medium: '中', large: '大' };
 export const aiRewritePromptProtocolVersion = 8;
@@ -323,7 +323,7 @@ export const defaultAiRewriteSettings = {
 
 /** AI 数值设置的唯一取值域：迁移、预设、运行时都按这里归一。 */
 export const AI_NUMERIC_LIMITS = Object.freeze({
-    timeoutMs: Object.freeze({ min: 1000, max: 120000 }),
+    timeoutMs: Object.freeze({ min: 1000, max: 300000 }),
     maxRetries: Object.freeze({ min: 0, max: 5 }),
     maxItemsPerRequest: Object.freeze({ min: 1, max: Infinity }),
     maxContextChars: Object.freeze({ min: 1000, max: 60000 }),

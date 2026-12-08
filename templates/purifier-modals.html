@@ -91,7 +91,7 @@
         <div id="blai-rule-edit-modal" class="blai-modal-shell blai-modal">
             <div class="blai-modal-card blai-edit-modal-card">
                 <div class="blai-edit-modal-head">
-                    <h3 id="blai-edit-modal-title" class="blai-edit-modal-title" style="margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <h3 id="blai-edit-modal-title" class="blai-edit-modal-title">
                         <i class="fas fa-pen"></i> 编辑分组
                     </h3>
                     <div class="blai-edit-head-actions">
@@ -138,7 +138,8 @@
 
 
         <div id="blai-risk-confirm-modal" class="blai-modal-shell" aria-hidden="true">
-            <div class="blai-modal-card blai-risk-confirm-card" role="dialog" aria-modal="true" aria-describedby="blai-risk-confirm-text">
+            <div class="blai-modal-card blai-risk-confirm-card" role="dialog" aria-modal="true" aria-labelledby="blai-risk-confirm-title" aria-describedby="blai-risk-confirm-text">
+                <h3 id="blai-risk-confirm-title" class="blai-dialog-title">请确认</h3>
                 <p id="blai-risk-confirm-text"></p>
                 <div class="blai-modal-actions">
                     <button id="blai-risk-confirm-cancel" type="button" class="blai-secondary-btn">取消</button>
@@ -149,7 +150,8 @@
 
 
         <div id="blai-risk-info-modal" class="blai-modal-shell" aria-hidden="true">
-            <div class="blai-modal-card blai-risk-info-card" role="dialog" aria-modal="true" aria-describedby="blai-risk-info-text">
+            <div class="blai-modal-card blai-risk-info-card" role="dialog" aria-modal="true" aria-labelledby="blai-risk-info-title" aria-describedby="blai-risk-info-text">
+                <h3 id="blai-risk-info-title" class="blai-dialog-title">提示</h3>
                 <p id="blai-risk-info-text"></p>
                 <div class="blai-modal-actions">
                     <button id="blai-risk-info-close" type="button" class="blai-primary-btn">知道了</button>
@@ -187,7 +189,7 @@
                     </button>
                 </div>
                 <div class="blai-ai-prompt-scroll">
-                    <textarea id="blai-ai-prompt-expanded" class="blai-textarea blai-ai-prompt-expanded" aria-label="全屏编辑全局提示词"></textarea>
+                    <textarea id="blai-ai-prompt-expanded" class="blai-textarea blai-ai-prompt-expanded" aria-label="全屏编辑全局提示词" placeholder="例如：只输出替换后的文本，保留原文语气。留空时不追加全局要求。"></textarea>
                 </div>
                 <div class="blai-modal-actions blai-ai-prompt-modal-actions">
                     <button id="blai-ai-prompt-modal-cancel" type="button" class="blai-secondary-btn">关闭</button>

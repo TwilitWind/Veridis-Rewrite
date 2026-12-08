@@ -84,6 +84,12 @@
     display: none;
 }
 
+/* 弹窗底栏按钮的 display:flex 会压掉 UA 的 [hidden]{display:none}，
+   第二步必须让「下一步」真正消失，只留「上一步 / 移到此处 / 取消」。 */
+#blai-subrule-transfer-modal .blai-modal-actions button[hidden] {
+    display: none;
+}
+
 .blai-edit-modal-card {
     width: 95%;
     max-width: var(--blai-size-480);
@@ -183,9 +189,11 @@
     line-height: 1.2;
     cursor: pointer;
     white-space: nowrap;
-}
+}@media (hover: hover) {
+
 
 .blai-subrule-mini-btn:hover {
     background: var(--bg-surface) !important;
     border-color: var(--blai-border-highlight) !important;
+}
 }

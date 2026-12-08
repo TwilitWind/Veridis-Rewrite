@@ -79,15 +79,19 @@
     border-radius: var(--blai-radius-sm);
     font-size: var(--blai-modal-btn-font-size);
     font-weight: var(--blai-modal-btn-font-weight);
-}
+}@media (hover: hover) {
+
 
 #blai-feedback-workspace .blai-feedback-primary:hover:not(:disabled) {
     background: color-mix(in srgb, var(--accent-color) 88%, var(--text-main));
 }
+}@media (hover: hover) {
+
 
 #blai-feedback-workspace .blai-feedback-file-trigger:hover,
 #blai-feedback-workspace .blai-feedback-diagnostic-heading button:hover {
     color: var(--accent-ink);
+}
 }
 
 #blai-feedback-workspace .blai-feedback-primary:disabled {

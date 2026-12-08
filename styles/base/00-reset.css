@@ -1,6 +1,8 @@
+@media (hover: hover) {
 /* 全局重置：隐藏辅助类、滚动条、命中高亮动画。 */
 
-/* 可见滚动条统一细条 + 中性灰拇指。粗细走 --blai-scrollbar-size（桌面 10px / 手机 8px）。
+/* 可见滚动条统一细条 + 中性灰拇指：双端轨道 8px、内缩 1px，滚动时出现的长条固定 6px。
+   桌面在下方 @media (hover:hover) 里把生效拇指令牌置透明，只有悬停容器才显示；触屏常驻。
    Firefox 的 scrollbar-width/color 必须包在 @supports 里：Chrome 121+ 一旦看到这两个标准属性，
    就会整页忽略 ::-webkit-scrollbar，导致伪元素里的宽度变量失效（此前变量失效却实测 16px 就是这个原因）。
    刻意隐藏的滚动条（后代显式 scrollbar-width: none / ::-webkit-scrollbar display:none）不受影响。 */
@@ -9,6 +11,7 @@
         scrollbar-width: thin;
         scrollbar-color: var(--blai-scrollbar-thumb) var(--blai-scrollbar-track);
     }
+}
 }
 /* 下面四条伪元素规则刻意不用 :where() 包裹：:where 特异性为 0，
    会与酒馆全局的 ::-webkit-scrollbar{width:.7rem} 同分而被后者（后加载）压掉。
@@ -26,18 +29,18 @@
 .blai-portal-menu ::-webkit-scrollbar,
 .blai-feedback-area-options ::-webkit-scrollbar,
 .blai-native-select-menu ::-webkit-scrollbar {
-    width: var(--blai-scrollbar-size, 10px);
-    height: var(--blai-scrollbar-size, 10px);
+    width: var(--blai-scrollbar-size, 8px);
+    height: var(--blai-scrollbar-size, 8px);
 }
 /* 浮层挂到 body 时自身就是滚动容器，上面带空格的后代选择器匹配不到它，
    酒馆全局 ::-webkit-scrollbar{width:.7rem} 会接管。实测浮层宽度曾变成宿主值
    而非插件变量。无空格选择器特异性高于全局伪元素，不需要 !important。
-   手机端变量在下方媒体查询里覆盖为 8px，同一条规则自动生效。 */
+   双端共用同一变量，桌面/手机都是 8px 轨道 + 1px 内缩 = 6px 可见长条。 */
 .blai-feedback-area-options::-webkit-scrollbar,
 .blai-portal-menu::-webkit-scrollbar,
 .blai-native-select-menu::-webkit-scrollbar {
-    width: var(--blai-scrollbar-size, 10px);
-    height: var(--blai-scrollbar-size, 10px);
+    width: var(--blai-scrollbar-size, 8px);
+    height: var(--blai-scrollbar-size, 8px);
 }
 /* 【浮层自身滚动条】portal / popover 挂到 body，滚动容器就是元素本身（overflow:auto），
    必须用无空格的 `元素::-webkit-scrollbar-thumb`；上面带空格的后代选择器匹配不到自身。
@@ -57,7 +60,8 @@
     box-shadow: none !important;
     border: var(--blai-scrollbar-inset, 2px) solid transparent !important;
     background-clip: padding-box !important;
-}
+}@media (hover: hover) {
+
 .blai-feedback-area-options::-webkit-scrollbar-thumb:hover,
 .blai-feedback-area-options::-webkit-scrollbar-thumb:vertical:hover,
 .blai-portal-menu::-webkit-scrollbar-thumb:hover,
@@ -65,6 +69,7 @@
 .blai-native-select-menu::-webkit-scrollbar-thumb:hover,
 .blai-native-select-menu::-webkit-scrollbar-thumb:vertical:hover {
     background-color: var(--blai-scrollbar-thumb-hover) !important;
+}
 }
 
 /* 拇指颜色固定为中性灰 token，并用 !important + :vertical/:horizontal 变体压过酒馆全局的
@@ -117,7 +122,8 @@
     background-color: var(--blai-scrollbar-thumb) !important;
     /* 酒馆给 :vertical 加了 inset 黑边，一并清掉，保持纯灰。 */
     box-shadow: none !important;
-}
+}@media (hover: hover) {
+
 #blai-purifier-popup ::-webkit-scrollbar-thumb:hover,
 .blai-modal-shell ::-webkit-scrollbar-thumb:hover,
 #blai-scope-tag-editor-modal ::-webkit-scrollbar-thumb:hover,
@@ -139,6 +145,8 @@
     /* 必须写 background-color：background 简写会重置上面的 background-clip，悬浮时内缩会失效。 */
     background-color: var(--blai-scrollbar-thumb-hover) !important;
 }
+}@media (hover: hover) {
+
 #blai-purifier-popup ::-webkit-scrollbar-track,
 .blai-modal-shell ::-webkit-scrollbar-track,
 #blai-scope-tag-editor-modal ::-webkit-scrollbar-track,
@@ -158,14 +166,19 @@
     /* 酒馆给 :hover 轨道上了灰底，插件统一保持透明。 */
     background: var(--blai-scrollbar-track) !important;
 }
+}
 
-/* 手机端滚动条统一 8px：只改变量，粗细规则在上面共用一份。
-   注意这里不能用 :where()——它的特异性是 0，压不过 tokens 里带 ID 的定义。 */
-@media (max-width: 600px) {
+/* 桌面：只有鼠标指针落在滚动容器上时才显示拇指。
+   轨道与 gutter 始终保留，因此显示/隐藏不会引起内容横跳；不新增 !important。 */
+@media (hover: hover) {
     #blai-purifier-popup, .blai-modal-shell, #blai-scope-tag-editor-modal, #blai-rule-transfer-modal, #blai-diff-modal, #blai-rule-search-modal, #blai-preset-import-choice-modal, .blai-toast, #blai-loading-overlay, #blai-tour-layer, .blai-portal-menu, .blai-feedback-area-options, .blai-native-select-menu {
-        --blai-scrollbar-size: 8px;
-        /* 手机轨道 8px、内缩 1px，可见灰条仍是 6px：占位更窄但不细到看不见。 */
-        --blai-scrollbar-inset: 1px;
+        --blai-scrollbar-thumb: transparent;
+        --blai-scrollbar-thumb-hover: transparent;
+    }
+
+    #blai-purifier-popup:hover, .blai-modal-shell:hover, #blai-scope-tag-editor-modal:hover, #blai-rule-transfer-modal:hover, #blai-diff-modal:hover, #blai-rule-search-modal:hover, #blai-preset-import-choice-modal:hover, .blai-toast:hover, #blai-loading-overlay:hover, #blai-tour-layer:hover, .blai-portal-menu:hover, .blai-feedback-area-options:hover, .blai-native-select-menu:hover {
+        --blai-scrollbar-thumb: var(--blai-scrollbar-thumb-color);
+        --blai-scrollbar-thumb-hover: var(--blai-scrollbar-thumb-hover-color);
     }
 }
 

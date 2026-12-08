@@ -1,10 +1,11 @@
+/* css-frame-guard: allow .blai-diff-full-modified */
 /* 净化页主列、模式卡、标签分组列表与分组开关。 */
 
 /* 这几条只给深度净化的全文预览；限定作用域，避免误伤透视弹窗的同类块。 */
 #blai-deep-clean-workspace .blai-diff-full-modified:not(.blai-deep-clean-review-modified) {
     padding: var(--blai-space-12) var(--blai-space-14);
     background: var(--bg-surface);
-    border-left: 4px solid var(--blai-border-highlight);
+    border-left: var(--blai-border-4) solid var(--blai-border-highlight);
     border-radius: var(--blai-radius-6);
 }
 
@@ -161,11 +162,13 @@
     left: 0;
     border-radius: 0 0 var(--blai-radius-3) var(--blai-radius-3);
     background: transparent;
-}
+}@media (hover: hover) {
+
 
 #blai-purifier-popup .blai-clean-mode-card:hover {
     background: var(--bg-surface);
     color: var(--text-main);
+}
 }
 
 /* 选中态：边框与文字用主题关键色，底色是同一关键色的半透明浅层 */
@@ -287,10 +290,12 @@
     font-size: var(--blai-font-13);
     font-weight: var(--blai-weight-bold);
     box-shadow: none;
-}
+}@media (hover: hover) {
+
 
 #blai-purifier-popup .blai-clean-toolbar-button:hover, #blai-purifier-popup .blai-clean-toolbar-button.is-active {
     color: var(--accent-ink);
+}
 }
 
 #blai-purifier-popup .blai-clean-toolbar-button > i {

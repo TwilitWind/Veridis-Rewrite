@@ -84,7 +84,8 @@
     background: transparent !important;
     color: var(--text-main) !important;
     box-shadow: none;
-}
+}@media (hover: hover) {
+
 
 #blai-purifier-popup .blai-icon-btn:hover,
 .blai-modal-shell .blai-icon-btn:not(.blai-subrule-pref-toggle):not(.blai-subrule-back-btn):hover
@@ -92,15 +93,17 @@
     background: var(--bg-surface) !important;
     transform: none !important;
 }
+}
 
-#blai-purifier-popup .blai-select-box, #blai-purifier-popup .blai-input, .blai-modal-shell .blai-input, .blai-modal-shell .blai-textarea, .blai-modal-shell .blai-select-box {
+/* 复合字段的内层输入/下拉不套独立底色，由 .blai-ai-embedded-field 标记排除。 */
+#blai-purifier-popup .blai-select-box:not(.blai-ai-embedded-field), #blai-purifier-popup .blai-input:not(.blai-ai-embedded-field), .blai-modal-shell .blai-input, .blai-modal-shell .blai-textarea, .blai-modal-shell .blai-select-box {
     min-height: var(--blai-size-38);
     /* 单行输入框/下拉框统一 13px：.blai-input 基线的 18px 只该留给多行文本域，
        否则提示语（placeholder）会比同排控件大一整号。 */
     font-size: var(--blai-font-13) !important;
     border-radius: var(--blai-control-radius) !important;
-    /* 弹窗里的输入框与主界面同一套：1px 边框 + 弱填充，焦点态另描内阴影 */
-    border: var(--blai-border-1) solid var(--border-color) !important;
+    /* 弹窗里的输入框与主界面同一套：无边框，靠控件底色分层，焦点态另描内环 */
+    border: 0 !important;
     padding: var(--blai-input-pad-inline);
     background: var(--blai-input-bg) !important;
     color: var(--text-main);
@@ -122,12 +125,14 @@
     font-size: var(--blai-modal-btn-font-size);
     font-weight: var(--blai-modal-btn-font-weight);
     box-shadow: none;
-}
+}@media (hover: hover) {
 
-.blai-modal-shell .blai-primary-btn, .blai-modal-shell .blai-primary-btn:hover {
+
+.blai-modal-shell .blai-primary-btn:not(.blai-danger-btn), .blai-modal-shell .blai-primary-btn:not(.blai-danger-btn):hover {
     background: var(--accent-color) !important;
     border-color: var(--blai-border-highlight) !important;
     color: var(--accent-contrast) !important;
+}
 }
 
 #blai-risk-confirm-modal .blai-risk-confirm-card, #blai-risk-info-modal .blai-risk-info-card {
@@ -162,9 +167,7 @@
     justify-self: start;
 }
 
-#blai-purifier-popup .blai-global-icon-button:active, #blai-purifier-popup .blai-home-dataset-actions button:active, #blai-purifier-popup .blai-home-toolbar-button:active, #blai-purifier-popup .blai-home-batch-actions button:active, #blai-purifier-popup .blai-home-card-menu-toggle:active, #blai-purifier-popup .blai-home-card-pencil:active {
-    transform: translateY(1px) scale(0.985);
-}
+/* 点击反馈统一由 components/11-feedback-states.css 提供底色。 */
 
 #blai-purifier-popup .blai-global-icon-button:focus-visible, #blai-purifier-popup .blai-home-dataset-actions button:focus-visible, #blai-purifier-popup .blai-home-toolbar-button:focus-visible, #blai-purifier-popup .blai-home-batch-actions button:focus-visible, #blai-purifier-popup .blai-home-card-menu-toggle:focus-visible, #blai-purifier-popup .blai-home-card-pencil:focus-visible, #blai-purifier-popup .blai-home-selection-control:focus-within, #blai-purifier-popup .blai-home-enabled-control:focus-within {
     outline: var(--blai-border-2) solid color-mix(in srgb, var(--blai-border-highlight) 58%, transparent);
@@ -178,7 +181,7 @@
     transition: none;
 }}
 
-#blai-purifier-popup.blai-app-shell .page-panel:not([data-page="overview"]) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(#blai-scope-quick-input), #blai-purifier-popup.blai-app-shell .page-panel:not([data-page="overview"]) select, #blai-purifier-popup.blai-app-shell .page-panel:not([data-page="overview"]) textarea {
+#blai-purifier-popup.blai-app-shell .page-panel:not([data-page="overview"]) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(#blai-scope-quick-input):not(.blai-ai-embedded-field), #blai-purifier-popup.blai-app-shell .page-panel:not([data-page="overview"]) select:not(.blai-ai-embedded-field), #blai-purifier-popup.blai-app-shell .page-panel:not([data-page="overview"]) textarea {
     background: var(--bg-surface);
 }
 
@@ -273,6 +276,12 @@
     font-size: var(--blai-fs-title) !important;
     line-height: 1.2 !important;
     font-weight: var(--blai-weight-bold) !important;
+}
+
+.blai-plugin-dialog-card h3,
+.blai-risk-confirm-card h3,
+.blai-risk-info-card h3 {
+    margin: 0 0 var(--blai-space-12);
 }
 
 @media (min-width: 601px) {.blai-modal-shell {
@@ -382,8 +391,10 @@
 /* 两弹窗顶栏按钮悬停只换颜色不缩放。03-toasts 的 none 覆盖曾漏掉齿轮和返回箭头。 */
 #blai-subrule-edit-modal .blai-subrule-back-btn {
     color: var(--text-main);
-}
+}@media (hover: hover) {
+
 #blai-rule-edit-modal .blai-edit-head-actions button:hover,
 #blai-subrule-edit-modal .blai-subrule-modal-header button:hover {
     transform: none;
+}
 }

@@ -1,3 +1,4 @@
+/* css-frame-guard: allow .blai-subrule-action-btn */
 /* 规则编辑弹窗：头部、字段、语法模式、测试区。 */
 
 /* 需求（首页 2）：编辑规则弹窗顶栏——减字号、压高度。
@@ -30,6 +31,9 @@
 
 #blai-rule-edit-modal .blai-edit-modal-head #blai-edit-modal-title {
     margin: 0 !important;
+    display: flex;
+    align-items: center;
+    gap: var(--blai-space-8);
     font-size: var(--blai-fs-title) !important;
     font-weight: var(--blai-weight-bold) !important;
     line-height: 1.3 !important;
@@ -100,11 +104,12 @@
     position: relative;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--blai-space-4);
-    padding: var(--blai-space-4);
+    gap: 0;
+    padding: 0;
     border: var(--blai-border-1) solid var(--border-color);
     border-radius: var(--blai-radius-8);
-    background: var(--bg-surface);
+    background: var(--blai-input-bg);
+    overflow: hidden;
 }
 
 #blai-subrule-edit-modal .blai-subrule-rewrite-option {
@@ -116,7 +121,7 @@
     min-height: var(--blai-size-32);
     padding: 0 var(--blai-space-8);
     border: 0;
-    border-radius: var(--blai-radius-sm);
+    border-radius: 0;
     background: transparent;
     color: var(--text-secondary);
     font-family: inherit;
@@ -251,10 +256,12 @@
 #blai-edit-subrules-container .blai-subrule-action-btn > i {
     width: var(--blai-size-14);
     text-align: center;
-}
+}@media (hover: hover) {
+
 
 #blai-edit-subrules-container .blai-subrule-action-btn:hover {
-    background: var(--bg-base) !important;
+    background: var(--blai-control-bg-hover) !important;
+}
 }
 
 #blai-edit-subrules-container .blai-subrule-action-btn[hidden] {

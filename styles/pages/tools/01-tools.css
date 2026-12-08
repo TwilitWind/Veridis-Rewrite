@@ -6,7 +6,7 @@
     box-sizing: border-box;
     margin: 0 !important;
     padding: 0 var(--blai-space-2) !important;
-    border: var(--blai-border-1) solid var(--border-color) !important;
+    border: 0 !important;
     border-radius: var(--blai-control-radius) !important;
     background: var(--blai-input-bg) !important;
     box-shadow: none !important;
@@ -168,10 +168,12 @@
     font-weight: var(--blai-weight-bold);
     line-height: 1;
     cursor: pointer;
-}
+}@media (hover: hover) {
+
 
 #blai-purifier-popup .blai-tools-secondary-button:hover {
     border-color: var(--blai-border-highlight);
+}
 }
 
 #blai-purifier-popup .blai-tools-secondary-button[hidden] {
@@ -199,15 +201,15 @@
     box-shadow: none;
     cursor: pointer;
     transition: background-color var(--blai-duration-base) var(--blai-ease-out), transform var(--blai-duration-fast) var(--blai-ease-out);
-}
+}@media (hover: hover) {
+
 
 #blai-purifier-popup .blai-tools-primary-button:hover {
     background: color-mix(in srgb, var(--accent-color) 88%, var(--text-main));
 }
-
-#blai-purifier-popup .blai-tools-primary-button:active {
-    transform: translateY(1px) scale(.985);
 }
+
+/* 点击反馈统一由 components/11-feedback-states.css 提供底色。 */
 
 @media (max-width: 720px) {#blai-purifier-popup .blai-tools-columns {
     grid-template-columns: minmax(0, 1fr);
@@ -308,11 +310,13 @@
     line-height: 1;
     white-space: nowrap;
     cursor: pointer;
-}
+}@media (hover: hover) {
+
 
 #blai-purifier-popup .blai-tools-header-action:hover {
     border-color: var(--blai-border-highlight);
     color: var(--accent-ink);
+}
 }
 
 #blai-purifier-popup .blai-tools-header-action i {
@@ -459,12 +463,14 @@
     font-size: var(--blai-font-11);
     line-height: 1;
     cursor: pointer;
-}
+}@media (hover: hover) {
+
 
 #blai-binding-history-modal .blai-binding-history-delete:hover,
 #blai-binding-history-modal .blai-binding-history-delete:focus-visible {
     color: var(--status-danger);
     background: color-mix(in srgb, var(--status-danger) 10%, transparent);
+}
 }
 
 #blai-binding-history-modal .blai-binding-history-badge {

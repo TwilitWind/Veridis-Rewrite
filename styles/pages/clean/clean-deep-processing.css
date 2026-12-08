@@ -109,8 +109,11 @@
     font: var(--blai-fs-mono-template)/1.35 ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
-#blai-deep-clean-workspace .blai-deep-clean-pipeline span > .fa-spinner {
-    margin-right: var(--blai-space-5);
+/* 图标与进度文字同处一个 flex 行，间距由父级 gap 统一控制，图标不再单独写 margin。 */
+#blai-deep-clean-workspace .blai-deep-clean-pipeline li > div > span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--blai-space-5);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-pipeline progress {

@@ -1,5 +1,5 @@
 /**
- * 手机端规则集操作省略号菜单：五个动作在窄屏收进一个浮层。
+ * 手机端预设操作省略号菜单：五个动作在窄屏收进一个浮层。
  * 浮层由 popover.js 挂到 body，点击事件走这里，不再依赖 #blai-purifier-popup 内的代理委托。
  */
 import { openMenuPopover, closeMenuPopover } from '../ui/popover.js';

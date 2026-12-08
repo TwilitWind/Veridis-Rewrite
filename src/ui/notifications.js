@@ -1,6 +1,9 @@
 // 只负责临时 toast 与共享风险弹窗的呈现，不负责其业务判断。
 // 退场时长与 --blai-duration-fast 保持一致，避免动画未播完就被移除。
 import { fadeOutThen, getFadeExitMs } from './motion.js';
+import { withModalFocus } from './modalFocus.js';
+
+let dialogSeq = 0;
 
 // 语义类型 → Font Awesome 图标；默认 info。
 const TOAST_ICONS = {
@@ -31,7 +34,7 @@ export function showToast(message, description, type = 'info') {
     setTimeout(() => {
         $toast.removeClass('blai-show');
         setTimeout(() => $toast.remove(), getFadeExitMs());
-    }, hasDescription ? 6000 : 2000);
+    }, 3000);
 }
 
 export function showRiskConfirmModal(message) {
@@ -45,13 +48,17 @@ export function showRiskConfirmModal(message) {
             $modal.off('.blaiRiskConfirm');
             fadeOutThen($modal, () => {
                 $modal.hide().attr('aria-hidden', 'true');
+                releaseFocus();
                 resolve(confirmed);
             });
         };
 
-        $('#blai-risk-confirm-text').text(String(message || ''));
-        $modal.css('display', 'flex').attr('aria-hidden', 'false');
-        $('#blai-risk-confirm-cancel').on('click.blaiRiskConfirm', () => finish(false));
+    $('#blai-risk-confirm-text').text(String(message || ''));
+    $modal.css('display', 'flex').attr('aria-hidden', 'false');
+    const releaseFocus = withModalFocus($modal.find('.blai-modal-card')[0], {
+        initialFocus: () => $('#blai-risk-confirm-cancel')[0],
+    });
+    $('#blai-risk-confirm-cancel').on('click.blaiRiskConfirm', () => finish(false));
         $('#blai-risk-confirm-ok').on('click.blaiRiskConfirm', () => finish(true));
         $modal.on('click.blaiRiskConfirm', (event) => {
             if (event.target === $modal[0]) finish(false);
@@ -67,12 +74,18 @@ export function showRiskInfoModal(message) {
         settled = true;
         $('#blai-risk-info-close').off('.blaiRiskInfo');
         $modal.off('.blaiRiskInfo');
-        fadeOutThen($modal, () => $modal.hide().attr('aria-hidden', 'true'));
+        fadeOutThen($modal, () => {
+            $modal.hide().attr('aria-hidden', 'true');
+            releaseFocus();
+        });
     };
 
     $('#blai-risk-info-text').text(String(message || ''));
     $modal.css('display', 'flex').attr('aria-hidden', 'false');
-    $('#blai-risk-info-close').on('click.blaiRiskInfo', close).trigger('focus');
+    const releaseFocus = withModalFocus($modal.find('.blai-modal-card')[0], {
+        initialFocus: () => $('#blai-risk-info-close')[0],
+    });
+    $('#blai-risk-info-close').on('click.blaiRiskInfo', close);
     $modal.on('click.blaiRiskInfo', (event) => {
         if (event.target === $modal[0]) close();
     });
@@ -80,12 +93,16 @@ export function showRiskInfoModal(message) {
 
 // 插件内的统一对话框：原生 confirm/alert/prompt 会贴在浏览器窗口顶部，无法与插件界面对齐，
 // 因此全部改走这套自适应弹窗，永远在视口正中。
-function openPluginDialog({ message, value = null, placeholder = '', okText = '确定', cancelText = '取消', showCancel = true, danger = false, allowHtml = false }) {
+function openPluginDialog({ title = '提示', message, value = null, placeholder = '', okText = '确定', cancelText = '取消', showCancel = true, danger = false, allowHtml = false }) {
     return new Promise((resolve) => {
         const theme = String($('#blai-purifier-popup').attr('data-theme') || 'auto');
+        const titleId = `blai-plugin-dialog-title-${++dialogSeq}`;
         const $modal = $('<div class="blai-modal-shell blai-plugin-dialog" role="presentation"></div>')
             .attr('data-theme', theme);
-        const $card = $('<div class="blai-modal-card blai-plugin-dialog-card" role="dialog" aria-modal="true"></div>').appendTo($modal);
+        const $card = $('<div class="blai-modal-card blai-plugin-dialog-card" role="dialog" aria-modal="true"></div>')
+            .attr('aria-labelledby', titleId)
+            .appendTo($modal);
+        $('<h3 class="blai-dialog-title"></h3>').attr('id', titleId).text(String(title || '提示')).appendTo($card);
         const $text = $('<p class="blai-plugin-dialog-text blai-dialog-body-text"></p>').appendTo($card);
         // 只有调用方显式声明可信的硬编码文案时才渲染 HTML；默认仍走 text()，避免把用户输入当标记解析。
         if (allowHtml) $text.html(String(message || ''));
@@ -105,6 +122,7 @@ function openPluginDialog({ message, value = null, placeholder = '', okText = '�
             .toggleClass('blai-danger-btn', danger === true)
             .appendTo($actions);
 
+        let releaseFocus = () => {};
         let settled = false;
         const close = (result) => {
             if (settled) return;
@@ -112,6 +130,7 @@ function openPluginDialog({ message, value = null, placeholder = '', okText = '�
             $(document).off('keydown.blaiPluginDialog');
             fadeOutThen($modal, () => {
                 $modal.remove();
+                releaseFocus();
                 resolve(result);
             });
         };
@@ -135,18 +154,19 @@ function openPluginDialog({ message, value = null, placeholder = '', okText = '�
 
         $('body').append($modal);
         $modal.addClass('blai-is-open').css('display', 'flex');
-        window.setTimeout(() => {
-            if ($input) { $input.trigger('focus').trigger('select'); }
-            else { $actions.find('.blai-primary-btn').trigger('focus'); }
-        }, 20);
+        releaseFocus = withModalFocus($card[0], {
+            initialFocus: () => ($input ? $input[0] : ($actions.find('.blai-secondary-btn')[0] || $actions.find('.blai-primary-btn')[0])),
+        });
+        if ($input) window.setTimeout(() => $input.trigger('select'), 20);
     });
 }
 
 export function showConfirmModal(message, options = {}) {
     return openPluginDialog({
+        title: options.title || '请确认',
         message,
-        okText: options.okText || '确定',
-        cancelText: options.cancelText || '取消',
+        okText: options.okText || '继续',
+        cancelText: options.cancelText || '返回',
         danger: options.danger === true,
     });
 }
@@ -156,9 +176,13 @@ export function showConfirmModal(message, options = {}) {
 export function showUnsavedChangesModal(message = '规则分组有未保存的改动。') {
     return new Promise((resolve) => {
         const theme = String($('#blai-purifier-popup').attr('data-theme') || 'auto');
+        const titleId = `blai-plugin-dialog-title-${++dialogSeq}`;
         const $modal = $('<div class="blai-modal-shell blai-plugin-dialog" role="presentation"></div>')
             .attr('data-theme', theme);
-        const $card = $('<div class="blai-modal-card blai-plugin-dialog-card" role="dialog" aria-modal="true"></div>').appendTo($modal);
+        const $card = $('<div class="blai-modal-card blai-plugin-dialog-card" role="dialog" aria-modal="true"></div>')
+            .attr('aria-labelledby', titleId)
+            .appendTo($modal);
+        $('<h3 class="blai-dialog-title"></h3>').attr('id', titleId).text('未保存的改动').appendTo($card);
         $('<p class="blai-plugin-dialog-text blai-dialog-body-text"></p>').text(String(message || '')).appendTo($card);
         const $actions = $('<div class="blai-modal-actions"></div>').appendTo($card);
         // 三个按钮的返回值用 data-choice 显式声明，不靠 blai-danger-btn / blai-primary-btn
@@ -168,6 +192,7 @@ export function showUnsavedChangesModal(message = '规则分组有未保存的�
         $('<button type="button" class="blai-secondary-btn" data-choice="discard"></button>').text('放弃').appendTo($actions);
         $('<button type="button" class="blai-primary-btn" data-choice="save"></button>').text('保存').appendTo($actions);
 
+        let releaseFocus = () => {};
         let settled = false;
         const close = (result) => {
             if (settled) return;
@@ -175,6 +200,7 @@ export function showUnsavedChangesModal(message = '规则分组有未保存的�
             $(document).off('keydown.blaiUnsavedChanges');
             fadeOutThen($modal, () => {
                 $modal.remove();
+                releaseFocus();
                 resolve(result);
             });
         };
@@ -193,20 +219,23 @@ export function showUnsavedChangesModal(message = '规则分组有未保存的�
 
         $('body').append($modal);
         $modal.addClass('blai-is-open').css('display', 'flex');
-        window.setTimeout(() => $actions.find('.blai-primary-btn').trigger('focus'), 20);
+        releaseFocus = withModalFocus($card[0], {
+            initialFocus: () => $actions.find('[data-choice="cancel"]')[0],
+        });
     });
 }
 
 export function showAlertModal(message, options = {}) {
-    return openPluginDialog({ message, okText: options.okText || '知道了', showCancel: false, allowHtml: options.allowHtml === true });
+    return openPluginDialog({ title: options.title || '提示', message, okText: options.okText || '知道了', showCancel: false, allowHtml: options.allowHtml === true });
 }
 
 export function showPromptModal(message, defaultValue = '', options = {}) {
     return openPluginDialog({
+        title: options.title || '请输入',
         message,
         value: defaultValue,
         placeholder: options.placeholder || '',
-        okText: options.okText || '确定',
-        cancelText: options.cancelText || '取消',
+        okText: options.okText || '保存',
+        cancelText: options.cancelText || '返回',
     });
 }

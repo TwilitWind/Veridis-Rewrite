@@ -1,7 +1,8 @@
+/* css-frame-guard: allow #blai-tour-layer */
 /* 新手引导浮层：蒙层、气泡、进度。 */
 
 #blai-tour-layer {
-    --blai-tour-scrim: color-mix(in srgb, var(--bg-base) 66%, transparent);
+    --blai-tour-scrim: color-mix(in srgb, var(--bg-base) var(--blai-tour-scrim-alpha), transparent);
     position: fixed;
     z-index: var(--blai-z-tour);
     inset: 0;
@@ -60,9 +61,11 @@
 
 #blai-tour-layer .blai-tour-actions { justify-content: flex-end; margin-top: var(--blai-space-16); flex-wrap: wrap; }
 
-#blai-tour-layer button { min-height: var(--blai-size-32); padding: var(--blai-space-6) var(--blai-space-10); border: var(--blai-border-1) solid var(--border-color); border-radius: var(--blai-radius-8); background: var(--bg-surface); color: var(--text-main); font: inherit; font-size: var(--blai-font-12); font-weight: var(--blai-weight-bold); }
+#blai-tour-layer button { min-height: var(--blai-size-32); padding: var(--blai-space-6) var(--blai-space-10); border: var(--blai-border-1) solid var(--border-color); border-radius: var(--blai-radius-8); background: var(--bg-surface); color: var(--text-main); font: inherit; font-size: var(--blai-font-12); font-weight: var(--blai-weight-bold); }@media (hover: hover) {
+
 
 #blai-tour-layer button:not(.blai-tour-primary):hover:not(:disabled), #blai-tour-layer button:not(.blai-tour-primary):focus-visible { border-color: var(--blai-border-highlight); color: var(--accent-ink); outline: none; }
+}
 
 #blai-tour-layer .blai-tour-primary { border-color: var(--blai-border-highlight); background: var(--accent-color); color: var(--accent-contrast); }
 

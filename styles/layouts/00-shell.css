@@ -151,7 +151,6 @@
 }
 
 #blai-purifier-popup .blai-global-header {
-    --blai-header-button-size: var(--blai-size-32);
     min-width: 0;
     /* 左右与内容卡片同线：各页 .pages padding + 模块卡边缘都是 --blai-canvas-pad。
        旧值 20px 让标题比下方卡片内缩 6px，首页/反馈页的两行页内顶栏更是三档不齐。 */
@@ -228,11 +227,13 @@
     box-shadow: none;
     font-size: var(--blai-font-15);
     line-height: 1;
-}
+}@media (hover: hover) {
+
 
 #blai-purifier-popup .blai-global-icon-button:hover {
     background: transparent;
     color: var(--accent-ink);
+}
 }
 
 /* 电脑端：标题与副标题同一行，标题居左，动作区在右，整体垂直居中。 */
@@ -410,9 +411,7 @@
         transform .12s ease;
 }
 
-#blai-purifier-popup.blai-app-shell .text-btn:not(:disabled):active, #blai-purifier-popup.blai-app-shell .mini-btn:not(:disabled):active, #blai-purifier-popup.blai-app-shell .round-btn:not(:disabled):active, #blai-purifier-popup.blai-app-shell .rail-btn:not(:disabled):active, #blai-purifier-popup.blai-app-shell .nav-item:not(:disabled):active, #blai-purifier-popup.blai-app-shell .field.blai-proxy-field:not(.is-disabled):active, #blai-purifier-popup.blai-app-shell .blai-icon-btn:not(:disabled):active {
-    transform: translateY(1px) scale(.985) !important;
-}
+/* 点击反馈统一由 components/11-feedback-states.css 提供底色。 */
 
 #blai-purifier-popup.blai-app-shell .field.blai-proxy-field.is-active {
     border-color: color-mix(in srgb, var(--blai-border-highlight) 42%, var(--border-color) 58%);
@@ -482,9 +481,6 @@
 }
 
 #blai-purifier-popup.blai-app-shell .bottom-nav {
-    --blai-nav-minh: var(--blai-size-54);
-    --blai-nav-pad-y: var(--blai-space-4);
-    --blai-nav-pad-x: var(--blai-space-8);
     width: 100% !important;
     min-height: var(--blai-nav-minh) !important;
     margin: 0 !important;
@@ -497,7 +493,9 @@
     border-radius: 0 !important;
     background: var(--bg-surface) !important;
     box-shadow: none !important;
-    box-sizing: content-box !important;
+    /* 宽度 100% 必须把左右 padding 算进去；content-box 会让底栏比视口宽 12px，
+       手机端横向溢出后内容区被推走，表现为底栏下方露出画布/黑底。 */
+    box-sizing: border-box !important;
 }
 
 #blai-purifier-popup.blai-app-shell .bottom-nav .nav-item {
@@ -527,12 +525,6 @@
 @media (max-width: 600px) {
 /* 手机底栏只留一行图标+短标签；上下留白比编辑弹窗底栏再松一档，避免贴边。
    内容区 36px + 上下 10px + 顶边框约 1px，总高约 57px：不回到 60px 厚底栏。 */
-#blai-purifier-popup.blai-app-shell .bottom-nav {
-    --blai-nav-minh: var(--blai-size-36);
-    --blai-nav-pad-y: var(--blai-space-10);
-    --blai-nav-pad-x: var(--blai-space-6);
-}
-
 #blai-purifier-popup.blai-app-shell .bottom-nav .nav-item {
     min-height: var(--blai-size-34);
     padding: 0;

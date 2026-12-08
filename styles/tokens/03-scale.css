@@ -124,6 +124,7 @@
   /* 交互控件的重复几何，收成单一出处：改写一处全站同步，避免各页写各自的字面量。 */
   --blai-focus-offset: 2px;       /* :focus-visible 描边与控件的间距（按钮/开关/菜单项一致） */
   --blai-ring-inset: inset 0 0 0 var(--blai-border-1); /* 1px 内描边环，颜色由使用处叠加 */
+  --blai-ring-focus: inset 0 0 0 1.5px; /* 无边框控件唯一焦点环，颜色由使用处叠加（design.md 1.5px 上限） */
   /* 说明按钮与说明气泡：工具页与 API 页共用同一套几何。 */
   --blai-info-trigger-size: var(--blai-size-18);
   --blai-info-popover-width: var(--blai-size-280);
@@ -168,6 +169,7 @@
   --blai-border-1-5: 1.5px;
   --blai-border-2: 2px;
   --blai-border-3: 3px;
+  --blai-border-4: 4px;
 
   /* 控件与容器尺寸：按钮、输入框、栅格列宽、面板宽度。 */
   --blai-size-1: 1px;
@@ -195,6 +197,8 @@
      带文字的复合控件（如筛选「漏斗 全部 ⌄」）不套 inset，内部仍用 --blai-space-4。 */
   --blai-icon-action-gap: var(--blai-space-20);
   --blai-icon-action-inset: calc((var(--blai-size-28) - var(--blai-size-14)) / -2);
+  /* 深度清理返回箭头：32px 触点内 10px 字形，右侧让标题贴齐可见图标的负偏移。 */
+  --blai-deep-header-icon-inset: calc((var(--blai-size-32) - var(--blai-space-10)) * -1);
   --blai-size-30: 30px;
   --blai-size-32: 32px;
   --blai-size-34: 34px;
@@ -266,6 +270,8 @@
    加载层等特殊情况只覆盖自己的模糊令牌，不再另起一套颜色。 */
 :root {
   --blai-scrim-alpha: 30%;
+  /* 导览遮罩浓度：与 --blai-scrim-alpha 同层，浓度值唯一来源。 */
+  --blai-tour-scrim-alpha: 66%;
   --blai-scrim-blur: 9px;
   /* 遮罩用纯黑混合：深色主题下若拿 --text-main（浅色正文）去混，40% 会提亮背景而不是压暗。
      black 是关键字不依赖主题变量，放在 :root 就能稳定求值，各浮层只引用本 token。 */
@@ -348,6 +354,31 @@
      分隔线颜色也在此收口，筛选展开时由工具行下移到筛选面板下方。 */
   --blai-diff-inline-pad: var(--blai-space-12);
   --blai-diff-divider: var(--border-color);
+
+  /* 交互控件默认值收口：组件与页面只引用，断点里只覆盖同名令牌。 */
+  --blai-switch-knob: color-mix(in srgb, white 94%, var(--bg-surface));
+  --blai-switch-offset: var(--blai-space-0);
+  --blai-header-button-size: var(--blai-size-32);
+  --blai-nav-minh: var(--blai-size-54);
+  --blai-nav-pad-y: var(--blai-space-4);
+  --blai-nav-pad-x: var(--blai-space-8);
+  --blai-modal-pad-y: var(--blai-space-16);
+}
+
+/* 差异弹窗顶栏几何默认值：手机端在本文件末尾覆盖同名令牌。 */
+#blai-diff-modal {
+  --blai-diff-head-control: var(--blai-size-32);
+  --blai-diff-head-gap: var(--blai-space-4);
+}
+
+/* 开关选中态只改滑块位置；滑块底色沿用语义层默认，不再重复声明。 */
+.blai-ai-switch input:checked ~ .blai-ai-switch-track,
+.blai-clean-group-switch.is-on .blai-clean-switch-track,
+.blai-clean-switch[aria-pressed="true"] .blai-clean-switch-track,
+.blai-clean-tag-switch input:checked + .blai-clean-switch-track,
+.blai-clean-checkbox-switch input:checked + .blai-clean-switch-track,
+.blai-tools-switch[aria-pressed="true"] .blai-tools-switch-track {
+  --blai-switch-offset: calc(100% - var(--blai-switch-knob-size));
 }
 
 /* 只收窄这组对话框底栏：编辑规则弹窗、子规则编辑底栏与深度清理各阶段动作条
@@ -408,6 +439,8 @@
 @media (max-width: 600px) {
 #blai-diff-modal {
   --blai-diff-inline-pad: var(--blai-space-8);
+  --blai-diff-head-control: var(--blai-size-28);
+  --blai-diff-head-gap: var(--blai-space-2);
 }
 }
 
@@ -420,6 +453,14 @@
   --blai-panel-pad-tight: var(--blai-space-12);
   --blai-panel-gap: var(--blai-space-12);
   --blai-column-gap: var(--blai-space-12);
+  /* 页面卡片外边距默认档：具体页面在 99-mobile.css 里只覆盖自己的档位。 */
+  --blai-mobile-content-margin: var(--blai-space-6);
+}
+
+#blai-purifier-popup.blai-app-shell .bottom-nav {
+  --blai-nav-minh: var(--blai-size-36);
+  --blai-nav-pad-y: var(--blai-space-10);
+  --blai-nav-pad-x: var(--blai-space-6);
 }
 }
 }

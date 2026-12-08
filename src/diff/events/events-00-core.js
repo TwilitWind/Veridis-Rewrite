@@ -123,6 +123,10 @@ export function createDiffEventsCore() {
             const text = labelId ? document.getElementById(labelId)?.textContent : null;
             const span = item.querySelector('span');
             if (span && text) span.textContent = text;
+            // 镜像项图标同样跟随顶栏：全文/片段切换后 ⋮ 里也要显示当前模式的图标。
+            const headerIcon = headerBtn?.querySelector('i');
+            const itemIcon = item.querySelector('i');
+            if (headerIcon && itemIcon) itemIcon.className = headerIcon.className;
         });
         // 顶栏动作镜像与下方偏好项之间不加分隔线：手机端全文模式镜像本就是顶栏功能的延续。
         const divider = menu.querySelector('.blai-diff-menu-divider');
@@ -216,6 +220,7 @@ export function createDiffEventsCore() {
         syncRelatedRuleRuntime();
         syncDiffLimitControlState();
         syncDiffRelatedModeState();
+        syncDiffModeToggleState(settings.diffViewMode === 'full' ? 'full' : 'snippet');
         syncDiffPositionMenuState(settings);
         syncDiffBottomMenuState(settings);
         syncDiffTypographyState();
@@ -282,10 +287,9 @@ export function createDiffEventsCore() {
         const msg = getDiffMessageByIndex(index);
         if (!msg) { closeDiffModal(); return; }
         const meta = getMessageDiffMeta(msg);
-        const mode = extension_settings[extensionName].diffViewMode || 'snippet';
+        const mode = extension_settings[extensionName].diffViewMode === 'full' ? 'full' : 'snippet';
         closeDiffRelatedModal();
         syncDiffPreferenceMenuState();
-        syncDiffModeToggleState(mode);
         syncDiffRevertToggleState(msg);
         const contentEl = $('#blai-diff-modal-content');
         // 每次打开/重渲染先复位定位：改写项集合即将重建，旧高亮与序号都失效。

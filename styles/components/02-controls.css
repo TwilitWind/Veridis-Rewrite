@@ -77,19 +77,21 @@
 
 #blai-purifier-popup button:not(:disabled), #blai-purifier-popup .blai-proxy-field:not(:disabled), .blai-modal-shell button:not(:disabled) {
     cursor: pointer !important;
-}
+}@media (hover: hover) {
+
 
 #blai-purifier-popup .text-btn:not(.accent):hover, #blai-purifier-popup .mini-btn:not(.accent):hover, #blai-purifier-popup .round-btn:hover, #blai-purifier-popup .field.blai-proxy-field:not(.is-disabled):hover {
     background: var(--bg-surface) !important;
     border-color: color-mix(in srgb, var(--blai-border-highlight) 32%, var(--border-color) 68%) !important;
 }
-
-#blai-purifier-popup button:not(:disabled):active, #blai-purifier-popup .field.blai-proxy-field:not(.is-disabled):active, .blai-modal-shell button:not(:disabled):active {
-    transform: translateY(1px) scale(0.985) !important;
 }
 
-/* 绑定项是整行无边框按钮，焦点态由 00-tools.css 改用底色反馈，不画直角外框。 */
-#blai-purifier-popup button:not(.blai-tools-binding-main-action):focus-visible, #blai-modal-shell button:focus-visible {
+/* 点击反馈统一由 components/11-feedback-states.css 在层叠末端提供底色，此处不再做位移/缩放。 */
+
+/* 绑定项是整行无边框按钮，焦点态由 00-tools.css 改用底色反馈，不画直角外框。
+   字段内图标、自绘下拉触发器已有 1.5px 内环，排除在外避免叠加蓝色外框。 */
+#blai-purifier-popup button:not(.blai-tools-binding-main-action):not(.blai-ai-icon-button):not(.blai-ai-embedded-button):not(.blai-native-select-trigger):not(.blai-preset-menu-item):focus-visible,
+#blai-modal-shell button:not(.blai-tools-binding-main-action):not(.blai-ai-icon-button):not(.blai-ai-embedded-button):not(.blai-native-select-trigger):not(.blai-preset-menu-item):focus-visible {
     outline: var(--blai-border-2) solid color-mix(in srgb, var(--blai-border-highlight) 62%, transparent) !important;
     outline-offset: var(--blai-focus-offset) !important;
 }
@@ -110,11 +112,12 @@
    #blai-feedback-details 聚焦后边框变紫 rgb(157,137,255)），这里用容器 id + !important
    覆盖成 --blai-border-highlight，避免出现"强调色内环 + 宿主紫外框"两种颜色叠加。
    选择器覆盖插件内所有输入框/下拉/文本域（含无 .blai-input 类的表单字段）。 */
-#blai-purifier-popup :is(input:not([type=checkbox]):not([type=radio]), textarea, select):focus,
-.blai-modal-shell :is(input:not([type=checkbox]):not([type=radio]), textarea, select):focus {
+/* 复合字段的内层输入/下拉不画自己的内环：焦点环由外层字段 :focus-within 统一画。 */
+#blai-purifier-popup :is(input:not([type=checkbox]):not([type=radio]):not(.blai-ai-embedded-field), textarea, select:not(.blai-ai-embedded-field)):focus,
+.blai-modal-shell :is(input:not([type=checkbox]):not([type=radio]):not(.blai-ai-embedded-field), textarea, select:not(.blai-ai-embedded-field)):focus {
     outline: none !important;
-    border-color: var(--blai-border-highlight) !important;
-    box-shadow: var(--blai-ring-inset) var(--blai-border-highlight) !important;
+    border-color: transparent !important;
+    box-shadow: var(--blai-ring-focus) var(--blai-border-highlight) !important;
 }
 
 #blai-purifier-popup button:disabled, #blai-purifier-popup .field.blai-proxy-field.is-disabled, .blai-modal-shell button:disabled {
@@ -201,10 +204,12 @@
     font-weight: var(--blai-weight-bold);
     cursor: pointer;
     white-space: nowrap;
-}
+}@media (hover: hover) {
+
 
 .blai-legacy-warning-action:hover {
     filter: brightness(1.05) !important;
+}
 }
 
 .blai-legacy-target-flash {
@@ -234,10 +239,8 @@
     padding: var(--blai-input-pad-inline);
     /* 与自绘下拉触发器同一档圆角，输入框/文本域/下拉框视觉统一。 */
     border-radius: var(--blai-control-radius);
-    /* 输入框用 1px 边框表达「这里能输入」，填充只做弱区分。
-       边框色取 --border-color，三套主题各自给值，日间 / 夜间 / 跟随酒馆同为边框式。
-       border-box 已声明，加边框不会顶开布局。 */
-    border: var(--blai-border-1) solid var(--border-color);
+    /* 字段去边框：层级由 --blai-control-bg 承担，焦点只出现一条 1.5px 内环。 */
+    border: 0;
     background: var(--blai-input-bg);
     color: var(--text-main);
     font-size: var(--blai-font-18);
@@ -255,13 +258,13 @@
 
 .blai-input:focus, .blai-textarea:focus,
 :is(#blai-purifier-popup, .blai-modal-shell) :is(.blai-input, .blai-textarea):focus {
-    /* 只染已有的 1px 边框：改颜色不占位，聚焦时不会把周围元素顶开。
-       带容器 id 的选择器用于压过宿主 textarea:focus 的 !important 主题色边框。 */
-    border-color: var(--blai-border-highlight) !important;
+    /* 无边框字段的 1.5px 内环由上面「所有输入控件」统一规则提供；
+       这里只把宿主 textarea:focus 的主题色边框压成透明。 */
+    border-color: transparent !important;
 }
 
 .blai-input.blai-invalid, .blai-textarea.blai-invalid {
-    border-color: var(--status-danger);
+    box-shadow: var(--blai-ring-focus) var(--status-danger);
 }
 
 .blai-field-error {
@@ -288,12 +291,14 @@
     box-shadow: none;
     cursor: pointer;
     color: var(--text-main);
-}
+}@media (hover: hover) {
+
 
 .blai-icon-btn:hover {
     background: transparent !important;
     transform: scale(1.15);
     color: var(--accent-ink) !important;
+}
 }
 
 .blai-badge {
@@ -518,14 +523,18 @@
     border-radius: var(--blai-radius-sm);
     cursor: pointer;
     font-weight: var(--blai-weight-medium);
-}
+}@media (hover: hover) {
+
 
 .blai-secondary-btn:hover {
     background: var(--bg-surface) !important;
 }
+}@media (hover: hover) {
 
-.blai-primary-btn:hover {
+
+.blai-primary-btn:not(.blai-danger-btn):hover {
     background: var(--accent-color) !important;
+}
 }
 
 .blai-primary-btn:disabled, .blai-primary-btn.blai-is-disabled {
@@ -601,12 +610,15 @@
     width: auto;
     min-width: var(--blai-size-84);
     padding: var(--blai-modal-btn-pad);
-}
+}@media (hover: hover) {
 
-.blai-plugin-dialog button.blai-danger-btn {
+
+.blai-plugin-dialog button.blai-danger-btn,
+.blai-plugin-dialog button.blai-danger-btn:hover {
     background: var(--status-danger);
     border-color: var(--status-danger);
     color: var(--danger-contrast);
+}
 }
 
 .blai-related-active-icon {
@@ -634,10 +646,12 @@
     border-color: var(--blai-border-highlight);
     color: var(--accent-ink);
     background: color-mix(in srgb, var(--accent-color) 14%, transparent);
-}
+}@media (hover: hover) {
+
 
 .blai-persona-description-protect-toggle:not(.blai-clean-switch):hover {
     transform: translateY(-1px);
+}
 }
 
 @media screen and (max-width: 600px) {
@@ -737,24 +751,26 @@
 
 .blai-theme-menu button.is-active > i.blai-theme-menu-check {
     opacity: 1;
-}
+}@media (hover: hover) {
+
 
 .blai-theme-menu button:hover,
 .blai-theme-menu button:focus-visible {
     background: var(--blai-dropdown-active-bg);
     color: var(--blai-dropdown-active-ink);
 }
+}@media (hover: hover) {
+
 
 .blai-theme-menu button:hover > i:first-child,
 .blai-theme-menu button:focus-visible > i:first-child {
     color: inherit;
 }
+}
 
 /* 滑动开关：纯 CSS 轨道 + 滑块，不依赖 Font Awesome / SVG。
    页面只保留一个空 track 节点，开启态由父级 :checked / aria-pressed / .is-on 决定。 */
 :is(.blai-ai-switch-track, .blai-clean-switch-track, .blai-tools-switch-track) {
-    --blai-switch-knob: color-mix(in srgb, white 94%, var(--bg-surface));
-    --blai-switch-offset: 0px;
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
@@ -788,7 +804,5 @@
 .blai-clean-tag-switch input:checked + .blai-clean-switch-track,
 .blai-clean-checkbox-switch input:checked + .blai-clean-switch-track,
 .blai-tools-switch[aria-pressed="true"] .blai-tools-switch-track {
-    --blai-switch-knob: color-mix(in srgb, white 94%, var(--bg-surface));
-    --blai-switch-offset: calc(100% - var(--blai-switch-knob-size));
     background: var(--accent-color);
 }

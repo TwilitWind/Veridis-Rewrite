@@ -130,7 +130,7 @@ export function bindAiSettingHandlers(core) {
             return;
         }
         if (isActiveAiApiPresetDirty(aiSettings)
-            && !await showConfirmModal(`API 预设“${aiSettings.activeApiPreset}”有未保存修改，是否放弃并切换？`, { okText: '放弃并切换' })) {
+            && !await showConfirmModal('当前表单有修改，切换预设将丢弃这些修改。是否继续？', { okText: '放弃并切换' })) {
             syncAiApiPresetSelect(aiSettings);
             return;
         }

@@ -84,7 +84,7 @@ export function bindRuleSubruleEditorEvents() {
             openSubruleTransferModal(index);
         } else if (action === 'remark') {
             const sub = list[index];
-            const newRemark = await showPromptModal('快捷修改规则备注：\n(若不需要备注，请直接清空并点击确定)', sub.remark || '', { okText: '确定' });
+            const newRemark = await showPromptModal('快捷修改规则备注：\n（若不需要备注，请直接清空并点击保存）', sub.remark || '', { okText: '保存' });
             if (newRemark !== null) {
                 sub.remark = newRemark.trim();
                 renderSubrulesToModal();

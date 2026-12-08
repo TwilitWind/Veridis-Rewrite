@@ -156,7 +156,7 @@ export function updateToolbarUI() {
 
     if (presetsRuntimeState.presetsUiDirty || selects.filter((_, element) => element.children.length === 0).length > 0) {
         const presetNames = settings.presets ? Object.keys(settings.presets) : [];
-        const optionsHtml = ['<option value="">-- 临时规则 (未绑定存档) --</option>']
+        const optionsHtml = ['<option value="">-- 临时规则 (未绑定预设) --</option>']
             .concat(presetNames.map((name) => `<option value="${safeHtml(name)}">${safeHtml(name)}</option>`))
             .join('');
         selects.html(optionsHtml);
@@ -164,18 +164,18 @@ export function updateToolbarUI() {
     }
     selects.val(settings.activePreset || '');
 
-    // 首页规则集下拉改成自绘浮层：同步菜单项与触发器文案（原生 select 保留为数据锚点）。
+    // 首页预设下拉改成自绘浮层：同步菜单项与触发器文案（原生 select 保留为数据锚点）。
     const activeName = settings.activePreset || '';
     const $presetMenu = $('#blai-preset-menu');
     if ($presetMenu.length) {
         const optionToItem = (value, label) => `<button type="button" class="blai-preset-menu-item" role="option" data-preset="${safeHtml(value)}" aria-selected="${value === activeName}">${safeHtml(label)}</button>`;
-        const items = [optionToItem('', '-- 临时规则 (未绑定存档) --')]
+        const items = [optionToItem('', '-- 临时规则 (未绑定预设) --')]
             .concat((settings.presets ? Object.keys(settings.presets) : []).map((name) => optionToItem(name, name)))
             .join('');
         $presetMenu.html(items);
         const $activeOption = $('#blai-preset-select').find('option:selected');
-        const label = $activeOption.length ? $activeOption.text() : (activeName || '-- 临时规则 (未绑定存档) --');
-        $('#blai-preset-select-label').text(label || '-- 临时规则 (未绑定存档) --');
+        const label = $activeOption.length ? $activeOption.text() : (activeName || '-- 临时规则 (未绑定预设) --');
+        $('#blai-preset-select-label').text(label || '-- 临时规则 (未绑定预设) --');
     }
     const rules = Array.isArray(settings.rules) ? settings.rules : [];
     const aiRuleCount = rules.reduce((count, rule) => count + (Array.isArray(rule?.subRules)

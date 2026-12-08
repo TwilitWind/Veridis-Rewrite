@@ -24,13 +24,15 @@
 
 #blai-mini-ball.is-visible {
     display: grid;
-}
+}@media (hover: hover) {
+
 
 #blai-mini-ball:hover,
 #blai-mini-ball:focus-visible {
     background: color-mix(in srgb, var(--bg-surface) 88%, var(--accent-color));
     color: var(--accent-ink);
     transform: scale(1.06);
+}
 }
 
 #blai-mini-ball.is-dragging {
@@ -44,22 +46,28 @@
 /* 贴边：只留一半在视口内，悬停/聚焦/拖动时整颗弹出并恢复不透明。 */
 #blai-mini-ball.is-edge-snapped {
     opacity: .55;
-}
+}@media (hover: hover) {
+
 
 #blai-mini-ball.is-snap-left.is-edge-snapped:hover,
 #blai-mini-ball.is-snap-left.is-edge-snapped:focus-visible {
     transform: translateX(50%) scale(1.06);
 }
+}@media (hover: hover) {
+
 
 #blai-mini-ball.is-snap-right.is-edge-snapped:hover,
 #blai-mini-ball.is-snap-right.is-edge-snapped:focus-visible {
     transform: translateX(-50%) scale(1.06);
 }
+}@media (hover: hover) {
+
 
 #blai-mini-ball.is-edge-snapped:hover,
 #blai-mini-ball.is-edge-snapped:focus-visible,
 #blai-mini-ball.is-edge-snapped.is-dragging {
     opacity: 1;
+}
 }
 
 @media (max-width: 600px) {

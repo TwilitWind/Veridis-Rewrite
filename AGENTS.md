@@ -25,7 +25,9 @@
 
 **用户浏览器加载的是装机副本，不是这个源码目录。** 源码改得再对，没同步过去，用户看到的就是旧界面，多轮工作直接作废。
 
-- **本机装机副本**：`D:\Games\SillyTavern\SillyTavern\data\default-user\extensions\Veridis-Rewrite`（不在 `public/extensions/`）。
+- **本机装机副本（两处都要同步）**：
+  - 浏览器实际加载：`D:\Games\SillyTavern\SillyTavern\public\scripts\extensions\third-party\Veridis-Rewrite`（9224 实测脚本 URL 是 `/scripts/extensions/third-party/Veridis-Rewrite/index.js`；只同步 `data/default-user` 不会生效）。
+  - 用户插件目录副本：`D:\Games\SillyTavern\SillyTavern\data\default-user\extensions\Veridis-Rewrite`。
 - **时机**：每改一个运行时文件（JS / CSS / 模板 / manifest）当次就同步，不许攒到最后，不许手动 `cp` 单文件，不许只挑改过的那一个。
 - **顺序**：CSS 先跑 `build-css.mjs` 生成根 `style.css` → 全量 `sync.mjs <源> <装机副本>` → 校验 → 9224 实测用户实际加载的那份。只改 `styles/` 分文件不同步产物等于没改。
 - **校验通过才算完成**：`sync.mjs` 再跑一次全部 `same`；两边 `style.css` 的 hash 一致；新加的 token / 标识在装机副本里命中。任一项不满足，不得报「改好了」。

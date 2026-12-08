@@ -8,7 +8,7 @@
 
 #blai-diff-modal {
     --blai-diff-body-line-height: 1.5;
-    --blai-diff-body-paragraph-gap: 8px;
+    --blai-diff-body-paragraph-gap: var(--blai-space-8);
     /* 两种模式正文的唯一字号来源：片段与全文必须一样大。 */
     --blai-diff-body-font-size: var(--blai-diff-font-medium);
     position: fixed;
@@ -189,11 +189,13 @@
 .blai-diff-filter-toggle.is-active,
 .blai-diff-filter-toggle[aria-pressed="true"] {
     color: var(--accent-ink);
-}
+}@media (hover: hover) {
+
 
 .blai-diff-filter-toggle:hover,
 .blai-diff-filter-chip:hover {
     background-color: color-mix(in srgb, var(--accent-color) 10%, transparent);
+}
 }
 
 .blai-diff-filter-toggle.is-active,
@@ -255,10 +257,12 @@
     color: var(--text-secondary);
     font-size: var(--blai-font-12);
     cursor: pointer;
-}
+}@media (hover: hover) {
+
 
 .blai-diff-nav-btn:hover:not(:disabled) {
     background-color: color-mix(in srgb, var(--accent-color) 10%, transparent);
+}
 }
 
 .blai-diff-nav-btn:disabled {
@@ -436,11 +440,13 @@
 
 .blai-diff-actions-item + .blai-diff-actions-item {
     border-top: 0;
-}
+}@media (hover: hover) {
+
 
 .blai-diff-actions-item:hover {
     background: var(--blai-dropdown-active-bg) !important;
     color: var(--blai-dropdown-active-ink) !important;
+}
 }
 
 .blai-diff-actions-item i {
@@ -452,23 +458,28 @@
 /* 弹窗内的说明性文字（空态、提示、错误）在 01-diff-polish.css 里统一成提示块，
    与正文改写区分；这里只保留行首图标规则。 */
 .blai-diff-empty > i:first-child {
-    margin-right: var(--blai-space-6);
+    flex: 0 0 auto;
     color: var(--accent-ink);
 }
 
-.blai-diff-inline-icon {
-    margin: 0 var(--blai-space-3);
+/* 正文中的图标动作：图标与文字同一 flex 行，间距由父级 gap 控制。 */
+.blai-diff-inline-action {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--blai-space-3);
 }
 
 .blai-diff-related-mode .blai-diff-change {
     cursor: crosshair;
     transition: outline-color 0.15s ease, box-shadow 0.15s ease;
-}
+}@media (hover: hover) {
+
 
 .blai-diff-related-mode .blai-diff-change:hover, .blai-diff-related-mode .blai-diff-change-selected {
     outline: var(--blai-border-2) solid var(--blai-border-highlight) !important;
     outline-offset: var(--blai-focus-offset) !important;
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--blai-border-highlight) 18%, transparent) !important;
+}
 }
 
 #blai-diff-related-modal {
@@ -545,11 +556,13 @@
     color: var(--text-main);
     text-align: left;
     cursor: pointer;
-}
+}@media (hover: hover) {
+
 
 .blai-diff-related-candidate:hover {
     border-color: var(--blai-border-highlight) !important;
     background: var(--bg-surface) !important;
+}
 }
 
 /* 规则已被删除或修改：置灰且不可点击，明确告知无法定位。 */
@@ -680,6 +693,30 @@
     word-break: break-word;
 }
 
+/* 尾部入口容器：原生行可见时不参与布局，按钮仍以 .mes 为绝对定位锚点；
+   原生行隐藏时切换为正文末尾的专属行，静态右对齐，不浮在 HTML 内容上。 */
+.blai-diff-bottom-row {
+    display: contents;
+}
+
+.blai-diff-bottom-row--standalone {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    min-height: var(--blai-size-26);
+    padding-inline-end: var(--blai-space-4);
+    box-sizing: border-box;
+    pointer-events: none;
+}
+
+.blai-diff-bottom-row--standalone .blai-diff-btn-bottom {
+    position: static;
+    width: var(--blai-size-26);
+    height: var(--blai-size-26);
+    pointer-events: auto;
+}
+
 .blai-diff-btn-bottom {
     position: absolute;
     /* 由 JS 按分支计数实际矩形反推，保证和 1/1 同行且右侧留 8px。 */
@@ -693,11 +730,13 @@
     cursor: pointer;
     transition: opacity var(--blai-duration-fast) var(--blai-ease-out), color var(--blai-duration-fast) var(--blai-ease-out);
     color: var(--text-main);
-}
+}@media (hover: hover) {
+
 
 .blai-diff-btn-bottom:hover {
     opacity: 1 !important;
     color: var(--accent-ink) !important;
+}
 }
 
 @media screen and (max-width: 600px) {

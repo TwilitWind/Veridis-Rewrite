@@ -9,6 +9,7 @@ import { markRulesDataDirty, rulesUiState } from '../state.js';
 import { buildPresetEntry, deepClone, getActivePresetAiSettings, getPresetAiRewriteSettings, getPresetRules } from '../../presets/model.js';
 import { safeHtml } from '../../ui/html.js';
 import { renderSubrulesToModal } from './view-02-panels.js';
+import { renderTags } from './view-01-modal.js';
 import { showToast } from '../../ui/notifications.js';
 import { syncNativeSelect } from '../../ui/nativeSelectMenu.js';
 import { fadeOutThen } from '../../ui/motion.js';
@@ -158,6 +159,8 @@ export function runSubruleTransfer() {
     rulesUiState.currentEditingSubrules.splice(sourceIndex, 1);
     renderSubrulesToModal();
     markRulesDataDirty();
+    // 目标分组可能就在首页规则卡上；这里立刻重绘，关闭弹窗后能看到刚移入的条目。
+    renderTags();
     saveSettingsDebounced();
     closeSubruleTransferModal();
     const groupLabel = String(targetRule.name || '').trim() || `未命名规则分组 ${groupIndex + 1}`;

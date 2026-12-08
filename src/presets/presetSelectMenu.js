@@ -1,5 +1,5 @@
 /**
- * 首页规则集自绘下拉：触发器展开浮层、选项点击切换。
+ * 首页预设自绘下拉：触发器展开浮层、选项点击切换。
  * 从 events.js 拆出，避免该文件触发体积闸门。切换逻辑由调用方以回调注入。
  */
 import { openMenuPopover, closeMenuPopover } from '../ui/popover.js';
@@ -27,7 +27,7 @@ export function bindPresetSelectMenu(switchPreset) {
         openMenuPopover(trigger, menu);
     });
 
-    // 点选项：先关菜单再切换规则集（切换含未保存确认弹窗）。
+    // 点选项：先关菜单再切换预设（切换含未保存确认弹窗）。
     $(document).off('click', '.blai-preset-menu-item').on('click', '.blai-preset-menu-item', async function(e) {
         e.preventDefault();
         e.stopPropagation();

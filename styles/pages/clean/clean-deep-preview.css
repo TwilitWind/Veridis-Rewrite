@@ -181,17 +181,21 @@
     margin-left: auto;
     color: var(--blai-dropdown-ink);
     font-variant-numeric: tabular-nums;
-}
+}@media (hover: hover) {
+
 
 .blai-deep-clean-preview-filter-option:hover,
 .blai-deep-clean-preview-filter-option[aria-pressed="true"] {
     background: var(--blai-dropdown-active-bg);
     color: var(--blai-dropdown-active-ink);
 }
+}@media (hover: hover) {
+
 
 .blai-deep-clean-preview-filter-option:hover .blai-deep-clean-preview-filter-option-count,
 .blai-deep-clean-preview-filter-option[aria-pressed="true"] .blai-deep-clean-preview-filter-option-count {
     color: var(--blai-dropdown-active-ink);
+}
 }
 
 /* 顶栏里的列表入口与条目翻页用轻量文字控件，不堆边框和底色；
@@ -275,7 +279,7 @@
 #blai-deep-clean-workspace .blai-deep-clean-preview-list {
     min-width: 0;
     min-height: 0;
-    max-height: min(40%, 260px);
+    max-height: min(40%, var(--blai-size-260));
     margin-top: var(--blai-space-6);
     overflow-x: hidden;
     overflow-y: auto;
@@ -299,10 +303,12 @@
     font-size: var(--blai-font-9);
     text-align: left;
     box-shadow: none;
-}
+}@media (hover: hover) {
+
 
 #blai-deep-clean-workspace .blai-deep-clean-preview-row:hover {
     background: color-mix(in srgb, var(--accent-color) 5%, transparent);
+}
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-preview-row.is-active {
@@ -474,9 +480,11 @@
     font-size: var(--blai-fs-control);
     font-weight: var(--blai-weight-medium);
     cursor: pointer;
-}
+}@media (hover: hover) {
+
 #blai-deep-clean-workspace .blai-deep-clean-preview-reverted-open:hover {
     color: var(--accent-ink);
+}
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-preview-diff :is(del, ins) {

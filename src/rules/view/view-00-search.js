@@ -184,7 +184,7 @@ export function openTransferModal(ruleIndexOrIndexes, mode = '') {
     const currentPreset = settings?.activePreset || "";
     const targetNames = Object.keys(presets).filter(name => name !== currentPreset);
     if (targetNames.length === 0) {
-        showAlertModal('没有可用的目标存档。请先创建至少一个其他存档。');
+        showAlertModal('没有可用的目标预设。请先创建至少一个其他预设。');
         return;
     }
 

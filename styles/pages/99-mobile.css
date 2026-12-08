@@ -1,3 +1,4 @@
+/* css-frame-guard: allow .blai-native-select-trigger */
 /* 手机端排版收尾：标题降档 + 提交反馈表单单列化。
    放在样式表最后加载，统一压过各页桌面标题字号与两栏表单声明。 */
 
@@ -117,6 +118,10 @@
 
     #blai-purifier-popup .blai-clean-primary-column > .blai-clean-section > .blai-clean-group-list {
         min-height: 0;
+        /* 手机端由整页滚动，不再套一层 54vh 的内部滚区：
+           分组少时列表下面不会留一大块空白，新建分组后也不会带动外层滚动。 */
+        max-height: none;
+        overflow: visible;
     }
 
     /* AI 改写吐司：手机端随 5 档字号同步加大，标题用次级、正文用正文档。 */
@@ -134,27 +139,19 @@
         backdrop-filter: none;
     }
 
-    /* 触屏没有真正的悬停，点击后 :hover 会粘到下一次点击；过去在这里用
-       background-color: transparent !important 抹底色，把主按钮的填充色也一起抹掉了。
-       现在这类抑制只在真有 hover 能力的细指针窄窗口生效：触屏端不套用，
-       按钮保留自身底色与 .is-active / [aria-pressed] 的真实选中态。 */
+    /* 所有 hover 高亮已在各自文件用 @media (hover:hover) 隔离，触屏不再粘滞；
+       这里只保留细指针窄窗口下字段/下拉的局部修正，不再用 !important 抹按钮底色。 */
     @media (hover: hover) and (pointer: fine) {
-        :is(#blai-purifier-popup, .blai-modal-shell)
-            :is(button, a, label, [role="button"]):not(.is-active):not(.active):not(.blai-active):not([aria-pressed="true"]):not([class*="primary-action"]):not([class*="primary-btn"]):not(.blai-preset-select-trigger):not(.blai-preset-actions-toggle):hover:not(:active) {
-            background-color: transparent !important;
-            box-shadow: none !important;
-        }
-
         :is(#blai-purifier-popup, .blai-modal-shell) .blai-proxy-field:hover {
             border-color: var(--border-color) !important;
             background-color: var(--blai-input-bg) !important;
             box-shadow: none !important;
         }
 
-        /* 自绘下拉：悬停只退回默认描边与底色，不消除边框。 */
+        /* 自绘下拉：字段无边框，悬停只抬一档控件底色。 */
         :is(#blai-purifier-popup, .blai-modal-shell) .blai-native-select-trigger:hover {
-            border-color: var(--blai-dropdown-border, var(--border-color)) !important;
-            background-color: var(--blai-dropdown-bg, var(--bg-surface)) !important;
+            border-color: transparent !important;
+            background-color: var(--blai-control-bg-hover) !important;
             box-shadow: none !important;
         }
     }
@@ -177,15 +174,13 @@
         box-shadow: var(--blai-ring-inset) var(--blai-border-highlight) !important;
     }
 
-    /* 输入框/文本域/下拉：焦点态保留控件边框作为背景框，叠加单层内描边。
-       之前把 border-color 压成 transparent 会让 1px 边框整圈消失，看着像控件没了。 */
-    /* 复选框不走文本框焦点底色：否则已勾选的原生勾会被浅底盖成「空框」。
-       定位改写项只给 del/ins 淡底，复选框保持原生勾选态。 */
-    :is(#blai-purifier-popup, .blai-modal-shell) :is(input:not([type="checkbox"]), textarea, select):is(:focus, :focus-visible) {
-        border-color: var(--blai-border-highlight) !important;
-        background-color: var(--bg-surface) !important;
+    /* 输入框/文本域/下拉：字段无边框，焦点只出现一条 1.5px 内环。
+       复选框不走这条：否则已勾选的原生勾会被浅底盖成「空框」。 */
+    :is(#blai-purifier-popup, .blai-modal-shell) :is(input:not([type="checkbox"]):not(.blai-ai-embedded-field), textarea, select:not(.blai-ai-embedded-field)):is(:focus, :focus-visible) {
+        border-color: transparent !important;
+        background-color: var(--blai-control-bg) !important;
         outline: none !important;
-        box-shadow: var(--blai-ring-inset) var(--blai-border-highlight) !important;
+        box-shadow: var(--blai-ring-focus) var(--blai-border-highlight) !important;
     }
 
     /* 步骤导航箭头缩到与周围控件同档，不再用放大的 18px 图标。 */
@@ -346,9 +341,14 @@
  * 32px 在手机上足够点击，且 7 项菜单远低于 max-height，不会触发滚动。
  * --------------------------------------------------------------------------- */
 @media (pointer: coarse) {
+    /* portal 菜单项：热区扩到 44px，背景仍裁剪回 28px 内容盒，视觉行高不变。
+       负 margin 抵消透明 padding，菜单项之间的可见间距仍由 --blai-dropdown-gap 决定。 */
     :is(#blai-purifier-popup, .blai-modal-shell, body) .blai-portal-menu :is(button, [role="menuitem"], [role="option"]) {
         box-sizing: border-box;
-        min-height: var(--blai-size-32);
+        min-height: var(--blai-size-44);
+        padding-block: calc((var(--blai-size-44) - var(--blai-dropdown-item-height)) / 2);
+        margin-block: calc((var(--blai-dropdown-item-height) - var(--blai-size-44)) / 2);
+        background-clip: content-box;
     }
 
     :is(#blai-purifier-popup, .blai-modal-shell, body) :is(.blai-icon-btn, .blai-preset-actions-toggle, .blai-subrule-mini-btn, .blai-global-icon-button, .blai-home-card-pencil, .blai-home-card-menu-toggle) {

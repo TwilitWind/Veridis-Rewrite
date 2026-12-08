@@ -119,10 +119,12 @@
     font-size: var(--blai-fs-control-icon);
     box-shadow: none;
     cursor: pointer;
-}
+}@media (hover: hover) {
+
 #blai-deep-clean-reverted-modal .blai-deep-clean-reverted-back:hover,
 #blai-deep-clean-reverted-modal .blai-deep-clean-reverted-close:hover {
     color: var(--text-main);
+}
 }
 
 #blai-deep-clean-reverted-modal .blai-deep-clean-reverted-list {
@@ -220,10 +222,12 @@
     color: var(--text-secondary);
     font-size: var(--blai-fs-note);
     cursor: pointer;
-}
+}@media (hover: hover) {
+
 .blai-deep-clean-reverted-locate:hover {
     background: color-mix(in srgb, var(--accent-color) 8%, transparent);
     color: var(--accent-ink);
+}
 }
 .blai-deep-clean-reverted-texts {
     margin-top: var(--blai-space-6);

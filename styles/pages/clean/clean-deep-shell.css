@@ -158,17 +158,19 @@
     font: inherit;
     font-size: var(--blai-fs-control-icon);
     box-shadow: none;
-}
+}@media (hover: hover) {
+
 
 #blai-deep-clean-workspace .blai-deep-clean-header-icon:hover {
     color: var(--text-main);
+}
 }
 
 /* 32px 触点里的 10px 图标默认内缩 11px；把图标推到顶栏内容左右边界，
    标题紧跟图标，而不是隔着整个按钮盒和 20px 的旧间距。 */
 #blai-deep-clean-workspace .blai-deep-clean-header-back .blai-deep-clean-header-icon {
     justify-content: flex-start;
-    margin-right: -22px;
+    margin-right: var(--blai-deep-header-icon-inset);
 }
 #blai-deep-clean-workspace .blai-deep-clean-header-actions .blai-deep-clean-header-icon {
     justify-content: flex-end;

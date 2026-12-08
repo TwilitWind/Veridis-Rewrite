@@ -1,10 +1,10 @@
 /* 主题覆盖：auto / light / warm / dark / dim 五套主题下的背景、文字、边框、强调色。 */
 
 #blai-purifier-popup[data-theme="auto"], .blai-modal-shell[data-theme="auto"], #blai-scope-tag-editor-modal[data-theme="auto"], #blai-rule-transfer-modal[data-theme="auto"], #blai-diff-modal[data-theme="auto"], #blai-rule-search-modal[data-theme="auto"], #blai-preset-import-choice-modal[data-theme="auto"], .blai-toast[data-theme="auto"], #blai-loading-overlay[data-theme="auto"], #blai-tour-layer[data-theme="auto"], #blai-mini-ball[data-theme="auto"] {
-    /* 跟随酒馆：底色在酒馆背景上压暗一档、卡片提亮一档，
-       浅色与深色酒馆主题下都能分出「外底 / 卡片」两层。 */
-    --bg-base: color-mix(in srgb, var(--SmartThemeBlurTintColor) 86%, #000000);
-    --bg-surface: color-mix(in srgb, var(--SmartThemeBlurTintColor) 92%, #FFFFFF);
+    /* auto 也只用实色：按系统明暗选两套固定 solid 色，不再用 color-mix 派生背景。 */
+    color-scheme: light dark;
+    --bg-base: light-dark(#F7F7F8, #1B1D23);
+    --bg-surface: light-dark(#FFFFFF, #262A33);
     /* 强调色跟随酒馆：实心块用酒馆 QuoteColor 原色；
        浅底上的强调文字把 QuoteColor 往正文色里混（浅色酒馆正文深→变深，深色酒馆正文浅→变浅），
        所以在任意酒馆配色下都有对比；实心块上的文字取酒馆毛玻璃底色，天然是它的反差色。 */
@@ -24,7 +24,11 @@
     /* 跟随酒馆：边框取正文色并降一档清晰度；不依赖宿主的 BorderColor，
        亮色与暗色酒馆主题都自动得到同色系、低对比的描边。 */
     --border-color: color-mix(in srgb, var(--SmartThemeBodyColor) 20%, transparent);
-    /* 输入框底色已统一走 --blai-input-bg（= --bg-surface），不再覆盖酒馆的 --field-bg。 */
+    /* auto 控件底色同样用实色，按系统明暗与静态主题共用同一组取值。 */
+    --blai-control-bg: light-dark(#F6F7F9, #2F333B);
+    --blai-control-bg-hover: light-dark(#F1F3F6, #383D47);
+    --blai-control-bg-pressed: light-dark(#ECEFF3, #414752);
+    --blai-input-bg: var(--blai-control-bg);
 }
 
 :is(
@@ -54,7 +58,11 @@
     /* 描边同样取中性灰：原 #E3E7EF 蓝-红差 12，压在灰白画布上会透出一层冷调，
        和「灰白」这个基调打架。改后亮度几乎不变（vs 白卡 1.24 → 1.26），只去掉色偏。 */
     --border-color: #E5E5E8;
-    /* 输入框底色已统一走 --blai-input-bg（= --bg-surface），不再覆盖酒馆的 --field-bg。 */
+    /* 浅色控件只比画布暗半档：近白冷灰，不混正文色，避免灰扑扑。 */
+    --blai-control-bg: #F6F7F9;
+    --blai-control-bg-hover: #F1F3F6;
+    --blai-control-bg-pressed: #ECEFF3;
+    --blai-input-bg: var(--blai-control-bg);
     --status-danger: #C0392B;
     --status-success: #4C8C2B;
 }
@@ -84,7 +92,11 @@
     --text-main: #E0E2E6;
     --text-secondary: #ABAEB7;
     --border-color: #383E4A;
-    /* 输入框底色已统一走 --blai-input-bg（= --bg-surface），不再覆盖酒馆的 --field-bg。 */
+    /* 深色控件只比容器亮半档：中性深灰，不混正文色，避免脏灰叠加。 */
+    --blai-control-bg: #2F333B;
+    --blai-control-bg-hover: #383D47;
+    --blai-control-bg-pressed: #414752;
+    --blai-input-bg: var(--blai-control-bg);
     --status-danger: #D95757;
     --status-success: #70BF56;
     /* 夜间来源圆点整体提亮，避免在深卡片上糊成一团。 */
@@ -97,8 +109,8 @@
     /* 投影颜色恒为中性黑，夜间只加深浓度；所有浮层共用这组令牌。 */
     --blai-shadow-color: rgba(0, 0, 0, 0.42);
     /* 深底上滚动条拇指改为浅灰，否则黑色拇指在深卡上看不见。 */
-    --blai-scrollbar-thumb: rgba(255, 255, 255, 0.3);
-    --blai-scrollbar-thumb-hover: rgba(255, 255, 255, 0.46);
+    --blai-scrollbar-thumb-color: rgba(255, 255, 255, 0.3);
+    --blai-scrollbar-thumb-hover-color: rgba(255, 255, 255, 0.46);
     --re-escape: color-mix(in srgb, #FF8F40 76%, var(--text-main));
     --re-class: color-mix(in srgb, #39BAE6 76%, var(--text-main));
     --re-group: color-mix(in srgb, #D2A6FF 76%, var(--text-main));
@@ -132,6 +144,11 @@
     --text-main: #3B3831;
     --text-secondary: #6B655A;
     --border-color: #E3DDD0;
+    /* 暖米控件只比画布暗半档：近白米色，不混深灰正文，避免发脏。 */
+    --blai-control-bg: #F2EEE5;
+    --blai-control-bg-hover: #ECE7DC;
+    --blai-control-bg-pressed: #E5DFD2;
+    --blai-input-bg: var(--blai-control-bg);
     --status-danger: #B94A42;
     --status-success: #5E8060;
     --blai-diff-program: #A85832;
@@ -169,6 +186,11 @@
     --text-main: #D5D9E0;
     --text-secondary: #A3AAB6;
     --border-color: #454C57;
+    /* 柔灰控件只比容器亮半档：保留 Nord 冷灰，不混浅正文。 */
+    --blai-control-bg: #39404A;
+    --blai-control-bg-hover: #424A55;
+    --blai-control-bg-pressed: #4B5560;
+    --blai-input-bg: var(--blai-control-bg);
     --status-danger: #BF616A;
     --status-success: #7FBF86;
     --blai-diff-program: #A3BE8C;
@@ -177,8 +199,8 @@
     --blai-scrim: rgba(0, 0, 0, 0.62);
     --blai-modal-shadow: rgba(0, 0, 0, 0.44);
     --blai-shadow-color: rgba(0, 0, 0, 0.44);
-    --blai-scrollbar-thumb: rgba(255, 255, 255, 0.24);
-    --blai-scrollbar-thumb-hover: rgba(255, 255, 255, 0.38);
+    --blai-scrollbar-thumb-color: rgba(255, 255, 255, 0.24);
+    --blai-scrollbar-thumb-hover-color: rgba(255, 255, 255, 0.38);
     --re-escape: color-mix(in srgb, #EBCB8B 76%, var(--text-main));
     --re-class: color-mix(in srgb, #A3BE8C 76%, var(--text-main));
     --re-group: color-mix(in srgb, #B48EAD 76%, var(--text-main));
@@ -289,11 +311,13 @@
 ) {
     --blai-dropdown-bg: var(--bg-surface);
     --blai-dropdown-ink: var(--text-main);
-    /* 下拉高亮跟随当前主题强调色：底色用 --accent-color，文字用 --accent-contrast。
-       两套主题各自定义强调色与反差文字色，自动主题下取酒馆 QuoteColor / BlurTintColor，
-       不再写死蓝色，也不再让浅色强调底配白字糊成一片。 */
-    --blai-dropdown-active-bg: var(--accent-color);
-    --blai-dropdown-active-ink: var(--accent-contrast);
+    /* 点击 / 选中 / 菜单高亮统一用「底色填充」表达，不再用描边：
+       强调色只染 18% 表面，文字用强调字色。原先实心强调底 + 反差白字像浏览器原生
+       select 蓝底；而描边在字段里会被右侧图标截断，看起来像半截高亮框。 */
+    --blai-focus-fill: color-mix(in srgb, var(--accent-color) 18%, var(--bg-surface));
+    --blai-focus-ink: var(--accent-ink);
+    --blai-dropdown-active-bg: var(--blai-focus-fill);
+    --blai-dropdown-active-ink: var(--blai-focus-ink);
     --blai-dropdown-border: var(--border-color);
     --blai-dropdown-radius: var(--blai-control-radius);
     /* 菜单四方向留白：上下左 6px、右侧再加 --blai-scrollbar-gutter，行间 2px，每行自带小圆角。
@@ -327,8 +351,8 @@
     font-weight: var(--blai-weight-normal);
 }
 
-/* 输入控件背景色统一入口：输入框、文本域、下拉框统一取当前主题的容器背景色 --bg-surface，
-   不再单独提亮一档（--field-bg）——控件与卡片同色，层次只靠 1px 边框表达，各主题一致。 */
+/* 输入控件底色兜底：静态主题在上面的主题块里用显式实色覆盖；auto 跟随酒馆动态混色。
+   这里保留一组中性实色，避免模板尚未挂 data-theme 时取到空值。 */
 :where(
     #blai-purifier-popup,
     .blai-modal-shell,
@@ -338,7 +362,13 @@
     #blai-rule-search-modal,
     #blai-preset-import-choice-modal
 ) {
-    --blai-input-bg: var(--bg-surface);
+    --blai-control-bg: #F6F7F9;
+    --blai-control-bg-hover: #F1F3F6;
+    --blai-control-bg-pressed: #ECEFF3;
+    --blai-input-bg: var(--blai-control-bg);
+    /* 「无表面」显式令牌：复合字段内层输入/下拉、顶栏文字入口都用它。
+       取值仍是 transparent，但只在 tokens 定义一次，页面声明不再写裸 transparent。 */
+    --blai-surface-none: transparent;
 }
 
 /* 酒馆主题注入的是裸标签强声明：select/input/textarea 的 background 被标成主题的 --ui-color-sec 且带强制优先级，

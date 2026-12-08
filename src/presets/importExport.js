@@ -153,7 +153,7 @@ async function validateImportPresetName() {
         return '';
     }
     if (settings.presets?.[name]) {
-        await showAlertModal('存档名称已存在，请换一个名称。');
+        await showAlertModal('预设名称已存在，请换一个名称。');
         $('#blai-import-preset-name').trigger('focus').trigger('select');
         return '';
     }

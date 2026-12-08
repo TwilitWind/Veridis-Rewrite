@@ -224,10 +224,12 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-}
+}@media (hover: hover) {
+
 
 #blai-purifier-popup .blai-tools-version-update-action:hover:not(:disabled) {
     background: color-mix(in srgb, var(--accent-color) 88%, var(--text-main));
+}
 }
 
 #blai-purifier-popup .blai-tools-version-update-action:disabled {
@@ -292,10 +294,12 @@
     font: inherit;
     text-align: left;
     cursor: pointer;
-}
+}@media (hover: hover) {
+
 
 #blai-purifier-popup .blai-tools-binding-main-action:hover {
     background: color-mix(in srgb, var(--bg-surface) 38%, transparent);
+}
 }
 
 #blai-purifier-popup .blai-tools-binding-main-action.is-disabled {

@@ -260,7 +260,7 @@ export function renderTags() {
             ? `<i class="fas fa-circle-exclamation blai-rule-risk-indicator blai-home-card-risk"
                   data-index="${i}"
                   title="查看启用风险提示"
-                  aria-label="查看高风险规则组提示"
+                  aria-label="查看高风险规则分组提示"
                   role="button"
                   tabindex="0"></i>`
             : '';

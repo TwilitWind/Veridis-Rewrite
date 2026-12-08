@@ -51,6 +51,13 @@ export function initDomObserver({ injectDiffButtons }) {
                         });
                     }
                 }
+                // 宿主用 .mes 上的 last_mes / swipes_visible / last_swipe 控制原生尾部行显隐。
+                // 只关心这些 class 变化，尾部入口才能在新/旧对话之间切换独立行与同排模式。
+                if (m.type === 'attributes' && m.target.nodeType === 1
+                    && m.target.matches?.('.mes, .swipeRightBlock, .swipe_right, .swipes-counter')) {
+                    const mesNode = m.target.matches?.('.mes') ? m.target : m.target.closest?.('.mes');
+                    collectDiffButtonIndex(mesNode, retainedDiffIndices, touchedMessageIndices);
+                }
             }
         } finally {
             chatObserver.takeRecords();
@@ -60,7 +67,29 @@ export function initDomObserver({ injectDiffButtons }) {
     });
 
     const chatEl = document.getElementById('chat');
-    if (chatEl) chatObserver.observe(chatEl, { childList: true, subtree: true, characterData: true });
+    if (chatEl) chatObserver.observe(chatEl, {
+        childList: true,
+        subtree: true,
+        characterData: true,
+        attributes: true,
+        attributeFilter: ['class'],
+    });
+
+    // body 上的 swipeAllMessages / hideAllSwipeButtons 会整体改变原生尾部行可见性；
+    // 只有这两个开关变化时才重投一次，避免普通 body class 抖动带来无意义刷新。
+    let lastSwipeFlags = '';
+    const readSwipeFlags = () => [
+        document.body.classList.contains('swipeAllMessages'),
+        document.body.classList.contains('hideAllSwipeButtons'),
+    ].join('|');
+    lastSwipeFlags = readSwipeFlags();
+    const bodyObserver = new MutationObserver(() => {
+        const nextFlags = readSwipeFlags();
+        if (nextFlags === lastSwipeFlags) return;
+        lastSwipeFlags = nextFlags;
+        injectDiffButtons();
+    });
+    bodyObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
     let currentTheaterShadow = null;
     const theaterIntervalId = setInterval(() => {
@@ -74,7 +103,10 @@ export function initDomObserver({ injectDiffButtons }) {
             currentTheaterShadow = null;
         }
     }, 800);
-    window.addEventListener('beforeunload', () => clearInterval(theaterIntervalId), { once: true });
+    window.addEventListener('beforeunload', () => {
+        clearInterval(theaterIntervalId);
+        bodyObserver.disconnect();
+    }, { once: true });
 
     document.addEventListener('input', (e) => {
         const el = e.target;

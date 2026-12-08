@@ -24,7 +24,7 @@ export function computeRuleFingerprint(rule = {}, sub = {}) {
     return hashString(payload);
 }
 
-/** 在当前规则集里按指纹精确回查；返回可直接引用的下标与对象。 */
+/** 在当前预设里按指纹精确回查；返回可直接引用的下标与对象。 */
 export function findRuleByFingerprint(rules, fingerprint = '') {
     if (!fingerprint) return null;
     const list = Array.isArray(rules) ? rules : [];

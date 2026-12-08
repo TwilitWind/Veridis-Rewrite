@@ -16,6 +16,11 @@ const SPECS = {
         read: (s) => s.diffRelatedRuleEnabled === true,
         write: (s, v) => { s.diffRelatedRuleEnabled = v; diffRuntimeState.diffRelatedRuleMode = v; },
     },
+    diffViewMode: {
+        values: ['snippet', 'full'],
+        read: (s) => (s.diffViewMode === 'full' ? 'full' : 'snippet'),
+        write: (s, v) => { s.diffViewMode = v; },
+    },
     diffLineHeight: {
         values: diffLineHeightOptions,
         read: (s) => normalizeDiffLineHeight(s.diffLineHeight),

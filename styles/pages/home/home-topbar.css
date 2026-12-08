@@ -35,15 +35,12 @@
     padding-bottom: var(--blai-space-2);
 }
 
-/* 顶栏内所有控件统一 30px 高，行高与留白共同把整条压薄。 */
+/* 顶栏预设按内容宽度排，箭头由 home-toolbar.css 的静态伪元素紧跟文字。 */
 #blai-purifier-popup .blai-home-topbar .blai-home-preset-select {
     height: var(--blai-size-30);
     margin: 0 !important;
-    padding: 0 var(--blai-space-24) 0 var(--blai-space-10) !important;
-}
-
-#blai-purifier-popup .blai-home-topbar .blai-home-preset-field::after {
-    right: var(--blai-space-11);
+    padding: 0 !important;
+    min-width: 0;
 }
 
 #blai-purifier-popup .blai-home-topbar .blai-home-dataset-actions button {
@@ -120,6 +117,15 @@
         margin-left: auto;
     }}
 
+@media (min-width: 601px) and (max-width: 780px) {
+    /* home-preview-search.css 在该断点把预设框撑满整行；扁平后恢复内容宽度。 */
+    #blai-purifier-popup .blai-home-topbar .blai-home-preset-field {
+        width: auto;
+        flex: 0 1 auto;
+        max-width: min(var(--blai-size-280), 40vw);
+    }
+}
+
 @media (max-width: 600px) {
     #blai-purifier-popup .blai-home-topbar {
         padding: var(--blai-space-5) var(--blai-canvas-pad) 0;
@@ -146,24 +152,36 @@
     #blai-purifier-popup .blai-home-topbar .blai-home-preset-field {
         grid-column: 1;
         grid-row: 1;
+        width: auto;
+        flex: 0 1 auto;
+        max-width: 70vw;
     }
 
-    /* 省略号触发器放在预设下拉框右侧，和统计同一行。 */
+    /* 省略号是顶栏独立动作：静态无边框无背景，热区补到 44px，视觉仍只有图标。 */
     #blai-purifier-popup .blai-preset-actions-toggle {
         grid-column: 2;
         grid-row: 1;
-        width: var(--blai-size-30);
-        min-width: var(--blai-size-30);
-        height: var(--blai-size-30);
+        width: var(--blai-size-44);
+        min-width: var(--blai-size-44);
+        height: var(--blai-size-44);
         padding: 0;
         display: inline-grid;
         place-items: center;
-        border: var(--blai-border-1) solid var(--border-color);
+        border: 0;
         border-radius: var(--blai-radius-sm);
-        background: var(--blai-input-bg);
-        color: var(--text-main);
+        background: transparent;
+        color: var(--text-secondary);
         font-size: var(--blai-font-13);
         line-height: 1;
+    }
+
+    #blai-purifier-popup .blai-preset-actions-toggle:hover {
+        background: var(--blai-control-bg-hover);
+        color: var(--text-main);
+    }
+
+    #blai-purifier-popup .blai-preset-actions-toggle:focus-visible {
+        box-shadow: var(--blai-ring-focus) var(--blai-border-highlight);
     }
 
     #blai-purifier-popup .blai-home-metrics {
@@ -279,19 +297,23 @@
 
 .blai-subrule-pref-item.is-on .blai-subrule-pref-check {
     visibility: visible;
-}
+}@media (hover: hover) {
+
 
 .blai-rule-menu-item:hover:not(:disabled),
 :is(.blai-subrule-menu-item, .blai-subrule-pref-item):hover:not(:disabled) {
     background: var(--blai-dropdown-active-bg) !important;
     color: var(--blai-dropdown-active-ink) !important;
 }
+}@media (hover: hover) {
+
 
 /* 高亮态整行换成浅绿底深字；图标/对勾原本固定灰色，在绿底上几乎看不见。
    跟随当前行文字色，高亮时整行都清晰。 */
 :is(.blai-rule-menu-item, .blai-subrule-menu-item, .blai-subrule-pref-item):hover:not(:disabled) i,
 :is(.blai-rule-menu-item, .blai-subrule-menu-item, .blai-subrule-pref-item):hover:not(:disabled) .blai-subrule-pref-check {
     color: inherit;
+}
 }
 
 .blai-rule-menu-item:disabled,
@@ -308,7 +330,8 @@
 .blai-rule-menu-item--danger i,
 .blai-subrule-menu-item--danger i {
     color: var(--status-danger);
-}
+}@media (hover: hover) {
+
 
 .blai-rule-menu-item--danger:hover:not(:disabled),
 .blai-rule-menu-item--danger:hover:not(:disabled) i,
@@ -316,6 +339,7 @@
 .blai-subrule-menu-item--danger:hover:not(:disabled) i {
     background-color: color-mix(in srgb, var(--status-danger) 16%, var(--bg-surface)) !important;
     color: var(--status-danger) !important;
+}
 }
 
 /* 编辑规则分组弹窗：筛选收进顶栏，做成下拉，省掉一整行高度。
@@ -348,8 +372,8 @@
 
 #blai-rule-search-modal .blai-rule-search-input {
     padding: 0 var(--blai-space-40) 0 var(--blai-space-40) !important;
-    background: var(--bg-surface) !important;
-    border: var(--blai-border-1) solid var(--border-color) !important;
+    background: var(--blai-control-bg) !important;
+    border: 0 !important;
 }
 
 #blai-rule-search-modal .blai-rule-search-field.has-value .blai-rule-search-input {
@@ -453,8 +477,10 @@
     color: var(--text-secondary);
     font-size: var(--blai-font-11);
     cursor: pointer;
-}
+}@media (hover: hover) {
+
 
 #blai-rule-search-modal .blai-rule-search-history-remove:hover {
     color: var(--status-danger) !important;
+}
 }

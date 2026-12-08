@@ -66,10 +66,12 @@
     font-size: var(--blai-font-14);
     font-weight: var(--blai-weight-bold);
     cursor: pointer;
-}
+}@media (hover: hover) {
+
 
 .blai-loading-cancel:hover {
     background: color-mix(in srgb, var(--text-main) 10%, var(--bg-base)) !important;
+}
 }
 
 .blai-loading-cancel.is-disabled, .blai-loading-cancel:disabled {

@@ -103,7 +103,7 @@
     padding: 0 var(--blai-space-40) 0 var(--blai-space-40);
     border-radius: var(--blai-radius-10);
     font-size: var(--blai-font-15);
-    line-height: 44px;
+    line-height: var(--blai-size-44);
     white-space: nowrap;
     overflow-x: auto;
     text-overflow: clip;
@@ -129,11 +129,13 @@
     height: var(--blai-size-28);
     padding: 0;
     color: var(--text-secondary);
-}
+}@media (hover: hover) {
+
 
 #blai-rule-search-modal .blai-rule-search-clear:hover {
     color: var(--text-main) !important;
     transform: translateY(-50%) !important;
+}
 }
 
 .blai-rule-search-scope {
@@ -158,11 +160,13 @@
     font-weight: var(--blai-weight-bold);
     cursor: pointer;
     white-space: nowrap;
-}
+}@media (hover: hover) {
+
 
 .blai-rule-search-scope-item:hover {
     color: var(--text-main) !important;
     border-color: color-mix(in srgb, var(--blai-border-highlight) 42%, var(--border-color)) !important;
+}
 }
 
 .blai-rule-search-scope-item.is-active {
@@ -300,11 +304,13 @@
 
 .blai-rule-search-menu-item + .blai-rule-search-menu-item {
     border-top: 0;
-}
+}@media (hover: hover) {
+
 
 .blai-rule-search-menu-item:hover {
     background: var(--blai-dropdown-active-bg) !important;
     color: var(--blai-dropdown-active-ink) !important;
+}
 }
 
 .blai-rule-search-result-preview {

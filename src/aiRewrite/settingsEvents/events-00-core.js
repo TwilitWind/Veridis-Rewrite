@@ -6,7 +6,7 @@ import { getAppContext } from '../../host/appContext.js';
 import { markRulesDataDirty } from '../../rules/state.js';
 import { hasAdditionalParameters } from '../additionalParameters.js';
 import { logger } from '../../log.js';
-import { showConfirmModal, showPromptModal, showToast } from '../../ui/notifications.js';
+import { showConfirmModal, showPromptModal, showToast, showUnsavedChangesModal } from '../../ui/notifications.js';
 import { focusOnFinePointer } from '../../ui/popover.js';
 import { syncAiGenerationFieldsUI, setValueIfNotFocused } from '../generationFields.js';
 
@@ -170,8 +170,8 @@ export function createAiSettingsCore() {
         placeholder.disabled = true;
         fragment.appendChild(placeholder);
         presetNames.forEach((name) => {
-            const label = name === activeName && isActiveAiApiPresetDirty(aiSettings) ? `${name}（未保存）` : name;
-            fragment.appendChild(new Option(label, name));
+            // 预设是显式保存的快照：表单编辑不再把它标成「未保存」，切换时才确认是否丢弃表单修改。
+            fragment.appendChild(new Option(name, name));
         });
         $select.empty().append(fragment).val(activeName || '');
         $('#blai-ai-api-preset-edit, #blai-ai-api-preset-delete').prop('disabled', !activeName);
@@ -339,8 +339,21 @@ export function createAiSettingsCore() {
         window.setTimeout(() => focusOnFinePointer($('#blai-ai-prompt-expanded')), 0);
     };
 
-    const closeAiPromptEditor = () => {
-        $('#blai-ai-prompt-modal').removeClass('blai-is-open');
+    const closeAiPromptEditor = async ({ force = false } = {}) => {
+        const closeNow = () => $('#blai-ai-prompt-modal').removeClass('blai-is-open');
+        if (force) {
+            closeNow();
+            return;
+        }
+        const current = String($('#blai-ai-prompt-expanded').val() || '');
+        const saved = String(ensureAiRewriteSettings().promptTemplate || defaultAiRewriteSettings.promptTemplate);
+        if (current === saved) {
+            closeNow();
+            return;
+        }
+        const choice = await showUnsavedChangesModal('全局提示词有未保存的改动。');
+        if (choice === 'save') applyAiPromptEditor();
+        else if (choice === 'discard') closeNow();
     };
 
     const aiMobileLayoutMedia = window.matchMedia('(max-width: 600px)');
@@ -412,7 +425,7 @@ export function createAiSettingsCore() {
         const value = String($('#blai-ai-prompt-expanded').val() || defaultAiRewriteSettings.promptTemplate);
         $('#blai-ai-prompt').val(value);
         updateAiRewriteSetting('promptTemplate', value, { markRulesDirty: false });
-        closeAiPromptEditor();
+        closeAiPromptEditor({ force: true });
     };
 
     syncAiRewriteSettingsUI();
