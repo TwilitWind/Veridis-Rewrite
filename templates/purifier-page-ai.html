@@ -144,12 +144,12 @@
                                             </div>
                                             <div class="blai-ai-prompt-header-actions">
                                                 <button id="blai-ai-prompt-guide" type="button" class="blai-ai-icon-button" title="查看输出格式与可用宏" aria-label="查看输出格式与可用宏" aria-haspopup="dialog"><i class="fas fa-circle-question" aria-hidden="true"></i></button>
-                                                <button id="blai-ai-macro-inline" type="button" class="blai-ai-icon-button" title="快速填入宏" aria-label="快速填入宏" aria-haspopup="menu" aria-expanded="false"><i class="fas fa-braces" aria-hidden="true"></i></button>
+                                                <button id="blai-ai-macro-inline" type="button" class="blai-ai-icon-button" title="快速填入宏" aria-label="快速填入宏" aria-haspopup="menu" aria-expanded="false"><span class="blai-ai-macro-label" aria-hidden="true">宏</span></button>
                                                 <button id="blai-ai-prompt-expand" type="button" class="blai-ai-icon-button" title="展开编辑全局提示词" aria-label="展开编辑全局提示词"><i class="fas fa-expand" aria-hidden="true"></i></button>
                                             </div>
                                         </header>
                                         <textarea id="blai-ai-prompt" class="blai-textarea blai-ai-prompt-input" rows="10" aria-label="全局提示词" placeholder="例如：只输出替换后的文本，保留原文语气。留空时不追加全局要求。"></textarea>
-                                        <p class="blai-ai-prompt-hint blai-dialog-body-text">不确定怎么写？点上方问号查看格式示例，点花括号快速插入宏。</p>
+                                        <p class="blai-ai-prompt-hint blai-dialog-body-text">不确定怎么写？点上方问号查看格式示例，点「宏」快速插入宏。</p>
                                         <div id="blai-ai-macro-menu" class="blai-preset-menu blai-ai-macro-menu" role="menu" hidden>
                                             <button type="button" class="blai-ai-macro-menu-item" role="menuitem" data-ai-insert="rulesMacro"><i class="fas fa-code" aria-hidden="true"></i><span>{{rewriteRulesJson}} · 命中规则</span></button>
                                             <button type="button" class="blai-ai-macro-menu-item" role="menuitem" data-ai-insert="sourceMacro"><i class="fas fa-code" aria-hidden="true"></i><span>{{annotatedSource}} · 原文上下文</span></button>

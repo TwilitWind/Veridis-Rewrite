@@ -1,3 +1,4 @@
+/* css-frame-guard: allow .blai-ai-prompt-input */
 /* AI 页：API 连接、生成参数、开关与两栏布局。 */
 
 #blai-purifier-popup.blai-app-shell .blai-ai-switch input:focus-visible ~ .blai-ai-switch-track {
@@ -48,9 +49,9 @@
     padding: var(--blai-input-pad-area) !important;
     box-sizing: border-box !important;
     resize: vertical !important;
-    border: 0 !important;
+    border: var(--blai-field-border) !important;
     border-radius: var(--blai-control-radius) !important;
-    background: var(--blai-input-bg) !important;
+    background: var(--blai-field-bg) !important;
     color: var(--text-main) !important;
     font-family: inherit !important;
     font-size: var(--blai-font-12) !important;

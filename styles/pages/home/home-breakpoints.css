@@ -224,16 +224,10 @@
     color: var(--text-secondary);
 }
 
-/* 编辑弹窗面已换成画布色，输入框必须比它亮一档才有层次。
-   03-toasts.css 用 background:var(--blai-input-bg)!important 管弹窗输入框，
-   这里把该变量重定向到抬起面（白），不用新增 !important。
-   边框同样被 border:0!important 锁死，改用 inset 阴影画 1px 描边。 */
+/* 编辑弹窗面已换成画布色，输入框沿用容器抬起面（白）并由 --blai-field-border 画边框；
+   字段表面统一走 --blai-field-bg，这里不再单独重定向控件底色令牌。 */
 :is(#blai-rule-edit-modal, #blai-subrule-edit-modal, #blai-scope-tag-editor-modal) :is(.blai-input, .blai-textarea, select) {
-    --blai-input-bg: var(--bg-surface);
-}
-
-:is(#blai-rule-edit-modal, #blai-subrule-edit-modal) :is(.blai-input, .blai-textarea, select) {
-    box-shadow: inset 0 0 0 var(--blai-border-1) var(--border-color);
+    --blai-field-bg: var(--bg-surface);
 }
 
 /* gmu 小标同样去掉框 */

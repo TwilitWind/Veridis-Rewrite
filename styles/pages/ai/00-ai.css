@@ -425,7 +425,7 @@
    外层容器只做布局，不再铺底色，避免图标看起来被包在框里。 */
 #blai-purifier-popup.blai-app-shell .blai-ai-control > .blai-input {
     border-radius: var(--blai-control-radius) !important;
-    background: var(--blai-control-bg) !important;
+    background: var(--blai-field-bg) !important;
 }
 
 /* select 锚点（display:none）保持无表面，避免主题强声明给它上色。 */
@@ -437,9 +437,9 @@
 
 /* API Key 输入框自带底色块；图标在框外，仍保留 embedded 标记让通用焦点规则跳过。 */
 #blai-purifier-popup.blai-app-shell .blai-ai-key-control > .blai-input {
-    --ui-color-sec: var(--blai-control-bg);
+    --ui-color-sec: var(--blai-field-bg);
     border-radius: var(--blai-control-radius) !important;
-    background: var(--blai-control-bg) !important;
+    background: var(--blai-field-bg) !important;
 }
 
 #blai-purifier-popup.blai-app-shell .blai-ai-compound-control > .blai-select-box {

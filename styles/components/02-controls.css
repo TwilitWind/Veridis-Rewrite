@@ -1,3 +1,4 @@
+/* css-frame-guard: allow .blai-input */
 /* 通用控件：按钮、输入框、下拉框、开关、复选框、标签徽章。 */
 
 #blai-purifier-popup :is(.field, .clean-row) {
@@ -239,9 +240,10 @@
     padding: var(--blai-input-pad-inline);
     /* 与自绘下拉触发器同一档圆角，输入框/文本域/下拉框视觉统一。 */
     border-radius: var(--blai-control-radius);
-    /* 字段去边框：层级由 --blai-control-bg 承担，焦点环画在框外。 */
-    border: 0;
-    background: var(--blai-input-bg);
+    /* 字段边界由 --blai-field-border 提供：非 AI 页是容器色 + 边框，
+       AI 页在 02-themes.css 把表面切到控件色并去掉这层边框。 */
+    border: var(--blai-field-border);
+    background: var(--blai-field-bg);
     color: var(--text-main);
     font-size: var(--blai-font-18);
     box-sizing: border-box;
@@ -272,9 +274,9 @@
 
 .blai-input:focus, .blai-textarea:focus,
 :is(#blai-purifier-popup, .blai-modal-shell) :is(.blai-input, .blai-textarea):focus {
-    /* 无边框字段的 1.5px 焦点环画在框外；宿主 textarea:focus 会临时长出 1px 边框，
-       把 0.5px 吃进内容区并让文字位移，这里把边框宽度锁回 0。 */
-    border: 0 !important;
+    /* 焦点环画在框外；宿主 textarea:focus 会临时长出 1px 边框并挤压文字，
+       这里把边框宽度锁回字段自己的边界宽度（非 AI 有边框，AI 为 0）。 */
+    border: var(--blai-field-border) !important;
 }
 
 .blai-input.blai-invalid, .blai-textarea.blai-invalid {
@@ -342,7 +344,7 @@
 .blai-select-box {
     flex: 1 1 auto;
     min-width: 0;
-    background-color: var(--blai-input-bg);
+    background-color: var(--blai-field-bg);
     padding: var(--blai-input-pad-inline-wide);
     border-radius: var(--blai-control-radius);
     font-size: var(--blai-font-14);
@@ -350,7 +352,7 @@
     cursor: pointer;
     height: var(--blai-size-40);
     box-sizing: border-box;
-    border: var(--blai-border-1) solid var(--border-color);
+    border: var(--blai-field-border);
     outline: none;
 }
 

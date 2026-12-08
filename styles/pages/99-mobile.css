@@ -144,14 +144,15 @@
     @media (hover: hover) and (pointer: fine) {
         :is(#blai-purifier-popup, .blai-modal-shell) .blai-proxy-field:hover {
             border-color: var(--border-color) !important;
-            background-color: var(--blai-input-bg) !important;
+            background-color: var(--blai-field-bg-hover) !important;
             box-shadow: none !important;
         }
 
-        /* 自绘下拉：字段无边框，悬停只抬一档控件底色。 */
+        /* 自绘下拉：非 AI 页保持容器色 + 边框，悬停只改边框高亮；
+           AI 页由 --blai-field-bg-hover 提供控件底色递进。 */
         :is(#blai-purifier-popup, .blai-modal-shell) .blai-native-select-trigger:hover {
-            border-color: transparent !important;
-            background-color: var(--blai-control-bg-hover) !important;
+            border-color: var(--blai-border-highlight) !important;
+            background-color: var(--blai-field-bg-hover) !important;
             box-shadow: none !important;
         }
     }
@@ -174,11 +175,11 @@
         box-shadow: var(--blai-ring-inset) var(--blai-border-highlight) !important;
     }
 
-    /* 输入框/文本域/下拉：字段无边框，焦点环画在框外，不占内容区。
-       复选框不走这条：否则已勾选的原生勾会被浅底盖成「空框」。 */
+    /* 输入框/文本域/下拉：底色沿用字段令牌（非 AI = 容器色，AI = 控件色），
+       焦点环画在框外，不占内容区。复选框不走这条：否则原生勾会被浅底盖成「空框」。 */
     :is(#blai-purifier-popup, .blai-modal-shell) :is(input:not([type="checkbox"]):not(.blai-ai-embedded-field), textarea, select:not(.blai-ai-embedded-field)):is(:focus, :focus-visible) {
-        border-color: transparent !important;
-        background-color: var(--blai-control-bg) !important;
+        border-color: var(--blai-border-highlight) !important;
+        background-color: var(--blai-field-bg) !important;
         outline: none !important;
         box-shadow: var(--blai-ring-focus) var(--blai-border-highlight) !important;
     }

@@ -27,11 +27,11 @@
         var(--SmartThemeBlurTintColor)
     );
     --border-color: color-mix(in srgb, var(--SmartThemeBodyColor) 20%, var(--SmartThemeBlurTintColor));
-    /* 控件底色从容器色往酒馆强调色偏移：深色酒馆得到带色相的蓝灰/暖灰，
-       亮色酒馆得到更浅的冷灰；比容器色微亮，且状态递进只由混合比例决定。 */
-    --blai-control-bg: color-mix(in srgb, var(--bg-surface) 88%, var(--accent-color) 12%);
-    --blai-control-bg-hover: color-mix(in srgb, var(--bg-surface) 78%, var(--accent-color) 22%);
-    --blai-control-bg-pressed: color-mix(in srgb, var(--bg-surface) 68%, var(--accent-color) 32%);
+    /* 控件底色只服务 AI 界面。跟随酒馆时不再混强调色：正文色在浅底是深色、
+       深底是浅色，混入少量正文色即可让浅色控件比容器略深、深色控件比容器略浅。 */
+    --blai-control-bg: color-mix(in srgb, var(--bg-surface) 94%, var(--text-main) 6%);
+    --blai-control-bg-hover: color-mix(in srgb, var(--bg-surface) 88%, var(--text-main) 12%);
+    --blai-control-bg-pressed: color-mix(in srgb, var(--bg-surface) 82%, var(--text-main) 18%);
     --blai-input-bg: var(--blai-control-bg);
 }
 
@@ -385,9 +385,30 @@
     --blai-control-bg-hover: #F1F3F6;
     --blai-control-bg-pressed: #ECEFF3;
     --blai-input-bg: var(--blai-control-bg);
+    /* 字段表面令牌：默认只复用所在容器表面，不另铺控件底色；
+       只有 AI 页与 AI 弹窗在下面把 --blai-input-bg 接到这里。 */
+    --blai-field-bg: var(--bg-surface);
+    --blai-field-bg-hover: var(--blai-field-bg);
+    --blai-field-border: var(--blai-border-1) solid var(--border-color);
     /* 「无表面」显式令牌：复合字段内层输入/下拉、顶栏文字入口都用它。
        取值仍是 transparent，但只在 tokens 定义一次，页面声明不再写裸 transparent。 */
     --blai-surface-none: transparent;
+}
+
+/* 控件底色白名单：只有 AI 页和 AI 弹窗的输入框 / 下拉框使用控件色；
+   其他界面与对话框只靠边框圈定字段，底色沿用所在容器，不另画一层。 */
+:is(
+    #blai-purifier-popup.blai-app-shell .page-panel[data-page="ai"],
+    #blai-purifier-popup.blai-app-shell .blai-ai-settings,
+    #blai-ai-prompt-modal,
+    #blai-ai-generation-modal,
+    #blai-ai-additional-modal,
+    #blai-ai-model-manage-modal,
+    #blai-ai-prompt-guide-modal
+) {
+    --blai-field-bg: var(--blai-input-bg);
+    --blai-field-bg-hover: var(--blai-control-bg-hover);
+    --blai-field-border: 0;
 }
 
 /* 酒馆主题注入的是裸标签强声明：select/input/textarea 的 background 被标成主题的 --ui-color-sec 且带强制优先级，
@@ -403,5 +424,5 @@
     #blai-rule-search-modal,
     #blai-preset-import-choice-modal
 ) :is(input, textarea, select) {
-    --ui-color-sec: var(--blai-input-bg);
+    --ui-color-sec: var(--blai-field-bg);
 }

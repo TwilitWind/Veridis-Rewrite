@@ -212,12 +212,6 @@
     font-weight: var(--blai-weight-bold);
 }
 
-.blai-ai-guide-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--blai-space-8);
-}
-
 #blai-ai-prompt-guide-modal .blai-ai-prompt-modal-actions {
     width: 100%;
     max-width: none;
@@ -225,13 +219,14 @@
     justify-content: flex-end;
 }
 
-@media screen and (max-width: 600px) {
-.blai-ai-guide-formats {
-    grid-template-columns: 1fr;
+.blai-ai-macro-label {
+    font-size: var(--blai-font-12);
+    font-weight: var(--blai-weight-bold);
+    letter-spacing: 0.02em;
 }
 
-.blai-ai-guide-actions {
-    display: grid;
+@media screen and (max-width: 600px) {
+.blai-ai-guide-formats {
     grid-template-columns: 1fr;
 }
 }

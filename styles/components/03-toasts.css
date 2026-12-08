@@ -1,3 +1,4 @@
+/* css-frame-guard: allow .blai-input */
 /* 插件自有浮层提示：toast 容器与内容排版。宿主 toastr 不在此接管。 */
 
 .blai-toast {
@@ -103,10 +104,10 @@
        否则提示语（placeholder）会比同排控件大一整号。 */
     font-size: var(--blai-font-13) !important;
     border-radius: var(--blai-control-radius) !important;
-    /* 弹窗里的输入框与主界面同一套：无边框，靠控件底色分层，焦点态另描外侧环 */
-    border: 0 !important;
+    /* 非 AI 弹窗只保留容器色 + 边框；AI 弹窗由 02-themes.css 切到控件底色并去边框。 */
+    border: var(--blai-field-border) !important;
     padding: var(--blai-input-pad-inline);
-    background: var(--blai-input-bg) !important;
+    background: var(--blai-field-bg) !important;
     color: var(--text-main);
     box-shadow: none;
 }
@@ -181,10 +182,6 @@
 .blai-toast {
     transition: none;
 }}
-
-#blai-purifier-popup.blai-app-shell .page-panel:not([data-page="overview"]) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(#blai-scope-quick-input):not(.blai-ai-embedded-field), #blai-purifier-popup.blai-app-shell .page-panel:not([data-page="overview"]) select:not(.blai-ai-embedded-field), #blai-purifier-popup.blai-app-shell .page-panel:not([data-page="overview"]) textarea {
-    background: var(--bg-surface);
-}
 
 @media (max-width: 600px) {
 .blai-modal-shell {

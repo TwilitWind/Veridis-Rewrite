@@ -381,8 +381,8 @@
 
 #blai-rule-search-modal .blai-rule-search-input {
     padding: 0 var(--blai-space-40) 0 var(--blai-space-40) !important;
-    background: var(--blai-control-bg) !important;
-    border: 0 !important;
+    background: var(--blai-field-bg) !important;
+    border: var(--blai-field-border) !important;
 }
 
 #blai-rule-search-modal .blai-rule-search-field.has-value .blai-rule-search-input {

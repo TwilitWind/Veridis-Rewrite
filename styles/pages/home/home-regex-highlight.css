@@ -196,13 +196,12 @@
     line-height: 1.55;
 }
 
-/* 命中时只把输入框背景转透明，让下层高亮块的底色透出；文字仍由输入框自己渲染，
-   这样光标、选区、字形位置天然一致（旧做法把文字转透明、由高亮层重画整段文本，
-   高亮块的 padding 会把重画的文字整体推右，导致光标叠到文字里）。
+/* 命中时只把字段表面让给下层高亮块（这是叠层显示必需，不是字段默认底色）；
+   文字仍由输入框自己渲染，光标、选区、字形位置天然一致。
    注意 .blai-modal-shell .blai-textarea 上有 color:var(--text-main) 的强声明，
    输入框文字保持原色即可，不需要再重定向 --text-main。 */
 .blai-regex-test-input-wrap.has-matches .blai-textarea {
-    --blai-input-bg: transparent;
+    --blai-field-bg: var(--blai-surface-none);
 }
 
 .blai-regex-test-input-wrap.has-matches .blai-textarea::selection {

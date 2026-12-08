@@ -14,9 +14,11 @@
     display: none !important;
 }
 
-/* 自绘下拉触发器与表单字段同一套控件面：无边框，靠底色分层。 */
+/* css-frame-guard: allow .blai-native-select-trigger */
+
+/* 自绘下拉触发器与表单字段同一套表面：非 AI 页是容器色 + 边框，AI 页才用控件色。 */
 .blai-native-select-trigger {
-    --blai-dropdown-bg: var(--blai-control-bg);
+    --blai-dropdown-bg: var(--blai-field-bg);
     --blai-dropdown-ink: var(--text-main);
     --blai-dropdown-border: var(--border-color);
     --blai-dropdown-radius: var(--blai-control-radius);
@@ -28,7 +30,7 @@
     min-width: 0;
     min-height: var(--blai-size-44);
     padding: 0 var(--blai-space-12);
-    border: 0;
+    border: var(--blai-field-border);
     border-radius: var(--blai-dropdown-radius);
     background: var(--blai-dropdown-bg);
     color: var(--blai-dropdown-ink);
@@ -41,7 +43,8 @@
 
 
 .blai-native-select-trigger:hover {
-    background: var(--blai-control-bg-hover);
+    background: var(--blai-field-bg-hover);
+    border-color: var(--blai-border-highlight);
 }
 }
 

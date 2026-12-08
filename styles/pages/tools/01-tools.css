@@ -6,9 +6,9 @@
     box-sizing: border-box;
     margin: 0 !important;
     padding: 0 var(--blai-space-2) !important;
-    border: 0 !important;
+    border: var(--blai-field-border) !important;
     border-radius: var(--blai-control-radius) !important;
-    background: var(--blai-input-bg) !important;
+    background: var(--blai-field-bg) !important;
     box-shadow: none !important;
     color: var(--text-main);
     font-size: var(--blai-font-12);

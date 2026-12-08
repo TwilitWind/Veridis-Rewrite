@@ -355,21 +355,21 @@
     gap: var(--blai-space-6);
 }
 
-/* 提交反馈表单里的控件背景引用统一变量 --blai-input-bg（见 tokens/02-themes.css）：
-   下拉框、输入框、文本域与「选择涉及区域」details 共用同一个底色来源，改一处即可联动。
-   主题的裸标签 !important 覆盖由 02-themes.css 的 --ui-color-sec 重定向统一处理。 */
+/* 提交反馈表单里的字段统一引用 --blai-field-bg（见 tokens/02-themes.css）：
+   默认沿用容器表面，只靠边框圈定字段；主题的裸标签 !important 覆盖由
+   02-themes.css 的 --ui-color-sec 重定向统一处理。 */
 #blai-feedback-workspace .blai-feedback-control :is(input, textarea, select) {
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
-    border: var(--blai-border-1) solid var(--border-color);
+    border: var(--blai-field-border);
     border-radius: var(--blai-radius-10);
     /* 主题对 input/textarea 下过 `border:1 像素 solid var(--ui-color-sec)` 的强声明，
        重定向后边框颜色被染成控件底色（白底白框＝看不见），select 更是被清成 none。
        主题的 box-shadow 没有强声明，用同色 inset 阴影补一圈可见边框，既不新增强制声明，
        也与「选择涉及区域」details 的边框同源（同用 --border-color）。 */
     box-shadow: inset 0 0 0 var(--blai-border-1) var(--border-color);
-    background-color: var(--blai-input-bg);
+    background-color: var(--blai-field-bg);
     color: var(--text-main);
     font: inherit;
     font-size: var(--blai-font-12);
