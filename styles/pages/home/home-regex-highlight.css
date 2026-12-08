@@ -305,12 +305,14 @@
     flex: 0 0 auto;
 }
 
+/* 每个识别出的替换项独立成容器色胶囊：底色取抬起面，和画布底拉开层级，
+   不用描边增加视觉噪音；相邻项仍由列表 gap 分开。 */
 .blai-regex-replacement-chip {
     display: inline-flex;
     align-items: center;
     max-width: 100%;
     border-radius: var(--blai-radius-full);
-    background: var(--blai-control-bg);
+    background: var(--bg-surface);
     border: 0;
 }
 

@@ -419,12 +419,12 @@
     flex-shrink: 0;
 }
 
-/* 手机端两个编辑弹窗：底栏按钮上下留白一致（各 12px，底部含安全区），
-   同时清掉叠加在栏上的 margin-top，避免上方 = margin + padding、下方只剩 padding。 */
+/* 手机端两个编辑弹窗：上方留白统一交给正文的 padding-bottom，底栏只保留
+   按钮下方 12px（含安全区），不再叠一层 padding-top 造成双倍空隙。 */
 @media screen and (max-width: 600px) {
 #blai-rule-edit-modal .blai-modal-actions,
 #blai-subrule-edit-modal .blai-subrule-footer {
-    padding: var(--blai-space-12) var(--blai-modal-pad-x) max(var(--blai-space-12), env(safe-area-inset-bottom)) !important;
+    padding: 0 var(--blai-modal-pad-x) max(var(--blai-space-12), env(safe-area-inset-bottom)) !important;
     margin-top: 0 !important;
 }
 
@@ -478,9 +478,10 @@
 
 #blai-rule-edit-modal .blai-modal-actions,
 #blai-subrule-edit-modal .blai-subrule-footer {
-    /* 顶边距归零：留白只由 padding 提供，按钮上下都是 12px；底部负边距仍让底栏贴到卡片下沿。 */
+    /* 顶边距归零、上内边距归零：正文到按钮的留白只由正文 padding-bottom 提供；
+       底部 12px 只负责按钮到卡片下沿，底部负边距仍让底栏贴住卡片边缘。 */
     margin: 0 calc(-1 * var(--blai-modal-pad-x)) calc(-1 * var(--blai-modal-pad-y));
-    padding: var(--blai-space-12) var(--blai-modal-pad-x);
+    padding: 0 var(--blai-modal-pad-x) var(--blai-space-12);
     border: 0;
     background: var(--bg-base);
     box-shadow: none;
@@ -504,9 +505,10 @@
     gap: 0;
     /* 内容区自身铺满卡片宽度，否则 overflow-x 会把吸顶行的负边距裁掉。 */
     margin-inline: calc(-1 * var(--blai-modal-pad-x));
-    /* 顶栏与正文的空隙挂在顶栏 margin-bottom 上，滚动时正文不会贴到栏边；
-       底部空隙仍由底栏固定 margin 提供，这里不补 padding。 */
-    padding: 0 var(--blai-modal-pad-x);
+    /* 顶栏与正文的空隙由顶栏 padding-bottom 提供，滚动时正文不会贴到栏边；
+       底部显式留 12px，滚到底时最后一张卡片与底栏之间有稳定呼吸，
+       不再依赖底栏自身 padding-top。 */
+    padding: 0 var(--blai-modal-pad-x) var(--blai-space-12);
     background: transparent;
     overflow-x: hidden;
     overflow-y: auto;
