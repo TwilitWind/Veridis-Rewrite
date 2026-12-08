@@ -1,16 +1,20 @@
 /**
  * AI 改写诊断的显示层：中文标签表、时间线排版、面板就地刷新。
- * 三条约定：
+ * 约定：
  *   1. 正序 —— 先发生的事在上面，从上往下读就是时间顺序（旧版是倒序，因果读反）。
  *   2. 时间用本地时区 —— 旧版直接印 UTC，比本地慢 8 小时，会被当成旧日志。
  *   3. 连续重复的同类事件合并计数 —— 一次试运行会产生十几条一模一样的记录。
- * 阶段名、原因、模式、来源、结果全部走中文表；表里没有的值原样显示，便于反馈排查。
+ *   4. 显示层尽量全中文；没登记的值加“未归类”前缀，不让英文代号裸奔。
+ * 结构化附件仍保留原始事件字段和英文代码，字段名不随显示文案改动。
  */
 import { debugLogLimit } from './debugStore.js';
 
 const debugDisplayLabels = {
     generationId: '生成轮次',
     messageId: '消息序号',
+    branchKey: '分支标识',
+    sequence: '净化轮次',
+    pendingApplyCount: '待写回数',
     requestState: '请求状态',
     source: '来源',
     chatId: '会话 ID',
@@ -28,7 +32,7 @@ const debugDisplayLabels = {
     sentenceTargetCount: '句子目标',
     index: '消息序号',
     changedTargets: '写回目标',
-    changedSwipeCount: 'Swipe 修改',
+    changedSwipeCount: '分支修改数',
     targetCount: '候选单元格',
     changedCount: '实际修改',
     persistenceTargetCount: '持久化目标',
@@ -204,6 +208,7 @@ const debugReasonDisplayLabels = {
     'target-swipe-structure-changed': '目标楼层的 Swipe 结构变了',
     'target-message-structure-changed': '目标楼层结构变了',
     'target-invalidated': '目标已失效',
+    'page-unload': '页面关闭或刷新',
     'empty': '内容为空',
     'empty-message': '消息为空',
     migration: '迁移数据时',
@@ -215,8 +220,16 @@ const debugModeDisplayLabels = {
     continue: '继续生成',
     impersonate: '扮演生成',
     quiet: '后台静默生成',
-    swipe: 'Swipe 生成',
+    swipe: '分支生成',
     first_message: '首条消息',
+};
+
+// 阶段值中文表：active / finalizing 这类内部阶段以前直接印英文，读起来像乱码。
+const debugPhaseDisplayLabels = {
+    active: '处理中',
+    finalizing: '收尾中',
+    direct: '直接处理',
+    idle: '空闲',
 };
 
 const debugSourceDisplayLabels = {
@@ -224,6 +237,7 @@ const debugSourceDisplayLabels = {
     'manual-recleanse': '手动重净化',
     'ai-finalization': 'AI 终稿内程序净化',
     'ai-fallback': 'AI 回退程序净化',
+    'direct-final-cleanse': '直接终稿净化',
     'shujuku-auto': '自动回调',
     'shujuku-direct': '直接改写',
 };
@@ -249,21 +263,38 @@ const compactDebugStageFields = {
 const debugResultDisplayLabels = {
     'no-targets': '未取得候选单元格',
     'no-changes': '候选无需修改',
+    'target-invalidated': '目标已失效',
+    'generation-target-not-bound': '目标尚未绑定',
+    failed: '失败',
+    success: '成功',
+    succeeded: '成功',
+    skipped: '已跳过',
 };
 const firstDebugDisplayFields = ['generationId', 'messageId', 'requestState', 'source'];
 const validationDebugDisplayFields = ['validationMode', 'validationReason'];
 
 /* 时间线排版：约定见文件头（正序 / 本地时区 / 重复事件合并计数）。 */
 
-const localizedValueFields = new Set(['source', 'result', 'reason', 'mode', 'hostGenerationType', 'tailRole']);
+const localizedValueFields = new Set(['source', 'result', 'outcome', 'reason', 'mode', 'phase', 'hostGenerationType', 'tailRole']);
+
+// 未登记值不再裸露英文代号：保留原值但加上明确前缀，反馈时仍能定位源码。
+function localizedOrUnknown(table, value, label) {
+    return table[value] || `${label}（${value}）`;
+}
 
 function localizeValue(value, field) {
-    if (field === 'tailRole') return value === 'assistant' ? 'AI 回复' : value === 'user' ? '用户' : value;
-    if (field === 'hostGenerationType') return debugModeDisplayLabels[value] || value;
-    if (field === 'mode') return debugModeDisplayLabels[value] || value;
-    if (field === 'reason') return debugReasonDisplayLabels[value] || value;
-    if (field === 'source') return debugSourceDisplayLabels[value] || value;
-    if (field === 'result') return debugResultDisplayLabels[value] || value;
+    if (field === 'tailRole') {
+        if (value === 'assistant') return 'AI 回复';
+        if (value === 'user') return '用户';
+        return `未归类角色（${value}）`;
+    }
+    if (field === 'hostGenerationType') return localizedOrUnknown(debugModeDisplayLabels, value, '未归类类型');
+    if (field === 'mode') return localizedOrUnknown(debugModeDisplayLabels, value, '未归类模式');
+    if (field === 'phase') return localizedOrUnknown(debugPhaseDisplayLabels, value, '未归类阶段');
+    if (field === 'reason') return localizedOrUnknown(debugReasonDisplayLabels, value, '未归类原因');
+    if (field === 'source') return localizedOrUnknown(debugSourceDisplayLabels, value, '未归类来源');
+    if (field === 'result') return localizedOrUnknown(debugResultDisplayLabels, value, '未归类结果');
+    if (field === 'outcome') return localizedOrUnknown(debugResultDisplayLabels, value, '未归类结果');
     return value;
 }
 
@@ -277,8 +308,8 @@ function formatDebugDisplayValue(value, field = '') {
     if (typeof value === 'object') {
         // 采样参数这类小对象压成一行，避免一条事件撑出五六行。
         return Object.entries(value)
-            .map(([key, item]) => `${debugDisplayLabels[key] || key} ${formatDebugDisplayValue(item, key)}`)
-            .join(' · ');
+            .map(([key, item]) => `${debugDisplayLabels[key] || `未登记字段（${key}）`}：${formatDebugDisplayValue(item, key)}`)
+            .join('；');
     }
     return String(value);
 }
@@ -294,8 +325,10 @@ function hasDisplayValue(details, field) {
 function formatDebugDisplayFields(details, fields) {
     return fields
         .filter(field => hasDisplayValue(details, field))
-        .map(field => `${debugDisplayLabels[field] || field} ${formatDebugDisplayValue(details[field], field)}`)
-        .join(' · ');
+        .map((field) => {
+            const label = debugDisplayLabels[field] || `未登记字段（${field}）`;
+            return `${label}：${formatDebugDisplayValue(details[field], field)}`;
+        });
 }
 
 // 每一类事件只铺开真正有信息量的字段；冗余的 chatId / generationId 不重复打印。
@@ -379,9 +412,10 @@ function formatDebugDisplayEvent(event) {
     const stage = String(event?.stage || '');
     let fields = eventDisplayFields(stage, details).filter(field => hasDisplayValue(details, field));
     if (fields.length === 1 && redundantSingleFields.has(fields[0])) fields = [];
-    const heading = `${formatClockLabel(event?.time)}  ${debugStageDisplayLabels[stage] || stage}`;
-    const line = formatDebugDisplayFields(details, fields);
-    return line ? `${heading}\n    ${line}` : heading;
+    const stageLabel = debugStageDisplayLabels[stage] || `未归类事件（${stage}）`;
+    const heading = `${formatClockLabel(event?.time)}｜${stageLabel}`;
+    const fieldLines = formatDebugDisplayFields(details, fields).map(line => `    ${line}`);
+    return fieldLines.length > 0 ? [heading, ...fieldLines].join('\n') : heading;
 }
 
 const quietTriggerReasons = new Set(['dry-run', 'background-generation', 'no-active-generation']);
@@ -407,7 +441,8 @@ function formatQuietCluster(cluster) {
     const span = cluster.length > 1 && startClock !== endClock ? `${startClock}–${endClock}` : startClock;
     const counts = new Map();
     for (const event of cluster) {
-        const stageLabel = debugStageDisplayLabels[String(event?.stage || '')] || String(event?.stage || '');
+        const stage = String(event?.stage || '');
+        const stageLabel = debugStageDisplayLabels[stage] || `未归类事件（${stage}）`;
         counts.set(stageLabel, (counts.get(stageLabel) || 0) + 1);
     }
     const breakdown = [...counts.entries()].map(([label, count]) => (count > 1 ? `${label}×${count}` : label)).join('、');
@@ -419,7 +454,7 @@ function formatQuietCluster(cluster) {
     }
     const topReason = [...reasonCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
     const reasonLabel = topReason ? localizeValue(topReason, 'reason') : '没有进入改写流程';
-    return `⋯ ${span}  ${reasonLabel}\n    （合并 ${cluster.length} 条：${breakdown}）`;
+    return `⋯ ${span}｜合并事件（${cluster.length} 条）\n    说明：${reasonLabel}\n    合并：${breakdown}`;
 }
 
 // 顶栏与正文用同一个上限取数，条数才和看得到的内容一致。
@@ -485,7 +520,7 @@ export function formatDebugDisplayEvents(events) {
     const lines = [];
     for (const section of orderedSections) {
         if (lines.length > 0) lines.push('');
-        lines.push(`══════ ${section.date} · ${section.count} 条 ══════`);
+        lines.push(`══════ ${section.date} · ${section.count} 条记录 ══════`);
         lines.push(...(descending ? [...section.blocks].reverse() : section.blocks));
     }
     return lines.join('\n');

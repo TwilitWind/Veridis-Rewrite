@@ -7,6 +7,11 @@ import {
     readDebugDisplayOrderPreference,
 } from '../aiRewrite/debug.js';
 import { formatAiCommunicationRecords } from '../aiRewrite/communicationMonitor.js';
+import {
+    diagnosticSummaryRows,
+    diagnosticTitle,
+    formatDeepCleanDiagnosticsText,
+} from './diagnosticsFormat.js';
 import { projectFeedbackUpdateWarning } from '../update/status.js';
 
 // 为本页保留真实可编辑表单，包括浏览器持有的文件选择。
@@ -47,6 +52,9 @@ function escapeHtml(value) {
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#039;');
 }
+
+const emptyRuntimeLogText = '暂无运行事件。';
+const emptyAiContextText = '暂无通信记录。';
 
 function diagnosticAttachment(label, name, available = true, description = '') {
     return `
@@ -133,10 +141,10 @@ export function renderFeedbackForm(slots = {}) {
                     <h3 id="blai-feedback-attachments-title">可选诊断附件</h3>
                     <p>仅勾选的附件会在生成预览时读取。</p>
                     ${diagnosticAttachment('第三方扩展与酒馆助手脚本环境', 'installedEnabledExtensions', true, '包括已安装且未禁用的第三方扩展，以及酒馆助手中已启用的全局脚本；不会附加脚本正文。')}
-                    ${diagnosticAttachment('运行日志', 'runtimeLog', true, '包括本插件已记录的结构化运行事件；不会附加 AI 上下文中的提示词、请求或回复正文。')}
-                    ${diagnosticAttachment('最近一次失败的深度清理诊断', 'deepCleanLatestFailure', Boolean(slots.latestFailure))}
-                    ${diagnosticAttachment('上一次失败的深度清理诊断', 'deepCleanPreviousFailure', Boolean(slots.previousFailure))}
-                    ${diagnosticAttachment('最近一次成功的深度清理诊断', 'deepCleanLastSuccess', Boolean(slots.lastSuccess))}
+                    ${diagnosticAttachment('运行日志', 'runtimeLog', true, '包括本插件已记录的结构化运行事件；不会附加请求与返回中的提示词、请求或回复正文。')}
+                    ${diagnosticAttachment('失败记录（最新）的诊断', 'deepCleanLatestFailure', Boolean(slots.latestFailure))}
+                    ${diagnosticAttachment('失败记录（更早）的诊断', 'deepCleanPreviousFailure', Boolean(slots.previousFailure))}
+                    ${diagnosticAttachment('成功记录（最近）的诊断', 'deepCleanLastSuccess', Boolean(slots.lastSuccess))}
                     <div class="blai-feedback-file-picker">
                         <div class="blai-feedback-file-copy">
                             <span>选择文件（可多选）</span>
@@ -182,12 +190,29 @@ export function renderFeedbackForm(slots = {}) {
     updateFeedbackAreaSummary();
 }
 
-// 顶栏动作按钮统一由这里生成：图标 + 文字，与「清空记录」同一套外观。
-function logActionButton(id, icon, label, { pressed = null, danger = false, title = '' } = {}) {
+// 顶栏动作按钮统一由这里生成。日志类视图只用图标，文字放进 title / aria-label。
+function logActionButton(id, icon, label, {
+    pressed = null,
+    danger = false,
+    iconOnly = false,
+    separated = false,
+    disabled = false,
+    title = '',
+} = {}) {
+    const classes = ['blai-feedback-heading-action'];
+    if (danger) classes.push('is-danger');
+    if (iconOnly) classes.push('is-icon-only');
+    if (separated) classes.push('is-separated');
     const pressedAttr = pressed === null ? '' : ` aria-pressed="${pressed}"`;
-    const dangerClass = danger ? ' is-danger' : '';
-    const titleAttr = title ? ` title="${title}" aria-label="${title}"` : '';
-    return `<button id="${id}" class="blai-feedback-heading-action${dangerClass}" type="button"${pressedAttr}${titleAttr}><i class="${icon}" aria-hidden="true"></i><span>${label}</span></button>`;
+    const disabledAttr = disabled ? ' disabled' : '';
+    const accessibleLabel = title || label;
+    const labelAttr = ` title="${escapeHtml(accessibleLabel)}" aria-label="${escapeHtml(accessibleLabel)}"`;
+    const labelHtml = iconOnly ? '' : `<span>${escapeHtml(label)}</span>`;
+    return `<button id="${id}" class="${classes.join(' ')}" type="button"${pressedAttr}${disabledAttr}${labelAttr}><i class="${icon}" aria-hidden="true"></i>${labelHtml}</button>`;
+}
+
+function logActionGroup(buttons) {
+    return `<div class="blai-feedback-heading-actions">${buttons.join('')}</div>`;
 }
 
 export function renderRuntimeLog() {
@@ -196,6 +221,8 @@ export function renderRuntimeLog() {
     const order = readDebugDisplayOrderPreference();
     applyDebugDisplayOrder(order);
     const descending = order === 'desc';
+    const logText = getAiRewriteDebugDisplayText();
+    const hasEntries = logText !== emptyRuntimeLogText;
     content.innerHTML = `
         <section class="blai-feedback-local-view">
             <header class="blai-feedback-local-heading">
@@ -203,55 +230,70 @@ export function renderRuntimeLog() {
                     <h2>运行日志<span class="blai-feedback-log-badge"><b id="blai-feedback-log-count">${getAiRewriteDebugEventCount()}</b> 条</span></h2>
                     <p>${descending ? '按发生时间倒序' : '按发生顺序'}记录最近 100 条运行事件，时间取设备当前时区。同一秒内连续重复的空转事件会合并成一行。</p>
                 </div>
-                <div class="blai-feedback-heading-actions">
-                    ${logActionButton('blai-feedback-log-order', 'fas fa-arrow-down-wide-short', descending ? '日期倒序' : '日期正序', {
+                ${logActionGroup([
+                    logActionButton('blai-feedback-log-order', descending ? 'fas fa-arrow-down-wide-short' : 'fas fa-arrow-up-wide-short', descending ? '日期倒序' : '日期正序', {
                         pressed: descending,
+                        iconOnly: true,
                         title: descending ? '当前为日期倒序，点击切换为日期正序' : '当前为日期正序，点击切换为日期倒序',
-                    })}
-                    ${logActionButton('blai-feedback-clear-log', 'fas fa-eraser', '清空日志', { danger: true })}
-                </div>
+                    }),
+                    logActionButton('blai-feedback-log-copy', 'fa-regular fa-copy', '复制运行日志', {
+                        iconOnly: true,
+                        disabled: !hasEntries,
+                        title: '复制运行日志到剪贴板',
+                    }),
+                    logActionButton('blai-feedback-log-export', 'fas fa-file-arrow-down', '导出运行日志', {
+                        iconOnly: true,
+                        disabled: !hasEntries,
+                        title: '导出运行日志为文本文件',
+                    }),
+                    logActionButton('blai-feedback-clear-log', 'fas fa-eraser', '清空运行日志', {
+                        danger: true,
+                        iconOnly: true,
+                        separated: true,
+                        disabled: !hasEntries,
+                        title: '清空全部运行日志',
+                    }),
+                ])}
             </header>
             <pre id="blai-ai-debug-log" class="blai-feedback-log-output" tabindex="0" aria-live="polite"></pre>
         </section>
     `;
-    content.querySelector('#blai-ai-debug-log').textContent = getAiRewriteDebugDisplayText();
+    content.querySelector('#blai-ai-debug-log').textContent = logText;
 }
 
 export function renderAiContext() {
     const content = document.getElementById('blai-feedback-workspace-content');
     if (!content) return;
+    const recordText = formatAiCommunicationRecords();
+    const hasEntries = recordText !== emptyAiContextText;
     content.innerHTML = `
         <section class="blai-feedback-local-view">
             <header class="blai-feedback-local-heading">
-                <div><h2>AI 上下文</h2><p>查看本插件实际发送给 AI 的请求上下文及返回结果。其中可能包含提示词、上下文和 AI 回复，仅在本地显示。</p></div>
-                <button id="blai-ai-monitor-clear" class="blai-feedback-heading-action" type="button"><i class="fas fa-eraser" aria-hidden="true"></i><span>清空记录</span></button>
+                <div><h2>请求与返回</h2><p>查看本插件实际发送的请求及返回结果。其中可能包含提示词、上下文和模型回复，仅在本地显示。</p></div>
+                ${logActionGroup([
+                    logActionButton('blai-ai-monitor-copy', 'fa-regular fa-copy', '复制请求与返回', {
+                        iconOnly: true,
+                        disabled: !hasEntries,
+                        title: '复制请求与返回到剪贴板',
+                    }),
+                    logActionButton('blai-ai-monitor-export', 'fas fa-file-arrow-down', '导出请求与返回', {
+                        iconOnly: true,
+                        disabled: !hasEntries,
+                        title: '导出请求与返回为文本文件',
+                    }),
+                    logActionButton('blai-ai-monitor-clear', 'fas fa-eraser', '清空请求与返回', {
+                        danger: true,
+                        iconOnly: true,
+                        separated: true,
+                        disabled: !hasEntries,
+                        title: '清空全部请求与返回记录',
+                    }),
+                ])}
             </header>
-            <pre id="blai-ai-monitor-output" class="blai-feedback-log-output" tabindex="0" aria-label="AI 上下文"></pre>
+            <pre id="blai-ai-monitor-output" class="blai-feedback-log-output" tabindex="0" aria-label="请求与返回"></pre>
         </section>
     `;
-    content.querySelector('#blai-ai-monitor-output').textContent = formatAiCommunicationRecords();
-}
-
-function diagnosticSummaryRows(record) {
-    const summary = record?.summary || {};
-    const rows = [
-        ['时间', record?.endedAt],
-        ['时长', Number.isFinite(record?.durationMs) ? `${record.durationMs} ms` : '—'],
-        ['处理模式', record?.mode?.processingMode || '—'],
-        ['终止阶段', record?.terminalStage || '—'],
-        ['结果', record?.outcome || '—'],
-    ];
-    if (record?.failureCode) rows.push(['失败代码', record.failureCode]);
-    rows.push(
-        ['扫描项', summary.scannedItemCount ?? '—'],
-        ['受影响项', summary.affectedItemCount ?? '—'],
-        ['已应用项', summary.appliedItemCount ?? '—'],
-        ['失败项', summary.failedItemCount ?? '—'],
-    );
-    if (Object.hasOwn(summary, 'failedAiRequestCount')) {
-        rows.push(['AI 请求失败', summary.failedAiRequestCount]);
-    }
-    return rows;
+    content.querySelector('#blai-ai-monitor-output').textContent = recordText;
 }
 
 function diagnosticSlot(slot, title, record) {
@@ -280,20 +322,46 @@ function diagnosticSlot(slot, title, record) {
 export function renderDeepCleanDiagnostics(slots = {}) {
     const content = document.getElementById('blai-feedback-workspace-content');
     if (!content) return;
+    const titles = [
+        [diagnosticTitle('失败记录 · 最新', slots.latestFailure), slots.latestFailure],
+        [diagnosticTitle('失败记录 · 更早', slots.previousFailure), slots.previousFailure],
+        [diagnosticTitle('成功记录 · 最近', slots.lastSuccess), slots.lastSuccess],
+    ];
+    const hasEntries = titles.some(([, record]) => Boolean(record));
     content.innerHTML = `
         <div class="blai-feedback-diagnostics-view">
             <header class="blai-feedback-diagnostics-intro">
                 <div>
-                    <h2>深度清理诊断</h2>
+                    <h2>清理诊断</h2>
                     <p>仅显示本地保存的安全执行信息。</p>
                 </div>
-                <button id="blai-feedback-clear-deep-clean" class="blai-feedback-heading-action" type="button"><i class="fas fa-eraser" aria-hidden="true"></i><span>清空记录</span></button>
+                ${logActionGroup([
+                    logActionButton('blai-feedback-diagnostics-copy', 'fa-regular fa-copy', '复制清理诊断', {
+                        iconOnly: true,
+                        disabled: !hasEntries,
+                        title: '复制清理诊断到剪贴板',
+                    }),
+                    logActionButton('blai-feedback-diagnostics-export', 'fas fa-file-arrow-down', '导出清理诊断', {
+                        iconOnly: true,
+                        disabled: !hasEntries,
+                        title: '导出清理诊断为文本文件',
+                    }),
+                    logActionButton('blai-feedback-clear-deep-clean', 'fas fa-eraser', '清空清理诊断', {
+                        danger: true,
+                        iconOnly: true,
+                        separated: true,
+                        disabled: !hasEntries,
+                        title: '清空全部清理诊断记录',
+                    }),
+                ])}
             </header>
-            ${diagnosticSlot('latestFailure', '最近一次失败', slots.latestFailure)}
-            ${diagnosticSlot('previousFailure', '上一次失败', slots.previousFailure)}
-            ${diagnosticSlot('lastSuccess', '最近一次成功', slots.lastSuccess)}
+            ${diagnosticSlot('latestFailure', titles[0][0], titles[0][1])}
+            ${diagnosticSlot('previousFailure', titles[1][0], titles[1][1])}
+            ${diagnosticSlot('lastSuccess', titles[2][0], titles[2][1])}
+            <pre id="blai-feedback-diagnostics-text" hidden></pre>
         </div>
     `;
+    content.querySelector('#blai-feedback-diagnostics-text').textContent = formatDeepCleanDiagnosticsText(titles);
 }
 
 // 反馈与诊断是底部导航里的一个页面：显示状态由 .page-panel[data-page="feedback"].active 决定，

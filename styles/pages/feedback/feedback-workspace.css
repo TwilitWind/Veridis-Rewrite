@@ -154,21 +154,23 @@
     line-height: inherit;
 }
 
-/* 只有选中的标签用强调色文字，未选中的保持 --text-secondary 浅色。
-   字重选中态比未选中态更重（600 > 500），切换后是"变粗"而不是"变细"。 */
+/* 只有选中的标签用强调色文字；字重双端一致，不靠“点中变粗”提示状态。 */
 #blai-feedback-workspace .blai-feedback-workspace-nav button.is-active {
     background: transparent;
     color: var(--accent-ink);
-    font-weight: var(--blai-weight-bold);
+    /* 宿主的 aria-pressed 规则会把选中按钮降成 400；这里显式锁回同一字重。 */
+    font-weight: var(--blai-weight-medium);
 }
 
+/* 2px 指示条压在分隔线上方，手机端也不会被 1px nav 边框吞掉。 */
 #blai-feedback-workspace .blai-feedback-workspace-nav button.is-active > span::after {
     content: "";
     position: absolute;
+    z-index: 1;
     left: 0;
     right: 0;
     bottom: 0;
-    height: var(--blai-border-1);
+    height: var(--blai-border-2);
     background: var(--accent-color);
 }
 

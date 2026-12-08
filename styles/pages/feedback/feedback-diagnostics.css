@@ -1,3 +1,4 @@
+/* css-frame-guard: allow .blai-feedback-heading-action.is-separated */
 /* 反馈页：本地诊断与预览。 */
 
 /* 三个内容视图的标题行吸顶：滚动日志时标题与右侧按钮一直可见。
@@ -102,6 +103,35 @@
     background: color-mix(in srgb, var(--status-danger) 10%, transparent);
     color: var(--status-danger);
 }
+}
+
+/* 日志类视图的按钮只留图标：尺寸与可点击区域保持一致，说明交给 title / aria-label。 */
+#blai-feedback-workspace .blai-feedback-heading-action.is-icon-only {
+    width: var(--blai-size-32);
+    min-width: var(--blai-size-32);
+    padding: 0;
+    justify-content: center;
+}
+
+/* 清空是破坏性操作，和前面的复制/导出之间留一条轻分隔线。 */
+#blai-feedback-workspace .blai-feedback-heading-action.is-separated {
+    position: relative;
+    margin-left: var(--blai-space-4);
+}
+
+#blai-feedback-workspace .blai-feedback-heading-action.is-separated::before {
+    content: "";
+    position: absolute;
+    left: calc(-1 * var(--blai-space-2));
+    top: var(--blai-space-5);
+    bottom: var(--blai-space-5);
+    width: var(--blai-border-1);
+    background: var(--blai-border-soft);
+}
+
+#blai-feedback-workspace .blai-feedback-heading-action:disabled {
+    opacity: .45;
+    pointer-events: none;
 }
 
 /* 排序按钮按下去时保持可读的按下态：用图标方向 + 文字本身表达方向，
@@ -264,7 +294,7 @@
     }
 
     /* 页面级标题行在手机端也保持「标题在左、动作在右」，与桌面一致：
-       删掉复制/导出后只剩两个按钮，390px 放得下，不必换行占高。 */
+       动作按钮是纯图标，三个按钮加排序也放得下，不必换行占高。 */
     #blai-feedback-workspace :is(.blai-feedback-diagnostics-intro, .blai-feedback-local-heading) {
         align-items: center;
         gap: var(--blai-space-8);
@@ -297,8 +327,8 @@
         grid-row: 1;
     }
 
-    /* 右侧控件：local 视图是 .blai-feedback-heading-actions 包装，
-       diagnostics 视图是裸 button，统一用 :last-child 命中，落到 grid 第 2 列第一行。 */
+    /* 右侧控件：三个视图统一用 .blai-feedback-heading-actions 包装，
+       用 :last-child 命中整个按钮组，落到 grid 第 2 列第一行。 */
     #blai-feedback-workspace :is(.blai-feedback-diagnostics-intro, .blai-feedback-local-heading) > :last-child {
         grid-column: 2;
         grid-row: 1;

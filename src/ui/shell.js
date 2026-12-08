@@ -63,7 +63,7 @@ const responsivePageMetadata = {
     },
     feedback: {
         title: '日志',
-        description: '查看运行日志、AI 上下文与深度清理诊断，并提交匿名反馈。',
+        description: '查看运行日志、请求与返回和清理诊断，并提交匿名反馈。',
     },
 };
 

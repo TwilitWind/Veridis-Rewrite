@@ -32,6 +32,65 @@ let previewPayloadJson = '';
 let previewAttachments = [];
 let previewRevision = 0;
 
+function currentWorkspaceText(kind) {
+    const selector = kind === 'runtime'
+        ? '#blai-ai-debug-log'
+        : kind === 'context'
+            ? '#blai-ai-monitor-output'
+            : '#blai-feedback-diagnostics-text';
+    return document.querySelector(`#blai-feedback-workspace ${selector}`)?.textContent || '';
+}
+
+async function copyTextToClipboard(text) {
+    if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return;
+    }
+    // 老旧宿主或非安全上下文下 clipboard API 不可用，退回临时 textarea。
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    const copied = document.execCommand('copy');
+    textarea.remove();
+    if (!copied) throw new Error('复制失败');
+}
+
+function filenameStamp() {
+    const date = new Date();
+    const pad = (value) => String(value).padStart(2, '0');
+    return `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}-${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`;
+}
+
+function exportWorkspaceText(kind, label) {
+    const text = currentWorkspaceText(kind);
+    if (!text || text.startsWith('暂无')) return;
+    const blob = new Blob(['\uFEFF', text], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = `Veridis-${label}-${filenameStamp()}.txt`;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+    showToast(`${label}已导出`, undefined, 'success');
+}
+
+async function copyWorkspaceText(kind, label) {
+    const text = currentWorkspaceText(kind);
+    if (!text || text.startsWith('暂无')) return;
+    try {
+        await copyTextToClipboard(text);
+        showToast(`${label}已复制`, undefined, 'success');
+    } catch (_) {
+        showToast(`${label}复制失败`, undefined, 'error');
+    }
+}
+
 async function resolveFeedbackPreviewReaders(selected, readers) {
     const unresolvedReaders = readers || getFeedbackPayloadReaders();
     if (typeof unresolvedReaders.readExtensionManifest !== 'function') return unresolvedReaders;
@@ -232,6 +291,14 @@ export function bindFeedbackEvents() {
         renderRuntimeLog();
     });
 
+    $(document).off('click', '#blai-feedback-log-copy').on('click', '#blai-feedback-log-copy', () => {
+        copyWorkspaceText('runtime', '运行日志');
+    });
+
+    $(document).off('click', '#blai-feedback-log-export').on('click', '#blai-feedback-log-export', () => {
+        exportWorkspaceText('runtime', '运行日志');
+    });
+
     $(document).off('click', '#blai-feedback-clear-log').on('click', '#blai-feedback-clear-log', async () => {
         const confirmed = await showConfirmModal('清空后，已记录的全部运行事件将从本地移除，无法恢复。确定清空吗？', {
             okText: '清空',
@@ -243,10 +310,32 @@ export function bindFeedbackEvents() {
         showToast('运行日志已清空', undefined, 'success');
     });
 
-    $(document).off('click', '#blai-ai-monitor-clear').on('click', '#blai-ai-monitor-clear', () => {
+    $(document).off('click', '#blai-ai-monitor-copy').on('click', '#blai-ai-monitor-copy', () => {
+        copyWorkspaceText('context', '请求与返回');
+    });
+
+    $(document).off('click', '#blai-ai-monitor-export').on('click', '#blai-ai-monitor-export', () => {
+        exportWorkspaceText('context', '请求与返回');
+    });
+
+    $(document).off('click', '#blai-ai-monitor-clear').on('click', '#blai-ai-monitor-clear', async () => {
+        const confirmed = await showConfirmModal('清空后，本地保存的请求与返回记录将移除，无法恢复。确定清空吗？', {
+            okText: '清空',
+            danger: true,
+        });
+        if (!confirmed) return;
         clearAiCommunicationRecords();
         // 清空后立刻重绘，否则旧内容还留在屏幕上，用户会以为按钮没生效。
         renderAiContext();
+        showToast('请求与返回已清空', undefined, 'success');
+    });
+
+    $(document).off('click', '#blai-feedback-diagnostics-copy').on('click', '#blai-feedback-diagnostics-copy', () => {
+        copyWorkspaceText('diagnostics', '清理诊断');
+    });
+
+    $(document).off('click', '#blai-feedback-diagnostics-export').on('click', '#blai-feedback-diagnostics-export', () => {
+        exportWorkspaceText('diagnostics', '清理诊断');
     });
 
 
@@ -294,5 +383,6 @@ export function bindFeedbackEvents() {
         if (!await showConfirmModal('仅清除本地深度清理诊断记录？', { danger: true, okText: '清除' })) return;
         clearDeepCleanDiagnostics();
         renderDeepCleanDiagnostics(getDeepCleanDiagnosticSlots());
+        showToast('清理诊断已清空', undefined, 'success');
     });
 }

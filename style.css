@@ -1785,8 +1785,8 @@ body.blai-mode-sheet-open{overflow: hidden}
 #blai-feedback-workspace .blai-feedback-workspace-nav button:first-child{padding-left: 0}
 #blai-feedback-workspace .blai-feedback-workspace-nav button:last-child{padding-right: 0}
 #blai-feedback-workspace .blai-feedback-workspace-nav button>span{display: inline-block;position: relative;padding-bottom: var(--blai-space-8);font-size: inherit;font-weight: inherit;color: inherit;letter-spacing: normal;line-height: inherit}
-#blai-feedback-workspace .blai-feedback-workspace-nav button.is-active{background: transparent;color: var(--accent-ink);font-weight: var(--blai-weight-bold)}
-#blai-feedback-workspace .blai-feedback-workspace-nav button.is-active>span::after{content: "";position: absolute;left: 0;right: 0;bottom: 0;height: var(--blai-border-1);background: var(--accent-color)}
+#blai-feedback-workspace .blai-feedback-workspace-nav button.is-active{background: transparent;color: var(--accent-ink);font-weight: var(--blai-weight-medium)}
+#blai-feedback-workspace .blai-feedback-workspace-nav button.is-active>span::after{content: "";position: absolute;z-index: 1;left: 0;right: 0;bottom: 0;height: var(--blai-border-2);background: var(--accent-color)}
 #blai-feedback-workspace .blai-feedback-workspace-content{min-width: 0;min-height: 0;overflow-x: hidden;overflow-y: auto;overscroll-behavior: contain;margin: var(--blai-space-12) var(--blai-space-12) var(--blai-space-14);padding: var(--blai-feedback-page-pad-y) var(--blai-feedback-page-pad-x) var(--blai-space-32);border-radius: var(--blai-radius-14);background: var(--bg-surface)}
 #blai-feedback-workspace .blai-feedback-workspace-content:has(.blai-feedback-log-output){scrollbar-width: none}
 #blai-feedback-workspace .blai-feedback-workspace-content:has(.blai-feedback-log-output)::-webkit-scrollbar{display: none}
@@ -1874,6 +1874,10 @@ body.blai-mode-sheet-open{overflow: hidden}
 #blai-feedback-workspace .blai-feedback-heading-action.is-danger{color: var(--status-danger)}
 #blai-feedback-workspace .blai-feedback-heading-action.is-danger i{color: var(--status-danger)}
 @media (hover: hover){#blai-feedback-workspace .blai-feedback-heading-action.is-danger:hover{background: color-mix(in srgb,var(--status-danger) 10%,transparent);color: var(--status-danger)}}
+#blai-feedback-workspace .blai-feedback-heading-action.is-icon-only{width: var(--blai-size-32);min-width: var(--blai-size-32);padding: 0;justify-content: center}
+#blai-feedback-workspace .blai-feedback-heading-action.is-separated{position: relative;margin-left: var(--blai-space-4)}
+#blai-feedback-workspace .blai-feedback-heading-action.is-separated::before{content: "";position: absolute;left: calc(-1 * var(--blai-space-2));top: var(--blai-space-5);bottom: var(--blai-space-5);width: var(--blai-border-1);background: var(--blai-border-soft)}
+#blai-feedback-workspace .blai-feedback-heading-action:disabled{opacity: .45;pointer-events: none}
 #blai-feedback-workspace .blai-feedback-heading-action[aria-pressed="true"] i{color: var(--accent-color)}
 #blai-feedback-workspace .blai-feedback-log-badge{margin-left: var(--blai-space-8);padding: var(--blai-space-1) var(--blai-space-6);border-radius: var(--blai-space-6);background: color-mix(in srgb,var(--accent-color) 12%,transparent);color: var(--accent-ink);font-size: var(--blai-font-11);font-weight: var(--blai-weight-bold);letter-spacing: 0;vertical-align: var(--blai-space-2)}
 #blai-feedback-workspace .blai-feedback-log-badge b{font-weight: var(--blai-weight-bold)}
