@@ -1,3 +1,4 @@
+/* css-frame-guard: allow .blai-subrule-card */
 /* 首页宽屏断点。 */
 
 /* 电脑端三个弹窗统一尺寸：更窄更高，避免横向松散。 */
@@ -101,7 +102,7 @@
     margin-bottom: var(--blai-space-12);
 }
 
-/* 规则列表靠留白分组；每条规则用输入框色从容器色弹窗里浮出，不靠边框表达边界。 */
+/* 规则列表靠留白分组；每条规则用抬起面从画布色弹窗里浮出。 */
 #blai-rule-edit-modal #blai-edit-subrules-container {
     display: flex;
     flex-direction: column;
@@ -119,7 +120,7 @@
     padding: var(--blai-space-14);
     border: var(--blai-border-1) solid var(--border-color);
     border-radius: var(--blai-radius-lg);
-    background: transparent;
+    background: var(--bg-surface);
     box-shadow: none;
 }
 
@@ -223,11 +224,16 @@
     color: var(--text-secondary);
 }
 
-/* 三个编辑弹窗里的输入框：与主界面同一套定义（1px 边框 + 容器底色），
-   边框与焦点态由 components/02-controls.css 的 .blai-input / .blai-textarea 负责，
-   这里沿用统一入口变量，保证弹窗与主界面的控件底色一致。 */
+/* 编辑弹窗面已换成画布色，输入框必须比它亮一档才有层次。
+   03-toasts.css 用 background:var(--blai-input-bg)!important 管弹窗输入框，
+   这里把该变量重定向到抬起面（白），不用新增 !important。
+   边框同样被 border:0!important 锁死，改用 inset 阴影画 1px 描边。 */
 :is(#blai-rule-edit-modal, #blai-subrule-edit-modal, #blai-scope-tag-editor-modal) :is(.blai-input, .blai-textarea, select) {
-    background-color: var(--blai-input-bg);
+    --blai-input-bg: var(--bg-surface);
+}
+
+:is(#blai-rule-edit-modal, #blai-subrule-edit-modal) :is(.blai-input, .blai-textarea, select) {
+    box-shadow: inset 0 0 0 var(--blai-border-1) var(--border-color);
 }
 
 /* gmu 小标同样去掉框 */
@@ -389,10 +395,10 @@
     flex-shrink: 0;
 }
 
-/* 中间内容：与卡片同色，规则编辑弹窗的内容容器需自己撑满剩余高度 */
+/* 中间内容：与卡片同为画布色，规则编辑弹窗的内容容器需自己撑满剩余高度 */
 #blai-rule-edit-modal .blai-edit-modal-body,
 #blai-subrule-edit-modal .blai-subrule-modal-body {
-    background: var(--bg-surface);
+    background: var(--bg-base);
 }
 
 #blai-rule-edit-modal .blai-edit-modal-body {
@@ -402,11 +408,11 @@
     flex-direction: column;
 }
 
-/* 底栏：与卡片同色，向下/左右顶到卡片边缘 */
+/* 底栏：与卡片同为画布色，向下/左右顶到卡片边缘 */
 #blai-subrule-edit-modal .blai-subrule-footer {
     margin: 0;
     padding: var(--blai-space-12);
-    background: var(--bg-surface);
+    background: var(--bg-base);
     border: 0;
     border-radius: var(--blai-radius-lg);
     box-sizing: border-box;
@@ -438,11 +444,10 @@
 }
 
 /* ---------------------------------------------------------------------------
- * 编辑分组 / 编辑子规则：整卡容器色，顶栏底栏同色且不画边框，
- * 与滚动内容之间只留固定 12px 空隙。空隙落在栏本身的 margin 上，
- * 不塞进滚动内容，滑动时正文不会贴到栏边；浅字标题裸排，
- * 只有下方控件铺控件色、模块卡铺输入框色。分组名滚出后「规则列表 + 分组·名称」
- * 并入顶栏，不能和顶栏标题之间夹一层灰底。
+ * 编辑分组 / 编辑子规则：整卡画布色，顶栏底栏同色且不画边框。
+ * 卡片面比抬起面（输入框/规则卡）暗一档，明度差由 --bg-base 与 --bg-surface
+ * 承担，不靠边框堆叠；否则弹窗内部全是同亮度的灰块，浅色主题下发糊。
+ * 分组名滚出后「规则列表 + 分组·名称」并入顶栏，不能和顶栏标题之间夹一层灰底。
  * --------------------------------------------------------------------------- */
 #blai-rule-edit-modal.blai-modal-shell > .blai-edit-modal-card,
 #blai-subrule-edit-modal.blai-modal-shell > .blai-subrule-modal-card {
@@ -451,9 +456,9 @@
     padding: var(--blai-modal-pad-y) var(--blai-modal-pad-x);
     border: 0;
     border-radius: var(--blai-radius-lg);
-    background: var(--bg-surface);
+    background: var(--bg-base);
     /* 投影会在卡片四周形成一圈明显暗带，叠在遮罩上看起来像又加了一层压暗；
-       卡片边界靠容器底与模块画布底的色差表达，这里不再画阴影。 */
+       卡片边界靠画布底与抬起面的色差表达，这里不再画阴影。 */
     box-shadow: none;
 }
 
@@ -465,7 +470,7 @@
     margin: calc(-1 * var(--blai-modal-pad-y)) calc(-1 * var(--blai-modal-pad-x)) 0;
     padding: var(--blai-modal-head-pad-y) var(--blai-modal-head-pad-x);
     border: 0;
-    background: var(--bg-surface);
+    background: var(--bg-base);
     box-shadow: none;
     box-sizing: border-box;
     flex-shrink: 0;
@@ -477,7 +482,7 @@
     margin: 0 calc(-1 * var(--blai-modal-pad-x)) calc(-1 * var(--blai-modal-pad-y));
     padding: var(--blai-space-12) var(--blai-modal-pad-x);
     border: 0;
-    background: var(--bg-surface);
+    background: var(--bg-base);
     box-shadow: none;
     box-sizing: border-box;
     flex-shrink: 0;
@@ -536,7 +541,7 @@
 #blai-rule-edit-modal #blai-edit-name,
 #blai-subrule-edit-modal .blai-input,
 #blai-subrule-edit-modal .blai-textarea {
-    background-color: var(--blai-input-bg);
+    background-color: var(--bg-surface);
     border: 0;
 }
 
@@ -631,9 +636,9 @@
 #blai-rule-edit-modal #blai-edit-subrules-container .blai-subrule-card,
 #blai-rule-edit-modal #blai-edit-subrules-container .blai-subrule-empty,
 #blai-subrule-edit-modal .blai-subrule-rewrite-segment {
-    border: 0;
+    border: var(--blai-border-1) solid var(--border-color);
     border-radius: var(--blai-radius-lg);
-    background: var(--blai-input-bg);
+    background: var(--bg-surface);
     box-shadow: none;
 }
 

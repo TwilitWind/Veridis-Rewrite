@@ -619,7 +619,7 @@ body.blai-mode-sheet-open{overflow: hidden}
 #blai-rule-edit-modal .blai-modal-actions{justify-content: flex-end;gap: var(--blai-space-10);margin-top: var(--blai-space-6);padding-top: 0;border-top: 0}
 #blai-rule-edit-modal .blai-modal-actions>button{flex: 0 0 auto !important;min-width: var(--blai-size-104) !important;height: var(--blai-size-32) !important;min-height: var(--blai-size-32) !important;padding: var(--blai-modal-btn-pad) !important;font-size: var(--blai-font-13) !important}
 #blai-rule-edit-modal #blai-edit-name,#blai-subrule-edit-modal #blai-modal-sub-rewrite-mode{font-size: var(--blai-font-13) !important;padding: var(--blai-space-9) var(--blai-space-12) !important;height: auto !important;min-height: var(--blai-size-36) !important}
-#blai-subrule-edit-modal .blai-subrule-rewrite-segment{position: relative;display: grid;grid-template-columns: repeat(2,minmax(0,1fr));gap: 0;padding: 0;border: var(--blai-border-1) solid var(--border-color);border-radius: var(--blai-radius-8);background: var(--blai-input-bg);overflow: hidden}
+#blai-subrule-edit-modal .blai-subrule-rewrite-segment{position: relative;display: grid;grid-template-columns: repeat(2,minmax(0,1fr));gap: 0;padding: 0;border: var(--blai-border-1) solid var(--border-color);border-radius: var(--blai-radius-8);background: var(--bg-surface);overflow: hidden}
 #blai-subrule-edit-modal .blai-subrule-rewrite-option{display: inline-flex;align-items: center;justify-content: center;gap: var(--blai-space-6);min-width: 0;min-height: var(--blai-size-32);padding: 0 var(--blai-space-8);border: 0;border-radius: 0;background: transparent;color: var(--text-secondary);font-family: inherit;font-size: var(--blai-fs-control);font-weight: var(--blai-weight-bold);white-space: nowrap;cursor: pointer;transition: background-color var(--blai-duration-base) var(--blai-ease-out),color var(--blai-duration-base) var(--blai-ease-out)}
 #blai-subrule-edit-modal .blai-subrule-rewrite-option.is-active{background: var(--accent-color);color: var(--accent-contrast)}
 #blai-rule-edit-modal .blai-edit-field{margin-bottom: var(--blai-space-8)}
@@ -854,7 +854,7 @@ body.blai-mode-sheet-open{overflow: hidden}
 :is(#blai-rule-edit-modal,#blai-subrule-edit-modal,#blai-scope-tag-editor-modal) :is(.blai-edit-modal-title,.blai-scope-tag-editor-title){padding-bottom: 0;margin-bottom: var(--blai-space-12)}
 #blai-rule-edit-modal #blai-edit-subrules-container{display: flex;flex-direction: column;gap: var(--blai-space-8)}
 :is(#blai-rule-edit-modal,#blai-subrule-edit-modal,#blai-scope-tag-editor-modal) .blai-regex-flags-chip{border: var(--blai-border-1) solid var(--border-color);background: transparent}
-#blai-rule-edit-modal #blai-edit-subrules-container .blai-subrule-card{position: relative;margin: 0;padding: var(--blai-space-14);border: var(--blai-border-1) solid var(--border-color);border-radius: var(--blai-radius-lg);background: transparent;box-shadow: none}
+#blai-rule-edit-modal #blai-edit-subrules-container .blai-subrule-card{position: relative;margin: 0;padding: var(--blai-space-14);border: var(--blai-border-1) solid var(--border-color);border-radius: var(--blai-radius-lg);background: var(--bg-surface);box-shadow: none}
 #blai-rule-edit-modal #blai-edit-subrules-container .blai-subrule-preview,#blai-rule-edit-modal #blai-edit-subrules-container .blai-subrule-preview-source{font-weight: var(--blai-weight-normal)}
 #blai-subrule-edit-modal .blai-regex-highlight-switch,#blai-subrule-edit-modal .blai-subrule-close-btn,#blai-subrule-edit-modal .blai-subrule-back-btn{padding: 0 !important;border-radius: 0 !important;background: none !important;box-shadow: none !important}
 #blai-subrule-edit-modal .blai-subrule-modal-header{align-items: center}
@@ -869,7 +869,8 @@ body.blai-mode-sheet-open{overflow: hidden}
 #blai-subrule-edit-modal .blai-subrule-field[hidden]{display: none !important}
 #blai-scope-tag-editor-modal .blai-scope-tag-editor-field{padding: 0 !important;margin: 0 0 var(--blai-space-16) !important;background: none !important;border-radius: 0 !important;gap: var(--blai-space-8)}
 #blai-scope-tag-editor-modal .blai-scope-tag-editor-field .blai-field-label{color: var(--text-secondary)}
-:is(#blai-rule-edit-modal,#blai-subrule-edit-modal,#blai-scope-tag-editor-modal) :is(.blai-input,.blai-textarea,select){background-color: var(--blai-input-bg)}
+:is(#blai-rule-edit-modal,#blai-subrule-edit-modal,#blai-scope-tag-editor-modal) :is(.blai-input,.blai-textarea,select){--blai-input-bg: var(--bg-surface)}
+:is(#blai-rule-edit-modal,#blai-subrule-edit-modal) :is(.blai-input,.blai-textarea,select){box-shadow: inset 0 0 0 var(--blai-border-1) var(--border-color)}
 :is(#blai-rule-edit-modal,#blai-subrule-edit-modal,#blai-scope-tag-editor-modal) .blai-regex-flags-chip{border: 0}
 #blai-subrule-edit-modal .blai-regex-flags-chip{border-radius: var(--blai-radius-full);background: color-mix(in srgb,var(--accent-color) 12%,var(--bg-surface));color: var(--accent-ink)}
 #blai-rule-edit-modal .blai-edit-filter-wrap{position: relative;display: inline-flex;align-items: center;height: var(--blai-size-28);padding: 0 var(--blai-space-20) 0 0;border: 0;border-radius: 0;background: none;box-sizing: border-box}
@@ -886,22 +887,22 @@ body.blai-mode-sheet-open{overflow: hidden}
 .blai-edit-filter-menu .blai-edit-filter-item{display: flex;align-items: center;width: 100%;height: var(--blai-dropdown-item-height);padding: 0 var(--blai-dropdown-item-pad-x);border: 0;border-radius: var(--blai-dropdown-item-radius);background: transparent;color: var(--blai-dropdown-ink);font-size: var(--blai-dropdown-item-font);font-weight: var(--blai-dropdown-item-weight);text-align: left;cursor: pointer}
 @media (hover: hover){.blai-edit-filter-menu .blai-edit-filter-item:hover,.blai-edit-filter-menu .blai-edit-filter-item.is-active{background: var(--blai-dropdown-active-bg);color: var(--blai-dropdown-active-ink);font-weight: var(--blai-dropdown-item-weight)}}
 #blai-rule-edit-modal .blai-edit-modal-head,#blai-subrule-edit-modal .blai-subrule-modal-header{margin: calc(-1 * var(--blai-modal-pad-y)) calc(-1 * var(--blai-modal-pad-x)) 0;padding: var(--blai-modal-head-pad-y) var(--blai-modal-head-pad-x);background: var(--bg-surface);border-bottom: 0;box-sizing: border-box;flex-shrink: 0}
-#blai-rule-edit-modal .blai-edit-modal-body,#blai-subrule-edit-modal .blai-subrule-modal-body{background: var(--bg-surface)}
+#blai-rule-edit-modal .blai-edit-modal-body,#blai-subrule-edit-modal .blai-subrule-modal-body{background: var(--bg-base)}
 #blai-rule-edit-modal .blai-edit-modal-body{flex: 1 1 auto;min-height: 0;display: flex;flex-direction: column}
-#blai-subrule-edit-modal .blai-subrule-footer{margin: 0;padding: var(--blai-space-12);background: var(--bg-surface);border: 0;border-radius: var(--blai-radius-lg);box-sizing: border-box;flex-shrink: 0}
+#blai-subrule-edit-modal .blai-subrule-footer{margin: 0;padding: var(--blai-space-12);background: var(--bg-base);border: 0;border-radius: var(--blai-radius-lg);box-sizing: border-box;flex-shrink: 0}
 @media screen and (max-width: 600px){#blai-rule-edit-modal .blai-modal-actions,#blai-subrule-edit-modal .blai-subrule-footer{padding: var(--blai-space-12) var(--blai-modal-pad-x) max(var(--blai-space-12),env(safe-area-inset-bottom)) !important;margin-top: 0 !important}
 #blai-rule-edit-modal .blai-modal-actions>button,#blai-subrule-edit-modal .blai-subrule-footer>button{height: var(--blai-modal-btn-height) !important;min-height: var(--blai-modal-btn-height) !important;padding: var(--blai-modal-btn-pad) !important}
 #blai-purifier-popup .blai-home-card-header,#blai-purifier-popup .blai-home-card-body{padding-left: var(--blai-space-12);padding-right: var(--blai-space-12)}}
-#blai-rule-edit-modal.blai-modal-shell>.blai-edit-modal-card,#blai-subrule-edit-modal.blai-modal-shell>.blai-subrule-modal-card{gap: 0;padding: var(--blai-modal-pad-y) var(--blai-modal-pad-x);border: 0;border-radius: var(--blai-radius-lg);background: var(--bg-surface);box-shadow: none}
-#blai-rule-edit-modal .blai-edit-modal-head,#blai-subrule-edit-modal .blai-subrule-modal-header{margin: calc(-1 * var(--blai-modal-pad-y)) calc(-1 * var(--blai-modal-pad-x)) 0;padding: var(--blai-modal-head-pad-y) var(--blai-modal-head-pad-x);border: 0;background: var(--bg-surface);box-shadow: none;box-sizing: border-box;flex-shrink: 0}
-#blai-rule-edit-modal .blai-modal-actions,#blai-subrule-edit-modal .blai-subrule-footer{margin: 0 calc(-1 * var(--blai-modal-pad-x)) calc(-1 * var(--blai-modal-pad-y));padding: var(--blai-space-12) var(--blai-modal-pad-x);border: 0;background: var(--bg-surface);box-shadow: none;box-sizing: border-box;flex-shrink: 0}
+#blai-rule-edit-modal.blai-modal-shell>.blai-edit-modal-card,#blai-subrule-edit-modal.blai-modal-shell>.blai-subrule-modal-card{gap: 0;padding: var(--blai-modal-pad-y) var(--blai-modal-pad-x);border: 0;border-radius: var(--blai-radius-lg);background: var(--bg-base);box-shadow: none}
+#blai-rule-edit-modal .blai-edit-modal-head,#blai-subrule-edit-modal .blai-subrule-modal-header{margin: calc(-1 * var(--blai-modal-pad-y)) calc(-1 * var(--blai-modal-pad-x)) 0;padding: var(--blai-modal-head-pad-y) var(--blai-modal-head-pad-x);border: 0;background: var(--bg-base);box-shadow: none;box-sizing: border-box;flex-shrink: 0}
+#blai-rule-edit-modal .blai-modal-actions,#blai-subrule-edit-modal .blai-subrule-footer{margin: 0 calc(-1 * var(--blai-modal-pad-x)) calc(-1 * var(--blai-modal-pad-y));padding: var(--blai-space-12) var(--blai-modal-pad-x);border: 0;background: var(--bg-base);box-shadow: none;box-sizing: border-box;flex-shrink: 0}
 #blai-rule-edit-modal .blai-edit-modal-head,#blai-subrule-edit-modal .blai-subrule-modal-header{border-radius: var(--blai-radius-lg) var(--blai-radius-lg) 0 0}
 #blai-rule-edit-modal .blai-modal-actions,#blai-subrule-edit-modal .blai-subrule-footer{border-radius: 0 0 var(--blai-radius-lg) var(--blai-radius-lg)}
 #blai-rule-edit-modal .blai-edit-modal-body,#blai-subrule-edit-modal .blai-subrule-modal-body{gap: 0;margin-inline: calc(-1 * var(--blai-modal-pad-x));padding: 0 var(--blai-modal-pad-x);background: transparent;overflow-x: hidden;overflow-y: auto;scrollbar-width: none;-webkit-overflow-scrolling: touch}
 #blai-rule-edit-modal .blai-edit-modal-body::-webkit-scrollbar,#blai-subrule-edit-modal .blai-subrule-modal-body::-webkit-scrollbar{display: none}
 #blai-rule-edit-modal .blai-edit-modal-body,#blai-subrule-edit-modal .blai-subrule-modal-body{display: flex;flex-direction: column;flex: 1 1 auto;min-height: 0}
 #blai-rule-edit-modal .blai-edit-field{gap: var(--blai-space-6);margin: 0;padding: 0;border: 0;background: transparent;box-shadow: none}
-#blai-rule-edit-modal #blai-edit-name,#blai-subrule-edit-modal .blai-input,#blai-subrule-edit-modal .blai-textarea{background-color: var(--blai-input-bg);border: 0}
+#blai-rule-edit-modal #blai-edit-name,#blai-subrule-edit-modal .blai-input,#blai-subrule-edit-modal .blai-textarea{background-color: var(--bg-surface);border: 0}
 #blai-rule-edit-modal .blai-edit-list-head{display: flex;align-items: center;min-height: var(--blai-size-28);margin: 0;padding: 0;border: 0;background: transparent;box-sizing: border-box;flex-shrink: 0}
 :is(#blai-rule-edit-modal,#blai-subrule-edit-modal) :is(.blai-edit-field,.blai-subrule-field){gap: 0;margin-top: 0;margin-bottom: 0}
 :is(#blai-rule-edit-modal,#blai-subrule-edit-modal) .blai-field-label{font-size: var(--blai-field-label-fs);font-weight: var(--blai-weight-normal);line-height: 1.35;margin-top: var(--blai-field-label-gap-above);margin-bottom: var(--blai-field-label-gap-below)}
@@ -912,7 +913,7 @@ body.blai-mode-sheet-open{overflow: hidden}
 #blai-subrule-edit-modal .blai-subrule-modal-title{margin: 0;color: var(--text-main);font-size: var(--blai-fs-title);font-weight: var(--blai-weight-bold);line-height: 1.3;white-space: nowrap}
 #blai-subrule-edit-modal .blai-subrule-back-btn{width: var(--blai-size-28);min-width: var(--blai-size-28);height: var(--blai-size-28);min-height: var(--blai-size-28);padding: 0;font-size: var(--blai-fs-control);line-height: 1}
 #blai-rule-edit-modal #blai-edit-subrules-container{flex: 0 0 auto;min-height: 0;margin: 0;padding: 0;overflow: visible;background: transparent}
-#blai-rule-edit-modal #blai-edit-subrules-container .blai-subrule-card,#blai-rule-edit-modal #blai-edit-subrules-container .blai-subrule-empty,#blai-subrule-edit-modal .blai-subrule-rewrite-segment{border: 0;border-radius: var(--blai-radius-lg);background: var(--blai-input-bg);box-shadow: none}
+#blai-rule-edit-modal #blai-edit-subrules-container .blai-subrule-card,#blai-rule-edit-modal #blai-edit-subrules-container .blai-subrule-empty,#blai-subrule-edit-modal .blai-subrule-rewrite-segment{border: var(--blai-border-1) solid var(--border-color);border-radius: var(--blai-radius-lg);background: var(--bg-surface);box-shadow: none}
 #blai-subrule-edit-modal .blai-regex-replacement-list{border: 0;border-radius: 0;background: transparent;box-shadow: none}
 #blai-rule-edit-modal #blai-edit-subrules-container .blai-subrule-card:last-child{margin-bottom: 0}
 #blai-subrule-edit-modal .blai-regex-replacement-list{padding: 0}
