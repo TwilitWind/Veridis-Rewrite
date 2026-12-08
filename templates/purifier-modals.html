@@ -186,9 +186,13 @@
                         <h3><i class="fas fa-pen-to-square"></i> 全局提示词</h3>
                         <p>用于所有 AI 改写项；单条规则可在编辑弹窗里追加专用要求。</p>
                     </div>
-                    <button id="blai-ai-prompt-modal-close" type="button" class="blai-icon-btn" title="关闭" aria-label="关闭全局提示词编辑器">
-                        <i class="fas fa-times"></i>
-                    </button>
+                    <div class="blai-ai-prompt-modal-head-actions">
+                        <button id="blai-ai-prompt-modal-guide" type="button" class="blai-icon-btn" title="查看输出格式与可用宏" aria-label="查看输出格式与可用宏" aria-haspopup="dialog"><i class="fas fa-circle-question" aria-hidden="true"></i></button>
+                        <button id="blai-ai-macro-modal" type="button" class="blai-icon-btn" title="快速填入宏" aria-label="快速填入宏" aria-haspopup="menu" aria-expanded="false"><i class="fas fa-braces" aria-hidden="true"></i></button>
+                        <button id="blai-ai-prompt-modal-close" type="button" class="blai-icon-btn" title="关闭" aria-label="关闭全局提示词编辑器">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
                 </div>
                 <div class="blai-ai-prompt-scroll">
                     <textarea id="blai-ai-prompt-expanded" class="blai-textarea blai-ai-prompt-expanded" aria-label="全屏编辑全局提示词" placeholder="例如：只输出替换后的文本，保留原文语气。留空时不追加全局要求。"></textarea>
@@ -199,7 +203,6 @@
                 </div>
             </div>
         </div>
-
 
         <div id="blai-zh-dictionary-modal" class="blai-modal-shell">
             <div class="blai-modal-card blai-zh-dict-card">

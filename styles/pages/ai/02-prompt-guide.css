@@ -1,0 +1,230 @@
+/* 全局提示词的格式说明弹窗、宏快速填入菜单与两处入口按钮。 */
+
+.blai-ai-prompt-header-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: var(--blai-space-6);
+}
+
+.blai-ai-prompt-hint {
+    margin: var(--blai-space-8) 0 0;
+    color: var(--text-secondary);
+}
+
+#blai-ai-prompt-modal .blai-ai-prompt-modal-head-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: var(--blai-space-6);
+}
+
+#blai-ai-prompt-modal .blai-ai-prompt-modal-head-actions .blai-icon-btn {
+    width: var(--blai-size-40);
+    min-width: var(--blai-size-40);
+    height: var(--blai-size-40);
+    min-height: var(--blai-size-40);
+    border-radius: var(--blai-radius-sm);
+    display: inline-grid;
+    place-items: center;
+}
+
+/* 宏菜单沿用通用下拉容器；菜单项用独立类名，避免命中预设菜单的全局委托。 */
+.blai-ai-macro-menu {
+    min-width: min(var(--blai-size-260), calc(100vw - var(--blai-space-16)));
+}
+
+.blai-ai-macro-menu-item {
+    display: flex;
+    align-items: center;
+    gap: var(--blai-space-8);
+    width: 100%;
+    min-height: var(--blai-dropdown-item-height);
+    padding: 0 var(--blai-dropdown-item-pad-x);
+    border: 0;
+    border-radius: var(--blai-dropdown-item-radius);
+    background: transparent;
+    color: var(--blai-dropdown-ink);
+    font: inherit;
+    font-size: var(--blai-dropdown-item-font);
+    font-weight: var(--blai-dropdown-item-weight);
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.blai-ai-macro-menu-item i {
+    width: var(--blai-dropdown-icon-slot);
+    flex: 0 0 var(--blai-dropdown-icon-slot);
+    color: var(--accent-ink);
+}
+
+.blai-ai-macro-menu-item span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* css-frame-guard: allow .blai-ai-macro-menu-item */
+@media (hover: hover) {
+.blai-ai-macro-menu-item:hover {
+    background: var(--blai-dropdown-active-bg);
+    color: var(--blai-dropdown-active-ink);
+}
+}
+
+#blai-ai-prompt-guide-modal .blai-modal-card {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: var(--blai-space-12);
+    padding: var(--blai-modal-pad-x);
+    background: var(--bg-base);
+    border: 0;
+    box-shadow: none;
+}
+
+#blai-ai-prompt-guide-modal .blai-ai-prompt-modal-title {
+    min-width: 0;
+    display: grid;
+    gap: var(--blai-space-4);
+}
+
+#blai-ai-prompt-guide-modal .blai-ai-prompt-modal-title h3 {
+    margin: 0;
+}
+
+#blai-ai-prompt-guide-modal .blai-ai-prompt-modal-head {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--blai-space-12);
+}
+
+#blai-ai-prompt-guide-modal .blai-icon-btn {
+    width: var(--blai-size-40);
+    min-width: var(--blai-size-40);
+    height: var(--blai-size-40);
+    min-height: var(--blai-size-40);
+    border-radius: var(--blai-radius-sm);
+    display: inline-grid;
+    place-items: center;
+}
+
+.blai-ai-guide-body {
+    min-height: 0;
+    display: grid;
+    align-content: start;
+    gap: var(--blai-space-16);
+    padding-right: var(--blai-space-2);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.blai-ai-guide-section {
+    display: grid;
+    gap: var(--blai-space-8);
+}
+
+.blai-ai-guide-section h4 {
+    margin: 0;
+    color: var(--text-main);
+    font-size: var(--blai-font-13);
+    font-weight: var(--blai-weight-bold);
+    line-height: 1.35;
+}
+
+.blai-ai-guide-section p {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+.blai-ai-guide-section code {
+    color: var(--accent-ink);
+    font-family: var(--monoFontFamily, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+}
+
+.blai-ai-guide-code {
+    margin: 0;
+    padding: var(--blai-space-10) var(--blai-space-12);
+    border-radius: var(--blai-radius-8);
+    background: var(--bg-surface);
+    color: var(--text-main);
+    font-family: var(--monoFontFamily, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+    font-size: var(--blai-font-11-5);
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.blai-ai-guide-formats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--blai-space-10);
+}
+
+.blai-ai-guide-format {
+    min-width: 0;
+    display: grid;
+    gap: var(--blai-space-6);
+    padding: var(--blai-space-10);
+    border-radius: var(--blai-radius-8);
+    background: var(--bg-surface);
+}
+
+.blai-ai-guide-format > span {
+    color: var(--accent-ink);
+    font-size: var(--blai-font-11-5);
+    font-weight: var(--blai-weight-bold);
+}
+
+.blai-ai-guide-macros {
+    display: grid;
+    gap: var(--blai-space-8);
+}
+
+.blai-ai-guide-macro {
+    display: grid;
+    gap: var(--blai-space-4);
+    padding: var(--blai-space-10);
+    border-radius: var(--blai-radius-8);
+    background: var(--bg-surface);
+}
+
+.blai-ai-guide-macro > code {
+    font-size: var(--blai-font-12);
+    font-weight: var(--blai-weight-bold);
+}
+
+.blai-ai-guide-note {
+    padding: var(--blai-space-8) var(--blai-space-10);
+    border-radius: var(--blai-radius-8);
+    background: var(--bg-surface);
+}
+
+.blai-ai-guide-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--blai-space-8);
+}
+
+#blai-ai-prompt-guide-modal .blai-ai-prompt-modal-actions {
+    width: 100%;
+    max-width: none;
+    justify-self: end;
+    justify-content: flex-end;
+}
+
+@media screen and (max-width: 600px) {
+.blai-ai-guide-formats {
+    grid-template-columns: 1fr;
+}
+
+.blai-ai-guide-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+}

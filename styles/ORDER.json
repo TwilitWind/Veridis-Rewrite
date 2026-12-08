@@ -47,6 +47,7 @@
   "pages/feedback/feedback-diagnostics.css",
   "pages/ai/00-ai.css",
   "pages/ai/01-ai.css",
+  "pages/ai/02-prompt-guide.css",
   "pages/99-mobile.css"
  ]
 }
