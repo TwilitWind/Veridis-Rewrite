@@ -520,3 +520,119 @@
     display: grid;
     gap: var(--blai-space-5);
 }
+
+/* ---------------------------------------------------------------------------
+ * 首页分组筛选与独立排序模式。
+ * 筛选只改展示集合；排序模式的改动只在「完成」时落盘，「取消」直接还原。
+ * --------------------------------------------------------------------------- */
+.blai-home-group-filter-wrap {
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* 不能复用 .blai-preset-menu-item：那是预设切换的委托选择器，会误切预设并清空规则。 */
+.blai-home-group-filter-menu .blai-home-group-filter-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: var(--blai-dropdown-item-height);
+    padding: 0 var(--blai-dropdown-item-pad-x);
+    border: 0;
+    border-radius: var(--blai-dropdown-item-radius);
+    background: transparent;
+    color: var(--blai-dropdown-ink);
+    font: inherit;
+    font-size: var(--blai-dropdown-item-font);
+    font-weight: var(--blai-dropdown-item-weight);
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.blai-home-group-filter-menu .blai-home-group-filter-item[aria-selected="true"] {
+    color: var(--accent-ink);
+}@media (hover: hover) {
+
+.blai-home-group-filter-menu .blai-home-group-filter-item:hover,
+.blai-home-group-filter-menu .blai-home-group-filter-item:focus-visible {
+    outline: none;
+    background: var(--blai-dropdown-active-bg);
+    color: var(--blai-dropdown-active-ink);
+    font-weight: var(--blai-dropdown-item-weight);
+}
+}
+
+/* 排序模式只留「完成 / 取消」，普通动作整组让位，手机端不会多挤一排按钮。 */
+#blai-purifier-popup .blai-sort-mode-control {
+    display: none;
+}
+
+#blai-purifier-popup.blai-is-sort-mode .blai-home-normal-action {
+    display: none;
+}
+
+#blai-purifier-popup.blai-is-sort-mode .blai-sort-mode-control {
+    display: inline-flex;
+}
+
+#blai-purifier-popup.blai-is-sort-mode .blai-home-batch-panel,
+#blai-purifier-popup.blai-is-sort-mode .blai-home-selection-control {
+    display: none;
+}
+
+#blai-purifier-popup .blai-home-card-order {
+    flex: 0 0 auto;
+    min-width: var(--blai-size-22);
+    color: var(--accent-ink);
+    font-size: var(--blai-font-11);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+#blai-purifier-popup .blai-home-card-drag-handle {
+    width: var(--blai-size-28);
+    min-width: var(--blai-size-28);
+    height: var(--blai-size-28);
+    margin-inline: var(--blai-icon-action-inset);
+    padding: 0;
+    display: inline-grid;
+    place-items: center;
+    border: 0;
+    border-radius: var(--blai-radius-10);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: var(--blai-fs-control);
+    cursor: grab;
+}
+
+#blai-purifier-popup .blai-home-card.blai-is-sortable {
+    cursor: grab;
+}
+
+#blai-purifier-popup .blai-home-card.blai-is-sortable.is-dragging {
+    opacity: .48;
+}
+
+#blai-purifier-popup .blai-home-card.blai-is-sortable.is-drop-before {
+    box-shadow: -3px 0 0 var(--accent-color);
+}
+
+#blai-purifier-popup .blai-home-card.blai-is-sortable.is-drop-after {
+    box-shadow: 3px 0 0 var(--accent-color);
+}
+
+#blai-purifier-popup .blai-home-empty-state #blai-home-filter-reset {
+    min-height: var(--blai-size-30);
+    padding: 0 var(--blai-space-10);
+    border: 0;
+    border-radius: var(--blai-radius-sm);
+    background: transparent;
+    color: var(--accent-ink);
+    font: inherit;
+    font-size: var(--blai-font-12);
+    cursor: pointer;
+}

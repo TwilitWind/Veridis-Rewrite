@@ -123,7 +123,13 @@
 
 #blai-purifier-popup .blai-home-toolbar-actions {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+/* 排序模式只剩两个动作，改回右对齐的一行，不让它们占满六列。 */
+#blai-purifier-popup.blai-is-sort-mode .blai-home-toolbar-actions {
+    display: flex;
+    justify-content: flex-end;
 }
 
 #blai-purifier-popup .blai-home-toolbar-button {

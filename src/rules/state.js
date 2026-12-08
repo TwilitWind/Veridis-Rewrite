@@ -37,6 +37,11 @@ export const rulesUiState = {
     batchSelectedRuleIds: [],
     currentTransferRuleIndexes: [],
     currentTransferSubruleIndex: -1,
+    // 首页分组筛选只影响展示；真实 rules 数组顺序与内容不变。
+    homeGroupFilter: 'all',
+    // 排序模式：进入时备份顺序，完成才落盘，取消直接还原。
+    isSortMode: false,
+    sortModeSnapshot: null,
 };
 
 export function markRegexDirty(dirty = true) {

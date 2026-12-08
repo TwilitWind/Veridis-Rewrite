@@ -215,7 +215,12 @@ export function renderTags() {
 
     const { extension_settings } = getAppContext();
     const rules = extension_settings[extensionName]?.rules || [];
-    const html = rules.map((r, i) => {
+    const activeFilter = rulesUiState.homeGroupFilter || 'all';
+    // 筛选只改展示集合，data-index 仍指向真实数组下标；排序模式看完整顺序，序号才不会跳号。
+    const visibleEntries = rules.map((rule, index) => ({ rule, index }))
+        .filter(({ rule }) => activeFilter === 'all' || (rule.enabled !== false) === (activeFilter === 'enabled'));
+    const sortMode = rulesUiState.isSortMode === true;
+    const html = visibleEntries.map(({ rule: r, index: i }) => {
         const name = safeHtml(r.name) || `未命名规则分组 ${i + 1}`;
         const subRules = r.subRules || [];
         const maxPreview = 3;
@@ -265,11 +270,28 @@ export function renderTags() {
                   tabindex="0"></i>`
             : '';
         const checkedAttr = isEnabled ? 'checked' : '';
+        const orderBadge = sortMode
+            ? `<span class="blai-home-card-order" title="第 ${i + 1} 位" aria-label="第 ${i + 1} 位">${i + 1}</span>`
+            : '';
+        const dragHandle = sortMode
+            ? '<button type="button" class="blai-home-card-drag-handle" title="拖动排序" aria-label="拖动排序"><i class="fas fa-grip-vertical" aria-hidden="true"></i></button>'
+            : '';
+        const menuItems = sortMode
+            ? `<button type="button" class="blai-rule-menu-item" data-rule-action="pin-top" data-index="${i}" ${i === 0 ? 'disabled' : ''}><i class="fas fa-angle-double-up" aria-hidden="true"></i>置顶</button>
+                                <button type="button" class="blai-rule-menu-item" data-rule-action="up" data-index="${i}" ${i === 0 ? 'disabled' : ''}><i class="fas fa-arrow-up" aria-hidden="true"></i>上移</button>
+                                <button type="button" class="blai-rule-menu-item" data-rule-action="down" data-index="${i}" ${i === rules.length - 1 ? 'disabled' : ''}><i class="fas fa-arrow-down" aria-hidden="true"></i>下移</button>
+                                <button type="button" class="blai-rule-menu-item" data-rule-action="pin-bottom" data-index="${i}" ${i === rules.length - 1 ? 'disabled' : ''}><i class="fas fa-angle-double-down" aria-hidden="true"></i>置底</button>`
+            : `<button type="button" class="blai-rule-menu-item" data-rule-action="up" data-index="${i}" ${i === 0 ? 'disabled' : ''}><i class="fas fa-arrow-up" aria-hidden="true"></i>上移</button>
+                                <button type="button" class="blai-rule-menu-item" data-rule-action="down" data-index="${i}" ${i === rules.length - 1 ? 'disabled' : ''}><i class="fas fa-arrow-down" aria-hidden="true"></i>下移</button>
+                                <button type="button" class="blai-rule-menu-item" data-rule-action="copy" data-index="${i}"><i class="fas fa-clone" aria-hidden="true"></i>复制</button>
+                                <button type="button" class="blai-rule-menu-item" data-rule-action="transfer" data-index="${i}"><i class="fas fa-arrows-turn-right" aria-hidden="true"></i>移动</button>
+                                <button type="button" class="blai-rule-menu-item blai-rule-menu-item--danger" data-rule-action="delete" data-index="${i}"><i class="fas fa-trash" aria-hidden="true"></i>删除</button>`;
 
         return `
-            <article class="blai-home-card ${!isEnabled ? 'blai-is-disabled' : ''}" data-index="${i}">
+            <article class="blai-home-card ${!isEnabled ? 'blai-is-disabled' : ''} ${sortMode ? 'blai-is-sortable' : ''}" data-index="${i}" ${sortMode ? 'draggable="true"' : ''}>
                 <header class="blai-home-card-header">
                     <div class="blai-home-card-heading">
+                        ${orderBadge}
                         <label class="blai-batch-checkbox-label blai-home-selection-control" title="选择此规则分组">
                             <input type="checkbox" class="batch-item-checkbox" data-index="${i}">
                             <span class="blai-home-selection-indicator" aria-hidden="true"></span>
@@ -283,16 +305,12 @@ export function renderTags() {
                         </label>
                     </div>
                     <div class="blai-home-card-actions">
+                        ${dragHandle}
                         ${riskIndicatorHtml}
                         <button class="blai-rule-edit blai-home-card-pencil" type="button" data-index="${i}" title="编辑分组" aria-label="编辑分组"><i class="fas fa-pen" aria-hidden="true"></i></button>
                         <div class="blai-home-card-menu-wrap">
                             <button class="blai-home-card-menu-toggle" type="button" data-index="${i}" title="更多操作" aria-label="更多操作" aria-haspopup="true" aria-expanded="false"><i class="fas fa-ellipsis-vertical" aria-hidden="true"></i></button>
-                            <div class="blai-home-card-menu" hidden>
-                                <button type="button" class="blai-rule-menu-item" data-rule-action="up" data-index="${i}" ${i === 0 ? 'disabled' : ''}><i class="fas fa-arrow-up" aria-hidden="true"></i>上移</button>
-                                <button type="button" class="blai-rule-menu-item" data-rule-action="down" data-index="${i}" ${i === rules.length - 1 ? 'disabled' : ''}><i class="fas fa-arrow-down" aria-hidden="true"></i>下移</button>
-                                <button type="button" class="blai-rule-menu-item" data-rule-action="copy" data-index="${i}"><i class="fas fa-clone" aria-hidden="true"></i>复制</button>
-                                <button type="button" class="blai-rule-menu-item" data-rule-action="transfer" data-index="${i}"><i class="fas fa-arrows-turn-right" aria-hidden="true"></i>移动</button>
-                                <button type="button" class="blai-rule-menu-item blai-rule-menu-item--danger" data-rule-action="delete" data-index="${i}"><i class="fas fa-trash" aria-hidden="true"></i>删除</button>
+                            <div class="blai-home-card-menu" hidden>${menuItems}
                             </div>
                         </div>
                     </div>
@@ -301,7 +319,16 @@ export function renderTags() {
             </article>`;
     }).join('');
 
-    container.html(html || '<div class="blai-home-empty-state"><i class="fas fa-folder-open" aria-hidden="true"></i><strong>当前没有规则分组</strong><span>点击「添加」创建第一个规则分组</span></div>');
+    const emptyHtml = rules.length > 0
+        ? '<div class="blai-home-empty-state"><i class="fas fa-filter" aria-hidden="true"></i><strong>当前筛选下没有规则分组</strong><button type="button" id="blai-home-filter-reset">显示全部</button></div>'
+        : '<div class="blai-home-empty-state"><i class="fas fa-folder-open" aria-hidden="true"></i><strong>当前没有规则分组</strong><span>点击「添加」创建第一个规则分组</span></div>';
+    container.html(html || emptyHtml);
+    const filterHint = activeFilter === 'enabled' ? '仅显示已启用的规则分组'
+        : activeFilter === 'disabled' ? '仅显示未启用的规则分组'
+        : '按规则分组展示当前预设';
+    $('#blai-home-group-hint').text(activeFilter === 'all'
+        ? filterHint
+        : `${filterHint}（${visibleEntries.length}/${rules.length}）`);
     const aiRuleCount = rules.reduce((count, rule) => count + (Array.isArray(rule?.subRules)
         ? rule.subRules.filter((sub) => sub?.rewriteMode === 'ai').length
         : 0), 0);

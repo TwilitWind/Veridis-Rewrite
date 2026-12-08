@@ -2,12 +2,12 @@
 import { getSelectedIndexesFromState, getBatchOperationContext, shouldBatchTransferRule, deleteRulesWithConfirm, renderTagsPreserveBatchSelection, batchMoveRules } from './events-00-shared.js';
 import { extensionName } from '../../settings/defaults.js';
 import { getAppContext } from '../../host/appContext.js';
-import { markRulesDataDirty } from '.././state.js';
+import { markRulesDataDirty, markRulesUiDirty, rulesUiState } from '.././state.js';
 import { getRuleActivationWarning, isRuleActivationWarningEnabled } from '.././model.js';
 import { deepClone } from '../../presets/model.js';
 import { showRiskInfoModal, showToast } from '../../ui/notifications.js';
 import { closeMenuPopover, getPortalMenu, openMenuPopover } from '../../ui/popover.js';
-import { openEditModal, openTransferModal } from '.././view.js';
+import { openEditModal, openTransferModal, renderTags } from '.././view.js';
 
 export function bindRuleCardEvents() {
     const { extension_settings, saveSettingsDebounced } = getAppContext();
@@ -63,36 +63,64 @@ export function bindRuleCardEvents() {
         closeRuleCardMenu();
         if (!Number.isInteger(index) || index < 0 || index >= rules.length) return;
 
-        if (action === 'up' || action === 'down') {
-            const ctx = getBatchOperationContext(index, rules);
-            if (ctx.shouldBatch) {
-                if (!batchMoveRules(rules, ctx.selectedIndexes, action)) return;
-            } else if (action === 'up') {
-                if (index <= 0) return;
-                [rules[index - 1], rules[index]] = [rules[index], rules[index - 1]];
-            } else {
-                if (index >= rules.length - 1) return;
-                [rules[index], rules[index + 1]] = [rules[index + 1], rules[index]];
+        if (action === 'up' || action === 'down' || action === 'pin-top' || action === 'pin-bottom') {
+            const isSortMode = rulesUiState.isSortMode === true;
+            if (!isSortMode) {
+                const ctx = getBatchOperationContext(index, rules);
+                if (ctx.shouldBatch) {
+                    if (!batchMoveRules(rules, ctx.selectedIndexes, action)) return;
+                    markRulesDataDirty();
+                    saveSettingsDebounced();
+                    renderTagsPreserveBatchSelection();
+                    return;
+                }
             }
-            markRulesDataDirty();
-            saveSettingsDebounced();
-            renderTagsPreserveBatchSelection();
+            let moved = false;
+            if (action === 'up' && index > 0) {
+                [rules[index - 1], rules[index]] = [rules[index], rules[index - 1]];
+                moved = true;
+            } else if (action === 'down' && index < rules.length - 1) {
+                [rules[index], rules[index + 1]] = [rules[index + 1], rules[index]];
+                moved = true;
+            } else if ((action === 'pin-top' && index > 0) || (action === 'pin-bottom' && index < rules.length - 1)) {
+                const [item] = rules.splice(index, 1);
+                if (action === 'pin-top') rules.unshift(item);
+                else rules.push(item);
+                moved = true;
+            }
+            if (!moved) return;
+            if (isSortMode) {
+                // 排序模式的改动只在点「完成」时落盘；这里只重画，不碰预设快照。
+                markRulesUiDirty(true);
+                renderTags();
+            } else {
+                markRulesDataDirty();
+                saveSettingsDebounced();
+                renderTagsPreserveBatchSelection();
+            }
             return;
         }
 
         if (action === 'copy') {
             const ctx = getBatchOperationContext(index, rules);
-            const indexes = ctx.shouldBatch ? ctx.selectedIndexes : [index];
-            const copies = indexes.map((idx) => rules[idx]).filter(Boolean).map((rule) => deepClone(rule));
-            if (copies.length === 0) return;
-            copies.forEach((rule) => {
-                if (rule && typeof rule === 'object') rule.name = `${String(rule.name || '未命名规则分组')} 副本`;
-                rules.push(rule);
+            const indexes = (ctx.shouldBatch ? ctx.selectedIndexes : [index]).slice().sort((a, b) => a - b);
+            let copiedCount = 0;
+            let insertOffset = 1;
+            indexes.forEach((idx) => {
+                const source = rules[idx];
+                if (!source) return;
+                const copy = deepClone(source);
+                if (copy && typeof copy === 'object') copy.name = `${String(copy.name || '未命名规则分组')} 副本`;
+                // 每复制一个，源分组后面的插入点就整体后移一位；批量复制时副本紧跟各自来源。
+                rules.splice(idx + insertOffset, 0, copy);
+                insertOffset += 1;
+                copiedCount += 1;
             });
+            if (copiedCount === 0) return;
             markRulesDataDirty();
             saveSettingsDebounced();
             renderTagsPreserveBatchSelection();
-            showToast(copies.length > 1 ? `已复制 ${copies.length} 个规则` : '已复制规则', undefined, 'success');
+            showToast(copiedCount > 1 ? `已复制 ${copiedCount} 个规则分组` : '已复制规则分组', undefined, 'success');
             return;
         }
 

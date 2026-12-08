@@ -87,7 +87,25 @@ export function runRuleTransfer(isMove) {
     const targetEntry = settings.presets[targetPreset];
     const targetRules = deepClone(getPresetRules(targetEntry));
     const movingRules = uniqueIndexes.map((idx) => sourceRules[idx]).filter(Boolean);
-    movingRules.forEach((rule) => targetRules.push(deepClone(rule)));
+    // 同名分组已存在时插在它后面；没有同名分组才追加到末尾。
+    let searchFrom = 0;
+    const findSameNameInsertIndex = (name) => {
+        for (let i = searchFrom; i < targetRules.length; i += 1) {
+            if (String(targetRules[i]?.name || '') === String(name || '')) return i + 1;
+        }
+        return -1;
+    };
+    movingRules.forEach((rule) => {
+        const copy = deepClone(rule);
+        const insertIndex = findSameNameInsertIndex(rule?.name);
+        if (insertIndex >= 0) {
+            targetRules.splice(insertIndex, 0, copy);
+            searchFrom = insertIndex + 1;
+        } else {
+            targetRules.push(copy);
+            searchFrom = targetRules.length;
+        }
+    });
     settings.presets[targetPreset] = buildPresetEntry(
         targetRules,
         getPresetAiRewriteSettings(targetEntry) || getActivePresetAiSettings(settings.aiRewrite)

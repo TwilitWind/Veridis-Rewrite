@@ -256,6 +256,20 @@
     line-height: 1.5;
 }
 
+/* 数值字段统一去掉浏览器原生步进器：Top K 等参数靠手动输入，
+   原生箭头与其他去边框控件的视觉口径不一致。 */
+.blai-input[type='number'] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.blai-input[type='number']::-webkit-inner-spin-button,
+.blai-input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+}
+
 .blai-input:focus, .blai-textarea:focus,
 :is(#blai-purifier-popup, .blai-modal-shell) :is(.blai-input, .blai-textarea):focus {
     /* 无边框字段的 1.5px 焦点环画在框外；宿主 textarea:focus 会临时长出 1px 边框，

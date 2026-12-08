@@ -92,9 +92,9 @@
     flex-wrap: wrap;
 }
 
-/* 行二最后一个按钮的文字要贴到右边界，与行一统计文字右对齐；
-   只去掉末位按钮的右内边距，其余按钮仍保持左右对称。 */
-#blai-purifier-popup .blai-home-topbar .blai-home-toolbar-actions > :last-child {
+/* 行二最后一个常规按钮的文字要贴到右边界，与行一统计文字右对齐；
+   排序模式的「完成 / 取消」是另一组动作，不参与这条对齐。 */
+#blai-purifier-popup .blai-home-topbar .blai-home-toolbar-actions > #blai-home-sort-toggle {
     padding-right: 0;
 }
 
@@ -221,6 +221,20 @@
         min-width: 0;
         padding: 0 var(--blai-space-6);
         font-size: var(--blai-font-10);
+    }
+
+    /* 新增筛选与排序入口后，常规动作在手机端只留图标，文案交给 title / aria-label；
+       排序模式的「完成 / 取消」只有两个动作，仍保留文字。 */
+    #blai-purifier-popup .blai-home-topbar .blai-home-normal-action > span,
+    #blai-purifier-popup .blai-home-topbar .blai-home-normal-action .blai-home-toolbar-button > span {
+        display: none;
+    }
+
+    #blai-purifier-popup .blai-home-topbar .blai-home-normal-action.blai-home-toolbar-button,
+    #blai-purifier-popup .blai-home-topbar .blai-home-group-filter-wrap .blai-home-toolbar-button {
+        width: var(--blai-size-30);
+        min-width: var(--blai-size-30);
+        padding: 0;
     }}
 
 /* ---------------------------------------------------------------------------

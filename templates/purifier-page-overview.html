@@ -44,10 +44,21 @@
                                     <span id="blai-home-group-hint">按规则分组展示当前预设</span>
                                 </div>
                                 <div class="blai-home-toolbar-actions" aria-label="预设工具栏">
-                                    <button id="blai-open-new-rule-btn" type="button" class="blai-home-toolbar-button blai-home-toolbar-button-primary"><i class="fas fa-plus" aria-hidden="true"></i><span>新建</span></button>
-                                    <button id="blai-preset-search" type="button" class="blai-home-toolbar-button"><i class="fas fa-magnifying-glass" aria-hidden="true"></i><span>搜索</span></button>
-                                    <button id="blai-batch-toggle" type="button" class="blai-home-toolbar-button" aria-expanded="false" aria-controls="blai-batch-operations"><i class="fas fa-list-check" aria-hidden="true"></i><span>编辑</span></button>
-                                    <button id="blai-rule-sort-toggle" type="button" class="blai-home-toolbar-button" title="反转当前分组顺序" aria-label="反转当前分组顺序"><i class="fas fa-arrows-up-down" aria-hidden="true"></i><span>反序</span></button>
+                                    <button id="blai-open-new-rule-btn" type="button" class="blai-home-toolbar-button blai-home-toolbar-button-primary blai-home-normal-action"><i class="fas fa-plus" aria-hidden="true"></i><span>新建</span></button>
+                                    <button id="blai-preset-search" type="button" class="blai-home-toolbar-button blai-home-normal-action"><i class="fas fa-magnifying-glass" aria-hidden="true"></i><span>搜索</span></button>
+                                    <button id="blai-batch-toggle" type="button" class="blai-home-toolbar-button blai-home-normal-action" aria-expanded="false" aria-controls="blai-batch-operations"><i class="fas fa-list-check" aria-hidden="true"></i><span>编辑</span></button>
+                                    <div class="blai-home-group-filter-wrap blai-home-normal-action">
+                                        <button id="blai-home-group-filter" type="button" class="blai-home-toolbar-button" aria-haspopup="true" aria-expanded="false" title="按启用状态筛选分组" aria-label="按启用状态筛选分组"><i class="fas fa-filter" aria-hidden="true"></i><span class="blai-home-group-filter-label">全部</span></button>
+                                        <div id="blai-home-group-filter-menu" class="blai-preset-menu blai-home-group-filter-menu" hidden>
+                                            <button type="button" class="blai-home-group-filter-item" data-group-filter="all" aria-selected="true">全部</button>
+                                            <button type="button" class="blai-home-group-filter-item" data-group-filter="enabled" aria-selected="false">已启用</button>
+                                            <button type="button" class="blai-home-group-filter-item" data-group-filter="disabled" aria-selected="false">未启用</button>
+                                        </div>
+                                    </div>
+                                    <button id="blai-rule-sort-toggle" type="button" class="blai-home-toolbar-button blai-home-normal-action" title="反转当前分组顺序" aria-label="反转当前分组顺序"><i class="fas fa-arrows-up-down" aria-hidden="true"></i><span>反序</span></button>
+                                    <button id="blai-home-sort-toggle" type="button" class="blai-home-toolbar-button blai-home-normal-action" title="进入分组排序模式" aria-label="进入分组排序模式"><i class="fas fa-sort" aria-hidden="true"></i><span>排序</span></button>
+                                    <button id="blai-home-sort-done" type="button" class="blai-home-toolbar-button blai-home-toolbar-button-primary blai-sort-mode-control" title="保存分组顺序" aria-label="保存分组顺序"><i class="fas fa-check" aria-hidden="true"></i><span>完成</span></button>
+                                    <button id="blai-home-sort-cancel" type="button" class="blai-home-toolbar-button blai-sort-mode-control" title="恢复原顺序" aria-label="恢复原顺序"><i class="fas fa-xmark" aria-hidden="true"></i><span>取消</span></button>
                                 </div>
                             </div>
                             <section class="blai-home-batch-panel" id="blai-batch-operations" aria-label="批量编辑面板">
