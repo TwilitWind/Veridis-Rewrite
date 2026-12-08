@@ -9,6 +9,6 @@
 //（protect / cleanse-inside）是唯一保留的范围限制，并且
 // 在 collectAiMatches / collectEditableRanges 内部生效。
 
-// 聚合出口：实现已按依赖拓扑拆分到同目录的分块文件，对外接口保持不变。
+// 聚合出口：实现见同目录分块，接口不变。
 export { collectAiScopeSegments, getAiScopeRequestText, compileAiMatchers, collectAiMatches, getOccurrenceProgramFallbackText, applyAiProgramFallbackMatches } from './matching/matching-00-compile.js';
 export { buildRewriteItems, resolveRewriteTrackedRanges, materializeProjectedRewriteItems, countMatchedAiRules, extractCurrentAiRewriteScope } from './matching/matching-01-items.js';

@@ -1,6 +1,9 @@
 /** replay 的分块：sqlText。实现按依赖拓扑拆分，对外接口从同名 barrel 导出。 */
 import { hasShujukuV2TableEvidence } from '../../storageEvidence.js';
 import { pinyin } from '../../../../vendor/pinyin-pro/index.mjs';
+import { cloneJson, isRecord } from '../../../utils/lite.js';
+
+export { cloneJson, isRecord };
 
 const SUPPORTED_OPERATION_KINDS = new Set([
     'sql_batch',
@@ -23,14 +26,6 @@ export const META_TABLE_DDL = `CREATE TABLE IF NOT EXISTS ${META_TABLE_NAME} (
   export_config_json TEXT,
   physical_table_name TEXT
 );`;
-
-export function cloneJson(value) {
-    return JSON.parse(JSON.stringify(value));
-}
-
-export function isRecord(value) {
-    return !!(value && typeof value === 'object' && !Array.isArray(value));
-}
 
 export function readShujukuIsolatedData(message) {
     const raw = message?.TavernDB_ACU_IsolatedData;

@@ -201,17 +201,6 @@
     background: var(--blai-scrim-color);
 }
 
-/* 手机端次级对话框 / 编辑子规则同样不叠第二层遮罩。 */
-.blai-modal-shell.blai-no-scrim,
-.blai-modal-shell.blai-modal-shell-raised,
-.blai-modal-shell.blai-plugin-dialog,
-.blai-modal-shell#blai-risk-confirm-modal,
-.blai-modal-shell#blai-risk-info-modal {
-    background: transparent;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-}
-
 .blai-modal-shell:not(.blai-modal) > .blai-modal-card {
     width: 100% !important;
     max-width: var(--blai-size-420) !important;
@@ -337,12 +326,7 @@
     box-shadow: var(--blai-shadow-md);
 }
 
-/* ---------------------------------------------------------------------------
- * 需求一：下拉菜单（原生 select 的 option 列表）跟随插件主题。
- * 酒馆本体 public/style.css 对 `select option` 写了半透明黑底
- * （--black70a），没有 !important，展开后会把列表画成黑块；
- * 这里用带 !important 的规则把它压回去，各主题由 --blai-dropdown-* 统一取色。
- * --------------------------------------------------------------------------- */
+/* 原生 option 需 !important 压过酒馆的半透明黑底；颜色统一走 --blai-dropdown-*。 */
 #blai-purifier-popup select,
 .blai-modal-shell select,
 #blai-scope-tag-editor-modal select,

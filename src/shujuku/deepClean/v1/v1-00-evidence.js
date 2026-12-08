@@ -1,5 +1,8 @@
 /** v1 的分块：evidence。实现按依赖拓扑拆分，对外接口从同名 barrel 导出。 */
 import { parseShujukuIsolatedData, hasShujukuTopLevelLegacyTableEvidence, hasShujukuV1TableEvidence, hasShujukuV2TableEvidence, isSupportedLateShujukuV1Slot } from '../../storageEvidence.js';
+import { cloneJson, isRecord } from '../../../utils/lite.js';
+
+export { cloneJson, isRecord };
 
 export const ISOLATED_FIELD = 'TavernDB_ACU_IsolatedData';
 export const SCOPED_CONFIG_FIELD = 'TavernDB_ACU_ScopedConfig';
@@ -14,14 +17,6 @@ export const LEGACY_CLEANUP_FIELDS = [
 ];
 export const SETTINGS_NAMESPACE = 'shujuku_v120__userscript_settings_v1';
 export const PROFILE_SETTINGS_PREFIX = 'shujuku_v120_profile_v1';
-
-export function isRecord(value) {
-    return !!(value && typeof value === 'object' && !Array.isArray(value));
-}
-
-export function cloneJson(value) {
-    return JSON.parse(JSON.stringify(value));
-}
 
 export function readRecord(value, label, { optional = true } = {}) {
     if (value === undefined || value === null || value === '') {

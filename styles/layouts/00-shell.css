@@ -167,13 +167,14 @@
 }
 
 #blai-purifier-popup .blai-global-heading {
+    flex: 0 0 auto;
     min-width: 0;
     color: var(--text-main);
     /* 顶栏左侧标题与各页容器里的第一个标题同一档，避免层级倒挂。 */
     font-size: var(--blai-fs-title);
     font-weight: var(--blai-weight-bold);
     line-height: 1.2;
-    text-align: center;
+    text-align: left;
 }
 
 #blai-purifier-popup .blai-global-description {
@@ -200,6 +201,7 @@
 #blai-purifier-popup .blai-global-actions {
     grid-column: 2;
     grid-row: 1;
+    align-self: center;
     display: inline-flex;
     align-items: center;
     gap: var(--blai-space-2);
@@ -256,11 +258,6 @@
         overflow: hidden;
     }
 
-    #blai-purifier-popup .blai-global-heading {
-        flex: 0 0 auto;
-        text-align: left;
-    }
-
     #blai-purifier-popup .blai-global-description {
         flex: 0 1 auto;
         min-width: 0;
@@ -304,19 +301,10 @@
         justify-content: flex-start;
     }
 
-    #blai-purifier-popup .blai-global-heading {
-        flex: 0 0 auto;
-        text-align: left;
-    }
-
     #blai-purifier-popup .blai-global-description {
         display: none;
     }
 
-    #blai-purifier-popup .blai-global-actions {
-        grid-row: 1;
-        align-self: center;
-    }
 }
 
 #blai-purifier-popup.blai-app-shell {

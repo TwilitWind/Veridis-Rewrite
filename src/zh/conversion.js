@@ -9,10 +9,7 @@ import {
     normalizeZhVariantOptions,
     uniqueValues,
 } from './dictionary.js';
-
-function escapeRegExpLiteral(value) {
-    return String(value ?? '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
+import { escapeRegExpLiteral } from '../utils/lite.js';
 
 function escapeRegExpCharClassValue(value) {
     return String(value ?? '')

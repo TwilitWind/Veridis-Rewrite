@@ -3,7 +3,7 @@
  * 它不持久化规则变更。
  */
 
-// 聚合出口：实现已按依赖拓扑拆分到同目录的分块文件，对外接口保持不变。
+// 聚合出口：实现见同目录分块，接口不变。
 export { clearRuleSearchEditFlow, syncRuleSearchInputUi, RULE_SEARCH_HISTORY_LIMIT, syncRuleEditFilterUi, closeRuleEditFilterMenu, toggleRuleEditFilterMenu, RULE_EDIT_FILTER_LABELS, focusLatestRuleCard, openTransferModal, closeTransferModal, closeRuleSearchPopover, resetRuleSearchState, normalizeRuleSearchHistory, hydrateRuleSearchHistory, pushRuleSearchHistory, removeRuleSearchHistoryItem, clearRuleSearchHistory } from './view/view-00-search.js';
 export { renderRuleSearchModal, openRuleSearchModal, closeRuleSearchModal, removeRegexReplacementInput, startEditingRegexReplacementInput, recognizeRegexReplacementInput, hasPendingRegexReplacementInput, setSingleRuleReplacementEditor, getSingleRuleReplacementValues, renderTags } from './view/view-01-modal.js';
 export { renderSubrulesToModal, openSingleRuleModal, openEditModal } from './view/view-02-panels.js';

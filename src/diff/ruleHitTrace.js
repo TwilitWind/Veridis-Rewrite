@@ -6,13 +6,10 @@
 import { getMessageDiffBranchKey } from '../chat/messageBranch.js';
 import { collectRuleHits } from '../rules/engine.js';
 import { escapeHtml } from './compare.js';
+import { isRecord as isObject } from '../utils/lite.js';
 
 const traceKey = '__blai_diff_rule_trace';
 const maxTracePerBranch = 200;
-
-function isObject(value) {
-    return !!value && typeof value === 'object' && !Array.isArray(value);
-}
 
 function normalizeHit(hit = {}) {
     const fingerprint = String(hit.fingerprint || '');

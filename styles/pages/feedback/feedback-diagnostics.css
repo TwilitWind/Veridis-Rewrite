@@ -297,11 +297,6 @@
         grid-row: 1;
     }
 
-    #blai-feedback-workspace :is(.blai-feedback-diagnostics-intro, .blai-feedback-local-heading) h2 {
-        grid-column: 1;
-        grid-row: 1;
-    }
-
     /* 右侧控件：local 视图是 .blai-feedback-heading-actions 包装，
        diagnostics 视图是裸 button，统一用 :last-child 命中，落到 grid 第 2 列第一行。 */
     #blai-feedback-workspace :is(.blai-feedback-diagnostics-intro, .blai-feedback-local-heading) > :last-child {

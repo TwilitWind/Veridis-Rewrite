@@ -2,13 +2,10 @@
 import { getMessageDiffBranchKey } from '../chat/messageBranch.js';
 import { extensionName } from '../settings/defaults.js';
 import { clearMessageRuleHitTrace, shiftRuleHitTraceAfterSwipeDelete } from './ruleHitTrace.js';
+import { isRecord as isObject } from '../utils/lite.js';
 
 const branchMetaKey = '__blai_diff_branch_meta';
 const messageProtectionKey = 'message';
-
-function isObject(value) {
-    return !!value && typeof value === 'object' && !Array.isArray(value);
-}
 
 function isProtectionOnly(entry) {
     return isObject(entry) && entry.reverted === true && Object.keys(entry).length === 1;

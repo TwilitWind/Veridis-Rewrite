@@ -7,10 +7,7 @@ import { programRuntimeState } from '../state.js';
 import { computeRuleFingerprint } from '../ruleIdentity.js';
 import { logger } from '../../log.js';
 import { getZhVariantCompatOptions, isZhDictionaryReady } from '../../zh/dictionary.js';
-
-function escapeRegExpLiteral(value) {
-    return String(value ?? '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
+import { escapeRegExpLiteral } from '../../utils/lite.js';
 
 export function buildTargetLiteralPattern(value = '', useZhVariantCompat = false, zhVariantOptions = {}) {
     return useZhVariantCompat ? buildChineseVariantPattern(value, zhVariantOptions) : escapeRegExpLiteral(value);

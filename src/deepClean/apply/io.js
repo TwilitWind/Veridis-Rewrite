@@ -1,12 +1,7 @@
 // 只负责深度净化写入器共用的本地 HTTP/JSON 原语。
+import { cloneJson, isRecord } from '../../utils/lite.js';
 
-export function isRecord(value) {
-    return !!(value && typeof value === 'object' && !Array.isArray(value));
-}
-
-export function cloneJson(value) {
-    return JSON.parse(JSON.stringify(value));
-}
+export { cloneJson, isRecord };
 
 function requestHeaders(context) {
     return typeof context?.getRequestHeaders === 'function'

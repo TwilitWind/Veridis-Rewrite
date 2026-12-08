@@ -14,6 +14,7 @@ import {
     parseShujukuIsolatedData,
     shujukuLegacyMessageMatchesIsolation,
 } from './storageEvidence.js';
+import { isRecord } from '../utils/lite.js';
 
 let pendingShujukuRewrite = null;
 let activeShujukuRewritePromise = null;
@@ -38,10 +39,6 @@ function readV2FrameFromIsolation(message, isolationKey) {
 
 const SHUJUKU_SETTINGS_NAMESPACE = 'shujuku_v120__userscript_settings_v1';
 const SHUJUKU_GLOBAL_META_KEY = 'shujuku_v120_globalMeta_v1';
-
-function isRecord(value) {
-    return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
-}
 
 function readIsolatedData(message) {
     return parseShujukuIsolatedData(message?.TavernDB_ACU_IsolatedData);
