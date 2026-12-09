@@ -48,7 +48,7 @@ node "$SCRIPTS/project-audit.mjs" . --all  # 看全部线索
 
 验证截图只放 `shots/current/`；每轮交付验证截图前先清空该目录旧图，再截本轮图。`temp/` 只放一次性脚本，用完删除；两者都不随包、不写入用户文档目录。
 
-`.git/hooks/pre-commit` 调用仓库根目录的 `pre-commit-size.mjs`：暂存文件超过 30KB（约 5000 token）直接拒绝；`vendor/`、`images/`、`shots/`、`style.css`、`*.map`、lockfile 豁免。被拦就按职责拆文件，不压缩空白或改扩展名绕过；拆分方向见 [ARCHITECTURE.md](ARCHITECTURE.md) 与 [change-map.md](docs/architecture/change-map.md)。钩子脚本本身不入库，换机器从版本库取回脚本并重设。
+`.git/hooks/pre-commit` 调仓库根目录两个脚本：`pre-commit-size.mjs` 拦超 30KB 的暂存文件（约 5000 token；`vendor/`、`images/`、`shots/`、`style.css`、`*.map`、lockfile 豁免），`css-frame-guard.mjs` 拦新增的控件可见边框（输入框 / 下拉框 / 弹窗底部按钮白名单，确需豁免在样式里写 `css-frame-guard: allow` 登记）。被拦就按职责拆文件或改回规范写法，不压缩空白、不改扩展名绕过；拆分方向见 [ARCHITECTURE.md](ARCHITECTURE.md) 与 [change-map.md](docs/architecture/change-map.md)。钩子脚本本身不入库，换机器从版本库取回脚本并重设。
 
 ## 发布
 
