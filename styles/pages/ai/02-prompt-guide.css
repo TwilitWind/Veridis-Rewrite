@@ -7,6 +7,14 @@
     gap: var(--blai-topbar-icon-gap);
 }
 
+/* 视觉间距对齐顶栏：按钮盒与顶栏同尺寸，gap 也同值；只改 gap 会被 44px 盒撑大。 */
+#blai-purifier-popup.blai-app-shell .blai-ai-prompt-header-actions .blai-ai-icon-button {
+    width: var(--blai-header-button-size);
+    min-width: var(--blai-header-button-size);
+    height: var(--blai-header-button-size);
+    min-height: var(--blai-header-button-size);
+}
+
 #blai-ai-prompt-modal .blai-ai-prompt-modal-head-actions {
     display: flex;
     flex: 0 0 auto;
@@ -15,10 +23,10 @@
 }
 
 #blai-ai-prompt-modal .blai-ai-prompt-modal-head-actions .blai-icon-btn {
-    width: var(--blai-size-40);
-    min-width: var(--blai-size-40);
-    height: var(--blai-size-40);
-    min-height: var(--blai-size-40);
+    width: var(--blai-header-button-size);
+    min-width: var(--blai-header-button-size);
+    height: var(--blai-header-button-size);
+    min-height: var(--blai-header-button-size);
     border-radius: var(--blai-radius-sm);
     display: inline-grid;
     place-items: center;
@@ -172,5 +180,14 @@
 @media screen and (max-width: 600px) {
 .blai-ai-guide-formats {
     grid-template-columns: 1fr;
+}
+
+/* 与手机顶栏同尺寸，避免卡片头部图标比全局头更占地方。 */
+#blai-purifier-popup.blai-app-shell .blai-ai-prompt-header-actions .blai-ai-icon-button,
+#blai-ai-prompt-modal .blai-ai-prompt-modal-head-actions .blai-icon-btn {
+    width: var(--blai-size-28);
+    min-width: var(--blai-size-28);
+    height: var(--blai-size-28);
+    min-height: var(--blai-size-28);
 }
 }
