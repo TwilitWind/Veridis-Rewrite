@@ -105,7 +105,7 @@ export function syncRuleEditFilterUi() {
     });
 }
 
-// 筛选菜单与「⋯」菜单共用 body 级浮层定位：modal 卡片有 overflow: hidden，原生下拉会被裁掉。
+// 筛选菜单与「⋮」菜单共用 body 级浮层定位：modal 卡片有 overflow: hidden，原生下拉会被裁掉。
 // 开关状态只认菜单自身的 hidden 属性 —— 浮层被外部点击关掉时 closeMenuPopover 会把它重新隐藏。
 export function getRuleEditFilterMenu() {
     const $trigger = $('#blai-edit-filter');

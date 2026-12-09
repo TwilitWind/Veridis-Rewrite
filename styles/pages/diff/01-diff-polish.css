@@ -60,7 +60,7 @@
 
 /* 两行顶栏控件几何的桌面默认值在 tokens/03-scale.css；手机端只覆盖同名令牌。 */
 
-/* 顶栏两行：标题独占一行；第二行四个功能按钮贴左，⋯ 与 × 贴右。 */
+/* 顶栏两行：标题独占一行；第二行四个功能按钮贴左，⋮ 与 × 贴右。 */
 #blai-diff-modal .blai-diff-modal-header {
     justify-content: flex-start;
     flex-wrap: wrap;
@@ -167,7 +167,7 @@
     margin-left: 0;
 }
 
-/* 窄屏顶栏：标题居左，⋯ 与 × 贴右；四个主操作镜像项在菜单里，
+/* 窄屏顶栏：标题居左，⋮ 与 × 贴右；四个主操作镜像项在菜单里，
    顶栏按钮本身隐藏。判定：标题与首个控件之间无重叠，标题不换行被压。 */
 @media screen and (max-width: 600px) {
 #blai-diff-modal .blai-diff-header-primary {

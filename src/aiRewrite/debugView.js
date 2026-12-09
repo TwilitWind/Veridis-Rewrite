@@ -454,7 +454,7 @@ function formatQuietCluster(cluster) {
     }
     const topReason = [...reasonCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
     const reasonLabel = topReason ? localizeValue(topReason, 'reason') : '没有进入改写流程';
-    return `⋯ ${span}｜合并事件（${cluster.length} 条）\n    说明：${reasonLabel}\n    合并：${breakdown}`;
+    return `⋮ ${span}｜合并事件（${cluster.length} 条）\n    说明：${reasonLabel}\n    合并：${breakdown}`;
 }
 
 // 顶栏与正文用同一个上限取数，条数才和看得到的内容一致。

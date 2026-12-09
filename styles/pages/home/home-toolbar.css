@@ -272,7 +272,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: flex-end;
-    gap: var(--blai-space-8);
+    gap: var(--blai-topbar-icon-gap);
 }
 
 /* 右侧四个功能是纯文字动作：不画边框、不铺底色，只用字色区分主次与状态。

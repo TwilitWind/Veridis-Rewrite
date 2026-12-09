@@ -45,7 +45,7 @@
 }
 
 /* 顶栏右侧全部字形共用 control 档（桌面 13 / 手机 14），与下方规则行的
-   铅笔、⋯ 同一档；按钮盒仍是 28px，不因为换字号把顶栏撑高。 */
+   铅笔、⋮ 同一档；按钮盒仍是 28px，不因为换字号把顶栏撑高。 */
 :is(#blai-rule-edit-modal .blai-edit-head-actions, #blai-subrule-edit-modal .blai-subrule-modal-header) .blai-modal-close-x i {
     font-size: var(--blai-fs-control);
     line-height: 1;

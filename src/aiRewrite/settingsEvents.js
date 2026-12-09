@@ -3,9 +3,9 @@
  */
 import { createAiSettingsCore } from './settingsEvents/events-00-core.js';
 import { bindAiSettingHandlers } from './settingsEvents/events-01-bindings.js';
-import { bindAiPromptGuideAndMacros } from './promptGuide.js';
+import { bindAiPromptGuide } from './promptGuide.js';
 
 export function bindAiSettingsEvents() {
     bindAiSettingHandlers(createAiSettingsCore());
-    bindAiPromptGuideAndMacros();
+    bindAiPromptGuide();
 }

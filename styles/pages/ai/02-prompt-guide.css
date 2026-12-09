@@ -1,22 +1,17 @@
-/* 全局提示词的格式说明弹窗、宏快速填入菜单与两处入口按钮。 */
+/* 全局提示词的只读格式说明弹窗与两处入口按钮。 */
 
 .blai-ai-prompt-header-actions {
     display: flex;
     flex: 0 0 auto;
     align-items: center;
-    gap: var(--blai-space-6);
-}
-
-.blai-ai-prompt-hint {
-    margin: var(--blai-space-8) 0 0;
-    color: var(--text-secondary);
+    gap: var(--blai-topbar-icon-gap);
 }
 
 #blai-ai-prompt-modal .blai-ai-prompt-modal-head-actions {
     display: flex;
     flex: 0 0 auto;
     align-items: center;
-    gap: var(--blai-space-6);
+    gap: var(--blai-topbar-icon-gap);
 }
 
 #blai-ai-prompt-modal .blai-ai-prompt-modal-head-actions .blai-icon-btn {
@@ -27,53 +22,6 @@
     border-radius: var(--blai-radius-sm);
     display: inline-grid;
     place-items: center;
-}
-
-/* 宏菜单沿用通用下拉容器；菜单项用独立类名，避免命中预设菜单的全局委托。 */
-.blai-ai-macro-menu {
-    min-width: min(var(--blai-size-260), calc(100vw - var(--blai-space-16)));
-}
-
-.blai-ai-macro-menu-item {
-    display: flex;
-    align-items: center;
-    gap: var(--blai-space-8);
-    width: 100%;
-    min-height: var(--blai-dropdown-item-height);
-    padding: 0 var(--blai-dropdown-item-pad-x);
-    border: 0;
-    border-radius: var(--blai-dropdown-item-radius);
-    background: transparent;
-    color: var(--blai-dropdown-ink);
-    font: inherit;
-    font-size: var(--blai-dropdown-item-font);
-    font-weight: var(--blai-dropdown-item-weight);
-    text-align: left;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    cursor: pointer;
-    box-sizing: border-box;
-}
-
-.blai-ai-macro-menu-item i {
-    width: var(--blai-dropdown-icon-slot);
-    flex: 0 0 var(--blai-dropdown-icon-slot);
-    color: var(--accent-ink);
-}
-
-.blai-ai-macro-menu-item span {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-/* css-frame-guard: allow .blai-ai-macro-menu-item */
-@media (hover: hover) {
-.blai-ai-macro-menu-item:hover {
-    background: var(--blai-dropdown-active-bg);
-    color: var(--blai-dropdown-active-ink);
-}
 }
 
 /* 格式说明是按问号展开的对话框，不是全屏大弹窗：卡片走容器色，
@@ -219,12 +167,6 @@
     max-width: none;
     justify-self: end;
     justify-content: flex-end;
-}
-
-.blai-ai-macro-label {
-    font-size: var(--blai-font-12);
-    font-weight: var(--blai-weight-bold);
-    letter-spacing: 0.02em;
 }
 
 @media screen and (max-width: 600px) {

@@ -197,6 +197,10 @@
      带文字的复合控件（如筛选「漏斗 全部 ⌄」）不套 inset，内部仍用 --blai-space-4。 */
   --blai-icon-action-gap: var(--blai-space-20);
   --blai-icon-action-inset: calc((var(--blai-size-28) - var(--blai-size-14)) / -2);
+  /* 顶栏/卡片头部的纯图标间距：比编辑弹窗大图标组紧凑得多。 */
+  --blai-topbar-icon-gap: var(--blai-space-8);
+  /* 输入框内图标按钮的可见字形间距：按钮宽度 = 图标宽 + 本值，按钮组不再另加 gap。 */
+  --blai-field-icon-gap: var(--blai-space-8);
   /* 深度清理返回箭头：32px 触点内 10px 字形，右侧让标题贴齐可见图标的负偏移。 */
   --blai-deep-header-icon-inset: calc((var(--blai-size-32) - var(--blai-space-10)) * -1);
   --blai-size-30: 30px;
