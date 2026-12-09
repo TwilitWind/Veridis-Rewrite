@@ -1,6 +1,6 @@
 /**
  * 透视弹窗工具行的计数口径：当前差异里的改写项数 + 改写后的手动改动数。
- * 不写 DOM，不持久化；由 events-00-core.js 负责回显。
+ * 不写 DOM，不持久化；由 core.js 负责回显。
  */
 import { getTextDiffOperations } from './compare.js';
 import { getMessageDiffMeta, isMessageDiffReverted } from './messageMeta.js';

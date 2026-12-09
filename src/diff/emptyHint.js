@@ -1,5 +1,5 @@
 /** 差异弹窗「没有改写项」空态的原因说明。
- *  独立于事件绑定模块，避免 events-00-core.js 超过行数闸门。 */
+ *  独立于事件绑定模块，避免 core.js 超过行数闸门。 */
 import { extensionName } from '../settings/defaults.js';
 import { getAppContext } from '../host/appContext.js';
 

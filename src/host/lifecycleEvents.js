@@ -18,7 +18,7 @@ import { getActiveBranchKey, handleAiRewriteGenerationStarted, hasInvalidAiRewri
 import { classifyHostGenerationStart, generationLifecycle } from './generationLifecycle.js';
 import { handleStreamingToken, injectDiffButtonsStreamingSafe, resetStreamingProcessorInstallFailureState } from './streaming.js';
 import { initDomObserver, initPersonaProtectionObserver } from '../dom/observer.js';
-import { clearPendingShujukuRewrite, markLatestMessageShujukuRewritePending } from '../shujuku/realtime.js';
+import { clearPendingShujukuRewrite, markLatestMessageShujukuRewritePending } from '../storage/realtime.js';
 
 export function initRealtimeInterceptor() {
     generationLifecycle.configure({

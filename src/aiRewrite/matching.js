@@ -10,5 +10,5 @@
 // 在 collectAiMatches / collectEditableRanges 内部生效。
 
 // 聚合出口：实现见同目录分块，接口不变。
-export { collectAiScopeSegments, getAiScopeRequestText, compileAiMatchers, collectAiMatches, getOccurrenceProgramFallbackText, applyAiProgramFallbackMatches } from './matching/matching-00-compile.js';
-export { buildRewriteItems, resolveRewriteTrackedRanges, materializeProjectedRewriteItems, countMatchedAiRules, extractCurrentAiRewriteScope } from './matching/matching-01-items.js';
+export { collectAiScopeSegments, getAiScopeRequestText, compileAiMatchers, collectAiMatches, getOccurrenceProgramFallbackText, applyAiProgramFallbackMatches } from './matching/compile.js';
+export { buildRewriteItems, resolveRewriteTrackedRanges, materializeProjectedRewriteItems, countMatchedAiRules, extractCurrentAiRewriteScope } from './matching/items.js';

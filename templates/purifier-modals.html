@@ -1,4 +1,4 @@
-        <div id="blai-binding-history-modal" class="blai-modal-shell" aria-hidden="true">
+        <div id="blai-binding-history-modal" class="blai-modal-shell blai-scope" aria-hidden="true">
             <div class="blai-modal-card blai-binding-history-card" role="dialog" aria-modal="true" aria-labelledby="blai-binding-history-title">
                 <div class="blai-binding-history-head">
                     <div>
@@ -16,7 +16,7 @@
             </div>
         </div>
 
-        <div id="blai-ai-generation-modal" class="blai-modal-shell" aria-hidden="true">
+        <div id="blai-ai-generation-modal" class="blai-modal-shell blai-scope" aria-hidden="true">
             <div class="blai-modal-card blai-ai-generation-modal-card" role="dialog" aria-modal="true" aria-labelledby="blai-ai-generation-modal-title">
                 <div class="blai-ai-generation-modal-head">
                     <div>
@@ -37,7 +37,7 @@
             </div>
         </div>
 
-        <div id="blai-ai-additional-modal" class="blai-modal-shell" aria-hidden="true">
+        <div id="blai-ai-additional-modal" class="blai-modal-shell blai-scope" aria-hidden="true">
             <div class="blai-modal-card blai-ai-additional-modal-card" role="dialog" aria-modal="true" aria-labelledby="blai-ai-additional-modal-title">
                 <div class="blai-ai-additional-modal-head">
                     <div>
@@ -70,8 +70,8 @@
 
         <!-- 必须放在 #blai-purifier-popup 之外：该容器带 transform/backdrop-filter，
              内部的 position:fixed 会相对它定位，遮罩铺不满视口、工作区也拿不到完整尺寸。 -->
-        <div id="blai-deep-clean-backdrop" class="blai-deep-clean-backdrop blai-modal-shell" data-theme="auto" aria-hidden="true"></div>
-        <section id="blai-deep-clean-workspace" class="blai-deep-clean-workspace blai-modal-shell" data-theme="auto" aria-hidden="true" aria-labelledby="blai-deep-clean-title">
+        <div id="blai-deep-clean-backdrop" class="blai-deep-clean-backdrop blai-modal-shell blai-scope" data-theme="auto" aria-hidden="true"></div>
+        <section id="blai-deep-clean-workspace" class="blai-deep-clean-workspace blai-modal-shell blai-scope" data-theme="auto" aria-hidden="true" aria-labelledby="blai-deep-clean-title">
             <header class="blai-deep-clean-header">
                 <span id="blai-deep-clean-header-back" class="blai-deep-clean-header-back"></span>
                 <div class="blai-deep-clean-heading">
@@ -88,7 +88,7 @@
             </div>
         </section>
 
-        <div id="blai-rule-edit-modal" class="blai-modal-shell blai-modal">
+        <div id="blai-rule-edit-modal" class="blai-modal-shell blai-modal blai-scope">
             <div class="blai-modal-card blai-edit-modal-card">
                 <div class="blai-edit-modal-head">
                     <h3 id="blai-edit-modal-title" class="blai-edit-modal-title">
@@ -139,7 +139,7 @@
         </div>
 
 
-        <div id="blai-risk-confirm-modal" class="blai-modal-shell" aria-hidden="true">
+        <div id="blai-risk-confirm-modal" class="blai-modal-shell blai-scope" aria-hidden="true">
             <div class="blai-modal-card blai-risk-confirm-card" role="dialog" aria-modal="true" aria-labelledby="blai-risk-confirm-title" aria-describedby="blai-risk-confirm-text">
                 <h3 id="blai-risk-confirm-title" class="blai-dialog-title">请确认</h3>
                 <p id="blai-risk-confirm-text"></p>
@@ -151,7 +151,7 @@
         </div>
 
 
-        <div id="blai-risk-info-modal" class="blai-modal-shell" aria-hidden="true">
+        <div id="blai-risk-info-modal" class="blai-modal-shell blai-scope" aria-hidden="true">
             <div class="blai-modal-card blai-risk-info-card" role="dialog" aria-modal="true" aria-labelledby="blai-risk-info-title" aria-describedby="blai-risk-info-text">
                 <h3 id="blai-risk-info-title" class="blai-dialog-title">提示</h3>
                 <p id="blai-risk-info-text"></p>
@@ -161,7 +161,7 @@
             </div>
         </div>
 
-        <div id="blai-ai-model-manage-modal" class="blai-modal-shell" aria-hidden="true">
+        <div id="blai-ai-model-manage-modal" class="blai-modal-shell blai-scope" aria-hidden="true">
             <div class="blai-modal-card blai-ai-model-manage-card" role="dialog" aria-modal="true" aria-labelledby="blai-ai-model-manage-title">
                 <div class="blai-ai-prompt-modal-head">
                     <div class="blai-ai-prompt-modal-title">
@@ -179,7 +179,7 @@
             </div>
         </div>
 
-        <div id="blai-ai-prompt-modal" class="blai-modal-shell blai-modal">
+        <div id="blai-ai-prompt-modal" class="blai-modal-shell blai-modal blai-scope">
             <div class="blai-modal-card blai-ai-prompt-modal-card">
                 <div class="blai-ai-prompt-modal-head">
                     <div class="blai-ai-prompt-modal-title">
@@ -203,7 +203,7 @@
             </div>
         </div>
 
-        <div id="blai-zh-dictionary-modal" class="blai-modal-shell">
+        <div id="blai-zh-dictionary-modal" class="blai-modal-shell blai-scope">
             <div class="blai-modal-card blai-zh-dict-card">
                 <div class="blai-zh-dict-header">
                     <h3 class="blai-zh-dict-title"><i class="fas fa-language"></i> 简繁词典</h3>
@@ -233,7 +233,7 @@
         </div>
 
 
-        <div id="blai-rule-transfer-modal" style="display:none;">
+        <div id="blai-rule-transfer-modal" style="display:none;" class="blai-scope">
             <div class="blai-transfer-content">
                 <h3 class="blai-edit-modal-title blai-transfer-title"><i class="fas fa-copy"></i> <span id="blai-transfer-title-text">复制或移动规则分组</span></h3>
                 <select id="blai-transfer-target" class="blai-input blai-transfer-target"></select>
@@ -247,7 +247,7 @@
 
 
 
-        <div id="blai-subrule-transfer-modal" class="blai-modal-shell">
+        <div id="blai-subrule-transfer-modal" class="blai-modal-shell blai-scope">
             <div class="blai-modal-card blai-subrule-transfer-card">
                 <div class="blai-transfer-content">
                     <h3 id="blai-subrule-transfer-title" class="blai-edit-modal-title blai-transfer-title">移动规则 · 第 1/2 步：选择预设</h3>
@@ -268,7 +268,7 @@
             </div>
         </div>
 
-        <div id="blai-preset-import-choice-modal" class="blai-modal-shell">
+        <div id="blai-preset-import-choice-modal" class="blai-modal-shell blai-scope">
             <div class="blai-modal-card blai-import-choice-card">
                 <div class="blai-import-choice-header">
                     <h3 class="blai-edit-modal-title"><i class="fas fa-file-import"></i> 导入预设</h3>
@@ -297,7 +297,7 @@
         </div>
 
 
-        <div id="blai-rule-search-modal" class="blai-modal-shell">
+        <div id="blai-rule-search-modal" class="blai-modal-shell blai-scope">
             <div class="blai-modal-card blai-rule-search-card">
                 <div class="blai-rule-search-header">
                     <button id="blai-rule-search-back" type="button" class="blai-icon-btn blai-rule-search-back" title="返回搜索页上一级">

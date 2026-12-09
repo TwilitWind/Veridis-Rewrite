@@ -62,5 +62,7 @@
 | `styles/base/00-reset.css` | 浮层自身 `.blai-feedback-area-options::-webkit-scrollbar-thumb` 等无空格选择器 + 方向变体 `{ background-color: ... !important; box-shadow:none !important }` | portal/popover 自身即滚动容器（overflow:auto），带空格的后代选择器匹配不到；酒馆 `:vertical` 把它染紫 | 已排除：带空格后代选择器（实测完全不作用于浮层自身）、提特异性（同分后加载者胜）。无空格 + `!important` + 方向伪类是浏览器实测唯一生效组合 | 2026-11-29 |
 | `styles/base/00-reset.css` | `input[type=checkbox].blai-check-native` 基础态/选中态/`:focus-visible` 的 appearance、尺寸、边框、底色 `!important` | 酒馆 `input[type=checkbox]` 原生外观 + `:focus-visible` 主题色 outline | 已排除：提特异性（酒馆部分属性带 !important）、token（酒馆不读插件 token）。锁死 token 值才能真正不被主题覆盖 | 2026-11-29 |
 | `styles/components/02-controls.css` | `:is(input:not([type=checkbox]):not([type=radio]), textarea, select):focus { border-color: var(--blai-border-highlight) !important }` | 酒馆对裸 `input/textarea:focus` 下 `border-color:主题色 !important`（实测反馈页 textarea 聚焦边框变紫） | 已排除：提特异性（对方也带 !important）、只设 box-shadow（实测出现强调色内环+宿主紫外框双色叠加） | 2026-11-29 |
+| `styles/pages/ai/00-ai.css` | AI 设置页提示词展开框、字段内层控件的尺寸 / 底色 / 边框 `!important` | 酒馆对裸 `input/textarea/button` 的强声明；提示词展开框必须精确贴近容器，字段底色必须盖住主题注入色 | 已排除：提特异性（同分后加载者胜）、token 重定向（酒馆不读插件 token）；几何与底色锁死才能跨主题一致 | 2026-12-09 |
+| `styles/pages/clean/clean-deep-shell.css` | 深度净化工作区与遮罩的 `background: var(--bg-base) !important` | 基础 `.blai-modal-shell` 的 `:not(#id)` 链特异性高于普通 ID 规则，去掉后顶栏与正文之间的空隙漏出遮罩色 | 已排除：提特异性（对方 `:not(#id)` 链更高）、token（问题在特异性不在取值） | 2026-12-09 |
 
 新增条目时写明原因与已排除方案再登记这张表；不要只改 `styles/quality-baseline.json` 绕过闸门。

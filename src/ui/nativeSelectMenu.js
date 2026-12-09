@@ -192,7 +192,7 @@ export function enhanceNativeSelect(select, options = {}) {
     state.labelEl = trigger.querySelector(`.${LABEL_CLASS}`);
 
     const menu = document.createElement('div');
-    menu.className = MENU_CLASS;
+    menu.className = `${MENU_CLASS} blai-scope`;
     menu.setAttribute('role', 'listbox');
     menu.hidden = true;
     wrapper.appendChild(menu);

@@ -7,7 +7,7 @@
    就会整页忽略 ::-webkit-scrollbar，导致伪元素里的宽度变量失效（此前变量失效却实测 16px 就是这个原因）。
    刻意隐藏的滚动条（后代显式 scrollbar-width: none / ::-webkit-scrollbar display:none）不受影响。 */
 @supports (-moz-appearance: none) {
-    :where(#blai-purifier-popup, .blai-modal-shell, #blai-scope-tag-editor-modal, #blai-rule-transfer-modal, #blai-diff-modal, #blai-rule-search-modal, #blai-preset-import-choice-modal, .blai-toast, #blai-loading-overlay, #blai-tour-layer, .blai-portal-menu, .blai-feedback-area-options, .blai-native-select-menu) {
+    :where(.blai-scope) {
         scrollbar-width: thin;
         scrollbar-color: var(--blai-scrollbar-thumb) var(--blai-scrollbar-track);
     }
@@ -171,12 +171,12 @@
 /* 桌面：只有鼠标指针落在滚动容器上时才显示拇指。
    轨道与 gutter 始终保留，因此显示/隐藏不会引起内容横跳；不新增 !important。 */
 @media (hover: hover) {
-    #blai-purifier-popup, .blai-modal-shell, #blai-scope-tag-editor-modal, #blai-rule-transfer-modal, #blai-diff-modal, #blai-rule-search-modal, #blai-preset-import-choice-modal, .blai-toast, #blai-loading-overlay, #blai-tour-layer, .blai-portal-menu, .blai-feedback-area-options, .blai-native-select-menu {
+    .blai-scope {
         --blai-scrollbar-thumb: transparent;
         --blai-scrollbar-thumb-hover: transparent;
     }
 
-    #blai-purifier-popup:hover, .blai-modal-shell:hover, #blai-scope-tag-editor-modal:hover, #blai-rule-transfer-modal:hover, #blai-diff-modal:hover, #blai-rule-search-modal:hover, #blai-preset-import-choice-modal:hover, .blai-toast:hover, #blai-loading-overlay:hover, #blai-tour-layer:hover, .blai-portal-menu:hover, .blai-feedback-area-options:hover, .blai-native-select-menu:hover {
+    .blai-scope:hover {
         --blai-scrollbar-thumb: var(--blai-scrollbar-thumb-color);
         --blai-scrollbar-thumb-hover: var(--blai-scrollbar-thumb-hover-color);
     }

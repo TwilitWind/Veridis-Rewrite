@@ -27,6 +27,8 @@
   "pages/home/home-preview-search.css",
   "pages/home/home-topbar.css",
   "pages/home/home-breakpoints.css",
+  "pages/home/home-rule-dialogs.css",
+  "pages/home/home-rule-dialogs-detail.css",
   "pages/diff/00-diff.css",
   "pages/diff/01-diff-polish.css",
   "pages/clean/clean-main.css",

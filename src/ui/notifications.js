@@ -17,7 +17,7 @@ export function showToast(message, description, type = 'info') {
     $('.blai-toast').remove();
     const themeMode = String($('#blai-purifier-popup').attr('data-theme') || 'auto');
     const semantic = Object.hasOwn(TOAST_ICONS, type) ? type : 'info';
-    const $toast = $(`<div class="blai-toast" data-type="${semantic}" data-theme="${themeMode}" data-tt-mobile-surface="free-window" role="status" aria-live="polite"><i class="fas ${TOAST_ICONS[semantic]}"></i><span class="blai-toast-text"></span></div>`);
+    const $toast = $(`<div class="blai-toast blai-scope" data-type="${semantic}" data-theme="${themeMode}" data-tt-mobile-surface="free-window" role="status" aria-live="polite"><i class="fas ${TOAST_ICONS[semantic]}"></i><span class="blai-toast-text"></span></div>`);
     $toast.find('.blai-toast-text').text(String(message || ''));
     const hasDescription = description !== undefined && description !== null && String(description);
     if (hasDescription) {

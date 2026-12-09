@@ -14,7 +14,7 @@ import { maintainDiffRetention } from '../diff/retention.js';
 import { markHostChatDirtyFromIndex } from '../integrations/tauriTavern.js';
 import { applyScopedReplacements, buildProcessors } from '../rules/engine.js';
 import { queueIncrementalChatSave } from './persistence.js';
-import { markLatestMessageShujukuRewritePending } from '../shujuku/realtime.js';
+import { markLatestMessageShujukuRewritePending } from '../storage/realtime.js';
 import { recordAiRewriteDebug } from '../aiRewrite/debug.js';
 import { refreshMessageDisplay } from './display.js';
 import { recordRuleHitTrace } from '../diff/ruleHitTrace.js';

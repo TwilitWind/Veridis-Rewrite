@@ -287,7 +287,8 @@ export function analyzeCss(rel, css, addedLines) {
             if (isTransparentBackground(decl) && ruleHasVisibleBorder && !ALLOWED_KINDS.has(kind) && kind !== 'composite' && !registered) {
                 violations.push(`${rel}:${at} 新增无背景色 ${decl.prop}: ${decl.value}，但该规则带可见边框；请删掉边框或补齐背景。`);
             }
-            if (!isInteractionState(rule.selector) && (hasOpaqueBackground(decl) || decl.prop.toLowerCase() === 'box-shadow') && isUiControl(selectorTokens(rule.selector)) && !ALLOWED_KINDS.has(kind) && !registered) {
+            const shadowDecl = decl.prop.toLowerCase() === 'box-shadow' && !/^\s*none\s*$/i.test(stripImportant(decl.value));
+            if (!isInteractionState(rule.selector) && (hasOpaqueBackground(decl) || shadowDecl) && isUiControl(selectorTokens(rule.selector)) && !ALLOWED_KINDS.has(kind) && !registered) {
                 violations.push(`${rel}:${at} 非白名单控件新增背景框 ${decl.prop}: ${decl.value}；请删掉背景框。`);
             }
         }
@@ -567,6 +568,7 @@ function runSelfTest() {
         { name: 'UI 控件新增背景框应拦截', css: '.blai-icon-btn { background: var(--bg-surface); }', expect: '请删掉背景框' },
         { name: 'hover 高亮底是反馈不拦截', css: '.blai-icon-btn:hover { background: var(--blai-control-hover-bg); }', expect: null },
         { name: 'active 按下底是反馈不拦截', css: '.blai-icon-btn:active { background: var(--blai-control-hover-bg); }', expect: null },
+        { name: 'box-shadow:none 是清除不是背景框', css: '.blai-icon-btn { box-shadow: none !important; }', expect: null },
         { name: '清除边框不应拦截', css: '.foo { border: 0 !important; background: transparent; }', expect: null },
     ];
     let failed = 0;

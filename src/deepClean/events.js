@@ -39,7 +39,7 @@ import {
     renderDeepCleanScanResult,
     showInitialSelectionError,
 } from './view.js';
-import { bindDeepCleanPreviewEvents } from './events/events-01-preview.js';
+import { bindDeepCleanPreviewEvents } from './events/preview.js';
 
 export function bindDeepCleanEvents() {
 const showReviewError = (error) => {

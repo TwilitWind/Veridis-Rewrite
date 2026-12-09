@@ -38,7 +38,7 @@ const MODAL_SELECTOR = [
 ].join(', ');
 
 const ballMarkup = `
-    <button id="${BALL_ID}" type="button" class="blai-mini-ball" aria-label="展开词汇映射界面" title="展开词汇映射界面">
+    <button id="${BALL_ID}" type="button" class="blai-mini-ball blai-scope" aria-label="展开词汇映射界面" title="展开词汇映射界面">
         <i class="fas fa-language" aria-hidden="true"></i>
     </button>`;
 

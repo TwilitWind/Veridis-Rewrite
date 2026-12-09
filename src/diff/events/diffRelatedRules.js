@@ -1,7 +1,7 @@
 /**
  * 相关规则：按净化时记录的实际命中痕迹精确定位，不再用相似度猜一整页候选。
  * 命中痕迹保存在消息独立字段里（ruleHitTrace.js）；找不到痕迹或规则已删时明确提示。
- * 从 events-00-core.js 拆出，这组函数不依赖弹窗闭包状态。
+ * 从 core.js 拆出，这组函数不依赖弹窗闭包状态。
  */
 import { getAppContext } from '../../host/appContext.js';
 import { extensionName } from '../../settings/defaults.js';

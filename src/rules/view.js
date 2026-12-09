@@ -4,8 +4,8 @@
  */
 
 // 聚合出口：实现见同目录分块，接口不变。
-export { clearRuleSearchEditFlow, syncRuleSearchInputUi, RULE_SEARCH_HISTORY_LIMIT, syncRuleEditFilterUi, closeRuleEditFilterMenu, toggleRuleEditFilterMenu, RULE_EDIT_FILTER_LABELS, focusLatestRuleCard, openTransferModal, closeTransferModal, closeRuleSearchPopover, resetRuleSearchState, normalizeRuleSearchHistory, hydrateRuleSearchHistory, pushRuleSearchHistory, removeRuleSearchHistoryItem, clearRuleSearchHistory } from './view/view-00-search.js';
-export { renderRuleSearchModal, openRuleSearchModal, closeRuleSearchModal, removeRegexReplacementInput, startEditingRegexReplacementInput, recognizeRegexReplacementInput, hasPendingRegexReplacementInput, setSingleRuleReplacementEditor, getSingleRuleReplacementValues, renderTags } from './view/view-01-modal.js';
-export { renderSubrulesToModal, openSingleRuleModal, openEditModal } from './view/view-02-panels.js';
-export { openSubruleTransferModal, closeSubruleTransferModal, runSubruleTransfer, goSubruleTransferGroupStep, backSubruleTransferPresetStep } from './view/view-03-subrule-transfer.js';
-export { setupSubruleModeSheet, syncSubruleModeSheetUi, openSubruleModeSheet, closeSubruleModeSheet } from './view/view-04-mode-sheet.js';
+export { clearRuleSearchEditFlow, syncRuleSearchInputUi, RULE_SEARCH_HISTORY_LIMIT, syncRuleEditFilterUi, closeRuleEditFilterMenu, toggleRuleEditFilterMenu, RULE_EDIT_FILTER_LABELS, focusLatestRuleCard, openTransferModal, closeTransferModal, closeRuleSearchPopover, resetRuleSearchState, normalizeRuleSearchHistory, hydrateRuleSearchHistory, pushRuleSearchHistory, removeRuleSearchHistoryItem, clearRuleSearchHistory } from './view/search.js';
+export { renderRuleSearchModal, openRuleSearchModal, closeRuleSearchModal, removeRegexReplacementInput, startEditingRegexReplacementInput, recognizeRegexReplacementInput, hasPendingRegexReplacementInput, setSingleRuleReplacementEditor, getSingleRuleReplacementValues, renderTags } from './view/modal.js';
+export { renderSubrulesToModal, openSingleRuleModal, openEditModal } from './view/panels.js';
+export { openSubruleTransferModal, closeSubruleTransferModal, runSubruleTransfer, goSubruleTransferGroupStep, backSubruleTransferPresetStep } from './view/subrule-transfer.js';
+export { setupSubruleModeSheet, syncSubruleModeSheetUi, openSubruleModeSheet, closeSubruleModeSheet } from './view/mode-sheet.js';

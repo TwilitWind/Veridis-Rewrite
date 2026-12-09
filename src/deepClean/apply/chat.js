@@ -1,8 +1,8 @@
 // 负责角色聊天分支持久化与当前打开分支的同步。Shujuku 协议转换仍委托给现有 Shujuku 模块。
 
 import { getSillyTavernContextSnapshot } from '../../host/context.js';
-import { applyCurrentShujukuV2CellChanges } from '../../shujuku/deepClean/replay.js';
-import { prepareLateShujukuV1Migration } from '../../shujuku/deepClean/v1.js';
+import { applyCurrentShujukuV2CellChanges } from '../../storage/deepClean/replay.js';
+import { prepareLateShujukuV1Migration } from '../../storage/deepClean/v1.js';
 import { cloneJson, isRecord, postJson } from './io.js';
 
 export function currentOpenCharacterBranch(context) {

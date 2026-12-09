@@ -1,6 +1,6 @@
 import { getMessageSwipeIndex } from '../chat/messageBranch.js';
-import { readCurrentShujukuV2Cells } from '../shujuku/deepClean/replay.js';
-import { readLateShujukuV1Cells } from '../shujuku/deepClean/v1.js';
+import { readCurrentShujukuV2Cells } from '../storage/deepClean/replay.js';
+import { readLateShujukuV1Cells } from '../storage/deepClean/v1.js';
 
 function cloneJson(value) {
     return JSON.parse(JSON.stringify(value));

@@ -196,7 +196,7 @@ export function openMenuPopover(anchor, menu) {
         menu.__blaiPortalized = true;
     }
     menu.hidden = false;
-    menu.classList.add(PORTAL_CLASS);
+    menu.classList.add(PORTAL_CLASS, 'blai-scope');
     // 锚点记住它控制的菜单：菜单搬到 body 后，开关各方仍能通过这个引用找回它。
     anchor[MENU_REF_KEY] = menu;
     anchor.setAttribute(ANCHOR_MARK, 'true');
@@ -218,7 +218,7 @@ export function closeMenuPopover(menu) {
     if (!menu) return;
     const entry = Array.from(openMenus).find((item) => item.menu === menu);
     if (!entry) {
-        menu.classList.remove(PORTAL_CLASS);
+        menu.classList.remove(PORTAL_CLASS, 'blai-scope');
         menu.hidden = true;
         return;
     }
@@ -232,7 +232,7 @@ export function closeMenuPopover(menu) {
     if (entry.anchor instanceof Element && entry.anchor.hasAttribute('aria-expanded')) {
         entry.anchor.setAttribute('aria-expanded', 'false');
     }
-    menu.classList.remove(PORTAL_CLASS);
+    menu.classList.remove(PORTAL_CLASS, 'blai-scope');
     menu.hidden = true;
     // 不再搬回原父容器：菜单已 portal 化，下次打开只切 hidden 与定位。
     CLEARED_STYLES.forEach((name) => menu.style.removeProperty(name));
