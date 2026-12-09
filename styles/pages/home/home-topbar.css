@@ -167,7 +167,7 @@
         max-width: 70vw;
     }
 
-    /* 省略号是顶栏独立动作：静态无边框无背景，热区补到 44px，视觉仍只有图标。 */
+    /* 省略号是顶栏独立动作：热区补到 44px，视觉仍只有图标，不铺底色。 */
     #blai-purifier-popup .blai-preset-actions-toggle {
         grid-column: 2;
         grid-row: 1;
@@ -178,16 +178,16 @@
         display: inline-grid;
         place-items: center;
         border: 0;
-        border-radius: var(--blai-radius-sm);
+        border-radius: 0;
         background: transparent;
-        color: var(--text-secondary);
+        color: var(--text-main);
         font-size: var(--blai-font-13);
         line-height: 1;
     }
 
     #blai-purifier-popup .blai-preset-actions-toggle:hover {
-        background: var(--blai-control-bg-hover);
-        color: var(--text-main);
+        background: transparent;
+        color: var(--accent-ink);
     }
 
     #blai-purifier-popup .blai-preset-actions-toggle:focus-visible {

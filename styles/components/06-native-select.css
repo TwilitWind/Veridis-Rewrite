@@ -42,7 +42,8 @@
 }@media (hover: hover) {
 
 
-.blai-native-select-trigger:hover {
+/* AI 连接复合字段整块共用底色，触发器不接 hover，避免字段出现局部提亮。 */
+.blai-native-select-trigger:not(.blai-ai-compound-control .blai-native-select-trigger):hover {
     background: var(--blai-field-bg-hover);
     border-color: var(--blai-border-highlight);
 }

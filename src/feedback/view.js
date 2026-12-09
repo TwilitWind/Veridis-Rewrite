@@ -195,14 +195,12 @@ function logActionButton(id, icon, label, {
     pressed = null,
     danger = false,
     iconOnly = false,
-    separated = false,
     disabled = false,
     title = '',
 } = {}) {
     const classes = ['blai-feedback-heading-action'];
     if (danger) classes.push('is-danger');
     if (iconOnly) classes.push('is-icon-only');
-    if (separated) classes.push('is-separated');
     const pressedAttr = pressed === null ? '' : ` aria-pressed="${pressed}"`;
     const disabledAttr = disabled ? ' disabled' : '';
     const accessibleLabel = title || label;
@@ -249,7 +247,6 @@ export function renderRuntimeLog() {
                     logActionButton('blai-feedback-clear-log', 'fas fa-eraser', '清空运行日志', {
                         danger: true,
                         iconOnly: true,
-                        separated: true,
                         disabled: !hasEntries,
                         title: '清空全部运行日志',
                     }),
@@ -284,7 +281,6 @@ export function renderAiContext() {
                     logActionButton('blai-ai-monitor-clear', 'fas fa-eraser', '清空请求与返回', {
                         danger: true,
                         iconOnly: true,
-                        separated: true,
                         disabled: !hasEntries,
                         title: '清空全部请求与返回记录',
                     }),
@@ -349,7 +345,6 @@ export function renderDeepCleanDiagnostics(slots = {}) {
                     logActionButton('blai-feedback-clear-deep-clean', 'fas fa-eraser', '清空清理诊断', {
                         danger: true,
                         iconOnly: true,
-                        separated: true,
                         disabled: !hasEntries,
                         title: '清空全部清理诊断记录',
                     }),

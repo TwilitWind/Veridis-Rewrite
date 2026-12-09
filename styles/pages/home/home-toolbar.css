@@ -76,9 +76,34 @@
     white-space: nowrap;
 }
 
-/* 手机端把五个规则集动作收进省略号菜单；桌面保持整排按钮，触发器不出现。 */
+/* 五个预设动作统一收进竖向省略号：桌面与手机共用同一个入口。
+   纯图标按钮，不画边框也不铺底色，悬停只换字色。 */
 #blai-purifier-popup .blai-preset-actions-toggle {
-    display: none;
+    width: var(--blai-size-28);
+    min-width: var(--blai-size-28);
+    height: var(--blai-size-28);
+    margin: 0;
+    padding: 0;
+    display: inline-grid;
+    place-items: center;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--text-main);
+    font-size: var(--blai-fs-control);
+    line-height: 1;
+}@media (hover: hover) {
+
+
+#blai-purifier-popup .blai-preset-actions-toggle:hover {
+    background: transparent;
+    color: var(--accent-ink);
+}
+}
+
+#blai-purifier-popup .blai-preset-actions-toggle:focus-visible {
+    outline: none;
+    box-shadow: var(--blai-ring-focus) var(--blai-border-highlight);
 }
 
 .blai-preset-actions-menu {
@@ -178,30 +203,32 @@
     font-weight: var(--blai-weight-bold);
 }
 
-#blai-purifier-popup .blai-home-metric-sep {
-    color: var(--text-secondary);
-}
-
-/* AI 状态是开关状态，不是第三个计数项：用左侧竖线把它从计数里切出来，
-   常态灰点、开启时强调色点，避免「关闭」被读成一个计数。 */
+/* AI 改写是状态入口，不是第三个计数项：FontAwesome 实心圆只换颜色，文字固定「AI改写」。
+   不画竖线、不额外留白，与两个计数共用同一档 gap；图标与文字用 inline-flex 真正居中。 */
 #blai-purifier-popup .blai-home-ai-badge {
     display: inline-flex;
     align-items: center;
     gap: var(--blai-space-5);
-    margin-left: var(--blai-space-4);
-    padding-left: var(--blai-space-10);
-    border-left: var(--blai-border-1) solid var(--border-color);
-    color: var(--text-secondary);
+    margin-left: 0;
+    padding-left: 0;
+    border: 0;
+    color: var(--text-main);
     font-size: var(--blai-font-11);
     font-weight: var(--blai-weight-normal);
 }
 
+/* FA 字形的绘制中心高于行盒中心（em box ascent/descent 不对称），flex 居中只对齐行盒，
+   视觉上圆会偏高约 1px；用整数像素 translateY(1px) 把字形压回文字中线，不用小数。 */
 #blai-purifier-popup .blai-home-ai-badge .blai-ai-state-dot {
-    width: var(--blai-size-6);
-    height: var(--blai-size-6);
-    border-radius: var(--blai-radius-full);
-    background: currentColor;
-    opacity: .5;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--blai-size-9);
+    line-height: 1;
+    transform: translateY(1px);
+    color: currentColor;
+    opacity: .65;
 }
 
 #blai-purifier-popup .blai-home-ai-badge[data-on="true"] {
@@ -209,17 +236,13 @@
 }
 
 #blai-purifier-popup .blai-home-ai-badge[data-on="true"] .blai-ai-state-dot {
-    background: var(--accent-color);
+    color: var(--accent-color);
     opacity: 1;
 }
 
+/* 五个预设动作全部收进省略号菜单，桌面与手机都不再平铺按钮。 */
 #blai-purifier-popup .blai-home-dataset-actions {
-    margin-left: auto;
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: var(--blai-space-2);
+    display: none;
 }
 
 #blai-purifier-popup .blai-home-dataset-actions button {

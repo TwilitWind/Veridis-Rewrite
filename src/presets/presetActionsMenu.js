@@ -1,5 +1,5 @@
 /**
- * 手机端预设操作省略号菜单：五个动作在窄屏收进一个浮层。
+ * 预设操作省略号菜单：五个动作在桌面与手机都收进同一个浮层。
  * 浮层由 popover.js 挂到 body，点击事件走这里，不再依赖 #blai-purifier-popup 内的代理委托。
  */
 import { openMenuPopover, closeMenuPopover } from '../ui/popover.js';
@@ -12,7 +12,7 @@ export function bindPresetActionsMenu() {
     $(document).off('click', '#blai-preset-actions-toggle').on('click', '#blai-preset-actions-toggle', function (e) {
         e.preventDefault();
         e.stopPropagation();
-        // 桌面端触发器隐藏：防止脚本或辅助技术误触发时把菜单定位到视口左上角。
+        // 触发器未渲染时（例如页面切换中）不开菜单，避免定位到视口左上角。
         if (getComputedStyle(toggle).display === 'none') return;
         if (!menu.hasAttribute('hidden')) {
             closeMenuPopover(menu);

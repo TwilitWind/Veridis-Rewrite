@@ -128,16 +128,19 @@
     gap: var(--blai-space-14) var(--blai-space-12);
 }
 
+/* 手机端与「附加参数」同一套无边框行入口：文字左对齐，右箭头独立留白。 */
 #blai-purifier-popup.blai-app-shell .blai-ai-generation-open {
     min-width: 0;
     min-height: var(--blai-size-52);
-    padding: var(--blai-space-9) var(--blai-space-12);
+    padding: var(--blai-space-9) var(--blai-space-10) var(--blai-space-9) 0;
     grid-column: 1 / -1;
     display: grid;
-    justify-items: start;
-    gap: var(--blai-space-3);
-    border: var(--blai-border-1) solid var(--border-color);
-    border-radius: var(--blai-radius-8);
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: var(--blai-space-3) var(--blai-space-8);
+    border: 0;
+    border-radius: 0;
     background: transparent;
     color: var(--text-main);
     box-shadow: none;
@@ -145,6 +148,8 @@
 }
 
 #blai-purifier-popup.blai-app-shell .blai-ai-generation-open > span {
+    grid-column: 1;
+    grid-row: 1;
     display: inline-flex;
     align-items: center;
     gap: var(--blai-space-7);
@@ -153,16 +158,16 @@
 }
 
 #blai-purifier-popup.blai-app-shell .blai-ai-generation-open > small {
+    grid-column: 1;
+    grid-row: 2;
     color: var(--text-secondary);
     font-size: var(--blai-font-10);
     line-height: 1.4;
 }
 
 #blai-purifier-popup.blai-app-shell .blai-ai-generation-open:focus-visible {
-    border-color: var(--blai-border-highlight) !important;
-    outline: none !important;
-    outline-offset: 0 !important;
-    box-shadow: none !important;
+    outline: none;
+    box-shadow: none;
 }
 
 #blai-ai-generation-modal .blai-ai-generation-modal-card {
@@ -295,19 +300,21 @@
     border-radius: var(--blai-radius-lg) !important;
 }}
 
-/* 附加参数入口按钮：桌面与移动端都显示，与「高级生成参数」同款卡片式按钮。
+/* 附加参数入口：与连接表单同处一张卡，不再单独画一圈边框；
+   右侧箭头提示这是可进入的设置页，整行平铺、文字左对齐。
    用 id+双 class 提高特异性压过主题裸标签声明，避免新增强声明。 */
 #blai-purifier-popup.blai-app-shell .blai-ai-additional-open {
     min-width: 0;
     min-height: var(--blai-size-52);
-    padding: var(--blai-space-9) var(--blai-space-12);
+    padding: var(--blai-space-9) var(--blai-space-10) var(--blai-space-9) 0;
     grid-column: 1 / -1;
     display: grid;
-    justify-items: start;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
     align-content: center;
-    gap: var(--blai-space-3);
-    border: var(--blai-border-1) solid var(--border-color);
-    border-radius: var(--blai-radius-8);
+    gap: var(--blai-space-3) var(--blai-space-8);
+    border: 0;
+    border-radius: 0;
     background: transparent;
     color: var(--text-main);
     box-shadow: none;
@@ -315,6 +322,8 @@
 }
 
 #blai-purifier-popup.blai-app-shell .blai-ai-additional-open > span {
+    grid-column: 1;
+    grid-row: 1;
     display: inline-flex;
     align-items: center;
     gap: var(--blai-space-7);
@@ -323,13 +332,44 @@
 }
 
 #blai-purifier-popup.blai-app-shell .blai-ai-additional-open > small {
+    grid-column: 1;
+    grid-row: 2;
     color: var(--text-secondary);
     font-size: var(--blai-font-10);
     line-height: 1.4;
 }
 
+/* 两个设置行入口共用右箭头：像图标按钮一样有圆角内边距，不贴着行尾；
+   桌面给悬停/按下反馈，手机端不设计悬停。 */
+#blai-purifier-popup.blai-app-shell :is(.blai-ai-additional-open > .blai-ai-additional-chevron, .blai-ai-generation-open > .blai-ai-generation-chevron) {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    justify-self: end;
+    box-sizing: border-box;
+    width: var(--blai-size-32);
+    height: var(--blai-size-32);
+    display: inline-grid;
+    place-items: center;
+    border-radius: var(--blai-radius-sm);
+    color: var(--text-secondary);
+    font-size: var(--blai-font-12);
+    line-height: 1;
+}
+
+@media (hover: hover) and (min-width: 601px) {
+#blai-purifier-popup.blai-app-shell :is(.blai-ai-additional-open, .blai-ai-generation-open):hover > :is(.blai-ai-additional-chevron, .blai-ai-generation-chevron) {
+    background: var(--blai-control-hover-bg);
+    color: var(--text-main);
+}
+}
+
+#blai-purifier-popup.blai-app-shell :is(.blai-ai-additional-open, .blai-ai-generation-open):active > :is(.blai-ai-additional-chevron, .blai-ai-generation-chevron) {
+    background: var(--blai-control-active-bg);
+    color: var(--text-main);
+}
+
 #blai-purifier-popup.blai-app-shell .blai-ai-additional-open:focus-visible {
-    border-color: var(--blai-border-highlight);
     outline: none;
     box-shadow: none;
 }

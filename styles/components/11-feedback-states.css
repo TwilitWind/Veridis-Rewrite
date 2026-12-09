@@ -3,7 +3,8 @@
    与「选中 / 展开」的强调色块明确分开；Disabled 视觉置灰并阻断交互。
    放在层叠末端，避免被各页 hover 规则压过；不新增 !important。 */
 
-#blai-purifier-popup button:not(:disabled):not(.accent):not([class*="primary"]):not(.is-active):not([aria-pressed="true"]):active,
+/* AI 连接字段内的小图标空间不足，按下不铺色块：从通用 active 反馈里排除。 */
+#blai-purifier-popup button:not(:disabled):not(.accent):not([class*="primary"]):not(.is-active):not([aria-pressed="true"]):not(.blai-ai-compound-control .blai-ai-icon-button):not(.blai-ai-key-control .blai-ai-embedded-button):active,
 #blai-purifier-popup .field.blai-proxy-field:not(.is-disabled):not(.is-active):active,
 .blai-modal-shell button:not(:disabled):not(.accent):not([class*="primary"]):not(.is-active):not([aria-pressed="true"]):active,
 #blai-purifier-popup .blai-global-icon-button:active,

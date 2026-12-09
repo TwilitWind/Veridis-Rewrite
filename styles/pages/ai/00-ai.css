@@ -1,5 +1,7 @@
 /* css-frame-guard: allow .blai-ai-icon-button */
 /* css-frame-guard: allow .blai-ai-embedded-button */
+/* css-frame-guard: allow .blai-ai-compound-control */
+/* css-frame-guard: allow .blai-ai-key-control */
 /* AI 页：AI 改写提示、编辑器与监控弹窗。 */
 
 /* AI 设置、AI 编辑器/监控弹窗、AI 改写提示，以及 AI 专属响应式布局。 */
@@ -450,12 +452,19 @@
     padding-right: var(--blai-input-pad-inline) !important;
 }
 
-/* 焦点环仍画在输入框自身外侧：复合字段内层透明，但输入/下拉本身保持 44px 焦点目标。 */
-#blai-purifier-popup.blai-app-shell :is(.blai-ai-control > .blai-input, .blai-ai-key-control > .blai-input, .blai-ai-prompt-input):focus {
+/* 有右侧图标的字段由外层整块承接焦点环，避免只亮输入/触发器那半边。
+   内层仍保持透明，Base URL 这类无图标字段继续由输入框自身描边。 */
+#blai-purifier-popup.blai-app-shell :is(.blai-ai-control > .blai-input, .blai-ai-prompt-input):focus {
     outline: none !important;
     outline-offset: 0 !important;
     border-color: transparent !important;
     box-shadow: var(--blai-ring-focus) var(--blai-border-highlight) !important;
+}
+
+#blai-purifier-popup.blai-app-shell :is(.blai-ai-compound-control, .blai-ai-key-control):has(:is(input, .blai-native-select-trigger):focus) {
+    outline: none;
+    outline-offset: 0;
+    box-shadow: var(--blai-ring-focus) var(--blai-border-highlight);
 }
 
 #blai-purifier-popup.blai-app-shell .blai-ai-compound-control {
@@ -570,20 +579,12 @@
     box-shadow: none;
 }
 
-/* 键盘焦点是「定位」，字段内图标用强调色块；按下是短暂反馈，回中性深色，
-   两者拆开后不再出现「一悬停就像已选中」的误读。 */
+/* 键盘焦点只做定位提示；字段内小图标没有空间承载悬停/按下色块，不再提供这两态。 */
 #blai-purifier-popup.blai-app-shell :is(.blai-ai-icon-button, .blai-ai-embedded-button):focus-visible {
     outline: none;
     box-shadow: none;
     background: var(--blai-focus-fill);
     color: var(--blai-focus-ink);
-}
-
-#blai-purifier-popup.blai-app-shell :is(.blai-ai-icon-button, .blai-ai-embedded-button):active {
-    outline: none;
-    box-shadow: none;
-    background: var(--blai-control-active-bg);
-    color: var(--text-main);
 }
 
 #blai-purifier-popup.blai-app-shell .blai-ai-icon-button:disabled {
@@ -671,20 +672,6 @@
     background: transparent;
     color: var(--text-secondary);
     box-shadow: none;
-}@media (hover: hover) {
-
-
-#blai-purifier-popup.blai-app-shell .blai-ai-embedded-button:not(.blai-ai-key-control .blai-ai-embedded-button):hover {
-    background: var(--blai-control-hover-bg) !important;
-    color: var(--blai-control-hover-ink) !important;
-}
-}
-
-@media (hover: hover) {
-/* hover 反馈落在整块字段上：左亮右不亮的分裂感来自各子控件自己换底色，这里统一收口。 */
-#blai-purifier-popup.blai-app-shell :is(.blai-ai-compound-control, .blai-ai-key-control):hover {
-    background: var(--blai-field-bg-hover);
-}
 }
 
 #blai-purifier-popup.blai-app-shell .blai-ai-rewrite-switches {
