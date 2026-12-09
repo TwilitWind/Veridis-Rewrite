@@ -333,20 +333,16 @@
 }
 
 /* ---------------------------------------------------------------------------
- * 触控热区：可点区域补到 44px，但不改变视觉尺寸。
- * 菜单项用 32px 真实行高（贴近电脑端 28px，间距不空），不再用伪元素向外扩——
- * 绝对定位伪元素会超出菜单项、把 scrollHeight 撑大约 4px，即便内容装得下也会冒出滚动条。
- * 32px 在手机上足够点击，且 7 项菜单远低于 max-height，不会触发滚动。
+ * 触控热区：菜单项在手机上直接用 44px 真实行高，布局尺寸 = 视觉尺寸。
+ * 不要用 padding + 负 margin 伪造 28px 视觉行高：负 margin 会让首尾项溢出菜单容器，
+ * scrollHeight 比 clientHeight 多几 px，overflow-y:auto 就冒出假滚动条。
+ * popover.js 又把 max-height 锁成测量值，所有 portal 菜单都会中招。
  * --------------------------------------------------------------------------- */
 @media (pointer: coarse) {
-    /* portal 菜单项：热区扩到 44px，背景仍裁剪回 28px 内容盒，视觉行高不变。
-       负 margin 抵消透明 padding，菜单项之间的可见间距仍由 --blai-dropdown-gap 决定。 */
+    /* 只有一条 min-height：新菜单只要走 .blai-portal-menu 就不会再出假滚动条。 */
     :is(#blai-purifier-popup, .blai-modal-shell, body) .blai-portal-menu :is(button, [role="menuitem"], [role="option"]) {
         box-sizing: border-box;
         min-height: var(--blai-size-44);
-        padding-block: calc((var(--blai-size-44) - var(--blai-dropdown-item-height)) / 2);
-        margin-block: calc((var(--blai-dropdown-item-height) - var(--blai-size-44)) / 2);
-        background-clip: content-box;
     }
 
     :is(#blai-purifier-popup, .blai-modal-shell, body) :is(.blai-icon-btn, .blai-preset-actions-toggle, .blai-subrule-mini-btn, .blai-global-icon-button, .blai-home-card-pencil, .blai-home-card-menu-toggle) {

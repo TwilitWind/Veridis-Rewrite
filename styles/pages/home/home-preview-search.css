@@ -189,7 +189,7 @@
 }
 
 #blai-purifier-popup .blai-home-toolbar-actions {
-    gap: var(--blai-space-4);
+    gap: var(--blai-space-8);
 }
 
 #blai-purifier-popup .blai-home-toolbar-button {

@@ -68,7 +68,7 @@ export function computeMenuPlacement({
     const top = flipUp
         ? Math.max(viewportPadding, anchorRect.top - menuGap - height)
         : Math.min(anchorRect.bottom + menuGap, Math.max(viewportPadding, viewportHeight - height - viewportPadding));
-    return { left, top, height, maxHeight: height, flipUp, available, spaceAbove, spaceBelow };
+    return { left, top, height, flipUp, available, spaceAbove, spaceBelow };
 }
 
 function geometryKey(menu) {
@@ -130,8 +130,9 @@ function positionManually(anchor, menu) {
         naturalHeight: size.height,
     });
     menu.dataset.menuDirection = placement.flipUp ? 'up' : 'down';
-    // 内联锁定实际高度：空间够就展开全部内容，不够才让菜单自身滚动。
-    menu.style.setProperty('max-height', `${placement.maxHeight}px`, 'important');
+    // 只按可用空间限高，不锁到测量高度：锁到自然高度会让亚像素误差变成假滚动条。
+    // 短菜单拿到宽裕上限自然展开，只有真装不下时才滚；top 仍按内容高度贴锚点。
+    menu.style.setProperty('max-height', `min(var(--blai-dropdown-max-height), ${placement.available}px)`, 'important');
     menu.style.setProperty('position', 'fixed', 'important');
     menu.style.setProperty('left', `${Math.round(placement.left)}px`, 'important');
     menu.style.setProperty('top', `${Math.round(placement.top)}px`, 'important');

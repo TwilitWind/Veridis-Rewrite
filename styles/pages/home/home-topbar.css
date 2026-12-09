@@ -62,7 +62,7 @@
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: var(--blai-space-10);
+    gap: var(--blai-space-8);
 }
 
 #blai-purifier-popup .blai-home-topbar-title {
@@ -240,7 +240,7 @@
         flex: 0 0 auto;
         flex-wrap: nowrap;
         margin-left: auto;
-        gap: var(--blai-space-4);
+        gap: var(--blai-space-8);
     }
 
     #blai-purifier-popup .blai-home-topbar .blai-home-toolbar-button {
