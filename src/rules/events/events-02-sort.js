@@ -12,15 +12,18 @@ const HOME_GROUP_FILTER_LABELS = { all: '全部', enabled: '已启用', disabled
 export function bindRuleSortEvents() {
     const { extension_settings, saveSettingsDebounced } = getAppContext();
 
-    // 原有全局反序保持不变，排序模式是另一条独立入口。
-    $(document).off('click', '#blai-rule-sort-toggle').on('click', '#blai-rule-sort-toggle', function(e) {
-        e.preventDefault();
+    // 反序与排序模式都从「排序」下拉进入：反序立即落盘，排序模式完成才落盘。
+    function reverseRuleOrder() {
         const rules = extension_settings[extensionName].rules || [];
+        if (rules.length < 2) {
+            showToast('至少需要两个分组才能反转顺序。');
+            return;
+        }
         rules.reverse();
         markRulesDataDirty();
         saveSettingsDebounced();
         renderTagsPreserveBatchSelection();
-    });
+    }
 
     // ---------------- 首页分组筛选：只改展示集合 ----------------
     function closeGroupFilterMenu() {
@@ -87,8 +90,7 @@ export function bindRuleSortEvents() {
         renderTags();
     }
 
-    $(document).off('click', '#blai-home-sort-toggle').on('click', '#blai-home-sort-toggle', (e) => {
-        e.preventDefault();
+    function enterSortMode() {
         const rules = extension_settings[extensionName].rules || [];
         if (rules.length < 2) {
             showToast('至少需要两个分组才能排序。');
@@ -110,7 +112,51 @@ export function bindRuleSortEvents() {
         markRulesUiDirty(true);
         renderTags();
         showToast('已进入排序模式：拖动卡片，或用「更多」里的置顶 / 上移 / 下移 / 置底。');
-    });
+    }
+
+    // 顶栏下拉：排序与「更多」共用开合逻辑，菜单由 popover.js 挂到 body。
+    // 返回关闭函数，供菜单项点击后统一收起。
+    function bindTopbarMenu(toggleSel, wrapSel, menuSel) {
+        const close = () => {
+            const menu = document.querySelector(menuSel);
+            if (menu) {
+                closeMenuPopover(menu);
+                menu.setAttribute('hidden', '');
+            }
+            $(toggleSel).attr('aria-expanded', 'false');
+        };
+        $(document).off('click', toggleSel).on('click', toggleSel, function openTopbarMenu(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const menu = getPortalMenu(this, wrapSel, menuSel);
+            if (!menu) return;
+            const isOpen = !menu.hasAttribute('hidden');
+            close();
+            if (isOpen) return;
+            menu.removeAttribute('hidden');
+            $(this).attr('aria-expanded', 'true');
+            openMenuPopover(this, menu);
+        });
+        return close;
+    }
+
+    const closeSortMenu = bindTopbarMenu('#blai-home-sort-toggle', '.blai-home-sort-wrap', '.blai-home-sort-menu');
+    const closeMoreMenu = bindTopbarMenu('#blai-home-more-toggle', '.blai-home-more-wrap', '.blai-home-more-menu');
+
+    // 菜单由 popover.js 挂到 body，委托选择器必须按菜单 ID 写；
+    // 写成「#blai-purifier-popup 后代」会在菜单离位后全部失效。
+    const SORT_ACTION_SEL = '#blai-home-sort-menu [data-sort-action], #blai-home-more-menu [data-sort-action]';
+    $(document).off('click', SORT_ACTION_SEL)
+        .on('click', SORT_ACTION_SEL, function runSortAction(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const action = String($(this).attr('data-sort-action') || '');
+            closeSortMenu();
+            closeMoreMenu();
+            if (action === 'reverse') reverseRuleOrder();
+            if (action === 'mode') enterSortMode();
+            if (action === 'batch') $('#blai-batch-toggle').click();
+        });
 
     $(document).off('click', '#blai-home-sort-done').on('click', '#blai-home-sort-done', (e) => {
         e.preventDefault();

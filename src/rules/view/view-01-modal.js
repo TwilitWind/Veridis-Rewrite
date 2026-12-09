@@ -323,11 +323,13 @@ export function renderTags() {
         ? '<div class="blai-home-empty-state"><i class="fas fa-filter" aria-hidden="true"></i><strong>当前筛选下没有规则分组</strong><button type="button" id="blai-home-filter-reset">显示全部</button></div>'
         : '<div class="blai-home-empty-state"><i class="fas fa-folder-open" aria-hidden="true"></i><strong>当前没有规则分组</strong><span>点击「添加」创建第一个规则分组</span></div>';
     container.html(html || emptyHtml);
-    const filterHint = activeFilter === 'enabled' ? '仅显示已启用的规则分组'
-        : activeFilter === 'disabled' ? '仅显示未启用的规则分组'
-        : '按规则分组展示当前预设';
+    // 常态不写说明句：区块标题下再挂一句灰字只会和全局头描述打架。
+    // 只有筛选生效时才用它显示「筛掉了多少」，避免筛选后没有反馈。
+    const filterHint = activeFilter === 'enabled' ? '仅显示已启用'
+        : activeFilter === 'disabled' ? '仅显示未启用'
+        : '';
     $('#blai-home-group-hint').text(activeFilter === 'all'
-        ? filterHint
+        ? ''
         : `${filterHint}（${visibleEntries.length}/${rules.length}）`);
     const aiRuleCount = rules.reduce((count, rule) => count + (Array.isArray(rule?.subRules)
         ? rule.subRules.filter((sub) => sub?.rewriteMode === 'ai').length

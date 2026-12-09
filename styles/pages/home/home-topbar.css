@@ -1,4 +1,5 @@
 /* 首页顶栏、卡片菜单、编辑弹窗筛选与规则搜索框。 */
+/* css-frame-guard: allow .blai-home-topbar */
 
 /* 首页顶栏两行：上排预设/规则操作与统计，下排分组标题与工具。 */
 #blai-purifier-popup .blai-home-topbar {
@@ -11,7 +12,9 @@
     /* 顶栏只压留白不压字号：上下留白 4px/0，控件高度仍按 30px 保证可点。
        左右与下方规则卡的 --blai-canvas-pad 同线，避免顶栏文字比卡片内缩一截。 */
     padding: var(--blai-space-4) var(--blai-canvas-pad) 0;
+    /* 与卡片同为 --bg-surface，滚动时两者会糊成一片；用一条极淡底边划出边界。 */
     border: 0;
+    border-bottom: var(--blai-border-1) solid var(--border-color);
     border-radius: 0;
     background: var(--bg-surface);
     box-shadow: none;
@@ -83,6 +86,11 @@
     line-height: 1.4;
 }
 
+/* 区块说明常态为空（筛选为「全部」时 JS 清空），:empty 一并收掉残留的 flex 间距。 */
+#blai-purifier-popup .blai-home-topbar-title span:empty {
+    display: none;
+}
+
 #blai-purifier-popup .blai-home-topbar .blai-home-dataset-actions {
     margin-left: 0;
 }
@@ -93,9 +101,16 @@
 }
 
 /* 行二最后一个常规按钮的文字要贴到右边界，与行一统计文字右对齐；
-   排序模式的「完成 / 取消」是另一组动作，不参与这条对齐。 */
-#blai-purifier-popup .blai-home-topbar .blai-home-toolbar-actions > #blai-home-sort-toggle {
+   排序模式的「完成 / 取消」是另一组动作，不参与这条对齐。
+   排序入口现在包在 .blai-home-sort-wrap 里，所以改判 wrap 内的按钮。 */
+#blai-purifier-popup .blai-home-topbar .blai-home-sort-wrap .blai-home-toolbar-button {
     padding-right: 0;
+}
+
+/* 「更多」在排序模式下必须让位：它的显示规则比通用 .blai-home-normal-action 更具体，
+   不补这条会在排序模式里和「完成 / 取消」挤在同一行。 */
+#blai-purifier-popup.blai-is-sort-mode .blai-home-topbar .blai-home-more-wrap {
+    display: none;
 }
 
 @media (max-width: 1120px) {
@@ -193,6 +208,17 @@
         display: none;
     }
 
+    /* 行二收敛：批量编辑与排序收进「更多」，只留新建 / 搜索 / 筛选 / 更多四个入口；
+       动作少了，按钮就能从 30px 回到 36px，热区不再挤成一排。 */
+    #blai-purifier-popup .blai-home-topbar #blai-batch-toggle,
+    #blai-purifier-popup .blai-home-topbar .blai-home-sort-wrap {
+        display: none;
+    }
+
+    #blai-purifier-popup .blai-home-topbar .blai-home-more-wrap {
+        display: inline-flex;
+    }
+
     /* 行二：隐藏浅字副标题，标题居左；四个分组控件移到同一行最右侧并垂直居中。 */
     #blai-purifier-popup .blai-home-topbar-row-secondary {
         flex-direction: row;
@@ -231,9 +257,10 @@
     }
 
     #blai-purifier-popup .blai-home-topbar .blai-home-normal-action.blai-home-toolbar-button,
-    #blai-purifier-popup .blai-home-topbar .blai-home-group-filter-wrap .blai-home-toolbar-button {
-        width: var(--blai-size-30);
-        min-width: var(--blai-size-30);
+    #blai-purifier-popup .blai-home-topbar :is(.blai-home-group-filter-wrap, .blai-home-more-wrap) .blai-home-toolbar-button {
+        width: var(--blai-size-36);
+        min-width: var(--blai-size-36);
+        height: var(--blai-size-36);
         padding: 0;
     }}
 

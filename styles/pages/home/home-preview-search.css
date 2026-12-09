@@ -121,9 +121,10 @@
     gap: var(--blai-space-6);
 }
 
+/* 反序并入「排序」下拉后，常规动作从 6 个减到 5 个，列数同步收一列。 */
 #blai-purifier-popup .blai-home-toolbar-actions {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 /* 排序模式只剩两个动作，改回右对齐的一行，不让它们占满六列。 */

@@ -315,8 +315,13 @@ export function createAiSettingsCore() {
             .attr('data-filled', String(additionalFilled))
             .text(additionalFilled ? '已填写' : '未填写');
         const aiEnabled = aiSettings.enabled === true;
+        // 状态徽章只放圆点 + 短词，完整语义交给 title / aria-label；
+        // 统计行里它靠左侧竖线与计数分开，不再读成第三个计数项。
         $('#blai-ai-enabled-status')
-            .html(aiEnabled ? 'AI 改写 <span class="blai-ai-state-word is-on">开启</span>' : 'AI 改写 <span class="blai-ai-state-word">关闭</span>');
+            .attr('data-on', String(aiEnabled))
+            .attr('title', aiEnabled ? 'AI 改写已开启' : 'AI 改写已关闭')
+            .attr('aria-label', aiEnabled ? 'AI 改写已开启' : 'AI 改写已关闭')
+            .html(`<span class="blai-ai-state-dot" aria-hidden="true"></span>${aiEnabled ? 'AI 开' : 'AI 关'}`);
         syncAiAutoTriggerAvailability(aiSettings);
         if (aiSettings.enabled !== true) setAiApiCheckState('disabled', AI_API_CHECK_MESSAGES.disabled);
         $('#blai-ai-http-warning').prop('hidden', isLocalHttpUrl(aiSettings.baseUrl));
