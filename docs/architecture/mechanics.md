@@ -45,7 +45,7 @@
 `window.confirm/alert/prompt` 一律禁用（渲染在窗口顶部、阻塞、脱离界面），统一走 `ui/notifications.js`：
 
 ```js
-const ok = await showConfirmModal('删除这条规则？', { confirmText: '删除', danger: true });
+const ok = await showConfirmModal('删除这条规则？', { okText: '删除', danger: true });
 const name = await showPromptModal('分组名', '', { placeholder: '分组名' });
 ```
 

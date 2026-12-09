@@ -116,25 +116,27 @@
     flex: 0 0 auto;
 }
 
+/* 筛选入口与列表入口、翻页箭头同属顶栏文字控件：不画常驻边框与底色，
+   常驻态直接落在顶栏底色上，只在 hover 时用 --blai-control-hover-* 给反馈。 */
 #blai-deep-clean-workspace .blai-deep-clean-preview-bar .blai-deep-clean-preview-filter-trigger {
     display: inline-flex;
     align-items: center;
     gap: var(--blai-space-4);
     min-height: var(--blai-size-28);
     padding: 0 var(--blai-space-8);
-    border: var(--blai-border-1) solid var(--border-color);
+    border: 0;
     border-radius: var(--blai-radius-sm);
-    background: var(--bg-surface);
+    background: transparent;
     color: var(--text-main);
     font-size: var(--blai-fs-control);
     font-weight: var(--blai-weight-normal);
     white-space: nowrap;
 }
 
-/* 漏斗是筛选的语义图标，不靠加粗区分入口；用次色避免和文字抢层级。 */
+/* 漏斗是筛选的语义图标，不靠加粗区分入口；字号跟入口文字同一档。 */
 #blai-deep-clean-workspace .blai-deep-clean-preview-filter-trigger > .fa-filter {
     color: var(--text-secondary);
-    font-size: var(--blai-fs-note);
+    font-size: var(--blai-fs-control);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-preview-filter-trigger-count {
@@ -198,8 +200,8 @@
 }
 }
 
-/* 顶栏里的列表入口与条目翻页用轻量文字控件，不堆边框和底色；
-   筛选触发器保留自己的描边卡片样式，不受这组规则影响。 */
+/* 顶栏里的列表入口、条目翻页与筛选触发器统一用轻量文字控件，不堆边框和底色；
+   hover 反馈统一走 --blai-control-hover-* 令牌，与顶栏叉号、返回箭头同一套。 */
 #blai-deep-clean-workspace .blai-deep-clean-preview-bar > .blai-deep-clean-preview-list-toggle,
 #blai-deep-clean-workspace .blai-deep-clean-preview-bar [data-deep-clean-preview-nav],
 #blai-deep-clean-workspace .blai-deep-clean-preview-nav-strip [data-deep-clean-preview-nav] {
@@ -215,6 +217,21 @@
     box-shadow: none;
 }
 
+/* 顶栏与正文上方的文字控件共用一套 token 化悬停反馈：中性圆角底 + 正文色。
+   覆盖列表入口、条目翻页箭头、改写翻页箭头与筛选入口，不再各自为政。 */
+@media (hover: hover) {
+#blai-deep-clean-workspace :is(
+    .blai-deep-clean-preview-bar > .blai-deep-clean-preview-list-toggle,
+    .blai-deep-clean-preview-bar [data-deep-clean-preview-nav],
+    .blai-deep-clean-preview-nav-strip [data-deep-clean-preview-nav],
+    .blai-deep-clean-preview-change-nav button,
+    .blai-deep-clean-preview-filter-trigger
+):not(:disabled):hover {
+    background: var(--blai-control-hover-bg);
+    color: var(--blai-control-hover-ink);
+}
+}
+
 /* 列表入口图标与下一行复选框落在同一条竖线上：按钮盒已经贴着顶栏内边距，
    再去掉自带左内边距，图标起点才不会被多推进 6px。 */
 #blai-deep-clean-workspace .blai-deep-clean-preview-bar > .blai-deep-clean-preview-list-toggle {
@@ -228,9 +245,10 @@
     gap: var(--blai-space-2);
 }
 
+/* 条目/改写计数与「条目列表」入口同一档字号，红框内控件不再大小混杂。 */
 #blai-deep-clean-workspace .blai-deep-clean-preview-item-step {
     color: var(--text-secondary);
-    font-size: var(--blai-fs-note);
+    font-size: var(--blai-fs-control);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
@@ -391,7 +409,7 @@
     border-radius: var(--blai-radius-3);
     background: color-mix(in srgb, var(--accent-color) 12%, transparent);
     color: var(--accent-ink);
-    font-size: var(--blai-fs-note);
+    font-size: var(--blai-fs-control);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
@@ -473,8 +491,9 @@
     align-items: center;
     gap: var(--blai-space-4);
     flex: 0 0 auto;
-    padding: 0;
+    padding: 0 var(--blai-space-6);
     border: 0;
+    border-radius: var(--blai-radius-sm);
     background: transparent;
     color: var(--blai-diff-source-manual-color);
     font-size: var(--blai-fs-control);
@@ -483,7 +502,8 @@
 }@media (hover: hover) {
 
 #blai-deep-clean-workspace .blai-deep-clean-preview-reverted-open:hover {
-    color: var(--accent-ink);
+    background: var(--blai-control-hover-bg);
+    color: var(--blai-control-hover-ink);
 }
 }
 

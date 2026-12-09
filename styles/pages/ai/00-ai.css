@@ -464,6 +464,8 @@
 #blai-purifier-popup.blai-app-shell :is(.blai-ai-compound-control, .blai-ai-key-control):has(:is(input, .blai-native-select-trigger):focus) {
     outline: none;
     outline-offset: 0;
+    /* 聚焦只留最外层焦点框，整块背景保持常态，不冒出更亮的一层。 */
+    background: var(--blai-field-bg);
     box-shadow: var(--blai-ring-focus) var(--blai-border-highlight);
 }
 

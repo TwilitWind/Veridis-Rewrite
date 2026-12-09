@@ -149,8 +149,8 @@
 
 
 #blai-purifier-popup .blai-clean-tag-action:hover {
-    background: var(--bg-surface);
-    color: var(--text-main);
+    background: var(--blai-control-hover-bg);
+    color: var(--blai-control-hover-ink);
 }
 }@media (hover: hover) {
 

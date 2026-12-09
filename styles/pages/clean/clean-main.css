@@ -284,6 +284,7 @@
     align-items: center;
     gap: var(--blai-space-7);
     border: 0;
+    border-radius: var(--blai-radius-sm);
     background: transparent;
     color: var(--text-secondary);
     font: inherit;
@@ -293,7 +294,13 @@
 }@media (hover: hover) {
 
 
-#blai-purifier-popup .blai-clean-toolbar-button:hover, #blai-purifier-popup .blai-clean-toolbar-button.is-active {
+#blai-purifier-popup .blai-clean-toolbar-button:hover {
+    background: var(--blai-control-hover-bg);
+    color: var(--blai-control-hover-ink);
+}
+
+/* 持续态仍用强调色标识，不铺底色。 */
+#blai-purifier-popup .blai-clean-toolbar-button.is-active {
     color: var(--accent-ink);
 }
 }

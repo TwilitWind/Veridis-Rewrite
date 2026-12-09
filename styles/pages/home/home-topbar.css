@@ -7,11 +7,12 @@
     top: 0;
     z-index: var(--blai-z-inner-raised);
     min-width: 0;
-    display: grid;
-    gap: 0;
-    /* 顶栏只压留白不压字号：上下留白 4px/0，控件高度仍按 30px 保证可点。
-       左右与下方规则卡的 --blai-canvas-pad 同线，避免顶栏文字比卡片内缩一截。 */
-    padding: var(--blai-space-4) var(--blai-canvas-pad) 0;
+    display: flex;
+    align-items: center;
+    /* 预设 / 统计 / 工具三段只用留白分组，不画竖线；组间距离走父级 gap。 */
+    gap: var(--blai-space-16);
+    /* 顶栏只压留白不压字号；左右与下方规则卡的 --blai-canvas-pad 同线。 */
+    padding: var(--blai-space-4) var(--blai-canvas-pad) var(--blai-space-4);
     /* 与卡片同为 --bg-surface，滚动时两者会糊成一片；用一条极淡底边划出边界。 */
     border: 0;
     border-bottom: var(--blai-border-1) solid var(--border-color);
@@ -20,17 +21,9 @@
     box-shadow: none;
 }
 
+/* 桌面两行合并一行：把两个 row 摊平，让内部三组直接成为顶栏的 flex 项。 */
 #blai-purifier-popup .blai-home-topbar-row {
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: var(--blai-space-8) var(--blai-space-12);
-}
-
-#blai-purifier-popup .blai-home-topbar-row-primary {
-    padding-bottom: var(--blai-space-2);
+    display: contents;
 }
 
 /* 顶栏预设按内容宽度排，箭头由 home-toolbar.css 的静态伪元素紧跟文字。 */
@@ -58,18 +51,16 @@
 
 #blai-purifier-popup .blai-home-topbar-main {
     min-width: 0;
-    flex: 1 1 auto;
+    flex: 0 0 auto;
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: var(--blai-topbar-icon-gap);
 }
 
+/* 桌面单行不保留分区标题；手机端在断点里恢复显示。 */
 #blai-purifier-popup .blai-home-topbar-title {
-    min-width: 0;
-    display: flex;
-    align-items: baseline;
-    gap: var(--blai-space-10);
+    display: none;
 }
 
 #blai-purifier-popup .blai-home-topbar-title strong {
@@ -97,14 +88,7 @@
 
 #blai-purifier-popup .blai-home-topbar .blai-home-toolbar-actions {
     margin-left: auto;
-    flex-wrap: wrap;
-}
-
-/* 行二最后一个常规按钮的文字要贴到右边界，与行一统计文字右对齐；
-   排序模式的「完成 / 取消」是另一组动作，不参与这条对齐。
-   排序入口现在包在 .blai-home-sort-wrap 里，所以改判 wrap 内的按钮。 */
-#blai-purifier-popup .blai-home-topbar .blai-home-sort-wrap .blai-home-toolbar-button {
-    padding-right: 0;
+    flex-wrap: nowrap;
 }
 
 /* 「更多」在排序模式下必须让位：它的显示规则比通用 .blai-home-normal-action 更具体，
@@ -113,18 +97,10 @@
     display: none;
 }
 
-@media (max-width: 1120px) {
-    /* 只有行一（预设 / 统计 / 五个操作）在窄屏纵向堆叠；
-       行二「规则分组」标题 + 四个按钮在 600~1120px 仍放得下，必须保持同一行，
-       否则标题右侧的工具会被挤到下一行。 */
-    #blai-purifier-popup .blai-home-topbar-row-primary {
-        align-items: stretch;
-        flex-direction: column;
-        gap: var(--blai-space-10);
-    }
-
-    #blai-purifier-popup .blai-home-topbar .blai-home-toolbar-actions {
-        margin-left: auto;
+@media (min-width: 601px) and (max-width: 900px) {
+    /* 窄桌面收紧三段间距，保证预设 / 统计 / 工具仍在同一行不溢出。 */
+    #blai-purifier-popup .blai-home-topbar {
+        gap: var(--blai-space-8);
     }}
 
 @media (min-width: 601px) and (max-width: 780px) {
@@ -138,7 +114,16 @@
 
 @media (max-width: 600px) {
     #blai-purifier-popup .blai-home-topbar {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
         padding: var(--blai-space-5) var(--blai-canvas-pad) 0;
+    }
+
+    /* 手机恢复两行：row 重新成为布局盒，不再被桌面的 contents 摊平。 */
+    #blai-purifier-popup .blai-home-topbar-row {
+        display: flex;
     }
 
     /* 行一：预设下拉框在左，统计信息贴最右侧并垂直居中；操作按钮独占下一行。 */
@@ -167,7 +152,7 @@
         max-width: 70vw;
     }
 
-    /* 省略号是顶栏独立动作：热区补到 44px，视觉仍只有图标，不铺底色。 */
+    /* 省略号是顶栏独立动作：热区补到 44px，hover 走和其它裸图标控件同一套 6px 圆角高亮。 */
     #blai-purifier-popup .blai-preset-actions-toggle {
         grid-column: 2;
         grid-row: 1;
@@ -178,7 +163,7 @@
         display: inline-grid;
         place-items: center;
         border: 0;
-        border-radius: 0;
+        border-radius: var(--blai-radius-sm);
         background: transparent;
         color: var(--text-main);
         font-size: var(--blai-font-13);
@@ -186,8 +171,8 @@
     }
 
     #blai-purifier-popup .blai-preset-actions-toggle:hover {
-        background: transparent;
-        color: var(--accent-ink);
+        background: var(--blai-control-hover-bg);
+        color: var(--blai-control-hover-ink);
     }
 
     #blai-purifier-popup .blai-preset-actions-toggle:focus-visible {
@@ -219,7 +204,7 @@
         display: inline-flex;
     }
 
-    /* 行二：隐藏浅字副标题，标题居左；四个分组控件移到同一行最右侧并垂直居中。 */
+    /* 行二：保留「规则分组」标题居左，隐藏浅字副标题；四个入口标签水平同排。 */
     #blai-purifier-popup .blai-home-topbar-row-secondary {
         flex-direction: row;
         align-items: center;
@@ -228,6 +213,7 @@
     }
 
     #blai-purifier-popup .blai-home-topbar-title {
+        display: inline-flex;
         align-items: center;
     }
 
@@ -235,33 +221,22 @@
         display: none;
     }
 
+    /* 四个入口恢复「图标 + 两字」水平同排：按钮自身是 inline-flex + align-items:center
+       （交叉轴居中，图标与文字一行对齐），间距交给父级 gap，不画竖线、不额外加高。 */
     #blai-purifier-popup .blai-home-topbar .blai-home-toolbar-actions {
         display: flex;
         flex: 0 0 auto;
         flex-wrap: nowrap;
         margin-left: auto;
-        gap: var(--blai-space-8);
+        gap: var(--blai-space-12);
     }
 
     #blai-purifier-popup .blai-home-topbar .blai-home-toolbar-button {
         min-width: 0;
-        padding: 0 var(--blai-space-6);
-        font-size: var(--blai-font-10);
-    }
-
-    /* 新增筛选与排序入口后，常规动作在手机端只留图标，文案交给 title / aria-label；
-       排序模式的「完成 / 取消」只有两个动作，仍保留文字。 */
-    #blai-purifier-popup .blai-home-topbar .blai-home-normal-action > span,
-    #blai-purifier-popup .blai-home-topbar .blai-home-normal-action .blai-home-toolbar-button > span {
-        display: none;
-    }
-
-    #blai-purifier-popup .blai-home-topbar .blai-home-normal-action.blai-home-toolbar-button,
-    #blai-purifier-popup .blai-home-topbar :is(.blai-home-group-filter-wrap, .blai-home-more-wrap) .blai-home-toolbar-button {
-        width: var(--blai-size-36);
-        min-width: var(--blai-size-36);
-        height: var(--blai-size-36);
+        min-height: var(--blai-size-30);
         padding: 0;
+        gap: var(--blai-space-3);
+        font-size: var(--blai-font-10);
     }}
 
 /* ---------------------------------------------------------------------------

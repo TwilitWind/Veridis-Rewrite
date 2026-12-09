@@ -90,8 +90,14 @@
 
 #blai-feedback-workspace .blai-feedback-file-trigger:hover,
 #blai-feedback-workspace .blai-feedback-diagnostic-heading button:hover {
-    color: var(--accent-ink);
+    background: var(--blai-control-hover-bg);
+    color: var(--blai-control-hover-ink);
 }
+}
+
+/* 无边框文案入口：悬停给中性圆角底，和图3图标按钮同一档反馈。 */
+#blai-feedback-workspace :is(.blai-feedback-file-trigger, .blai-feedback-diagnostic-heading button) {
+    border-radius: var(--blai-radius-sm);
 }
 
 #blai-feedback-workspace .blai-feedback-primary:disabled {

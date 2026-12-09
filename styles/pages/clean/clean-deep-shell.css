@@ -162,19 +162,14 @@
 
 
 #blai-deep-clean-workspace .blai-deep-clean-header-icon:hover {
-    color: var(--text-main);
+    background: var(--blai-control-hover-bg);
+    color: var(--blai-control-hover-ink);
 }
 }
 
-/* 32px 触点里的 10px 图标默认内缩 11px；把图标推到顶栏内容左右边界，
-   标题紧跟图标，而不是隔着整个按钮盒和 20px 的旧间距。 */
-#blai-deep-clean-workspace .blai-deep-clean-header-back .blai-deep-clean-header-icon {
-    justify-content: flex-start;
-    margin-right: var(--blai-deep-header-icon-inset);
-}
-#blai-deep-clean-workspace .blai-deep-clean-header-actions .blai-deep-clean-header-icon {
-    justify-content: flex-end;
-}
+/* 返回箭头与右上角叉号共用同一套 32px 居中触点；图标在盒内居中，
+   hover 高亮是规整圆角方块，标题靠顶栏统一的 row-gap 紧跟按钮盒。
+   不再用负外边距去贴图标可见边缘——那会让 hover 背景压到标题文字下。 */
 
 /* 内容区回画布底色，内部模块用容器色浮出——与手机端一页化同构。 */
 #blai-deep-clean-workspace .blai-deep-clean-content {

@@ -57,10 +57,10 @@
 }@media (hover: hover) {
 
 
-/* 齿轮按钮本身不需要底色或描边框：悬停只靠图标颜色反馈。 */
+/* 齿轮按钮悬停给中性圆角底，和编辑分组齿轮、规则卡片铅笔同一档反馈。 */
 #blai-subrule-edit-modal .blai-subrule-pref-toggle:hover {
-    background: transparent;
-    color: var(--accent-ink);
+    background: var(--blai-control-hover-bg);
+    color: var(--blai-control-hover-ink);
 }
 }
 
@@ -130,11 +130,10 @@
     font-weight: var(--blai-weight-normal);
 }
 
-/* 规则详情页的代码高亮开关与关闭按钮：去掉内边距与背景，控件直接落在弹窗底色上。
-   .blai-icon-btn 基线已是 border:none，通用描边规则也删了，无需 border:0 兜底。 */
-#blai-subrule-edit-modal .blai-regex-highlight-switch,
-#blai-subrule-edit-modal .blai-subrule-close-btn,
-#blai-subrule-edit-modal .blai-subrule-back-btn {
+/* 规则详情页顶栏的返回、关闭与代码高亮开关走统一的 .blai-icon-btn 悬停基线：
+   28px 居中触点、6px 圆角高亮底。不再用 0 圆角/无背景的 !important 压制，
+   那会让悬停高亮变成直角、甚至完全没有高亮。 */
+#blai-subrule-edit-modal .blai-regex-highlight-switch {
     padding: 0 !important;
     border-radius: 0 !important;
     background: none !important;
@@ -295,7 +294,12 @@
 }@media (hover: hover) {
 
 
-#blai-rule-edit-modal .blai-edit-filter-trigger:hover,
+#blai-rule-edit-modal .blai-edit-filter-trigger:hover {
+    background: var(--blai-control-hover-bg);
+    color: var(--blai-control-hover-ink);
+}
+
+/* 已筛选是持续态，保留强调色文字标识，不铺底色。 */
 #blai-rule-edit-modal .blai-edit-filter-trigger.is-filtered {
     color: var(--accent-ink);
 }
@@ -702,9 +706,9 @@
     /* 酒馆主题的 .blai-icon-btn 给返回箭头 34px 高，把整条顶栏撑高；这里必须压回 28px。 */
     height: var(--blai-size-28) !important;
     min-height: var(--blai-size-28) !important;
-    /* 与编辑分组顶栏同一口径：负 margin 抵消 28px 按钮盒内留白，
-       让 grid 的 column-gap 直接落在图标之间。 */
-    justify-content: flex-start;
+    /* 和其它顶栏图标一样居中；负 margin 抵消 28px 盒内留白，容器 gap 即字形间距。 */
+    display: inline-grid;
+    place-items: center;
     margin-inline: var(--blai-topbar-icon-inset);
 }
 #blai-subrule-edit-modal .blai-subrule-modal-title {
@@ -775,7 +779,7 @@
 }@media (hover: hover) {
 
 #blai-rule-edit-modal .blai-edit-pref-toggle:hover {
-    background: transparent;
-    color: var(--accent-ink);
+    background: var(--blai-control-hover-bg);
+    color: var(--blai-control-hover-ink);
 }
 }

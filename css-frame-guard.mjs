@@ -9,6 +9,8 @@
  *     命名不符的相邻按钮在 CSS 里写 `/* css-frame-guard: allow .selector *\/` 登记，
  *     审计模式的运行时判定负责核对它是否真的紧邻带背景框的输入框 / 下拉框。
  *   - 卡片、容器等结构性边框默认不纳入清理；加 --include-structural 才计入违规。
+ *   - 交互态（:hover / :active / :focus）的圆角高亮底是反馈，不是常驻背景框，
+ *     不计入「新增背景框」违规；常驻态仍受约束。
  *
  * 用法：
  *   node css-frame-guard.mjs                          # 提交钩子：只看暂存 CSS 的新增行
@@ -82,6 +84,12 @@ function isTransparentBackground(decl) {
 
 function hasOpaqueBackground(decl) {
     return BACKGROUND_PROPS.has(decl.prop) && !isTransparentBackground(decl);
+}
+
+/* 交互态的底色是瞬时反馈，不是控件的常驻背景框。
+   插件统一用 --blai-control-hover-bg 给裸图标控件做 hover 高亮，闸门不应拦这类规则。 */
+function isInteractionState(selector) {
+    return /:(?:hover|active|focus(?:-visible|-within)?)\b/i.test(selector);
 }
 
 function backgroundState(decls) {
@@ -279,7 +287,7 @@ export function analyzeCss(rel, css, addedLines) {
             if (isTransparentBackground(decl) && ruleHasVisibleBorder && !ALLOWED_KINDS.has(kind) && kind !== 'composite' && !registered) {
                 violations.push(`${rel}:${at} 新增无背景色 ${decl.prop}: ${decl.value}，但该规则带可见边框；请删掉边框或补齐背景。`);
             }
-            if ((hasOpaqueBackground(decl) || decl.prop.toLowerCase() === 'box-shadow') && isUiControl(selectorTokens(rule.selector)) && !ALLOWED_KINDS.has(kind) && !registered) {
+            if (!isInteractionState(rule.selector) && (hasOpaqueBackground(decl) || decl.prop.toLowerCase() === 'box-shadow') && isUiControl(selectorTokens(rule.selector)) && !ALLOWED_KINDS.has(kind) && !registered) {
                 violations.push(`${rel}:${at} 非白名单控件新增背景框 ${decl.prop}: ${decl.value}；请删掉背景框。`);
             }
         }
@@ -557,6 +565,8 @@ function runSelfTest() {
         { name: '组合控件允许边框', css: '.blai-input-addon { border: 1px solid var(--border-color); }', expect: null },
         { name: '登记豁免允许边框', css: '/* css-frame-guard: allow .foo */\n.foo { border: 1px solid var(--border-color); }', expect: null },
         { name: 'UI 控件新增背景框应拦截', css: '.blai-icon-btn { background: var(--bg-surface); }', expect: '请删掉背景框' },
+        { name: 'hover 高亮底是反馈不拦截', css: '.blai-icon-btn:hover { background: var(--blai-control-hover-bg); }', expect: null },
+        { name: 'active 按下底是反馈不拦截', css: '.blai-icon-btn:active { background: var(--blai-control-hover-bg); }', expect: null },
         { name: '清除边框不应拦截', css: '.foo { border: 0 !important; background: transparent; }', expect: null },
     ];
     let failed = 0;

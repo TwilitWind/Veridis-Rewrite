@@ -311,9 +311,9 @@
 
 
 .blai-icon-btn:hover {
-    background: transparent !important;
-    transform: scale(1.15);
-    color: var(--accent-ink) !important;
+    background: var(--blai-control-hover-bg) !important;
+    transform: none !important;
+    color: var(--blai-control-hover-ink) !important;
 }
 }
 

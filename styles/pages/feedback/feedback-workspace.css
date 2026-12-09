@@ -73,16 +73,19 @@
 }
 
 #blai-feedback-workspace .blai-feedback-workspace-header button {
-    padding: 0;
+    min-width: var(--blai-size-28);
+    min-height: var(--blai-size-28);
+    padding: 0 var(--blai-space-6);
     border: 0;
-    border-radius: 0;
+    border-radius: var(--blai-radius-sm);
     background: transparent;
     color: var(--text-main);
 }@media (hover: hover) {
 
 
 #blai-feedback-workspace .blai-feedback-workspace-header button:hover {
-    color: var(--accent-ink);
+    background: var(--blai-control-hover-bg);
+    color: var(--blai-control-hover-ink);
 }
 }
 
@@ -108,9 +111,9 @@
     min-width: 0;
     height: auto;
     min-height: var(--blai-size-34);
-    padding: 0 var(--blai-space-18);
+    padding: 0 var(--blai-space-12);
     border: 0;
-    border-radius: 0;
+    border-radius: var(--blai-radius-sm);
     background: transparent;
     color: var(--text-secondary);
     font: inherit;
@@ -128,16 +131,6 @@
     height: auto;
     min-height: var(--blai-size-34);
     flex: 0 0 auto;
-}
-
-/* 首尾标签去掉外侧 padding：文字直接贴 header 内边距，与上方标题对齐；
-   中间标签保留左右 padding 维持间距。 */
-#blai-feedback-workspace .blai-feedback-workspace-nav button:first-child {
-    padding-left: 0;
-}
-
-#blai-feedback-workspace .blai-feedback-workspace-nav button:last-child {
-    padding-right: 0;
 }
 
 /* 指示条画在文字 span 上，宽度与标题文字严格一致；span 的下内边距就是与分隔线的距离。 */

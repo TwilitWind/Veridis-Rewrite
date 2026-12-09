@@ -91,7 +91,10 @@
 
 
 #blai-purifier-popup .blai-icon-btn:hover,
-.blai-modal-shell .blai-icon-btn:not(.blai-subrule-pref-toggle):not(.blai-subrule-back-btn):hover
+/* 与上面的常态规则用同一段选择器（含 :not(#blai-rule-search-modal)），
+   保证 hover 特异性不低于常态的 transparent!important；不再排除返回箭头，
+   让弹窗顶栏的叉号、返回箭头都拿到同一套圆角高亮。 */
+.blai-modal-shell:not(#blai-rule-search-modal) .blai-icon-btn:not(.blai-subrule-pref-toggle):hover
 {
     background: var(--blai-control-hover-bg) !important;
     color: var(--blai-control-hover-ink) !important;

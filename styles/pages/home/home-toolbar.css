@@ -77,7 +77,7 @@
 }
 
 /* 五个预设动作统一收进竖向省略号：桌面与手机共用同一个入口。
-   纯图标按钮，不画边框也不铺底色，悬停只换字色。 */
+   纯图标按钮，hover 走和其它裸图标控件同一套 6px 圆角高亮底 + 正文色。 */
 #blai-purifier-popup .blai-preset-actions-toggle {
     width: var(--blai-size-28);
     min-width: var(--blai-size-28);
@@ -87,7 +87,7 @@
     display: inline-grid;
     place-items: center;
     border: 0;
-    border-radius: 0;
+    border-radius: var(--blai-radius-sm);
     background: transparent;
     color: var(--text-main);
     font-size: var(--blai-fs-control);
@@ -96,8 +96,8 @@
 
 
 #blai-purifier-popup .blai-preset-actions-toggle:hover {
-    background: transparent;
-    color: var(--accent-ink);
+    background: var(--blai-control-hover-bg);
+    color: var(--blai-control-hover-ink);
 }
 }
 
@@ -332,15 +332,9 @@
     color: var(--blai-focus-ink);
 }
 
-/* 主按钮保留强调色文字，但底色仍走统一的中性 hover，不用第二套蓝块。 */
+/* 主按钮常态保留强调色文字，悬停统一走中性圆角底 + 正文色，和图3图标按钮同一档。 */
 #blai-purifier-popup .blai-home-toolbar-button-primary {
     color: var(--accent-ink);
-}@media (hover: hover) {
-
-
-#blai-purifier-popup .blai-home-toolbar-button-primary:hover {
-    color: var(--accent-ink);
-}
 }
 
 /* 批量面板只留五个动作：不再嵌套卡片，也不放说明行；底部保留一档留白。 */
@@ -533,7 +527,7 @@
     display: inline-grid;
     place-items: center;
     border: 0;
-    border-radius: var(--blai-radius-10);
+    border-radius: var(--blai-radius-sm);
     background: transparent;
     color: var(--text-main);
     font-size: var(--blai-fs-control);
