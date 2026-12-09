@@ -424,32 +424,33 @@
     box-shadow: none !important;
 }
 
-/* 输入框 / 下拉框自己是一块带底色的框；图标在框外、静态无底色。
-   外层容器只做布局，不再铺底色，避免图标看起来被包在框里。 */
+/* 普通字段（如 Base URL）自己是一块带底色的框；
+   复合字段的底色由外层整块承接，内层只做布局。 */
 #blai-purifier-popup.blai-app-shell .blai-ai-control > .blai-input {
     border-radius: var(--blai-control-radius) !important;
     background: var(--blai-field-bg) !important;
 }
 
-/* select 锚点（display:none）保持无表面，避免主题强声明给它上色。 */
-#blai-purifier-popup.blai-app-shell :is(.blai-ai-compound-control > .blai-select-box, .blai-ai-compound-control > .blai-input) {
+/* select 锚点（display:none）与自绘触发器保持无表面，底色由外层复合字段整块承接。 */
+#blai-purifier-popup.blai-app-shell :is(.blai-ai-compound-control > .blai-select-box, .blai-ai-compound-control > .blai-input, .blai-ai-compound-control .blai-native-select-trigger) {
     --ui-color-sec: var(--blai-surface-none);
+    --blai-dropdown-bg: var(--blai-surface-none);
     border-radius: 0;
     background: var(--blai-surface-none);
 }
 
-/* API Key 输入框自带底色块；图标在框外，仍保留 embedded 标记让通用焦点规则跳过。 */
+/* API Key 输入框复用外层整块底色；保留 embedded 标记让通用焦点规则跳过。 */
 #blai-purifier-popup.blai-app-shell .blai-ai-key-control > .blai-input {
-    --ui-color-sec: var(--blai-field-bg);
-    border-radius: var(--blai-control-radius) !important;
-    background: var(--blai-field-bg) !important;
+    --ui-color-sec: var(--blai-surface-none);
+    border-radius: 0 !important;
+    background: var(--blai-surface-none) !important;
 }
 
 #blai-purifier-popup.blai-app-shell .blai-ai-compound-control > .blai-select-box {
     padding-right: var(--blai-input-pad-inline) !important;
 }
 
-/* 焦点环画在输入框自身外侧：外层是透明布局容器，若画 :focus-within 会把框外图标也圈进去。 */
+/* 焦点环仍画在输入框自身外侧：复合字段内层透明，但输入/下拉本身保持 44px 焦点目标。 */
 #blai-purifier-popup.blai-app-shell :is(.blai-ai-control > .blai-input, .blai-ai-key-control > .blai-input, .blai-ai-prompt-input):focus {
     outline: none !important;
     outline-offset: 0 !important;
@@ -465,7 +466,8 @@
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: var(--blai-space-4);
-    background: transparent;
+    background: var(--blai-field-bg);
+    border-radius: var(--blai-control-radius);
 }
 
 #blai-purifier-popup.blai-app-shell .blai-ai-api-preset-actions {
@@ -538,10 +540,11 @@
 }
 
 /* 连接区复合字段的 6 个图标按钮（预设保存/菜单、Key 眼睛/清空、模型刷新/菜单）
-   与紧邻左侧的输入/下拉共用字段底色；全局提示词放大按钮不在复合字段内，保持透明。 */
+   与左侧输入/下拉共用同一整块底色，自身不再单独铺色；全局提示词放大按钮不在复合字段内。 */
 #blai-purifier-popup.blai-app-shell :is(.blai-ai-compound-control, .blai-ai-preset-actions-wrap) .blai-ai-icon-button,
 #blai-purifier-popup.blai-app-shell .blai-ai-key-actions .blai-ai-embedded-button {
-    background: var(--blai-ai-embedded-button-bg);
+    background: var(--blai-surface-none);
+    border-radius: 0;
 }
 
 
@@ -552,7 +555,8 @@
 }@media (hover: hover) {
 
 
-#blai-purifier-popup.blai-app-shell .blai-ai-icon-button:hover {
+/* 复合字段内的图标不单独换底色：hover 由整块字段承接，避免左右两色。 */
+#blai-purifier-popup.blai-app-shell .blai-ai-icon-button:not(.blai-ai-compound-control .blai-ai-icon-button):hover {
     border-color: transparent !important;
     background: var(--blai-control-hover-bg) !important;
     color: var(--blai-control-hover-ink) !important;
@@ -630,7 +634,8 @@
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: var(--blai-space-4);
-    background: transparent;
+    background: var(--blai-field-bg);
+    border-radius: var(--blai-control-radius);
 }
 
 #blai-purifier-popup.blai-app-shell .blai-ai-key-control > .blai-input {
@@ -651,8 +656,8 @@
     min-width: var(--blai-size-44);
     height: var(--blai-size-44);
     border: 0;
-    border-radius: var(--blai-radius-sm);
-    background: var(--blai-ai-embedded-button-bg);
+    border-radius: 0;
+    background: var(--blai-surface-none);
 }
 
 #blai-purifier-popup.blai-app-shell .blai-ai-embedded-button {
@@ -669,9 +674,16 @@
 }@media (hover: hover) {
 
 
-#blai-purifier-popup.blai-app-shell .blai-ai-embedded-button:hover {
+#blai-purifier-popup.blai-app-shell .blai-ai-embedded-button:not(.blai-ai-key-control .blai-ai-embedded-button):hover {
     background: var(--blai-control-hover-bg) !important;
     color: var(--blai-control-hover-ink) !important;
+}
+}
+
+@media (hover: hover) {
+/* hover 反馈落在整块字段上：左亮右不亮的分裂感来自各子控件自己换底色，这里统一收口。 */
+#blai-purifier-popup.blai-app-shell :is(.blai-ai-compound-control, .blai-ai-key-control):hover {
+    background: var(--blai-field-bg-hover);
 }
 }
 

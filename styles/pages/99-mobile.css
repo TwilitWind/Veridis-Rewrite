@@ -156,7 +156,8 @@
 
         /* 自绘下拉：非 AI 页保持容器色 + 边框，悬停只改边框高亮；
            AI 页由 --blai-field-bg-hover 提供控件底色递进。 */
-        :is(#blai-purifier-popup, .blai-modal-shell) .blai-native-select-trigger:hover {
+        /* AI 连接复合字段整块共用底色，触发器自己不画边框/底色，排除在局部 hover 之外。 */
+        :is(#blai-purifier-popup, .blai-modal-shell) .blai-native-select-trigger:not(.blai-ai-compound-control .blai-native-select-trigger):hover {
             border-color: var(--blai-border-highlight) !important;
             background-color: var(--blai-field-bg-hover) !important;
             box-shadow: none !important;
