@@ -13,10 +13,12 @@
     font-size: var(--blai-fs-entry-icon);
 }
 
-/* 消息底部入口：图标跟随所在消息的原生字号，和右侧翻页箭头同一档；
-   外层盒继续用 26px 触点，不因图标放大而挤压行内其它元素。 */
+/* 消息底部入口：与右侧翻页箭头同处一行，都用导航强调档（双端 18px）。
+   右箭头是 FA 实心 chevron，本图标是 Lucide 线性 history，几何同字号时
+   墨迹面积小一截，用 inherit（消息正文 13.5px）看着就偏小；按光学补偿
+   取强调档才能和箭头视觉齐平。外层盒保持 26px 触点，不挤压行内其它元素。 */
 .blai-diff-btn-bottom > .blai-ico {
-    font-size: inherit;
+    font-size: var(--blai-icon-fs-emphasis);
 }
 
 #blai-diff-modal {

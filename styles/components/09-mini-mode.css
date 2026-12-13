@@ -22,6 +22,12 @@
     transition: left var(--blai-duration-slow) var(--blai-ease-out), top var(--blai-duration-slow) var(--blai-ease-out), transform var(--blai-duration-fast) var(--blai-ease-out), box-shadow var(--blai-duration-fast) var(--blai-ease-out), background var(--blai-duration-fast) var(--blai-ease-out), opacity var(--blai-duration-fast) var(--blai-ease-out);
 }
 
+/* 球内图标是线性 link-2，墨迹面积小、按按钮字号（15/16px）会像个点；
+   放大到 20px，在 48/52px 球内约占四成，视觉才撑得住。图标基类宽高跟随 font-size。 */
+#blai-mini-ball > .blai-ico {
+    font-size: var(--blai-size-20);
+}
+
 #blai-mini-ball.is-visible {
     display: grid;
 }@media (hover: hover) {

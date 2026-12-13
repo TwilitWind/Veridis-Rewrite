@@ -4,8 +4,10 @@
    active 只给瞬时反馈，不抹掉选中语义。Disabled 视觉置灰并阻断交互。 */
 
 /* AI 连接字段内的小图标、自绘下拉触发器、附加/生成参数入口整行空间不足，按下不铺色块：从通用 active 反馈里排除。
-   下拉触发器按下若铺色，会在最外层焦点框内冒出一层与字段底色不同的亮块。 */
-#blai-purifier-popup button:not(:disabled):not(.accent):not([class*="primary"]):not(.blai-danger-btn):not(.blai-clean-danger-button):not(.is-danger):not([class*="--danger"]):not(.is-active):not([aria-pressed="true"]):not(.nav-item):not(.rail-btn):not([data-feedback-view]):not(.blai-ai-compound-control .blai-ai-icon-button):not(.blai-ai-key-control .blai-ai-embedded-button):not(.blai-native-select-trigger):not(.blai-ai-additional-open):not(.blai-ai-generation-open):active,
+   下拉触发器按下若铺色，会在最外层焦点框内冒出一层与字段底色不同的亮块。
+   日志/提交反馈四个标签只靠强调色文字 + 指示条表达选中，按下不铺高亮底：
+   [data-feedback-view] 是前三个标签，[data-feedback-mobile-view] 是第四个「提交反馈」。 */
+#blai-purifier-popup button:not(:disabled):not(.accent):not([class*="primary"]):not(.blai-danger-btn):not(.blai-clean-danger-button):not(.is-danger):not([class*="--danger"]):not(.is-active):not([aria-pressed="true"]):not(.nav-item):not(.rail-btn):not([data-feedback-view]):not([data-feedback-mobile-view]):not(.blai-ai-compound-control .blai-ai-icon-button):not(.blai-ai-key-control .blai-ai-embedded-button):not(.blai-native-select-trigger):not(.blai-ai-additional-open):not(.blai-ai-generation-open):active,
 #blai-purifier-popup .field.blai-proxy-field:not(.is-disabled):not(.is-active):active,
 .blai-modal-shell button:not(:disabled):not(.accent):not([class*="primary"]):not(.blai-danger-btn):not(.is-danger):not([class*="--danger"]):not(.is-active):not([aria-pressed="true"]):active,
 #blai-purifier-popup .blai-global-icon-button:active,
@@ -36,9 +38,10 @@
     color: var(--status-danger);
 }
 
-/* 选中项的点击反馈：同色加深，不用中性底覆盖持续态。 */
+/* 选中项的点击反馈：同色加深，不用中性底覆盖持续态。
+   四个日志/提交反馈标签不参与：选中态只用强调色文字 + 指示条，按下不铺色块。 */
 :is(#blai-purifier-popup, .blai-modal-shell, #blai-tour-layer, .blai-portal-menu, .blai-native-select-menu)
-    :is([aria-pressed="true"], .is-active, [aria-selected="true"]):not(.nav-item):not([data-feedback-view]):not(:disabled):active {
+    :is([aria-pressed="true"], .is-active, [aria-selected="true"]):not(.nav-item):not([data-feedback-view]):not([data-feedback-mobile-view]):not(:disabled):active {
     background-color: var(--blai-state-selected-active-bg) !important;
 }
 

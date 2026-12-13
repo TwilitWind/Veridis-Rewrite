@@ -228,16 +228,17 @@
         flex: 1 0 100%;
     }
 
-    /* 手机顶栏行距本来就比桌面小一档，批量模式沿用 6px，不吃桌面的 8px 覆盖。 */
+    /* 手机顶栏平时是单行（预设与四控件同排，flex-wrap:nowrap）；批量模式放开换行，
+       让批量面板另起一行，不再挤进左侧把预设布局搞乱。行距沿用 6px，不吃桌面的 8px。 */
     #blai-purifier-popup.blai-is-batch-mode .blai-home-topbar {
+        flex-wrap: wrap;
         row-gap: var(--blai-space-6);
     }
 
-    /* 手机顶栏本就是纵向：批量面板按内容高度排，桌面那条 flex:1 0 100% 不能在这里撑高。
-       显式占满一行宽度，五个动作才能靠到最右侧，而不是缩在面板内容宽里。 */
+    /* 批量面板 flex-basis 占满整行并强制换行，五个动作靠到最右侧；
+       不再缩在面板内容宽里，也不挤压左侧预设。 */
     #blai-purifier-popup .blai-home-batch-panel {
-        flex: 0 0 auto;
-        width: 100%;
+        flex: 0 0 100%;
     }
 
     @media (max-width: 360px) {
