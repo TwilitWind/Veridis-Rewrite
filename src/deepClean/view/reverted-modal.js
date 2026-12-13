@@ -27,12 +27,12 @@ export function openDeepCleanRevertedModal(entries, locate, onCloseAll) {
     const $modal = $(`<div id="${MODAL_ID}" class="blai-modal-shell blai-deep-clean-reverted-modal" role="presentation" data-theme="${theme}"></div>`);
 
     $modal.append(`<header class="blai-deep-clean-reverted-header">
-        <button type="button" class="blai-deep-clean-reverted-back" aria-label="返回审核页" title="返回审核页"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+        <button type="button" class="blai-deep-clean-reverted-back" aria-label="返回审核页" title="返回审核页"><i class="blai-ico blai-ico-chevron-left" aria-hidden="true"></i></button>
         <div class="blai-deep-clean-reverted-heading">
             <h3>已撤销改写</h3>
             <p>这些改写已取消，执行时保留原文。</p>
         </div>
-        <button type="button" class="blai-deep-clean-reverted-close" aria-label="关闭深度清理" title="关闭深度清理"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+        <button type="button" class="blai-deep-clean-reverted-close" aria-label="关闭深度清理" title="关闭深度清理"><i class="blai-ico blai-ico-x" aria-hidden="true"></i></button>
     </header>`);
 
     const $list = $('<div class="blai-deep-clean-reverted-list" role="list"></div>').appendTo($modal);
@@ -40,8 +40,8 @@ export function openDeepCleanRevertedModal(entries, locate, onCloseAll) {
         const $row = $(`<div class="blai-deep-clean-reverted-row" role="listitem"></div>`).appendTo($list);
         $row.append(`<div class="blai-deep-clean-reverted-row-head">
             <span class="blai-deep-clean-reverted-index">${index + 1}</span>
-            <span class="blai-deep-clean-reverted-source"><i class="fas fa-location-dot" aria-hidden="true"></i>${escapeHtml(entry.source)}</span>
-            <button type="button" class="blai-deep-clean-reverted-locate" data-index="${index}" aria-label="定位到该改写项" title="定位到该改写项"><i class="fas fa-arrow-right" aria-hidden="true"></i>定位</button>
+            <span class="blai-deep-clean-reverted-source"><i class="blai-ico blai-ico-map-pin" aria-hidden="true"></i>${escapeHtml(entry.source)}</span>
+            <button type="button" class="blai-deep-clean-reverted-locate" data-index="${index}" aria-label="定位到该改写项" title="定位到该改写项"><i class="blai-ico blai-ico-arrow-right" aria-hidden="true"></i>定位</button>
         </div>`);
         const $texts = $('<div class="blai-deep-clean-reverted-texts"></div>').appendTo($row);
         $texts.append(`<div class="blai-deep-clean-reverted-text"><span class="blai-deep-clean-reverted-label">原改写</span><span class="blai-deep-clean-reverted-value is-new">${escapeHtml(entry.preview || '（空）')}</span></div>`);

@@ -1,18 +1,26 @@
-/** 规则事件：sort。实现从原 events.js 拆出，对外仍从 events.js 的 bindRuleEvents 进入。 */
+/** 规则事件：sort。分组筛选、反序与排序弹窗；排序只在弹窗保存时落盘。 */
 import { renderTagsPreserveBatchSelection } from './shared.js';
 import { extensionName } from '../../settings/defaults.js';
 import { getAppContext } from '../../host/appContext.js';
 import { markRulesDataDirty, markRulesUiDirty, rulesUiState } from '.././state.js';
 import { closeMenuPopover, getPortalMenu, openMenuPopover } from '../../ui/popover.js';
-import { showToast } from '../../ui/notifications.js';
+import { showToast, showRiskConfirmModal } from '../../ui/notifications.js';
+import { buildRuleActivationConfirmMessage, isRuleActivationWarningEnabled } from '.././model.js';
 import { renderTags } from '.././view.js';
+import {
+    closeGroupSortModal,
+    isGroupSortModalOpen,
+    openGroupSortModal,
+    renderGroupSortModal,
+} from '../view/groupSortModal.js';
+import { withModalFocus } from '../../ui/modalFocus.js';
 
 const HOME_GROUP_FILTER_LABELS = { all: '全部', enabled: '已启用', disabled: '未启用' };
 
 export function bindRuleSortEvents() {
     const { extension_settings, saveSettingsDebounced } = getAppContext();
 
-    // 反序与排序模式都从「排序」下拉进入：反序立即落盘，排序模式完成才落盘。
+    // 反序立即落盘；排序走弹窗草稿，保存才落盘。
     function reverseRuleOrder() {
         const rules = extension_settings[extensionName].rules || [];
         if (rules.length < 2) {
@@ -77,42 +85,224 @@ export function bindRuleSortEvents() {
 
     $(document).off('click', '#blai-home-filter-reset').on('click', '#blai-home-filter-reset', () => applyGroupFilter('all'));
 
-    // ---------------- 分组排序模式：完成才落盘，取消还原 ----------------
-    function syncSortModeUi() {
-        $('#blai-purifier-popup').toggleClass('blai-is-sort-mode', rulesUiState.isSortMode === true);
+    // ---------------- 分组排序弹窗：草稿只在保存时写回 ----------------
+    let releaseSortFocus = null;
+
+    function draftFromSource() {
+        const rules = extension_settings[extensionName].rules || [];
+        return rules.map((rule, index) => ({ index, enabled: rule.enabled !== false }));
     }
 
-    function exitSortMode() {
-        rulesUiState.isSortMode = false;
-        rulesUiState.sortModeSnapshot = null;
-        syncSortModeUi();
-        markRulesUiDirty(true);
-        renderTags();
+    function copyDraft(source) {
+        return (source || []).map((entry) => ({ ...entry }));
     }
 
-    function enterSortMode() {
+    function closeSortDialog() {
+        if (!isGroupSortModalOpen()) return;
+        clearSortDrag();
+        if (releaseSortFocus) {
+            releaseSortFocus();
+            releaseSortFocus = null;
+        }
+        closeGroupSortModal();
+        rulesUiState.groupSortDraft = null;
+        rulesUiState.groupSortBaseline = null;
+    }
+
+    function openSortDialog() {
         const rules = extension_settings[extensionName].rules || [];
         if (rules.length < 2) {
             showToast('至少需要两个分组');
             return;
         }
         closeGroupFilterMenu();
-        rulesUiState.sortModeSnapshot = rules.slice();
-        rulesUiState.isSortMode = true;
-        // 排序看完整顺序，序号才连续；退出后保留用户的筛选习惯。
-        if ((rulesUiState.homeGroupFilter || 'all') !== 'all') {
-            rulesUiState.homeGroupFilter = 'all';
-            syncGroupFilterUi();
-        }
-        // 排序与批量勾选互斥，拖动时不会被勾选状态干扰。
-        $('#blai-purifier-popup').removeClass('blai-is-batch-mode');
-        $('#blai-batch-toggle').removeClass('blai-active').attr('aria-expanded', 'false');
-        rulesUiState.batchSelectedRuleIds = [];
-        syncSortModeUi();
-        markRulesUiDirty(true);
-        renderTags();
-        showToast('已进入排序模式：拖动或用「更多」调整顺序');
+        closeSortMenu();
+        closeMoreMenu();
+        rulesUiState.groupSortDraft = draftFromSource();
+        rulesUiState.groupSortBaseline = copyDraft(rulesUiState.groupSortDraft);
+        openGroupSortModal();
+        const card = document.querySelector('#blai-group-sort-modal .blai-modal-card');
+        if (releaseSortFocus) releaseSortFocus();
+        releaseSortFocus = withModalFocus(card, { initialFocus: '#blai-group-sort-close' });
     }
+
+    async function saveSortDialog() {
+        const draft = rulesUiState.groupSortDraft || [];
+        const rules = extension_settings[extensionName].rules || [];
+        const risky = draft
+            .filter((entry) => entry.enabled && rules[entry.index] && rules[entry.index].enabled === false)
+            .map((entry) => rules[entry.index])
+            .filter(isRuleActivationWarningEnabled);
+        if (risky.length > 0 && !await showRiskConfirmModal(buildRuleActivationConfirmMessage(risky))) {
+            // 取消启用高风险分组时只回退这几个开关，保留用户调好的顺序与其它改动。
+            draft.forEach((entry) => {
+                if (risky.includes(rules[entry.index])) entry.enabled = false;
+            });
+            renderGroupSortModal();
+            document.querySelector('.blai-group-sort-toggle')?.focus({ preventScroll: true });
+            return;
+        }
+        const ordered = draft.map((entry) => {
+            const rule = rules[entry.index];
+            if (!rule) return null;
+            rule.enabled = entry.enabled;
+            return rule;
+        }).filter(Boolean);
+        rules.splice(0, rules.length, ...ordered);
+        markRulesDataDirty();
+        saveSettingsDebounced();
+        renderTags();
+        closeSortDialog();
+    }
+
+    $(document).off('change', '.blai-group-sort-toggle').on('change', '.blai-group-sort-toggle', function () {
+        const draft = rulesUiState.groupSortDraft;
+        const row = Number($(this).attr('data-row'));
+        if (!Array.isArray(draft) || !draft[row]) return;
+        draft[row].enabled = $(this).prop('checked');
+        renderGroupSortModal();
+        document.querySelector(`.blai-group-sort-toggle[data-row="${row}"]`)?.focus({ preventScroll: true });
+    });
+
+    $(document).off('click', '.blai-group-sort-move').on('click', '.blai-group-sort-move', function () {
+        const draft = rulesUiState.groupSortDraft;
+        const row = Number($(this).attr('data-row'));
+        const direction = String($(this).attr('data-sort-move') || '');
+        const target = row + (direction === 'up' ? -1 : 1);
+        if (!Array.isArray(draft) || !draft[row] || !draft[target]) return;
+        [draft[row], draft[target]] = [draft[target], draft[row]];
+        renderGroupSortModal();
+        document.querySelector(`.blai-group-sort-move[data-sort-move="${direction}"][data-row="${target}"]`)?.focus({ preventScroll: true });
+    });
+
+    // ---------------- 分组排序弹窗：拖动预览（方案 A：幽灵卡 + 插入线） ----------------
+    // Pointer Events 同时覆盖鼠标与触摸；只改草稿数组，保存才落盘。
+    // 事件委托绑在列表容器上（容器在弹窗生命周期内不变，行每次重渲染都重建）。
+    const sortList = document.getElementById('blai-group-sort-list');
+    let sortDrag = null;
+
+    function clearSortDrag() {
+        if (!sortDrag) return;
+        document.body.classList.remove('blai-group-sort-dragging');
+        sortDrag.ghost?.remove();
+        sortDrag.line?.remove();
+        if (sortDrag.row) {
+            sortDrag.row.classList.remove('is-drag-source');
+            sortDrag.row.style.display = '';
+        }
+        sortList?.querySelectorAll('.blai-group-sort-row').forEach((r) => {
+            r.classList.remove('is-drag-source');
+        });
+        try { sortDrag.handle.releasePointerCapture(sortDrag.pointerId); } catch (_) { /* 已释放 */ }
+        sortDrag = null;
+    }
+
+    // 落点下标 = 插入到「去掉源行后的行列表」的第几位，正好等于草稿最终下标。
+    function updateSortDropTarget(clientY) {
+        const rows = Array.from(sortList.querySelectorAll('.blai-group-sort-row'))
+            .filter((r) => r !== sortDrag.row);
+        let target = rows.length;
+        for (let i = 0; i < rows.length; i++) {
+            const rect = rows[i].getBoundingClientRect();
+            if (clientY < rect.top + rect.height / 2) { target = i; break; }
+        }
+        sortDrag.target = target;
+
+        const listRect = sortList.getBoundingClientRect();
+        const scrollTop = sortList.scrollTop;
+        const contentTop = (r) => r.getBoundingClientRect().top - listRect.top + scrollTop;
+        const contentBottom = (r) => r.getBoundingClientRect().bottom - listRect.top + scrollTop;
+        let y;
+        if (!rows.length) y = 0;
+        else if (target === 0) y = contentTop(rows[0]) - 3;
+        else if (target === rows.length) y = contentBottom(rows[rows.length - 1]) + 3;
+        else y = (contentBottom(rows[target - 1]) + contentTop(rows[target])) / 2;
+        sortDrag.line.style.top = `${y - 1}px`;
+    }
+
+    function startSortDrag() {
+        const d = sortDrag;
+        d.started = true;
+        document.body.classList.add('blai-group-sort-dragging');
+
+        // 幽灵卡只带序号 + 名称，不复制开关与按钮，避免误交互。
+        const ghost = document.createElement('div');
+        // 幽灵卡挂到 body 后脱离弹窗的 .blai-scope；token 定义在 .blai-scope[data-theme] 上，
+        // 所以复制弹窗的 data-theme，让自身命中主题选择器，取到 --bg-surface 等语义 token。
+        ghost.className = 'blai-scope blai-group-sort-ghost';
+        ghost.dataset.theme = document.getElementById('blai-group-sort-modal')?.dataset.theme || '';
+        const index = d.row.querySelector('.blai-group-sort-index')?.textContent || '';
+        const name = d.row.querySelector('.blai-group-sort-name')?.textContent || '';
+        ghost.innerHTML = `<span class="blai-group-sort-index">${index}</span><span class="blai-group-sort-name" title="${name.replace(/"/g, '&quot;')}">${name}</span>`;
+        ghost.style.width = `${d.rect.width}px`;
+        ghost.style.left = `${d.rect.left}px`;
+        ghost.style.top = `${d.rect.top}px`;
+        document.body.appendChild(ghost);
+        d.ghost = ghost;
+
+        const line = document.createElement('div');
+        line.className = 'blai-group-sort-insert-line';
+        sortList.appendChild(line);
+        d.line = line;
+        d.row.classList.add('is-drag-source');
+    }
+
+    function finishSortDrag() {
+        const draft = rulesUiState.groupSortDraft;
+        if (!Array.isArray(draft) || !draft[sortDrag.from]) return;
+        const [entry] = draft.splice(sortDrag.from, 1);
+        draft.splice(sortDrag.target, 0, entry);
+        renderGroupSortModal();
+        document.querySelector(`#blai-group-sort-list .blai-group-sort-handle[data-row="${sortDrag.target}"]`)?.focus({ preventScroll: true });
+    }
+
+    sortList?.addEventListener('pointerdown', (e) => {
+        const handle = e.target.closest('.blai-group-sort-handle');
+        if (!handle || e.button !== 0 || !isGroupSortModalOpen()) return;
+        const row = handle.closest('.blai-group-sort-row');
+        sortDrag = {
+            handle, row, pointerId: e.pointerId, from: Number(row.dataset.row),
+            startX: e.clientX, startY: e.clientY, rect: row.getBoundingClientRect(),
+            started: false, target: 0, ghost: null, line: null,
+        };
+        try { handle.setPointerCapture(e.pointerId); } catch (_) { /* 老浏览器忽略 */ }
+        e.preventDefault();
+    });
+
+    document.addEventListener('pointermove', (e) => {
+        if (!sortDrag) return;
+        if (!sortDrag.started) {
+            if (Math.hypot(e.clientX - sortDrag.startX, e.clientY - sortDrag.startY) < 4) return;
+            startSortDrag();
+        }
+        const dx = e.clientX - sortDrag.startX;
+        const dy = e.clientY - sortDrag.startY;
+        sortDrag.ghost.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(1.5deg)`;
+        updateSortDropTarget(e.clientY);
+    });
+
+    document.addEventListener('pointerup', () => {
+        if (!sortDrag) return;
+        if (sortDrag.started) finishSortDrag();
+        clearSortDrag();
+    });
+    document.addEventListener('pointercancel', clearSortDrag);
+
+    $(document).off('click', '#blai-group-sort-reset').on('click', '#blai-group-sort-reset', () => {
+        rulesUiState.groupSortDraft = copyDraft(rulesUiState.groupSortBaseline);
+        renderGroupSortModal();
+    });
+    $(document).off('click', '#blai-group-sort-close').on('click', '#blai-group-sort-close', closeSortDialog);
+    $(document).off('click', '#blai-group-sort-modal').on('click', '#blai-group-sort-modal', function (e) {
+        if (e.target === this) closeSortDialog();
+    });
+    $(document).off('click', '#blai-group-sort-save').on('click', '#blai-group-sort-save', saveSortDialog);
+    $(document).off('keydown.blaiGroupSort').on('keydown.blaiGroupSort', (e) => {
+        if (e.key !== 'Escape' || !isGroupSortModalOpen()) return;
+        e.preventDefault();
+        e.stopPropagation();
+        closeSortDialog();
+    });
 
     // 顶栏下拉：排序与「更多」共用开合逻辑，菜单由 popover.js 挂到 body。
     // 返回关闭函数，供菜单项点击后统一收起。
@@ -154,99 +344,9 @@ export function bindRuleSortEvents() {
             closeSortMenu();
             closeMoreMenu();
             if (action === 'reverse') reverseRuleOrder();
-            if (action === 'mode') enterSortMode();
+            if (action === 'mode') openSortDialog();
             if (action === 'batch') $('#blai-batch-toggle').click();
         });
 
-    $(document).off('click', '#blai-home-sort-done').on('click', '#blai-home-sort-done', (e) => {
-        e.preventDefault();
-        if (!rulesUiState.isSortMode) return;
-        markRulesDataDirty();
-        saveSettingsDebounced();
-        exitSortMode();
-    });
-
-    $(document).off('click', '#blai-home-sort-cancel').on('click', '#blai-home-sort-cancel', (e) => {
-        e.preventDefault();
-        if (!rulesUiState.isSortMode) return;
-        const snapshot = rulesUiState.sortModeSnapshot;
-        const rules = extension_settings[extensionName].rules || [];
-        if (Array.isArray(snapshot)) rules.splice(0, rules.length, ...snapshot);
-        exitSortMode();
-    });
-
-    // ---------------- 拖拽排序：桌面用拖拽，触屏用快捷动作 ----------------
-    // 用 document 捕获阶段的原生监听：拖拽事件的目标常是卡片内部的子元素，
-    // 走 jQuery 委托时 dragover / drop 会在途中丢失，捕获阶段从卡片反查最稳。
-    let dragSourceIndex = -1;
-    const clearDropMarks = () => $('.blai-home-card').removeClass('is-dragging is-drop-before is-drop-after');
-    const sortableCardOf = (event) => event.target instanceof Element
-        ? event.target.closest('.blai-home-card.blai-is-sortable')
-        : null;
-    // 浏览器默认的拖拽幽灵是半透明快照，和卡片列表叠在一起很难看清要插到哪里。
-    // 用 1px 透明图替掉，位置只靠源卡片的虚线占位与目标卡片的插入条表达。
-    const transparentDragImage = new Image();
-    transparentDragImage.src = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
-
-    function onDragStart(event) {
-        const card = sortableCardOf(event);
-        if (!card || !rulesUiState.isSortMode) return;
-        dragSourceIndex = Number(card.getAttribute('data-index'));
-        if (event.dataTransfer) {
-            event.dataTransfer.effectAllowed = 'move';
-            event.dataTransfer.setData('text/plain', String(dragSourceIndex));
-            event.dataTransfer.setDragImage(transparentDragImage, 0, 0);
-        }
-        card.classList.add('is-dragging');
-    }
-
-    function onDragOver(event) {
-        const card = sortableCardOf(event);
-        if (!card || !rulesUiState.isSortMode || dragSourceIndex < 0) return;
-        event.preventDefault();
-        const rect = card.getBoundingClientRect();
-        const after = event.clientX > rect.left + rect.width / 2;
-        // 先清掉上一张卡片的指示，避免连续拖动时多处同时亮着。
-        $('.blai-home-card').removeClass('is-drop-before is-drop-after');
-        card.classList.add(after ? 'is-drop-after' : 'is-drop-before');
-    }
-
-    function onDragLeave(event) {
-        const card = sortableCardOf(event);
-        if (card) card.classList.remove('is-drop-before', 'is-drop-after');
-    }
-
-    function onDrop(event) {
-        const card = sortableCardOf(event);
-        if (!card || !rulesUiState.isSortMode || dragSourceIndex < 0) return;
-        event.preventDefault();
-        const rules = extension_settings[extensionName].rules || [];
-        const source = dragSourceIndex;
-        const target = Number(card.getAttribute('data-index'));
-        const rect = card.getBoundingClientRect();
-        const after = event.clientX > rect.left + rect.width / 2;
-        dragSourceIndex = -1;
-        clearDropMarks();
-        if (source < 0 || source >= rules.length || target < 0 || target >= rules.length) return;
-        let insertAt = after ? target + 1 : target;
-        const [moved] = rules.splice(source, 1);
-        if (source < insertAt) insertAt -= 1;
-        rules.splice(insertAt, 0, moved);
-        markRulesUiDirty(true);
-        renderTags();
-    }
-
-    function onDragEnd() {
-        dragSourceIndex = -1;
-        clearDropMarks();
-    }
-
-    [['dragstart', onDragStart], ['dragover', onDragOver], ['dragleave', onDragLeave], ['drop', onDrop], ['dragend', onDragEnd]]
-        .forEach(([type, handler]) => {
-            document.removeEventListener(type, handler, true);
-            document.addEventListener(type, handler, true);
-        });
-
     syncGroupFilterUi();
-    syncSortModeUi();
 }

@@ -33,12 +33,12 @@ function selectedOption(select) {
     return select?.selectedOptions?.[0] || [...(select?.options || [])].find((option) => option.selected) || null;
 }
 
-// 选项可用 data-blai-icon 指定 Font Awesome 图标类（如 fa-puzzle-piece），
+// 选项可用 data-blai-icon 指定 Lucide 图标类（如 blai-ico-puzzle），
 // 由自绘触发器与菜单项统一渲染，替代在 option 文本里塞 emoji。
 function optionIconHtml(option) {
     const icon = String(option?.getAttribute?.('data-blai-icon') || '').trim();
-    if (!/^fa[sb]?[ -]/.test(icon) && !/^fa[sb]?-/.test(icon)) return '';
-    return `<i class="fas ${icon}" aria-hidden="true"></i>`;
+    if (!/^blai-ico-[\w-]+$/.test(icon)) return '';
+    return `<i class="blai-ico ${icon}" aria-hidden="true"></i>`;
 }
 
 function currentLabel(select, placeholder) {
@@ -183,7 +183,7 @@ export function enhanceNativeSelect(select, options = {}) {
     trigger.className = TRIGGER_CLASS;
     trigger.setAttribute('aria-haspopup', 'listbox');
     trigger.setAttribute('aria-expanded', 'false');
-    trigger.innerHTML = `<span class="${LABEL_CLASS}"></span><i class="fa-solid fa-chevron-down blai-native-select-caret" aria-hidden="true"></i>`;
+    trigger.innerHTML = `<span class="${LABEL_CLASS}"></span><i class="blai-ico blai-ico-chevron-down blai-native-select-caret" aria-hidden="true"></i>`;
     wrapper.appendChild(trigger);
     state.trigger = trigger;
     // AI 设置里的下拉与右侧图标同属一条复合字段：菜单对齐整条字段，

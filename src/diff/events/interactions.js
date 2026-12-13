@@ -332,7 +332,7 @@ export function createDiffInteractions({
         $('#blai-diff-modal').toggleClass('blai-diff-pick-mode', canPick);
         $('#blai-diff-pick-hint').text(DIFF_PICK_HINT);
         $('#blai-diff-pick-toggle').attr('title', canPick ? '退出撤回所选' : '勾选改写项后撤回所选');
-        $('#blai-diff-pick-icon').attr('class', canPick ? 'fa-solid fa-list-check blai-related-active-icon' : 'fa-solid fa-list-check');
+        $('#blai-diff-pick-icon').attr('class', canPick ? 'blai-ico blai-ico-list-check blai-related-active-icon' : 'blai-ico blai-ico-list-check');
         $('#blai-diff-pick-text').text(canPick ? '退出勾选' : '撤回所选');
         if (!canPick) $('#blai-diff-modal-content .blai-diff-change-picked').removeClass('blai-diff-change-picked');
         syncDiffPickConfirmState();

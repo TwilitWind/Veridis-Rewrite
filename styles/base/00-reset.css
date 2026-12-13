@@ -219,17 +219,24 @@ input[type="checkbox"].blai-check-native:checked {
     background-color: var(--blai-checkbox-checked-bg) !important;
 }
 input[type="checkbox"].blai-check-native:checked::after {
-    content: '\f00c';
-    font-family: 'Font Awesome 6 Free';
-    font-weight: var(--blai-weight-icon);
-    font-size: var(--blai-fs-note);
-    line-height: 1;
-    position: absolute;
-    inset: 0;
+    content: '';
+    background-color: var(--blai-checkbox-ink);
+    -webkit-mask: var(--blai-ico-check) center / contain no-repeat;
+    mask: var(--blai-ico-check) center / contain no-repeat;
+    width: var(--blai-fs-note);
+    height: var(--blai-fs-note);
+    line-height: var(--blai-icon-row-line-height);
+    /* 不用 position:absolute + inset:0 + 固定宽高：over-constrained 会让对勾贴左上角。
+       input 是替换元素，改用 flex 盒 + auto margin 让伪元素在方框内真正居中。 */
     display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--blai-checkbox-ink);
+    align-items: var(--blai-icon-row-align);
+    justify-content: var(--blai-icon-row-align);
+    position: absolute;
+    top: var(--blai-space-0);
+    right: var(--blai-space-0);
+    bottom: var(--blai-space-0);
+    left: var(--blai-space-0);
+    margin: auto;
 }
 input[type="checkbox"].blai-check-native:disabled {
     cursor: not-allowed;

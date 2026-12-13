@@ -2,7 +2,7 @@
 import { getAppContext } from '../host/appContext.js';
 import { logger } from '../log.js';
 
-const remoteManifestRepository = 'The-Veridis-Lion/Veridis-Rewrite';
+const remoteManifestRepository = 'TwilitWind/Veridis-Rewrite-Local';
 
 let updateState = null;
 let updateInFlight = false;

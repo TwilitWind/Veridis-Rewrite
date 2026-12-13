@@ -197,7 +197,11 @@ export function applyDeepCleanPreviewSelection(lifecycle, skippedItemIndexes, ai
     const skipped = skippedItemIndexes instanceof Set
         ? new Set(skippedItemIndexes)
         : new Set(Array.isArray(skippedItemIndexes) ? skippedItemIndexes : []);
-    lifecycle.run.revertedBlocks = revertedBlocks instanceof Map
+    // lifecycle.run 在 freezeDeepCleanRun / runDeepCleanScan 里被 freezeValue 深冻结，
+    // 往它上面挂 revertedBlocks 会抛 "Cannot add property ... object is not extensible"。
+    // 撤销状态属于本次运行的会话数据，写到未冻结的 lifecycle 自身，
+    // 再由 processDeepCleanBatch 透传进 processedRun 供 review 重建块选中态。
+    lifecycle.revertedBlocks = revertedBlocks instanceof Map
         ? new Map([...revertedBlocks].map(([key, value]) => [key, new Set(value)]))
         : new Map();
     lifecycle.skippedItemIndexes = skipped;
@@ -338,6 +342,7 @@ export async function freezeDeepCleanRun(options = {}) {
         stopRequested: false,
         applyResults: [],
         processedRuns: [],
+        revertedBlocks: null,
         diagnosticStartedAt: Date.now(),
     };
     deepCleanRuntimeState.deepCleanPhase = 'frozen';

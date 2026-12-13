@@ -15,13 +15,13 @@
 
 | 档 | 用途 | 桌面 | 手机 |
 |---|---|---|---|
-| note | 浅字说明文 | 11px | 12px |
-| body | 正文、确认弹窗正文 | 13px | 14px |
+| note | 状态 / 计数 / 元信息、二级标题下的说明文 | 11px | 12px |
+| body | 正文、确认弹窗正文、容器大标题下的说明文 | 13px | 14px |
 | sub | 容器内次级标题 | 14px | 15px |
 | title | 容器标题、顶栏左侧标题 | 15px | 16px |
 | hero | 大号展示文字（加载态等） | 18px | 18px |
 
-- 容器内层级固定：主标题用 title，次级标题（如「连接配置」「生成参数」「净化模式」）用 sub，标题下引导说明（如「连接到兼容的模型后端。」）用 body + `--text-secondary`，状态 / 计数 / 警告用 note。说明文字应与正文同档，不比次级标题再降一档造成主次颠倒。
+- 容器内层级固定：主标题用 title，次级标题（如「连接配置」「生成参数」「净化模式」）用 sub，状态 / 计数 / 警告用 note。所有标题下说明文颜色统一走 `--text-secondary`，不按字号另配浅色——浅字越小就越容易因宿主对 `<small>` 的 `opacity:0.7` 叠加变两种色调，入口说明显式 `opacity:1` 复位。说明文字号按所依附标题的层级分：容器大标题（如「API 连接」「内容保护」「全局提示词」）下的说明用 body，「附加参数」「生成参数」这类二级标题下的说明降一档用 note。本规则只管「标题下引导说明」这一类角色，其余 note 档说明（如深度清理结果摘要、反馈字段说明）保持原档不动。
 - 例外：深度清理预览正文 `--blai-fs-deep-preview-body: 13px` 双端同档（连续长文放大是端差异误用）；所有弹窗标题统一 title 档，不复用宿主小数 px 与 700 字重。
 - 禁止：组件裸写 `font-size:Npx`；按断点整体缩放 90%；用加粗代替字号层级（仅容器标题和次级标题可加粗）；新增一层覆盖旧字号；字重上限 600；新增数字别名或零散字号变量（已有的 `--blai-font-*` 与零散字号变量已全部连定义删除）。
 - 手机页内标签标题用正文 `--blai-fs-body`（14px）+ `--blai-weight-normal`（400），含选中态；选中只靠强调色与指示条区分，不靠加粗。桌面标签字号字重不变。
@@ -30,9 +30,14 @@
 
 ## 图标
 
-- 图标统一酒馆自带 Font Awesome 6.5.2；中文标点、`·`、`…`、乘号、日志 / 注释里的箭头线框保留为文本（Unicode 图形符号在不同系统字体下形态与基线不一致）。
+- 图标统一 Lucide 线性图标，由 `build-icons.mjs` 从本地 devDependency `lucide-static` 构建期导出为 CSS mask data URI，提交进 `styles/tokens/04-icons-*.css`；运行时零请求，手机端通过 GitHub 链接安装也能立刻显示。插件内不再有 Font Awesome 类或 `fa-*` 伪元素字形；中文标点、`·`、`…`、乘号、日志 / 注释里的箭头线框仍保留为文本。
+- 图标类名是 `blai-ico blai-ico-<lucide名>`；动态拼类（下拉选项 `data-blai-icon`、toast、主题清单等）必须同时带基础类，只写 `blai-ico-*` 不会生效。新增图标先加进 `build-icons.mjs` 的映射，再跑构建脚本，不要手写生成的 token 文件。
+- 图标颜色继承 `currentColor`，粗细由 Lucide 源文件统一为 2px；不要给图标单独改字重。酒馆设置抽屉的折叠箭头依赖宿主 `.up` / `.down` 状态类，展开态在 `styles/components/01-entry.css` 里换 mask。
 - 图标与文字同处 flex 行，间距由父级 `gap` + token 控制；不为单个图标写裸 `margin`；负 margin 只用于消除按钮盒内缩，且必须走 token。
-- 图标与所在行文本用 flex 交叉轴居中；不给图标单独写 `vertical-align` / `transform` 补偿（宿主复选框的 em 级补偿例外已登记）。
+- 图标与所在行文本用 flex 交叉轴居中，交叉轴值与行高统一走 `--blai-icon-row-align` / `--blai-icon-row-line-height`（`03-scale.css`），文字与图标必须同字号同行高；不给图标单独写 `vertical-align` / `transform` 补偿。
+- 确实拆不成 flex 的 inline 图标/复选框，基线补偿只写一次在 `--blai-icon-inline-shift`（`03-scale.css`），页面文件只引用该 token，不再散落 `translateY(-0.125em)` 之类的裸数值；flex 行会忽略 `vertical-align`，不受它影响。
+- UI 图标字号只有两档：`--blai-icon-fs-follow`（通用同字号 `1em`，基类 `.blai-ico` 默认取它，图标跟随所在文字）与 `--blai-icon-fs-emphasis`（导航强调档 `--blai-fs-hero`，双端 18px）。强调档只给两类 chevron：弹窗标题左侧返回箭头、附加/生成参数右箭头——线性 chevron 笔画细、墨迹面积小于中文实心笔画，几何同字号看着偏小，属字形差异而非字号错误，故放大一档做光学补偿；垂直居中仍走 icon-row 的 align / line-height。参数右箭头元素自带 32px 热区，`font-size` 与 `mask-size` 必须同时取强调档，只改 font-size 会被基类 `mask-size:contain` 撑满热区而无效。编辑规则 / 编辑规则分组顶栏右侧的语法模式文案与筛选文案用常规字重，只有左侧标题加粗。
+- 自绘复选框 / 对勾禁止 `position:absolute; inset:0` 又写死宽高（over-constrained 会把对勾贴到左上角）；对勾走父级 flex 居中，伪元素只负责字形尺寸。
 - 语法高亮保留色相、明度跟正文混色 `color-mix(in srgb, <hue> 72~76%, var(--text-main))`；高亮层与输入框同字号 / 行高 / 字重不加粗（固定色在某主题下发虚；加粗光标错位）。
 
 ## 术语
@@ -42,7 +47,7 @@
 | 用 | 不用 |
 |---|---|
 | 预设 / 规则分组 / 规则 | 存档 / 合集 / 词条 / 映射条目 |
-| 本插件 | Veridis / Veridis Rewrite（界面文案、title、aria-label、导览、吐司） |
+| 词汇映射（界面自称）/ 插件（泛指） | 本插件 / Veridis / Veridis Rewrite（界面文案、title、aria-label、导览、吐司） |
 | 搜索筛选：全部 / 规则 / 分组 | 预设 / 预设分组 |
 | 撤回所选 | 单条撤回 / 勾选撤回 |
 | 规则定位 | 可能相关规则 / 相关规则 |

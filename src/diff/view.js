@@ -3,6 +3,15 @@ import { getAppContext } from '../host/appContext.js';
 import { getMessageDomNode, resolveMessageIndexFromDomNode, isTrackableMessageDomNode } from '../dom/message.js';
 import { isAssistantMessage, getLatestTrackableDiffIndices } from './tracking.js';
 
+// 图标放在按钮内部的 <i>，外层只做容器与 hover 底色。
+// 若把 blai-ico 直接挂在按钮自身，hover 的 background 简写会覆盖 mask 图标的
+// 填充色 currentColor，悬停时图标会「消失」；拆成子元素后两层各自独立。
+function ensureDiffIcon(button) {
+    if (!button.querySelector(':scope > .blai-ico')) {
+        button.insertAdjacentHTML('afterbegin', '<i class="blai-ico blai-ico-history" aria-hidden="true"></i>');
+    }
+}
+
 // 只负责实时 Diff 按钮的 DOM 投影；可见性来自跟踪与设置。
 function isEffectivelyVisible(element) {
     if (!element) return false;
@@ -50,7 +59,8 @@ function syncBottomDiffButtonOffset(button, anchors) {
 
 function createBottomDiffButton(index) {
     const button = document.createElement('div');
-    button.className = 'blai-diff-btn blai-diff-btn-bottom fa-solid fa-clock-rotate-left interactable';
+    button.className = 'blai-diff-btn blai-diff-btn-bottom interactable';
+    ensureDiffIcon(button);
     button.title = '查看净化对比（尾部触发）';
     button.setAttribute('data-index', String(index));
     button.setAttribute('tabindex', '0');
@@ -95,7 +105,8 @@ export function ensureMessageDiffButton(index, messageNode) {
             if (existing) existing.remove();
         } else if (!existing) {
             const button = document.createElement('div');
-            button.className = 'mes_button blai-diff-btn blai-diff-btn-top fa-solid fa-clock-rotate-left interactable';
+            button.className = 'mes_button blai-diff-btn blai-diff-btn-top interactable';
+            ensureDiffIcon(button);
             button.title = '查看净化对比';
             button.setAttribute('data-index', String(index));
             button.setAttribute('tabindex', '0');

@@ -23,7 +23,7 @@ export function setupSubruleModeSheet(modeHints = {}) {
     const rows = [...select.options].map((option) => {
         const value = String(option.value || 'simple');
         const icon = String(option.getAttribute('data-blai-icon') || '');
-        const iconHtml = /^fa[sb]?[ -]|^fa[sb]?-/.test(icon) ? `<i class="fas ${icon}" aria-hidden="true"></i>` : '';
+        const iconHtml = /^blai-ico-[\w-]+$/.test(icon) ? `<i class="blai-ico ${icon}" aria-hidden="true"></i>` : '';
         const hint = escapeText(modeHints[value]?.hint || '');
         return `<button type="button" class="blai-mode-sheet-option" role="option" data-mode="${escapeText(value)}" aria-pressed="false">
             <span class="blai-mode-sheet-option-title">${iconHtml}<span>${escapeText(option.textContent)}</span></span>

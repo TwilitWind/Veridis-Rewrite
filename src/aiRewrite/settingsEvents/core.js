@@ -81,7 +81,7 @@ export function createAiSettingsCore() {
             .prop('disabled', normalizedState === 'checking')
             .attr('title', title || '通过酒馆助手拉取模型列表，不发送聊天消息')
             .attr('aria-label', normalizedState === 'checking' ? '正在刷新模型列表' : '刷新模型列表');
-        $('#blai-ai-model-fetch i').toggleClass('fa-spin', normalizedState === 'checking');
+        $('#blai-ai-model-fetch i').toggleClass('blai-ico-spin', normalizedState === 'checking');
     };
 
     const resetAiApiCheckState = () => {
@@ -321,7 +321,7 @@ export function createAiSettingsCore() {
             .attr('data-on', String(aiEnabled))
             .attr('title', aiEnabled ? 'AI 改写已开启' : 'AI 改写已关闭')
             .attr('aria-label', aiEnabled ? 'AI 改写已开启' : 'AI 改写已关闭')
-            .html('<i class="fa-solid fa-circle blai-ai-state-dot" aria-hidden="true"></i>AI改写');
+            .html('<i class="blai-ico blai-ico-circle blai-ai-state-dot" aria-hidden="true"></i>AI改写');
         syncAiAutoTriggerAvailability(aiSettings);
         if (aiSettings.enabled !== true) setAiApiCheckState('disabled', AI_API_CHECK_MESSAGES.disabled);
         $('#blai-ai-http-warning').prop('hidden', isLocalHttpUrl(aiSettings.baseUrl));

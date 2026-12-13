@@ -8,8 +8,30 @@
     cursor: pointer;
 }
 
+/* 扩展菜单里的「词汇映射」入口沿用酒馆原生缩进，不画蛇添足：
+   原生菜单项 .list-group-item 给 display:flex / align-items:baseline / column-gap:10px，
+   图标槽 .extensionsMenuExtensionButton 由原生固定 20×20 —— 插件不要另加 gap / padding /
+   负 margin / 自定义缩进，否则文字左边界会和其余原生项错开。
+   这里只做两件「恢复原生表现」的事：
+   1. 尺寸：.blai-ico 基类 width 走通用同字号档（1em≈15px），比原生 20px 槽窄约 5px，
+      会把文字整体带偏左；恢复成原生 20×20。
+   2. 居中：原生 FA 图标有字形基线，在 align-items:baseline 下自然和文字居中；
+      Lucide mask 图标是空盒、没有基线，按盒底对齐就会偏上约 3px。
+      align-self:center 让这个 flex item 改用 flex 原生居中，与文字中心重合；
+      vertical-align 对 flex item 无效，不要再加基线补偿去凑。 */
+#blai-wand-btn .blai-ico.extensionsMenuExtensionButton {
+    width: var(--blai-size-20);
+    height: var(--blai-size-20);
+    align-self: center;
+}
+
 .blai-extension-settings-entry .inline-drawer-content {
     padding: var(--blai-space-8) 0 var(--blai-space-12);
+}
+
+/* 酒馆原生抽屉靠 .up / .down 切换状态，这里用同一状态类换 Lucide 箭头方向。 */
+.blai-extension-settings-entry .inline-drawer-icon.blai-ico.blai-ico-chevron-down-circle.up {
+    --blai-ico: var(--blai-ico-chevron-up-circle);
 }
 
 .blai-extension-open-btn {

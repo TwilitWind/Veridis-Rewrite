@@ -1,7 +1,7 @@
                     <section class="page-panel active blai-home-page" data-page="overview">
                         <section class="blai-home-topbar" aria-label="预设信息与操作">
                             <div id="blai-legacy-purifier-warning" class="blai-legacy-warning" role="status" aria-live="polite" hidden>
-                                <div class="blai-legacy-warning-icon" aria-hidden="true"><i class="fas fa-triangle-exclamation"></i></div>
+                                <div class="blai-legacy-warning-icon" aria-hidden="true"><i class="blai-ico blai-ico-triangle-alert"></i></div>
                                 <div class="blai-legacy-warning-main">
                                     <div class="blai-legacy-warning-title">检测到旧版 purifier</div>
                                     <div class="blai-legacy-warning-text">旧版与 AI 版只能保留一个，请在 SillyTavern 扩展管理中关闭旧插件。</div>
@@ -16,20 +16,9 @@
                                         <div id="blai-preset-menu" class="blai-preset-menu" role="listbox" hidden></div>
                                         <select id="blai-preset-select" class="blai-visually-hidden" aria-label="当前预设（数据锚点）" tabindex="-1"></select>
                                     </div>
-                                    <button type="button" id="blai-preset-actions-toggle" class="blai-preset-actions-toggle" aria-label="预设操作" aria-haspopup="menu" aria-expanded="false"><i class="fas fa-ellipsis-vertical" aria-hidden="true"></i></button>
-                                    <div id="blai-preset-actions-menu" class="blai-preset-menu blai-preset-actions-menu" role="menu" aria-label="预设操作" hidden>
-                                        <button type="button" class="blai-preset-menu-item" role="menuitem" data-blai-preset-action="#blai-preset-new"><i class="fas fa-plus" aria-hidden="true"></i><span>新建</span></button>
-                                        <button type="button" class="blai-preset-menu-item" role="menuitem" data-blai-preset-action="#blai-preset-rename"><i class="fas fa-pen-to-square" aria-hidden="true"></i><span>重命名</span></button>
-                                        <button type="button" class="blai-preset-menu-item" role="menuitem" data-blai-preset-action="#blai-preset-import"><i class="fas fa-file-import" aria-hidden="true"></i><span>导入</span></button>
-                                        <button type="button" class="blai-preset-menu-item" role="menuitem" data-blai-preset-action="#blai-preset-export"><i class="fas fa-file-export" aria-hidden="true"></i><span>导出</span></button>
-                                        <button type="button" class="blai-preset-menu-item blai-preset-action-danger" role="menuitem" data-blai-preset-action="#blai-preset-delete"><i class="fas fa-trash" aria-hidden="true"></i><span>删除</span></button>
-                                    </div>
                                     <div class="blai-home-dataset-actions" aria-label="预设操作">
-                                        <button type="button" data-blai-click-proxy="#blai-preset-new"><i class="fas fa-plus" aria-hidden="true"></i><span>新建</span></button>
-                                        <button type="button" data-blai-click-proxy="#blai-preset-rename"><i class="fas fa-pen-to-square" aria-hidden="true"></i><span>重命名</span></button>
-                                        <button type="button" data-blai-click-proxy="#blai-preset-import"><i class="fas fa-file-import" aria-hidden="true"></i><span>导入</span></button>
-                                        <button type="button" data-blai-click-proxy="#blai-preset-export"><i class="fas fa-file-export" aria-hidden="true"></i><span>导出</span></button>
-                                        <button type="button" class="blai-home-danger-action" data-blai-click-proxy="#blai-preset-delete"><i class="fas fa-trash" aria-hidden="true"></i><span>删除</span></button>
+                                        <button type="button" title="新建预设" aria-label="新建预设" data-blai-click-proxy="#blai-preset-new"><i class="blai-ico blai-ico-plus" aria-hidden="true"></i><span>新建</span></button>
+                                        <button type="button" title="重命名预设" aria-label="重命名预设" data-blai-click-proxy="#blai-preset-rename"><i class="blai-ico blai-ico-square-pen" aria-hidden="true"></i><span>重命名</span></button>
                                     </div>
                                 </div>
                                 <div class="blai-home-metrics" aria-label="预设统计">
@@ -44,11 +33,11 @@
                                     <span id="blai-home-group-hint">按规则分组展示当前预设</span>
                                 </div>
                                 <div class="blai-home-toolbar-actions" aria-label="预设工具栏">
-                                    <button id="blai-open-new-rule-btn" type="button" class="blai-home-toolbar-button blai-home-toolbar-button-primary blai-home-normal-action"><i class="fas fa-plus" aria-hidden="true"></i><span>新建</span></button>
-                                    <button id="blai-preset-search" type="button" class="blai-home-toolbar-button blai-home-normal-action"><i class="fas fa-magnifying-glass" aria-hidden="true"></i><span>搜索</span></button>
-                                    <button id="blai-batch-toggle" type="button" class="blai-home-toolbar-button blai-home-normal-action" aria-expanded="false" aria-controls="blai-batch-operations"><i class="fas fa-list-check" aria-hidden="true"></i><span>编辑</span></button>
+                                    <button id="blai-open-new-rule-btn" type="button" class="blai-home-toolbar-button blai-home-toolbar-button-primary blai-home-normal-action"><i class="blai-ico blai-ico-plus" aria-hidden="true"></i><span>新建</span></button>
+                                    <button id="blai-preset-search" type="button" class="blai-home-toolbar-button blai-home-normal-action"><i class="blai-ico blai-ico-search" aria-hidden="true"></i><span>搜索</span></button>
+                                    <button id="blai-batch-toggle" type="button" class="blai-home-toolbar-button blai-home-normal-action" aria-expanded="false" aria-controls="blai-batch-operations"><i class="blai-ico blai-ico-list-check" aria-hidden="true"></i><span>编辑</span></button>
                                     <div class="blai-home-group-filter-wrap blai-home-normal-action">
-                                        <button id="blai-home-group-filter" type="button" class="blai-home-toolbar-button" aria-haspopup="true" aria-expanded="false" title="按启用状态筛选分组" aria-label="按启用状态筛选分组"><i class="fas fa-filter" aria-hidden="true"></i><span class="blai-home-group-filter-label">全部</span></button>
+                                        <button id="blai-home-group-filter" type="button" class="blai-home-toolbar-button" aria-haspopup="true" aria-expanded="false" title="按启用状态筛选分组" aria-label="按启用状态筛选分组"><i class="blai-ico blai-ico-filter" aria-hidden="true"></i><span class="blai-home-group-filter-label">全部</span></button>
                                         <div id="blai-home-group-filter-menu" class="blai-preset-menu blai-home-group-filter-menu" hidden>
                                             <button type="button" class="blai-home-group-filter-item" data-group-filter="all" aria-selected="true">全部</button>
                                             <button type="button" class="blai-home-group-filter-item" data-group-filter="enabled" aria-selected="false">已启用</button>
@@ -56,31 +45,36 @@
                                         </div>
                                     </div>
                                     <div class="blai-home-sort-wrap blai-home-normal-action">
-                                        <button id="blai-home-sort-toggle" type="button" class="blai-home-toolbar-button" aria-haspopup="menu" aria-expanded="false" title="排序" aria-label="排序"><i class="fas fa-sort" aria-hidden="true"></i><span>排序</span></button>
+                                        <button id="blai-home-sort-toggle" type="button" class="blai-home-toolbar-button" aria-haspopup="menu" aria-expanded="false" title="排序" aria-label="排序"><i class="blai-ico blai-ico-arrow-up-down" aria-hidden="true"></i><span>排序</span></button>
                                         <div id="blai-home-sort-menu" class="blai-preset-menu blai-home-sort-menu" role="menu" aria-label="排序" hidden>
-                                            <button type="button" class="blai-home-sort-menu-item" data-sort-action="mode" role="menuitem"><i class="fas fa-arrows-up-down" aria-hidden="true"></i><span>进入排序模式</span></button>
-                                            <button type="button" class="blai-home-sort-menu-item" data-sort-action="reverse" role="menuitem"><i class="fas fa-arrow-down-wide-short" aria-hidden="true"></i><span>反转当前顺序</span></button>
+                                            <button type="button" class="blai-home-sort-menu-item" data-sort-action="mode" role="menuitem"><i class="blai-ico blai-ico-arrow-up-down" aria-hidden="true"></i><span>排序分组</span></button>
+                                            <button type="button" class="blai-home-sort-menu-item" data-sort-action="reverse" role="menuitem"><i class="blai-ico blai-ico-arrow-down-wide-narrow" aria-hidden="true"></i><span>反转当前顺序</span></button>
                                         </div>
                                     </div>
-                                    <button id="blai-home-sort-done" type="button" class="blai-home-toolbar-button blai-home-toolbar-button-primary blai-sort-mode-control" title="保存分组顺序" aria-label="保存分组顺序"><i class="fas fa-check" aria-hidden="true"></i><span>完成</span></button>
-                                    <button id="blai-home-sort-cancel" type="button" class="blai-home-toolbar-button blai-sort-mode-control" title="恢复原顺序" aria-label="恢复原顺序"><i class="fas fa-xmark" aria-hidden="true"></i><span>取消</span></button>
                                     <div class="blai-home-more-wrap blai-home-normal-action">
-                                        <button id="blai-home-more-toggle" type="button" class="blai-home-toolbar-button" aria-haspopup="menu" aria-expanded="false" title="更多操作" aria-label="更多操作"><i class="fas fa-ellipsis-vertical" aria-hidden="true"></i><span>更多</span></button>
+                                        <button id="blai-home-more-toggle" type="button" class="blai-home-toolbar-button" aria-haspopup="menu" aria-expanded="false" title="更多操作" aria-label="更多操作"><i class="blai-ico blai-ico-ellipsis-vertical" aria-hidden="true"></i><span>更多</span></button>
                                         <div id="blai-home-more-menu" class="blai-preset-menu blai-home-more-menu" role="menu" aria-label="更多操作" hidden>
-                                            <button type="button" class="blai-home-more-item" data-sort-action="batch" role="menuitem"><i class="fas fa-list-check" aria-hidden="true"></i><span>批量编辑</span></button>
-                                            <button type="button" class="blai-home-more-item" data-sort-action="mode" role="menuitem"><i class="fas fa-sort" aria-hidden="true"></i><span>排序分组</span></button>
-                                            <button type="button" class="blai-home-more-item" data-sort-action="reverse" role="menuitem"><i class="fas fa-arrow-down-wide-short" aria-hidden="true"></i><span>反转顺序</span></button>
+                                            <div class="blai-home-more-section" role="presentation">预设</div>
+                                            <button type="button" class="blai-home-more-item blai-more-mobile-only" role="menuitem" data-blai-click-proxy="#blai-preset-new"><i class="blai-ico blai-ico-plus" aria-hidden="true"></i><span>新建</span></button>
+                                            <button type="button" class="blai-home-more-item blai-more-mobile-only" role="menuitem" data-blai-click-proxy="#blai-preset-rename"><i class="blai-ico blai-ico-square-pen" aria-hidden="true"></i><span>重命名</span></button>
+                                            <button type="button" class="blai-home-more-item" role="menuitem" data-blai-preset-action="#blai-preset-import"><i class="blai-ico blai-ico-file-input" aria-hidden="true"></i><span>导入</span></button>
+                                            <button type="button" class="blai-home-more-item" role="menuitem" data-blai-preset-action="#blai-preset-export"><i class="blai-ico blai-ico-file-output" aria-hidden="true"></i><span>导出</span></button>
+                                            <button type="button" class="blai-home-more-item blai-preset-action-danger" role="menuitem" data-blai-preset-action="#blai-preset-delete"><i class="blai-ico blai-ico-trash-2" aria-hidden="true"></i><span>删除</span></button>
+                                            <div class="blai-home-more-section blai-more-mobile-only" role="presentation">分组</div>
+                                            <button type="button" class="blai-home-more-item blai-more-mobile-only" data-sort-action="batch" role="menuitem"><i class="blai-ico blai-ico-list-check" aria-hidden="true"></i><span>批量编辑</span></button>
+                                            <button type="button" class="blai-home-more-item blai-more-mobile-only" data-sort-action="mode" role="menuitem"><i class="blai-ico blai-ico-arrow-up-down" aria-hidden="true"></i><span>排序分组</span></button>
+                                            <button type="button" class="blai-home-more-item blai-more-mobile-only" data-sort-action="reverse" role="menuitem"><i class="blai-ico blai-ico-arrow-down-wide-narrow" aria-hidden="true"></i><span>反转顺序</span></button>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             <section class="blai-home-batch-panel" id="blai-batch-operations" aria-label="批量编辑面板">
                                 <div class="blai-home-batch-actions">
-                                    <button type="button" id="blai-btn-select-all" aria-label="全选"><i class="far fa-square-check" aria-hidden="true"></i><span>全选</span></button>
-                                    <button type="button" id="blai-btn-select-invert" aria-label="反选"><i class="far fa-square-minus" aria-hidden="true"></i><span>反选</span></button>
-                                    <button type="button" id="blai-btn-batch-copy" aria-label="复制选中规则分组到其他预设"><i class="far fa-copy" aria-hidden="true"></i><span>复制</span></button>
-                                    <button type="button" id="blai-btn-batch-move" aria-label="移动选中规则分组到其他预设"><i class="fas fa-arrow-right" aria-hidden="true"></i><span>移动</span></button>
-                                    <button type="button" class="blai-home-danger-action" id="blai-btn-batch-delete" aria-label="删除选中规则分组"><i class="far fa-trash-can" aria-hidden="true"></i><span>删除</span></button>
+                                    <button type="button" id="blai-btn-select-all" aria-label="全选"><i class="blai-ico blai-ico-square-check" aria-hidden="true"></i><span>全选</span></button>
+                                    <button type="button" id="blai-btn-select-invert" aria-label="反选"><i class="blai-ico blai-ico-square-minus" aria-hidden="true"></i><span>反选</span></button>
+                                    <button type="button" id="blai-btn-batch-copy" aria-label="复制选中规则分组到其他预设"><i class="blai-ico blai-ico-copy" aria-hidden="true"></i><span>复制</span></button>
+                                    <button type="button" id="blai-btn-batch-move" aria-label="移动选中规则分组到其他预设"><i class="blai-ico blai-ico-arrow-right" aria-hidden="true"></i><span>移动</span></button>
+                                    <button type="button" class="blai-home-danger-action" id="blai-btn-batch-delete" aria-label="删除选中规则分组"><i class="blai-ico blai-ico-trash-2" aria-hidden="true"></i><span>删除</span></button>
                                 </div>
                             </section>
                         </section>

@@ -178,11 +178,11 @@ export async function setupUI(renderTemplate, templateDirectory) {
             <div id="blai-extension-settings-entry" class="inline-drawer blai-extension-settings-entry">
                 <div class="inline-drawer-toggle inline-drawer-header">
                     <b>词汇映射</b>
-                    <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down interactable"></div>
+                    <div class="inline-drawer-icon blai-ico blai-ico-chevron-down-circle down interactable" aria-hidden="true"></div>
                 </div>
                 <div class="inline-drawer-content">
                     <button id="blai-wand-btn-panel" type="button" class="menu_button blai-extension-open-btn" aria-label="打开词汇映射" title="打开词汇映射">
-                        <i class="fa-solid fa-language fa-fw"></i>
+                        <i class="blai-ico blai-ico-link-2 "></i>
                         <span>词汇映射</span>
                     </button>
                 </div>
@@ -193,7 +193,7 @@ export async function setupUI(renderTemplate, templateDirectory) {
     if (!$('#blai-wand-btn').length) {
         $('#data_bank_wand_container').append(`
             <div id="blai-wand-btn" class="list-group-item flex-container flexGap5" title="打开词汇映射">
-                <div class="fa-fw fa-solid fa-language extensionsMenuExtensionButton"></div><span>词汇映射</span>
+                <div class=" blai-ico blai-ico-link-2 extensionsMenuExtensionButton"></div><span>词汇映射</span>
             </div>`);
     }
     ensureExtensionPanelEntry();

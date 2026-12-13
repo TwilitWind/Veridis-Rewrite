@@ -15,7 +15,7 @@ export function markGuidedTourSeen(kind) {
     const seen = extension_settings[extensionName].guidedTourSeen;
     if (kind === 'main') seen.main = true;
     else if (kind === 'deep-clean') seen.deepClean = true;
-    else throw new TypeError(`Unknown 本插件 guided tour: ${kind}`);
+    else throw new TypeError(`Unknown 词汇映射 guided tour: ${kind}`);
     saveSettingsDebounced();
 }
 
@@ -60,10 +60,10 @@ export function currentRulesetTourTarget() {
         || document.querySelector('.blai-home-topbar');
 }
 
-// 五个预设动作已收进省略号菜单，导览不能继续指向已隐藏的「导入」按钮。
+// 预设导入已收进「更多」菜单，导览指向该入口，不再指向已移除的预设省略号按钮。
 export function presetImportTourTarget() {
-    return document.getElementById('blai-preset-actions-toggle')
-        || document.querySelector('#blai-purifier-popup [data-blai-click-proxy="#blai-preset-import"]');
+    return document.getElementById('blai-home-more-toggle')
+        || document.querySelector('.blai-home-toolbar-actions');
 }
 
 export function ruleToolsTourTarget() {
@@ -98,7 +98,7 @@ export function createThemedTourLayer() {
     const rawTheme = document.getElementById('blai-purifier-popup')?.getAttribute('data-theme');
     const theme = normalizeThemeMode(rawTheme);
     if (theme !== rawTheme) {
-        throw new Error('本插件 主界面未提供有效主题，无法创建导览图层。');
+        throw new Error('词汇映射主界面未提供有效主题，无法创建导览图层。');
     }
     const layer = document.createElement('div');
     layer.id = 'blai-tour-layer';

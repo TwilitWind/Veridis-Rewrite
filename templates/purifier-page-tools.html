@@ -10,7 +10,7 @@
                                                     <p>配置当前预设的生效层级。</p>
                                                 </div>
                                             </div>
-                                            <button id="blai-tools-binding-history-open" class="blai-tools-header-action" type="button"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i>绑定记录</button>
+                                            <button id="blai-tools-binding-history-open" class="blai-tools-header-action" type="button"><i class="blai-ico blai-ico-history" aria-hidden="true"></i>绑定记录</button>
                                         </header>
 
                                         <div class="blai-tools-binding-list" aria-label="预设绑定层级">
@@ -18,7 +18,7 @@
                                                 <div class="blai-tools-binding-row">
                                                     <button type="button" class="blai-tools-binding-main-action blai-proxy-field" data-blai-click-proxy="#blai-default-toggle">
                                                         <span class="blai-tools-binding-copy">
-                                                            <span class="blai-tools-binding-title"><span class="blai-tools-binding-icon" aria-hidden="true"><i class="fas fa-globe"></i></span><strong>全局预设</strong></span>
+                                                            <span class="blai-tools-binding-title"><span class="blai-tools-binding-icon" aria-hidden="true"><i class="blai-ico blai-ico-globe"></i></span><strong>全局预设</strong></span>
                                                             <span class="blai-tools-binding-value"><span class="blai-tools-binding-description">作为未命中角色或补全绑定时的默认预设。</span><span class="blai-tools-binding-current-value">当前设置：<strong id="blai-tools-global-preset">无</strong></span></span>
                                                         </span>
                                                     </button>
@@ -28,7 +28,7 @@
                                                 <div class="blai-tools-binding-row">
                                                     <button type="button" class="blai-tools-binding-main-action blai-proxy-field" data-blai-click-proxy="#blai-bind-current-character" data-blai-toggle-binding="character" aria-label="当前角色卡" title="当前角色卡">
                                                         <span class="blai-tools-binding-copy">
-                                                            <span class="blai-tools-binding-title"><span class="blai-tools-binding-icon" aria-hidden="true"><i class="fas fa-user"></i></span><strong>角色卡</strong></span>
+                                                            <span class="blai-tools-binding-title"><span class="blai-tools-binding-icon" aria-hidden="true"><i class="blai-ico blai-ico-user"></i></span><strong>角色卡</strong></span>
                                                             <span class="blai-tools-binding-value"><span class="blai-tools-binding-context-value">当前角色卡：<strong id="blai-tools-character-context">无</strong></span><span class="blai-tools-binding-current-value">当前绑定：<strong id="blai-tools-character-binding">未绑定</strong></span></span>
                                                         </span>
                                                     </button>
@@ -38,7 +38,7 @@
                                                 <div class="blai-tools-binding-row">
                                                     <button type="button" class="blai-tools-binding-main-action blai-proxy-field" data-blai-click-proxy="#blai-bind-current-chat-preset" data-blai-toggle-binding="chatPreset" aria-label="对话补全预设" title="对话补全预设">
                                                         <span class="blai-tools-binding-copy">
-                                                            <span class="blai-tools-binding-title"><span class="blai-tools-binding-icon" aria-hidden="true"><i class="fas fa-comments"></i></span><strong>补全预设</strong></span>
+                                                            <span class="blai-tools-binding-title"><span class="blai-tools-binding-icon" aria-hidden="true"><i class="blai-ico blai-ico-messages-square"></i></span><strong>补全预设</strong></span>
                                                             <span class="blai-tools-binding-value"><span class="blai-tools-binding-context-value">当前补全预设：<strong id="blai-tools-chat-context">无</strong></span><span class="blai-tools-binding-current-value">当前绑定：<strong id="blai-tools-chat-binding">未绑定</strong></span></span>
                                                         </span>
                                                     </button>
@@ -70,7 +70,7 @@
                                                     <span class="blai-tools-setting-copy">
                                                         <span class="blai-tools-setting-title-line">
                                                             <label for="blai-diff-limit-input"><strong>净化结果楼层数</strong></label>
-                                                            <button id="blai-diff-limit-info" type="button" class="blai-info-trigger" data-blai-info-trigger="blai-diff-limit-info-panel" aria-label="查看净化结果楼层数说明" aria-controls="blai-diff-limit-info-panel" aria-expanded="false" title="查看净化结果楼层数说明"><i class="fas fa-circle-question" aria-hidden="true"></i></button>
+                                                            <button id="blai-diff-limit-info" type="button" class="blai-info-trigger" data-blai-info-trigger="blai-diff-limit-info-panel" aria-label="查看净化结果楼层数说明" aria-controls="blai-diff-limit-info-panel" aria-expanded="false" title="查看净化结果楼层数说明"><i class="blai-ico blai-ico-circle-help" aria-hidden="true"></i></button>
                                                             <span id="blai-diff-limit-info-panel" class="blai-info-popover" role="tooltip" hidden>
                                                                 <strong class="blai-info-popover-title">记录范围</strong>
                                                                 <span id="blai-diff-limit-info-scope">只统计最近 3 条非用户消息，通常是 AI 回复。</span>
@@ -136,7 +136,7 @@
                                                 <div class="blai-tools-opencc-content">
                                                     <p>装上 OpenCC 词典包后，简繁规则可互相匹配正文；兼容包需单独下载，之后缓存在本地。</p>
                                                     <div id="blai-zh-dict-state" class="blai-zh-dict-state" data-state="missing" role="status">
-                                                        <span class="blai-zh-dict-state-icon" aria-hidden="true"><i class="fas fa-circle-info"></i></span>
+                                                        <span class="blai-zh-dict-state-icon" aria-hidden="true"><i class="blai-ico blai-ico-info"></i></span>
                                                         <span class="blai-zh-dict-state-text" id="blai-zh-dict-state-text">尚未安装简繁兼容包。</span>
                                                         <button id="blai-zh-dict-retry" class="blai-tools-secondary-button" type="button" hidden>重新下载</button>
                                                     </div>

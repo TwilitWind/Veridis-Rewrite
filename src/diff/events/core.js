@@ -178,7 +178,7 @@ export function createDiffEventsCore() {
     const syncDiffRelatedModeState = () => {
         const enabled = diffRuntimeState.diffRelatedRuleMode === true;
         $('#blai-diff-modal').toggleClass('blai-diff-related-mode', enabled);
-        $('#blai-diff-related-mode-icon').attr('class', enabled ? 'fa-solid fa-crosshairs blai-related-active-icon' : 'fa-solid fa-crosshairs');
+        $('#blai-diff-related-mode-icon').attr('class', enabled ? 'blai-ico blai-ico-crosshair blai-related-active-icon' : 'blai-ico blai-ico-crosshair');
         $('#blai-diff-related-mode-text').text(`规则定位: ${enabled ? '开启' : '关闭'}`);
         $('#blai-diff-related-mode-toggle').attr('title', enabled ? '关闭规则定位' : '点击改写项查看命中的规则');
         if (!enabled) closeDiffRelatedModal();
@@ -192,7 +192,7 @@ export function createDiffEventsCore() {
         const currentText = isFullMode ? '全文模式' : '片段模式';
         const nextTitle = isFullMode ? '点击切换为片段模式' : '点击切换为全文模式';
         $('#blai-diff-mode-text').text(currentText);
-        $('#blai-diff-mode-icon').attr('class', isFullMode ? 'fa-solid fa-file-lines' : 'fa-solid fa-list-ul');
+        $('#blai-diff-mode-icon').attr('class', isFullMode ? 'blai-ico blai-ico-file-text' : 'blai-ico blai-ico-list');
         $('#blai-diff-mode-toggle').attr('title', nextTitle).attr('aria-label', nextTitle);
     };
 
@@ -201,7 +201,7 @@ export function createDiffEventsCore() {
         // diffButtonInExtraMenu=true：按钮被收进消息更多菜单，顶部不再显示。
         // 菜单文案写当前状态，不用「显 / 收」这种省略叫法。
         const isTopInExtra = settings.diffButtonInExtraMenu === true;
-        $('#blai-diff-menu-pos-icon').attr('class', isTopInExtra ? 'fa-solid fa-ellipsis-vertical' : 'fa-solid fa-thumbtack');
+        $('#blai-diff-menu-pos-icon').attr('class', isTopInExtra ? 'blai-ico blai-ico-ellipsis-vertical' : 'blai-ico blai-ico-pin');
         $('#blai-diff-menu-pos-text').text(`顶部按钮: ${isTopInExtra ? '隐藏' : '显示'}`);
         $('#blai-diff-menu-pos-toggle').attr('title', isTopInExtra ? '将顶部按钮恢复到消息顶部' : '将顶部按钮收纳进更多菜单');
     };
@@ -209,7 +209,7 @@ export function createDiffEventsCore() {
 
     const syncDiffBottomMenuState = (settings) => {
         const isBottomVisible = settings.showBottomDiffButton !== false;
-        $('#blai-diff-menu-bottom-icon').attr('class', isBottomVisible ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash');
+        $('#blai-diff-menu-bottom-icon').attr('class', isBottomVisible ? 'blai-ico blai-ico-eye' : 'blai-ico blai-ico-eye-off');
         $('#blai-diff-menu-bottom-text').text(`尾部按钮: ${isBottomVisible ? '显示' : '隐藏'}`);
         $('#blai-diff-menu-bottom-toggle').attr('title', isBottomVisible ? '隐藏消息尾部按钮' : '显示消息尾部按钮');
     };
@@ -262,7 +262,7 @@ export function createDiffEventsCore() {
         const isReverted = isMessageDiffReverted(msg);
         const meta = getMessageDiffMeta(msg);
         const revertTitle = isReverted ? '重新净化文本' : '撤回净化并保护原文';
-        $('#blai-diff-revert-icon').attr('class', isReverted ? 'fas fa-wand-magic-sparkles' : 'fas fa-rotate-left');
+        $('#blai-diff-revert-icon').attr('class', isReverted ? 'blai-ico blai-ico-wand-sparkles' : 'blai-ico blai-ico-rotate-ccw');
         $('#blai-diff-revert-text').text(isReverted ? '重新净化' : '撤回净化');
         // 被手动编辑过的消息仍可撤回：未改动的区间回退到
         // 记录的 Original，用户自己的措辞则保留。
@@ -337,13 +337,13 @@ export function createDiffEventsCore() {
         const controller = new AbortController();
         comparisonController = controller;
         const branchKey = getMessageDiffBranchKey(msg);
-        contentEl.html('<div class="blai-diff-empty"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i><span class="blai-diff-empty-text">正在比较文本…</span></div>');
+        contentEl.html('<div class="blai-diff-empty"><i class="blai-ico blai-ico-loader-circle blai-ico-spin" aria-hidden="true"></i><span class="blai-diff-empty-text">正在比较文本…</span></div>');
         let rendered;
         try {
             rendered = await renderDiffDocumentInBackground(pairs, mode, { signal: controller.signal, visibleSections });
         } catch (error) {
             if (controller.signal.aborted) return;
-            contentEl.html(`<div class="blai-diff-empty"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span class="blai-diff-empty-text">文本比较失败：${escapeHtml(error.message)}</span></div>`);
+            contentEl.html(`<div class="blai-diff-empty"><i class="blai-ico blai-ico-triangle-alert" aria-hidden="true"></i><span class="blai-diff-empty-text">文本比较失败：${escapeHtml(error.message)}</span></div>`);
             syncDiffStats(msg);
             syncDiffNavState();
             return;

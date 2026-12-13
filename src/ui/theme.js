@@ -7,11 +7,11 @@ import { openMenuPopover, closeMenuPopover } from './popover.js';
 
 // 主题清单是显示名/图标的唯一来源；settings 层的合法值校验见 migration.js。
 export const THEME_MODES = [
-    { mode: 'auto', label: '跟随酒馆', icon: 'fa-circle-half-stroke' },
-    { mode: 'light', label: '素白', icon: 'fa-sun' },
-    { mode: 'warm', label: '暖米', icon: 'fa-seedling' },
-    { mode: 'dark', label: '墨夜', icon: 'fa-moon' },
-    { mode: 'dim', label: '柔灰', icon: 'fa-cloud' },
+    { mode: 'auto', label: '跟随酒馆', icon: 'blai-ico-sun-moon' },
+    { mode: 'light', label: '素白', icon: 'blai-ico-sun' },
+    { mode: 'warm', label: '暖米', icon: 'blai-ico-sprout' },
+    { mode: 'dark', label: '墨夜', icon: 'blai-ico-moon' },
+    { mode: 'dim', label: '柔灰', icon: 'blai-ico-cloud' },
 ];
 
 const SURFACES = '.blai-scope';
@@ -34,7 +34,7 @@ export function bindThemeEvents() {
             .attr('title', `当前主题：${theme.label}，点击选择`)
             .attr('aria-label', `当前主题：${theme.label}，点击选择`);
         $('#blai-theme-toggle i, #blai-purifier-popup [data-blai-click-proxy="#blai-theme-toggle"] i')
-            .attr('class', `fas ${theme.icon}`);
+            .attr('class', `blai-ico ${theme.icon}`);
         $('#blai-theme-menu [data-theme-mode]').each(function () {
             const active = this.dataset.themeMode === normalized;
             $(this).toggleClass('is-active', active).attr('aria-checked', String(active));

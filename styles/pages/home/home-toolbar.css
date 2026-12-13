@@ -4,6 +4,7 @@
 /* css-frame-guard: allow .blai-home-dataset */
 /* css-frame-guard: allow .blai-home-ai-badge */
 /* css-frame-guard: allow .blai-home-sort-menu-item */
+/* css-frame-guard: allow .blai-preset-select-trigger */
 /* css-frame-guard: allow .blai-home-more-item */
 /* css-frame-guard: allow .blai-home-card-pencil */
 
@@ -30,12 +31,14 @@
 
 /* 下拉箭头是按钮内容的一部分：放进按钮内，高亮底才能连箭头一起覆盖。 */
 #blai-purifier-popup .blai-preset-select-trigger::after {
-    content: '\f078';
+    content: '';
+    background-color: currentColor;
+    -webkit-mask: var(--blai-ico-chevron-down) center / contain no-repeat;
+    mask: var(--blai-ico-chevron-down) center / contain no-repeat;
     position: static;
     flex: 0 0 auto;
-    font-family: 'Font Awesome 6 Free';
-    font-size: var(--blai-fs-note);
-    font-weight: var(--blai-weight-icon);
+    width: var(--blai-fs-note);
+    height: var(--blai-fs-note);
     line-height: 1;
     color: var(--text-secondary);
     pointer-events: none;
@@ -79,46 +82,43 @@
     white-space: nowrap;
 }
 
-/* 五个预设动作统一收进竖向省略号：桌面与手机共用同一个入口。
-   纯图标按钮，hover 走和其它裸图标控件同一套 6px 圆角高亮底 + 正文色。 */
-#blai-purifier-popup .blai-preset-actions-toggle {
-    width: var(--blai-size-28);
-    min-width: var(--blai-size-28);
-    height: var(--blai-size-28);
-    margin: 0;
-    padding: 0;
-    display: inline-grid;
-    place-items: center;
-    border: 0;
-    border-radius: var(--blai-radius-sm);
-    background: transparent;
-    color: var(--text-main);
-    font-size: var(--blai-fs-control);
-    line-height: 1;
-}@media (hover: hover) {
-
-
-#blai-purifier-popup .blai-preset-actions-toggle:hover {
-    background: var(--blai-state-hover-bg);
-    color: var(--blai-state-hover-ink);
-}
-}
-
-#blai-purifier-popup .blai-preset-actions-toggle:focus-visible {
-    outline: none;
-    box-shadow: var(--blai-ring-focus) var(--blai-border-highlight);
-}
-
-.blai-preset-actions-menu {
+/* 「更多」菜单按「预设 / 分组」文字小标题分区，不用竖线或色块。
+   小标题只做层级提示：次要色、小字、与菜单项同一左内边距。 */
+.blai-home-more-menu {
     min-width: var(--blai-size-148);
 }
 
-.blai-preset-actions-menu .blai-preset-menu-item {
-    gap: var(--blai-space-8);
+.blai-home-more-section {
+    display: block;
+    padding: var(--blai-space-4) var(--blai-dropdown-item-pad-x) var(--blai-space-2);
+    color: var(--text-secondary);
+    font-size: var(--blai-fs-note);
+    line-height: 1.4;
+    white-space: nowrap;
 }
 
-.blai-preset-actions-menu .blai-preset-action-danger,
-.blai-preset-actions-menu .blai-preset-action-danger i {
+.blai-home-more-section:not(:first-child) {
+    margin-top: var(--blai-space-4);
+}
+
+/* 小标题只做分段提示：上下留白取中间值，既不为列表撑高，也不把行挤在一起。 */
+.blai-home-more-menu .blai-home-more-section {
+    padding-top: var(--blai-space-3);
+    padding-bottom: var(--blai-space-2);
+}
+
+.blai-home-more-menu .blai-home-more-section:not(:first-child) {
+    margin-top: var(--blai-space-3);
+}
+
+/* 菜单不重复顶栏已有的入口：手机端顶栏隐藏的预设新建/重命名与批量/排序，
+   只在该端菜单出现；桌面顶栏已有这些按钮，菜单只保留导入 / 导出 / 删除。 */
+.blai-home-more-menu .blai-more-mobile-only {
+    display: none;
+}
+
+.blai-home-more-item.blai-preset-action-danger,
+.blai-home-more-item.blai-preset-action-danger i {
     color: var(--status-danger);
 }
 
@@ -196,6 +196,11 @@
     box-shadow: var(--blai-ring-focus) var(--blai-border-highlight);
 }
 
+/* 顶栏只留上下文与动作；组数 / AI 数 / AI 状态不再占常驻区，正文分组本身已表达数量。 */
+#blai-purifier-popup .blai-home-topbar .blai-home-metrics {
+    display: none;
+}
+
 #blai-purifier-popup .blai-home-metrics {
     display: inline-flex;
     align-items: center;
@@ -212,8 +217,8 @@
     font-weight: var(--blai-weight-bold);
 }
 
-/* AI 改写是状态入口，不是第三个计数项：FontAwesome 实心圆只换颜色，文字固定「AI改写」。
-   不画竖线、不额外留白，与两个计数共用同一档 gap；图标与文字用 inline-flex 真正居中。 */
+/* AI 改写是状态入口，不是第三个计数项：实心圆点只换颜色，文字固定「AI改写」。
+   不画竖线、不额外留白，与两个计数共用同一档 gap；圆点与文字走 inline-flex 交叉轴居中。 */
 #blai-purifier-popup .blai-home-ai-badge {
     display: inline-flex;
     align-items: center;
@@ -226,16 +231,14 @@
     font-weight: var(--blai-weight-normal);
 }
 
-/* FA 字形的绘制中心高于行盒中心（em box ascent/descent 不对称），flex 居中只对齐行盒，
-   视觉上圆会偏高约 1px；用整数像素 translateY(1px) 把字形压回文字中线，不用小数。 */
+/* 纯 CSS 圆的几何中心就是行盒中心，不再需要字形补偿；对齐读统一 token。 */
 #blai-purifier-popup .blai-home-ai-badge .blai-ai-state-dot {
     flex: 0 0 auto;
     display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    align-items: var(--blai-icon-row-align);
+    justify-content: var(--blai-icon-row-align);
     font-size: var(--blai-fs-mono-template);
-    line-height: 1;
-    transform: translateY(1px);
+    line-height: var(--blai-icon-row-line-height);
     color: currentColor;
     opacity: .65;
 }
@@ -249,9 +252,12 @@
     opacity: 1;
 }
 
-/* 五个预设动作全部收进省略号菜单，桌面与手机都不再平铺按钮。 */
+/* 新建 / 重命名常驻露出（桌面与手机），导入 / 导出 / 删除仍收在省略号菜单。 */
 #blai-purifier-popup .blai-home-dataset-actions {
-    display: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--blai-space-4);
+    margin-left: 0;
 }
 
 #blai-purifier-popup .blai-home-dataset-actions button {
@@ -346,9 +352,11 @@
     color: var(--accent-ink);
 }
 
-/* 批量面板只留五个动作：不再嵌套卡片，也不放说明行；底部保留一档留白。 */
+/* 批量面板只留五个动作：不再嵌套卡片，也不放说明行；底部留一档窄白。
+   顶栏 flex-wrap 后让面板占满整行，五个动作靠右，不再和工具按钮挤成一条长龙。 */
 #blai-purifier-popup .blai-home-batch-panel {
-    padding: 0 0 var(--blai-space-12);
+    flex: 1 0 100%;
+    padding: 0 0 var(--blai-space-4);
     display: flex;
     flex-direction: column;
     border: 0;
@@ -458,10 +466,12 @@
 }
 
 #blai-purifier-popup :is(.blai-home-selection-indicator, .blai-home-enabled-indicator) {
-    position: relative;
     width: var(--blai-size-16);
     min-width: var(--blai-size-16);
     height: var(--blai-size-16);
+    display: inline-flex;
+    align-items: var(--blai-icon-row-align);
+    justify-content: var(--blai-icon-row-align);
     border: var(--blai-border-1) solid var(--border-color);
     border-radius: 50%;
     background: var(--bg-surface);
@@ -476,18 +486,17 @@
     background: var(--accent-color);
 }
 
-/* 选中对勾同样走字体图标（fa-check），不再用两条描边拼出来 */
+/* 选中对勾走 Lucide mask 图标：父级 flex 居中，伪元素只负责字形尺寸。
+   不能再写 position:absolute + inset:0 又写死宽高——over-constrained 会让它贴左上角（图1）。 */
 #blai-purifier-popup .blai-home-selection-control input:checked + .blai-home-selection-indicator::after, #blai-purifier-popup .blai-home-enabled-control input:checked + .blai-home-enabled-indicator::after {
-    content: '\f00c';
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Font Awesome 6 Free';
-    font-size: var(--blai-fs-note);
-    font-weight: var(--blai-weight-icon);
-    line-height: 1;
+    content: '';
+    background-color: currentColor;
+    -webkit-mask: var(--blai-ico-check) center / contain no-repeat;
+    mask: var(--blai-ico-check) center / contain no-repeat;
+    flex: 0 0 auto;
+    width: var(--blai-fs-note);
+    height: var(--blai-fs-note);
+    line-height: var(--blai-icon-row-line-height);
     color: var(--bg-base);
 }
 
@@ -588,8 +597,7 @@
 }
 
 /* ---------------------------------------------------------------------------
- * 首页分组筛选与独立排序模式。
- * 筛选只改展示集合；排序模式的改动只在「完成」时落盘，「取消」直接还原。
+ * 首页分组筛选与排序入口。筛选只改展示集合；排序在独立弹窗里完成。
  * --------------------------------------------------------------------------- */
 .blai-home-group-filter-wrap {
     min-width: 0;
@@ -606,10 +614,7 @@
     align-items: center;
 }
 
-/* 「更多」只服务手机端：桌面动作全部平铺，不需要这个入口。 */
-#blai-purifier-popup .blai-home-more-wrap {
-    display: none;
-}
+/* 「更多」双端常驻：预设导入 / 导出 / 删除与分组批量 / 排序统一从这里进入。 */
 
 /* 不能复用 .blai-preset-menu-item：那是预设切换的委托选择器，会误切预设并清空规则。 */
 .blai-home-sort-menu-item,
@@ -692,74 +697,6 @@
     background: var(--blai-state-selected-bg);
     color: var(--blai-state-selected-ink);
     font-weight: var(--blai-dropdown-item-weight);
-}
-
-/* 排序模式只留「完成 / 取消」，普通动作整组让位，手机端不会多挤一排按钮。 */
-#blai-purifier-popup .blai-sort-mode-control {
-    display: none;
-}
-
-#blai-purifier-popup.blai-is-sort-mode .blai-home-normal-action {
-    display: none;
-}
-
-#blai-purifier-popup.blai-is-sort-mode .blai-sort-mode-control {
-    display: inline-flex;
-}
-
-#blai-purifier-popup.blai-is-sort-mode .blai-home-batch-panel,
-#blai-purifier-popup.blai-is-sort-mode .blai-home-selection-control {
-    display: none;
-}
-
-#blai-purifier-popup .blai-home-card-order {
-    flex: 0 0 auto;
-    min-width: var(--blai-size-22);
-    color: var(--accent-ink);
-    font-size: var(--blai-fs-note);
-    font-variant-numeric: tabular-nums;
-    text-align: center;
-}
-
-#blai-purifier-popup .blai-home-card-drag-handle {
-    width: var(--blai-size-28);
-    min-width: var(--blai-size-28);
-    height: var(--blai-size-28);
-    margin-inline: var(--blai-icon-action-inset);
-    padding: 0;
-    display: inline-grid;
-    place-items: center;
-    border: 0;
-    border-radius: var(--blai-radius-10);
-    background: transparent;
-    color: var(--text-secondary);
-    font-size: var(--blai-fs-control);
-    cursor: grab;
-}
-
-#blai-purifier-popup .blai-home-card.blai-is-sortable {
-    cursor: grab;
-}
-
-/* 源卡片变成虚线占位，明确表示「这张卡正在移动」，不再靠半透明幽灵卡片猜位置。 */
-#blai-purifier-popup .blai-home-card.blai-is-sortable.is-dragging {
-    opacity: .38;
-    outline: var(--blai-border-2) dashed var(--accent-ink);
-    outline-offset: calc(-1 * var(--blai-space-4));
-}
-
-/* 落点目标整卡淡染，并在靠近落点的一侧画粗条：两列布局下也能一眼看出插到哪边。 */
-#blai-purifier-popup .blai-home-card.blai-is-sortable.is-drop-before,
-#blai-purifier-popup .blai-home-card.blai-is-sortable.is-drop-after {
-    background: color-mix(in srgb, var(--accent-color) 10%, var(--bg-surface));
-}
-
-#blai-purifier-popup .blai-home-card.blai-is-sortable.is-drop-before {
-    box-shadow: inset var(--blai-border-4) 0 0 var(--accent-color);
-}
-
-#blai-purifier-popup .blai-home-card.blai-is-sortable.is-drop-after {
-    box-shadow: inset calc(-1 * var(--blai-border-4)) 0 0 var(--accent-color);
 }
 
 #blai-purifier-popup .blai-home-empty-state #blai-home-filter-reset {

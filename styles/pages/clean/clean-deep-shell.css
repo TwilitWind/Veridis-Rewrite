@@ -1,4 +1,5 @@
 /* 深度净化外壳：遮罩、头部、内容区、选择与配置。标签分组样式留在 01-clean.css。 */
+/* css-frame-guard: allow .blai-deep-clean-hidden-toggle */
 
 
 /* 遮罩：与编辑规则弹窗同一套压暗+模糊，打开时盖住其余界面。独立元素而非 workspace 伪元素，
@@ -191,6 +192,13 @@
 /* 返回箭头与右上角叉号共用同一套 32px 居中触点；图标在盒内居中，
    hover 高亮是规整圆角方块，标题靠顶栏统一的 row-gap 紧跟按钮盒。
    不再用负外边距去贴图标可见边缘——那会让 hover 背景压到标题文字下。 */
+/* 标题左侧的返回箭头与标题同字号；对齐只读行内对齐 token。 */
+#blai-deep-clean-workspace .blai-deep-clean-header-back .blai-deep-clean-header-icon {
+    font-size: var(--blai-icon-fs-emphasis);
+    line-height: var(--blai-icon-row-line-height);
+    align-items: var(--blai-icon-row-align);
+    justify-content: var(--blai-icon-row-align);
+}
 
 /* 内容区回画布底色，内部模块用容器色浮出——与手机端一页化同构。 */
 #blai-deep-clean-workspace .blai-deep-clean-content {
@@ -395,13 +403,14 @@
     background-image: none;
 }
 
-/* 勾号跟随主题 accent-contrast，与通用复选框同一套 FA 字形，避免浅色主题上看不清。 */
+/* 勾号跟随主题 accent-contrast，与通用复选框同一套 Lucide 字形，避免浅色主题上看不清。 */
 #blai-deep-clean-workspace .blai-deep-clean-hidden-toggle input[type="checkbox"]:checked::after {
-    content: '\f00c';
-    font-family: 'Font Awesome 6 Free';
-    font-weight: var(--blai-weight-icon);
-    color: var(--accent-contrast);
-    font-size: var(--blai-fs-note);
+    content: '';
+    background-color: var(--accent-contrast);
+    -webkit-mask: var(--blai-ico-check) center / contain no-repeat;
+    mask: var(--blai-ico-check) center / contain no-repeat;
+    width: var(--blai-fs-note);
+    height: var(--blai-fs-note);
     line-height: 1;
     display: flex;
     align-items: center;

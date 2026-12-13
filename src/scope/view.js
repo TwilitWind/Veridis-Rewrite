@@ -46,13 +46,13 @@ function buildScopeTagChipHtml(scopeTag, editId, index = 0, total = 1) {
                     <input type="checkbox" class="blai-clean-tag-toggle-input" data-id="${safeHtml(scopeTag.id)}" ${checkedAttr}>
                     <span class="blai-clean-switch-track" aria-hidden="true"></span>
                 </label>
-                <button type="button" class="blai-clean-tag-action blai-clean-tag-edit" data-id="${safeHtml(scopeTag.id)}" title="编辑此标签" aria-label="编辑此标签"><i class="fas fa-pen" aria-hidden="true"></i></button>
+                <button type="button" class="blai-clean-tag-action blai-clean-tag-edit" data-id="${safeHtml(scopeTag.id)}" title="编辑此标签" aria-label="编辑此标签"><i class="blai-ico blai-ico-pencil" aria-hidden="true"></i></button>
                 <div class="blai-clean-tag-menu-wrap">
-                    <button type="button" class="blai-clean-tag-action blai-clean-tag-menu-open" data-id="${safeHtml(scopeTag.id)}" title="更多操作" aria-label="更多操作" aria-haspopup="true" aria-expanded="false"><i class="fas fa-ellipsis-vertical" aria-hidden="true"></i></button>
+                    <button type="button" class="blai-clean-tag-action blai-clean-tag-menu-open" data-id="${safeHtml(scopeTag.id)}" title="更多操作" aria-label="更多操作" aria-haspopup="true" aria-expanded="false"><i class="blai-ico blai-ico-ellipsis-vertical" aria-hidden="true"></i></button>
                     <div class="blai-clean-tag-menu" hidden>
-                        <button type="button" class="blai-clean-group-menu-item blai-clean-tag-move-up" data-id="${safeHtml(scopeTag.id)}" ${moveUpAttr}><i class="fas fa-arrow-up" aria-hidden="true"></i>上移</button>
-                        <button type="button" class="blai-clean-group-menu-item blai-clean-tag-move-down" data-id="${safeHtml(scopeTag.id)}" ${moveDownAttr}><i class="fas fa-arrow-down" aria-hidden="true"></i>下移</button>
-                        <button type="button" class="blai-clean-group-menu-item blai-clean-group-menu-item--danger blai-clean-tag-delete" data-id="${safeHtml(scopeTag.id)}"><i class="fas fa-trash" aria-hidden="true"></i>删除</button>
+                        <button type="button" class="blai-clean-group-menu-item blai-clean-tag-move-up" data-id="${safeHtml(scopeTag.id)}" ${moveUpAttr}><i class="blai-ico blai-ico-arrow-up" aria-hidden="true"></i>上移</button>
+                        <button type="button" class="blai-clean-group-menu-item blai-clean-tag-move-down" data-id="${safeHtml(scopeTag.id)}" ${moveDownAttr}><i class="blai-ico blai-ico-arrow-down" aria-hidden="true"></i>下移</button>
+                        <button type="button" class="blai-clean-group-menu-item blai-clean-group-menu-item--danger blai-clean-tag-delete" data-id="${safeHtml(scopeTag.id)}"><i class="blai-ico blai-ico-trash-2" aria-hidden="true"></i>删除</button>
                     </div>
                 </div>
             </div>
@@ -142,7 +142,7 @@ export function renderScopeTagsModal({ animate = false } = {}) {
         const groupMenuDisabledAttr = (disabled) => (disabled ? 'disabled' : '');
         const groupHeadHtml = `
                 <button type="button" class="blai-clean-group-disclosure" data-group-id="${safeHtml(group.id)}" aria-expanded="${String(!isCollapsed)}">
-                    <i class="fas fa-chevron-down blai-clean-group-caret" aria-hidden="true"></i>
+                    <i class="blai-ico blai-ico-chevron-down blai-clean-group-caret" aria-hidden="true"></i>
                     <span class="blai-clean-group-title">${groupTitle}</span>
                     <span class="blai-clean-group-count">${group.tags.length}</span>
                 </button>
@@ -150,13 +150,13 @@ export function renderScopeTagsModal({ animate = false } = {}) {
                     <button type="button" class="${groupToggleClass}" data-group-id="${safeHtml(group.id)}" aria-pressed="${String(isGroupEnabled)}" title="${safeHtml(groupToggleTitle)}" ${groupToggleDisabled}>
                         <span class="blai-clean-switch-track" aria-hidden="true"></span>
                     </button>
-                    <button type="button" class="blai-clean-tag-action blai-clean-group-edit" data-group-id="${safeHtml(group.id)}" title="编辑分组名称" aria-label="编辑分组名称"><i class="fas fa-pen" aria-hidden="true"></i></button>
+                    <button type="button" class="blai-clean-tag-action blai-clean-group-edit" data-group-id="${safeHtml(group.id)}" title="编辑分组名称" aria-label="编辑分组名称"><i class="blai-ico blai-ico-pencil" aria-hidden="true"></i></button>
                     <div class="blai-clean-group-menu-wrap">
-                        <button type="button" class="blai-clean-tag-action blai-clean-group-menu-open" data-group-id="${safeHtml(group.id)}" title="分组操作" aria-label="分组操作" aria-haspopup="true" aria-expanded="false"><i class="fas fa-ellipsis-vertical" aria-hidden="true"></i></button>
+                        <button type="button" class="blai-clean-tag-action blai-clean-group-menu-open" data-group-id="${safeHtml(group.id)}" title="分组操作" aria-label="分组操作" aria-haspopup="true" aria-expanded="false"><i class="blai-ico blai-ico-ellipsis-vertical" aria-hidden="true"></i></button>
                         <div class="blai-clean-group-menu" hidden>
-                            <button type="button" class="blai-clean-group-menu-item blai-clean-group-move-up" data-group-id="${safeHtml(group.id)}" ${groupIndex === 0 ? ' hidden' : ''}><i class="fas fa-arrow-up" aria-hidden="true"></i>上移</button>
-                            <button type="button" class="blai-clean-group-menu-item blai-clean-group-move-down" data-group-id="${safeHtml(group.id)}" ${groupIndex === grouped.length - 1 ? ' hidden' : ''}><i class="fas fa-arrow-down" aria-hidden="true"></i>下移</button>
-                            <button type="button" class="blai-clean-group-menu-item blai-clean-group-menu-item--danger blai-clean-group-delete" data-group-id="${safeHtml(group.id)}" ${groupMenuDisabledAttr(isDefaultGroup)}><i class="fas fa-trash" aria-hidden="true"></i>删除</button>
+                            <button type="button" class="blai-clean-group-menu-item blai-clean-group-move-up" data-group-id="${safeHtml(group.id)}" ${groupIndex === 0 ? ' hidden' : ''}><i class="blai-ico blai-ico-arrow-up" aria-hidden="true"></i>上移</button>
+                            <button type="button" class="blai-clean-group-menu-item blai-clean-group-move-down" data-group-id="${safeHtml(group.id)}" ${groupIndex === grouped.length - 1 ? ' hidden' : ''}><i class="blai-ico blai-ico-arrow-down" aria-hidden="true"></i>下移</button>
+                            <button type="button" class="blai-clean-group-menu-item blai-clean-group-menu-item--danger blai-clean-group-delete" data-group-id="${safeHtml(group.id)}" ${groupMenuDisabledAttr(isDefaultGroup)}><i class="blai-ico blai-ico-trash-2" aria-hidden="true"></i>删除</button>
                         </div>
                     </div>
                 </div>

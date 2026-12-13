@@ -176,8 +176,8 @@
     height: var(--blai-size-28);
     min-height: var(--blai-size-28);
     padding: 0;
-    font-size: var(--blai-fs-control);
-    line-height: 1;
+    font-size: var(--blai-icon-fs-emphasis);
+    line-height: var(--blai-icon-row-line-height);
 }
 
 #blai-rule-edit-modal #blai-edit-subrules-container {
@@ -263,9 +263,9 @@
     /* 酒馆主题的 .blai-icon-btn 给返回箭头 34px 高，把整条顶栏撑高；这里必须压回 28px。 */
     height: var(--blai-size-28) !important;
     min-height: var(--blai-size-28) !important;
-    /* 和其它顶栏图标一样居中；负 margin 抵消 28px 盒内留白，容器 gap 即字形间距。 */
+    /* 和其它顶栏图标一样按 token 居中；负 margin 抵消 28px 盒内留白，容器 gap 即字形间距。 */
     display: inline-grid;
-    place-items: center;
+    place-items: var(--blai-icon-row-align) var(--blai-icon-row-align);
     margin-inline: var(--blai-topbar-icon-inset);
 }
 #blai-subrule-edit-modal .blai-subrule-modal-title {
@@ -304,7 +304,7 @@
     #blai-rule-edit-modal .blai-icon-btn.blai-modal-close-x
 ) {
     display: inline-grid;
-    place-items: center;
+    place-items: var(--blai-icon-row-align) var(--blai-icon-row-align);
     width: var(--blai-size-28);
     min-width: var(--blai-size-28);
     height: var(--blai-size-28);
@@ -319,7 +319,7 @@
    字形之间，与编辑规则顶栏齿轮、叉号同一口径。 */
 #blai-rule-edit-modal .blai-edit-pref-toggle {
     display: inline-grid;
-    place-items: center;
+    place-items: var(--blai-icon-row-align) var(--blai-icon-row-align);
     flex: 0 0 var(--blai-size-28);
     width: var(--blai-size-28);
     height: var(--blai-size-28);

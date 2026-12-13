@@ -99,6 +99,9 @@ export async function processDeepCleanBatch(lifecycle, batch, onProgress) {
         scanResult: run.scanResult,
         reviewBatch: batch,
         programProposedResults,
+        // 预览页撤销的改写块必须透传到审核会话，否则 createDeepCleanReviewSession
+        // 重建的块选中态会丢失；revertedBlocks 存在 lifecycle 上（run 是冻结对象）。
+        revertedBlocks: lifecycle.revertedBlocks instanceof Map ? lifecycle.revertedBlocks : null,
     };
     if (run.input.processingMode === 'program-ai') {
         reportBatchProgress(onProgress, batch, 'ai-planning');

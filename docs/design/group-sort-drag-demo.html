@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分组排序 · 拖动预览草图</title>
+<style>
+/* 分组排序拖动预览设计稿。独立文件，不进构建、不挂运行时；
+   选中方案后再把同样的交互 / 样式落到 home-group-sort-modal.css 与 groupSortModal.js。 */
+
+/* 颜色按插件语义层取近似值；支持深浅主题切换，便于确认双端可读性。 */
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0e1014;
+  --card: #1b1d23;
+  --row: #22252c;
+  --row-hover: #2b2f38;
+  --text: #e0e2e6;
+  --muted: #abaeb7;
+  --accent: #8aa2ce;
+  --accent-soft: rgba(138, 162, 206, .16);
+  --border: #343842;
+  --track: #3a3f4a;
+  --knob: #eef0f3;
+  --shadow: 0 14px 34px rgba(0, 0, 0, .5);
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --page: #f2f3f5;
+  --card: #ffffff;
+  --row: #f7f7f8;
+  --row-hover: #eef0f3;
+  --text: #33383d;
+  --muted: #5f6975;
+  --accent: #4d79cb;
+  --accent-soft: rgba(77, 121, 203, .14);
+  --border: #d9dce1;
+  --track: #c9cdd4;
+  --knob: #ffffff;
+  --shadow: 0 14px 34px rgba(20, 30, 50, .16);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+}
+body.is-dragging { user-select: none; cursor: grabbing; }
+
+.wrap { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.kicker { color: var(--accent); font-size: 11px; letter-spacing: .08em; }
+h1 { margin: 6px 0 8px; font-size: 22px; font-weight: 600; }
+.sub { margin: 0; color: var(--muted); font-size: 13px; }
+.ghost-btn {
+  flex: 0 0 auto; padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px;
+  background: transparent; color: var(--muted); font-size: 12px; cursor: pointer;
+}
+.ghost-btn:hover { background: var(--row-hover); color: var(--text); }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 18px; }
+.tab {
+  padding: 7px 13px; border: 1px solid var(--border); border-radius: 999px;
+  background: transparent; color: var(--muted); font-size: 12px; cursor: pointer;
+}
+.tab:hover { background: var(--row-hover); color: var(--text); }
+.tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.grid { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+
+/* 仿插件弹窗外壳 */
+.modal { background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+.modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+.modal-head h2 { margin: 0 0 2px; font-size: 15px; font-weight: 600; }
+.modal-head p { margin: 0; color: var(--muted); font-size: 11px; }
+.icon-btn { width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; }
+.icon-btn svg { width: 15px; height: 15px; }
+.icon-btn:hover { background: var(--row-hover); color: var(--text); }
+
+/* 分组行：手柄 → 序号 → 名称 → 开关 → 上下移动，与插件现有顺序一致 */
+.list { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; min-height: 320px; }
+.row {
+  display: flex; align-items: center; gap: 10px; flex: 0 0 auto;
+  min-height: 44px; padding: 4px 8px; border: 1px solid transparent; border-radius: 6px;
+  background: var(--row); transition: background .12s, box-shadow .12s, opacity .12s;
+}
+.row:hover { background: var(--row-hover); }
+.handle {
+  flex: 0 0 auto; width: 20px; height: 28px; display: grid; place-items: center;
+  color: var(--muted); cursor: grab; touch-action: none;
+}
+.handle:active { cursor: grabbing; }
+.handle svg { width: 14px; height: 14px; }
+.idx { flex: 0 0 auto; width: 22px; text-align: center; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+
+.switch { position: relative; flex: 0 0 auto; width: 32px; height: 18px; cursor: pointer; }
+.switch input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.track { position: absolute; inset: 0; border-radius: 999px; background: var(--track); transition: background .12s; }
+.track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--knob); transition: transform .12s; }
+.switch input:checked + .track { background: var(--accent); }
+.switch input:checked + .track::after { transform: translateX(14px); }
+.switch:focus-within .track { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.moves { display: inline-flex; gap: 2px; flex: 0 0 auto; }
+.move { width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; }
+.move svg { width: 13px; height: 13px; }
+.move:hover:not(:disabled) { background: var(--row-hover); color: var(--text); }
+.move:disabled { opacity: .3; cursor: default; }
+
+/* 拖动中的三种视觉反馈 */
+.row.drag-source { opacity: .35; border-style: dashed; border-color: var(--accent); }
+.row.drop-target { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.row.drop-end { box-shadow: inset 0 -2px 0 var(--accent); }
+
+.ghost {
+  position: fixed; z-index: 9999; pointer-events: none;
+  background: var(--row-hover); border: 1px solid var(--accent); border-radius: 6px;
+  box-shadow: var(--shadow); opacity: .97; will-change: transform;
+}
+.ghost.card { padding: 4px 8px; }
+.ghost.pill { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; font-size: 12px; }
+.pill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.pill-hint { color: var(--muted); font-size: 11px; }
+
+.insert-line {
+  position: absolute; left: 12px; right: 12px; height: 2px; border-radius: 2px;
+  background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); pointer-events: none;
+}
+.insert-line::before, .insert-line::after {
+  content: ""; position: absolute; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+}
+.insert-line::before { left: -4px; }
+.insert-line::after { right: -4px; }
+
+.placeholder { flex: 0 0 auto; height: 44px; border: 1px dashed var(--accent); border-radius: 6px; background: var(--accent-soft); }
+
+.modal-foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--border); }
+.btn { padding: 7px 14px; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: var(--text); font-size: 12px; cursor: pointer; }
+.btn:hover { background: var(--row-hover); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.save-status { margin-right: auto; color: var(--muted); font-size: 11px; }
+
+/* 右侧说明面板 */
+.notes { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+.notes h3 { margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+.notes .hint { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
+.notes ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 1.9; }
+.notes ul b { color: var(--text); font-weight: 600; }
+.order { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); color: var(--muted); font-size: 11px; word-break: break-all; }
+.todo-note { margin-top: 12px; color: var(--muted); font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="kicker">VERIDIS / 交互草图</div>
+      <h1>分组排序 · 拖动预览</h1>
+      <p class="sub">按住序号前的手柄拖动，比较三种「拖到哪儿、会落在哪儿」的反馈方式。</p>
+    </div>
+    <button class="ghost-btn" id="theme-toggle" type="button">☀ 浅色</button>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="预览方案">
+    <button class="tab" type="button" role="tab" data-variant="line" aria-selected="true">A · 幽灵卡 + 插入线（推荐）</button>
+    <button class="tab" type="button" role="tab" data-variant="slot" aria-selected="false">B · 占位滑移</button>
+    <button class="tab" type="button" role="tab" data-variant="highlight" aria-selected="false">C · 目标行高亮</button>
+  </div>
+
+  <div class="grid">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2>分组排序</h2>
+          <p>调整启用状态与显示顺序，保存后生效</p>
+        </div>
+        <button class="icon-btn" type="button" title="关闭" aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="list" id="demo-list"></div>
+      <div class="modal-foot">
+        <span class="save-status" id="save-status"></span>
+        <button class="btn" type="button" id="reset-order">恢复原顺序</button>
+        <button class="btn primary" type="button" id="save-order">保存</button>
+      </div>
+    </div>
+
+    <aside class="notes">
+      <h3 id="variant-title">A · 幽灵卡 + 插入线（推荐）</h3>
+      <p class="hint">按住左侧 ⋮⋮ 手柄开始拖动；上下箭头仍可微调。</p>
+      <ul id="variant-desc"></ul>
+      <div class="order" id="order"></div>
+      <div class="todo-note">选中方案后，我再把同一套手柄图标、拖动逻辑与预览样式落进插件；本页只是草图，不参与构建。</div>
+    </aside>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const list = document.getElementById('demo-list');
+  const orderEl = document.getElementById('order');
+  const descEl = document.getElementById('variant-desc');
+  const titleEl = document.getElementById('variant-title');
+  const saveStatus = document.getElementById('save-status');
+  const tabs = Array.from(document.querySelectorAll('.tab'));
+
+  // 三个方案的差异只在这张表里：幽灵卡形态 + 落点标记形态 + 说明文案。
+  const variants = {
+    line: {
+      title: 'A · 幽灵卡 + 插入线（推荐）',
+      ghost: 'card', marker: 'line',
+      desc: [
+        '<b>整行半透明</b>作为幽灵卡跟随指针，带轻微倾角与阴影，明确「正在搬这一行」。',
+        '源行原地变淡 + 虚线框，行列不塌缩，视觉参考系保持稳定。',
+        '<b>亮点插入线</b>直接画在两行之间，落点精确到「第几行之前」，不靠猜间距。',
+        '信息量最足、误放最少；代价是列表里同时出现源行和幽灵卡，行多时略满。'
+      ]
+    },
+    slot: {
+      title: 'B · 占位滑移',
+      ghost: 'card', marker: 'slot',
+      desc: [
+        '源行从流中移出，改为同高度的<b>虚线占位槽</b>；其余行顺势上滑 / 下滑让出空位。',
+        '幽灵卡跟随指针，占位槽就是最终落点，所见即所得。',
+        '布局变化最直观，接近常见排序组件的肌肉记忆。',
+        '代价是拖动时行会持续位移，快速划过时视线需要跟着追。'
+      ]
+    },
+    highlight: {
+      title: 'C · 目标行高亮',
+      ghost: 'pill', marker: 'highlight',
+      desc: [
+        '只跟一个<b>轻量名称胶囊</b>，不再复制整行，画面最干净。',
+        '源行变淡，目标行整行高亮（列表末尾则底边高亮），落点一眼可见。',
+        '不改变任何行的位置，适合行数多、列表长的场景。',
+        '代价是落点是「覆盖到某行」而非「插到某行之前」，边界语义略弱。'
+      ]
+    }
+  };
+
+  const initial = [
+    { id: 'g1', name: '敏感词替换', enabled: true },
+    { id: 'g2', name: '句式改写', enabled: true },
+    { id: 'g3', name: '专有名词保护', enabled: true },
+    { id: 'g4', name: '段落净化', enabled: false },
+    { id: 'g5', name: '自定义标签', enabled: true },
+    { id: 'g6', name: '输出校验', enabled: false }
+  ];
+  const clone = arr => arr.map(x => ({ ...x }));
+  let groups = clone(initial);
+  let variant = 'line';
+  let drag = null;
+
+  const gripSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/></svg>';
+  const upSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';
+  const downSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>';
+
+  function render() {
+    list.innerHTML = '';
+    groups.forEach((g, i) => {
+      const row = document.createElement('div');
+      row.className = 'row';
+      row.dataset.id = g.id;
+      row.innerHTML = `
+        <span class="handle" title="按住拖动排序" aria-label="拖动排序">${gripSvg}</span>
+        <span class="idx">${String(i + 1).padStart(2, '0')}</span>
+        <span class="name" title="${g.name}">${g.name}</span>
+        <label class="switch" title="启用或停用此分组">
+          <input type="checkbox" ${g.enabled ? 'checked' : ''}>
+          <span class="track"></span>
+        </label>
+        <span class="moves">
+          <button class="move" type="button" data-move="up" title="上移" aria-label="上移 ${g.name}" ${i === 0 ? 'disabled' : ''}>${upSvg}</button>
+          <button class="move" type="button" data-move="down" title="下移" aria-label="下移 ${g.name}" ${i === groups.length - 1 ? 'disabled' : ''}>${downSvg}</button>
+        </span>`;
+      list.appendChild(row);
+    });
+    updateOrder();
+  }
+
+  function updateOrder() {
+    orderEl.textContent = '当前顺序：' + groups.map(g => g.name).join(' › ');
+  }
+
+  function applyVariant(key) {
+    variant = key;
+    const cfg = variants[key];
+    tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.variant === key)));
+    titleEl.textContent = cfg.title;
+    descEl.innerHTML = cfg.desc.map(x => '<li>' + x + '</li>').join('');
+  }
+
+  // 上下箭头：不拖动也能改顺序，确认交互闭环。
+  list.addEventListener('click', e => {
+    const btn = e.target.closest('.move');
+    if (!btn || drag) return;
+    const row = btn.closest('.row');
+    const from = groups.findIndex(g => g.id === row.dataset.id);
+    const to = btn.dataset.move === 'up' ? from - 1 : from + 1;
+    if (from < 0 || to < 0 || to >= groups.length) return;
+    const [item] = groups.splice(from, 1);
+    groups.splice(to, 0, item);
+    render();
+  });
+
+  list.addEventListener('change', e => {
+    if (!e.target.matches('.switch input')) return;
+    const g = groups.find(x => x.id === e.target.closest('.row').dataset.id);
+    if (g) g.enabled = e.target.checked;
+  });
+
+  // ---- 拖动引擎：Pointer Events 同时覆盖鼠标与触摸 ----
+  list.addEventListener('pointerdown', e => {
+    const handle = e.target.closest('.handle');
+    if (!handle || e.button !== 0) return;
+    const row = handle.closest('.row');
+    drag = {
+      handle, row, id: row.dataset.id, pointerId: e.pointerId,
+      startX: e.clientX, startY: e.clientY, rect: row.getBoundingClientRect(),
+      started: false, target: 0
+    };
+    try { handle.setPointerCapture(e.pointerId); } catch (_) { /* 老浏览器忽略 */ }
+    e.preventDefault();
+  });
+
+  document.addEventListener('pointermove', e => {
+    if (!drag) return;
+    if (!drag.started) {
+      // 4px 阈值：区分「点手柄」与「开始拖」。
+      if (Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) < 4) return;
+      startDrag();
+    }
+    moveDrag(e);
+  });
+
+  document.addEventListener('pointerup', () => {
+    if (!drag) return;
+    if (drag.started) finishDrag();
+    cleanupDrag();
+  });
+  document.addEventListener('pointercancel', cleanupDrag);
+
+  function startDrag() {
+    const d = drag;
+    const cfg = variants[variant];
+    d.started = true;
+    document.body.classList.add('is-dragging');
+
+    const ghost = d.row.cloneNode(true);
+    ghost.classList.add('ghost');
+    ghost.classList.remove('row');
+    ghost.removeAttribute('data-id');
+    ghost.style.width = d.rect.width + 'px';
+    ghost.style.left = d.rect.left + 'px';
+    ghost.style.top = d.rect.top + 'px';
+    ghost.querySelectorAll('input, button').forEach(el => { el.disabled = true; });
+    if (cfg.ghost === 'pill') {
+      const g = groups.find(x => x.id === d.id);
+      ghost.classList.add('pill');
+      ghost.innerHTML = '<span class="pill-dot"></span><span>' + g.name + '</span><span class="pill-hint">松开放置</span>';
+    } else {
+      ghost.classList.add('card');
+    }
+    document.body.appendChild(ghost);
+    d.ghost = ghost;
+
+    if (cfg.marker === 'line') {
+      const line = document.createElement('div');
+      line.className = 'insert-line';
+      list.appendChild(line);
+      d.line = line;
+      d.row.classList.add('drag-source');
+    } else if (cfg.marker === 'slot') {
+      const ph = document.createElement('div');
+      ph.className = 'placeholder';
+      list.insertBefore(ph, d.row);
+      d.ph = ph;
+      d.row.style.display = 'none';
+    } else {
+      d.row.classList.add('drag-source');
+    }
+  }
+
+  function moveDrag(e) {
+    const d = drag;
+    const dx = e.clientX - d.startX;
+    const dy = e.clientY - d.startY;
+    const rotate = d.ghost.classList.contains('pill') ? 0 : 1.5;
+    d.ghost.style.transform = 'translate3d(' + dx + 'px,' + dy + 'px,0) rotate(' + rotate + 'deg)';
+    updateTarget(e);
+  }
+
+  // 落点索引 = 插入到「去掉源行后的数组」的第几位，正好等于最终下标。
+  function updateTarget(e) {
+    const d = drag;
+    const rows = Array.from(list.querySelectorAll('.row'))
+      .filter(r => r !== d.row && r.style.display !== 'none');
+    let target = rows.length;
+    for (let i = 0; i < rows.length; i++) {
+      const rect = rows[i].getBoundingClientRect();
+      if (e.clientY < rect.top + rect.height / 2) { target = i; break; }
+    }
+    d.target = target;
+    rows.forEach(r => r.classList.remove('drop-target', 'drop-end'));
+
+    const cfg = variants[variant];
+    if (cfg.marker === 'line') {
+      const listTop = list.getBoundingClientRect().top;
+      let y;
+      if (!rows.length) y = 10;
+      else if (target === 0) y = rows[0].getBoundingClientRect().top - listTop - 3;
+      else if (target === rows.length) y = rows[rows.length - 1].getBoundingClientRect().bottom - listTop + 3;
+      else {
+        const a = rows[target - 1].getBoundingClientRect();
+        const b = rows[target].getBoundingClientRect();
+        y = (a.bottom + b.top) / 2 - listTop;
+      }
+      d.line.style.top = y + 'px';
+    } else if (cfg.marker === 'slot') {
+      const ref = rows[target];
+      if (ref) list.insertBefore(d.ph, ref); else list.appendChild(d.ph);
+    } else {
+      const row = rows[Math.min(target, rows.length - 1)];
+      if (row) row.classList.add(target === rows.length ? 'drop-end' : 'drop-target');
+    }
+  }
+
+  function finishDrag() {
+    const from = groups.findIndex(g => g.id === drag.id);
+    if (from < 0) return;
+    const [item] = groups.splice(from, 1);
+    groups.splice(drag.target, 0, item);
+    render();
+  }
+
+  function cleanupDrag() {
+    if (!drag) return;
+    document.body.classList.remove('is-dragging');
+    if (drag.ghost) drag.ghost.remove();
+    if (drag.line) drag.line.remove();
+    if (drag.ph) drag.ph.remove();
+    if (drag.row) {
+      drag.row.style.display = '';
+      drag.row.classList.remove('drag-source', 'drop-target', 'drop-end');
+    }
+    Array.from(list.querySelectorAll('.row')).forEach(r => r.classList.remove('drop-target', 'drop-end'));
+    try { drag.handle.releasePointerCapture(drag.pointerId); } catch (_) { /* 已释放 */ }
+    drag = null;
+  }
+
+  // 方案切换 / 主题 / 底部动作
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    if (drag) return;
+    applyVariant(tab.dataset.variant);
+  }));
+
+  document.getElementById('theme-toggle').addEventListener('click', e => {
+    const root = document.documentElement;
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    e.currentTarget.textContent = next === 'dark' ? '☀ 浅色' : '☾ 深色';
+  });
+
+  document.getElementById('reset-order').addEventListener('click', () => {
+    if (drag) return;
+    groups = clone(initial);
+    saveStatus.textContent = '';
+    render();
+  });
+
+  document.getElementById('save-order').addEventListener('click', () => {
+    if (drag) return;
+    saveStatus.textContent = '已保存（演示）';
+    window.setTimeout(() => { saveStatus.textContent = ''; }, 1600);
+  });
+
+  render();
+  applyVariant('line');
+})();
+</script>
+</body>
+</html>

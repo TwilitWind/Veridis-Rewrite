@@ -283,23 +283,34 @@
     padding: var(--blai-row-pad) var(--blai-space-2);
 }
 
+/* 绑定行高亮：圆角内缩，底色左右各留一段空白，不紧贴文案；
+   松手用 press-out 时长淡出，按下 press-in 即时给反馈。 */
 #blai-purifier-popup .blai-tools-binding-main-action {
     width: 100%;
     min-width: 0;
-    padding: 0;
+    margin-inline: calc(-1 * var(--blai-hit-pad-x));
+    padding: var(--blai-hit-pad-y) var(--blai-hit-pad-x);
     border: 0;
+    border-radius: var(--blai-highlight-radius);
     background: transparent;
     color: var(--text-main);
     box-sizing: border-box;
     font: inherit;
     text-align: left;
     cursor: pointer;
+    transition: background-color var(--blai-duration-press-out) var(--blai-ease-out),
+                color var(--blai-duration-press-out) var(--blai-ease-out);
 }@media (hover: hover) {
 
 
 #blai-purifier-popup .blai-tools-binding-main-action:hover {
     background: var(--blai-state-hover-bg);
+    transition-duration: var(--blai-duration-press-in);
 }
+}
+
+#blai-purifier-popup .blai-tools-binding-main-action:active {
+    transition-duration: var(--blai-duration-press-in);
 }
 
 #blai-purifier-popup .blai-tools-binding-main-action.is-disabled {

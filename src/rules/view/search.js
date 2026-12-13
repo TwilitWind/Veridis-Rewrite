@@ -314,7 +314,7 @@ function buildRegexReplacementChip(value = '') {
         <div class="blai-regex-replacement-chip" data-index="0">
             <button type="button" class="blai-regex-replacement-chip-main" data-index="0" title="点击编辑替换项"></button>
             <button type="button" class="blai-regex-replacement-chip-remove" data-index="0" title="删除替换项">
-                <i class="fas fa-times"></i>
+                <i class="blai-ico blai-ico-x"></i>
             </button>
         </div>
     `);
@@ -347,7 +347,7 @@ export function syncRegexReplacementInputState() {
     if ($items.length === 0 && isRegexEditorVisible) {
         $container.append(`
             <div class="blai-regex-replacement-empty" aria-live="polite">
-                <i class="fas fa-eraser"></i>
+                <i class="blai-ico blai-ico-eraser"></i>
                 <span>未添加替换项，命中后将直接删除。</span>
             </div>
         `);
@@ -452,7 +452,7 @@ export function renderRuleSearchHistoryHtml() {
     const chips = history.map((keyword) => `
         <span class="blai-rule-search-history-chip">
             <button type="button" class="blai-rule-search-history-item" data-keyword="${safeHtml(keyword)}">${safeHtml(keyword)}</button>
-            <button type="button" class="blai-rule-search-history-remove" data-keyword="${safeHtml(keyword)}" title="移除这条记录" aria-label="移除搜索记录"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+            <button type="button" class="blai-rule-search-history-remove" data-keyword="${safeHtml(keyword)}" title="移除这条记录" aria-label="移除搜索记录"><i class="blai-ico blai-ico-x" aria-hidden="true"></i></button>
         </span>`).join('');
     return `
         <div class="blai-rule-search-history">

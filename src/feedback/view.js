@@ -130,7 +130,7 @@ export function renderFeedbackForm(slots = {}) {
                     <h3 id="blai-feedback-attachments-title">可选诊断附件</h3>
                     <p>仅附上你勾选的诊断信息。</p>
                     ${diagnosticAttachment('已启用的扩展与脚本', 'installedEnabledExtensions', true, '包含第三方扩展和酒馆助手全局脚本，不附加脚本正文。')}
-                    ${diagnosticAttachment('运行日志', 'runtimeLog', true, '包含本插件记录的结构化运行事件，不含提示词、请求正文或模型回复。')}
+                    ${diagnosticAttachment('运行日志', 'runtimeLog', true, '包含词汇映射记录的结构化运行事件，不含提示词、请求正文或模型回复。')}
                     ${diagnosticAttachment('失败记录 · 最新', 'deepCleanLatestFailure', Boolean(slots.latestFailure))}
                     ${diagnosticAttachment('失败记录 · 更早', 'deepCleanPreviousFailure', Boolean(slots.previousFailure))}
                     ${diagnosticAttachment('成功记录 · 最近', 'deepCleanLastSuccess', Boolean(slots.lastSuccess))}
@@ -140,7 +140,7 @@ export function renderFeedbackForm(slots = {}) {
                             <p id="blai-feedback-files-help">最多 5 个，每个不超过 10 MiB；支持图片、PDF、文本和 JSON。只有你选择的文件会随反馈提交。</p>
                         </div>
                         <input id="blai-feedback-files" name="feedbackFiles" type="file" multiple accept="image/*,application/pdf,text/*,application/json" aria-describedby="blai-feedback-files-help">
-                        <button id="blai-feedback-files-trigger" class="blai-feedback-file-trigger" type="button" aria-controls="blai-feedback-files"><i class="fas fa-paperclip" aria-hidden="true"></i><span>选择文件</span></button>
+                        <button id="blai-feedback-files-trigger" class="blai-feedback-file-trigger" type="button" aria-controls="blai-feedback-files"><i class="blai-ico blai-ico-paperclip" aria-hidden="true"></i><span>选择文件</span></button>
                     </div>
                 </section>
 
@@ -218,22 +218,22 @@ export function renderRuntimeLog() {
                     <p>${descending ? '按发生时间倒序' : '按发生顺序'}记录最近 100 条运行事件，时间取设备当前时区。同一秒内连续重复的空转事件会合并成一行。</p>
                 </div>
                 ${logActionGroup([
-                    logActionButton('blai-feedback-log-order', descending ? 'fas fa-arrow-down-wide-short' : 'fas fa-arrow-up-wide-short', descending ? '日期倒序' : '日期正序', {
+                    logActionButton('blai-feedback-log-order', descending ? 'blai-ico blai-ico-arrow-down-wide-narrow' : 'blai-ico blai-ico-arrow-up-wide-narrow', descending ? '日期倒序' : '日期正序', {
                         pressed: descending,
                         iconOnly: true,
                         title: descending ? '当前为日期倒序，点击切换为日期正序' : '当前为日期正序，点击切换为日期倒序',
                     }),
-                    logActionButton('blai-feedback-log-copy', 'fa-regular fa-copy', '复制运行日志', {
+                    logActionButton('blai-feedback-log-copy', 'blai-ico blai-ico-copy', '复制运行日志', {
                         iconOnly: true,
                         disabled: !hasEntries,
                         title: '复制运行日志到剪贴板',
                     }),
-                    logActionButton('blai-feedback-log-export', 'fas fa-file-arrow-down', '导出运行日志', {
+                    logActionButton('blai-feedback-log-export', 'blai-ico blai-ico-file-down', '导出运行日志', {
                         iconOnly: true,
                         disabled: !hasEntries,
                         title: '导出运行日志为文本文件',
                     }),
-                    logActionButton('blai-feedback-clear-log', 'fas fa-eraser', '清空运行日志', {
+                    logActionButton('blai-feedback-clear-log', 'blai-ico blai-ico-eraser', '清空运行日志', {
                         danger: true,
                         iconOnly: true,
                         disabled: !hasEntries,
@@ -255,19 +255,19 @@ export function renderAiContext() {
     content.innerHTML = `
         <section class="blai-feedback-local-view">
             <header class="blai-feedback-local-heading">
-                <div><h2>模型返回</h2><p>查看本插件实际发送的请求及返回结果。其中可能包含提示词、上下文和模型回复，仅在本地显示。</p></div>
+                <div><h2>模型返回</h2><p>查看词汇映射实际发送的请求及返回结果。其中可能包含提示词、上下文和模型回复，仅在本地显示。</p></div>
                 ${logActionGroup([
-                    logActionButton('blai-ai-monitor-copy', 'fa-regular fa-copy', '复制模型返回', {
+                    logActionButton('blai-ai-monitor-copy', 'blai-ico blai-ico-copy', '复制模型返回', {
                         iconOnly: true,
                         disabled: !hasEntries,
                         title: '复制模型返回到剪贴板',
                     }),
-                    logActionButton('blai-ai-monitor-export', 'fas fa-file-arrow-down', '导出模型返回', {
+                    logActionButton('blai-ai-monitor-export', 'blai-ico blai-ico-file-down', '导出模型返回', {
                         iconOnly: true,
                         disabled: !hasEntries,
                         title: '导出模型返回为文本文件',
                     }),
-                    logActionButton('blai-ai-monitor-clear', 'fas fa-eraser', '清空模型返回', {
+                    logActionButton('blai-ai-monitor-clear', 'blai-ico blai-ico-eraser', '清空模型返回', {
                         danger: true,
                         iconOnly: true,
                         disabled: !hasEntries,
@@ -321,17 +321,17 @@ export function renderDeepCleanDiagnostics(slots = {}) {
                     <p>仅显示本地保存的安全执行信息。</p>
                 </div>
                 ${logActionGroup([
-                    logActionButton('blai-feedback-diagnostics-copy', 'fa-regular fa-copy', '复制清理诊断', {
+                    logActionButton('blai-feedback-diagnostics-copy', 'blai-ico blai-ico-copy', '复制清理诊断', {
                         iconOnly: true,
                         disabled: !hasEntries,
                         title: '复制清理诊断到剪贴板',
                     }),
-                    logActionButton('blai-feedback-diagnostics-export', 'fas fa-file-arrow-down', '导出清理诊断', {
+                    logActionButton('blai-feedback-diagnostics-export', 'blai-ico blai-ico-file-down', '导出清理诊断', {
                         iconOnly: true,
                         disabled: !hasEntries,
                         title: '导出清理诊断为文本文件',
                     }),
-                    logActionButton('blai-feedback-clear-deep-clean', 'fas fa-eraser', '清空清理诊断', {
+                    logActionButton('blai-feedback-clear-deep-clean', 'blai-ico blai-ico-eraser', '清空清理诊断', {
                         danger: true,
                         iconOnly: true,
                         disabled: !hasEntries,

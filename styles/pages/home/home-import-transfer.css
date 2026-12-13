@@ -128,7 +128,8 @@
     min-height: var(--blai-size-28);
     height: var(--blai-size-28);
     padding: 0;
-    color: var(--text-secondary);
+    color: var(--text-main);
+    font-size: var(--blai-fs-control-icon);
 }@media (hover: hover) {
 
 

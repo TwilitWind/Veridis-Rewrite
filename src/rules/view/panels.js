@@ -71,7 +71,7 @@ export function renderSubrulesToModal() {
         if (remark) {
             remarkHTML = `
                 <div class="blai-subrule-remark">
-                    <i class="fas fa-info-circle" aria-hidden="true"></i><span class="blai-subrule-remark-text">${safeHtml(remark)}</span>
+                    <i class="blai-ico blai-ico-info" aria-hidden="true"></i><span class="blai-subrule-remark-text">${safeHtml(remark)}</span>
                 </div>
             `;
         }
@@ -88,25 +88,25 @@ export function renderSubrulesToModal() {
                         ${rewriteBadge}
                     </div>
                     <div class="blai-subrule-actions">
-                        <button class="blai-subrule-move-btn blai-subrule-action-btn" type="button" data-subrule-action="up" data-index="${i}" title="上移" aria-label="上移" ${moveUpDisabled}${moveInlineHidden}><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
-                        <button class="blai-subrule-move-btn blai-subrule-action-btn" type="button" data-subrule-action="down" data-index="${i}" title="下移" aria-label="下移" ${moveDownDisabled}${moveInlineHidden}><i class="fas fa-arrow-down" aria-hidden="true"></i></button>
-                        <button class="blai-edit-subrule-btn blai-subrule-action-btn" type="button" data-index="${i}" title="编辑规则" aria-label="编辑规则"><i class="fas fa-pen" aria-hidden="true"></i></button>
+                        <button class="blai-subrule-move-btn blai-subrule-action-btn" type="button" data-subrule-action="up" data-index="${i}" title="上移" aria-label="上移" ${moveUpDisabled}${moveInlineHidden}><i class="blai-ico blai-ico-arrow-up" aria-hidden="true"></i></button>
+                        <button class="blai-subrule-move-btn blai-subrule-action-btn" type="button" data-subrule-action="down" data-index="${i}" title="下移" aria-label="下移" ${moveDownDisabled}${moveInlineHidden}><i class="blai-ico blai-ico-arrow-down" aria-hidden="true"></i></button>
+                        <button class="blai-edit-subrule-btn blai-subrule-action-btn" type="button" data-index="${i}" title="编辑规则" aria-label="编辑规则"><i class="blai-ico blai-ico-pencil" aria-hidden="true"></i></button>
                         <div class="blai-subrule-menu-wrap">
-                            <button class="blai-subrule-menu-toggle blai-subrule-action-btn" type="button" data-index="${i}" title="更多操作" aria-label="更多操作" aria-haspopup="true" aria-expanded="false"><i class="fas fa-ellipsis-vertical" aria-hidden="true"></i></button>
+                            <button class="blai-subrule-menu-toggle blai-subrule-action-btn" type="button" data-index="${i}" title="更多操作" aria-label="更多操作" aria-haspopup="true" aria-expanded="false"><i class="blai-ico blai-ico-ellipsis-vertical" aria-hidden="true"></i></button>
                             <div class="blai-subrule-menu" data-index="${i}" hidden>
-                                <button type="button" class="blai-subrule-menu-item" data-subrule-action="up" data-index="${i}" ${moveUpMenuHidden}${moveMenuHidden}><i class="fas fa-arrow-up" aria-hidden="true"></i>上移</button>
-                                <button type="button" class="blai-subrule-menu-item" data-subrule-action="down" data-index="${i}" ${moveDownMenuHidden}${moveMenuHidden}><i class="fas fa-arrow-down" aria-hidden="true"></i>下移</button>
-                                <button type="button" class="blai-subrule-menu-item" data-subrule-action="copy" data-index="${i}"><i class="fas fa-clone" aria-hidden="true"></i>复制</button>
-                                <button type="button" class="blai-subrule-menu-item" data-subrule-action="transfer" data-index="${i}"><i class="fas fa-arrows-turn-right" aria-hidden="true"></i><span aria-hidden="true">移动</span><span class="blai-visually-hidden">移至其他规则分组</span></button>
-                                <button type="button" class="blai-subrule-menu-item" data-subrule-action="remark" data-index="${i}"><i class="fas fa-comment-dots" aria-hidden="true"></i>备注</button>
-                                <button type="button" class="blai-subrule-menu-item blai-subrule-menu-item--danger" data-subrule-action="delete" data-index="${i}"><i class="fas fa-trash" aria-hidden="true"></i>删除</button>
+                                <button type="button" class="blai-subrule-menu-item" data-subrule-action="up" data-index="${i}" ${moveUpMenuHidden}${moveMenuHidden}><i class="blai-ico blai-ico-arrow-up" aria-hidden="true"></i>上移</button>
+                                <button type="button" class="blai-subrule-menu-item" data-subrule-action="down" data-index="${i}" ${moveDownMenuHidden}${moveMenuHidden}><i class="blai-ico blai-ico-arrow-down" aria-hidden="true"></i>下移</button>
+                                <button type="button" class="blai-subrule-menu-item" data-subrule-action="copy" data-index="${i}"><i class="blai-ico blai-ico-copy" aria-hidden="true"></i>复制</button>
+                                <button type="button" class="blai-subrule-menu-item" data-subrule-action="transfer" data-index="${i}"><i class="blai-ico blai-ico-corner-up-right" aria-hidden="true"></i><span aria-hidden="true">移动</span><span class="blai-visually-hidden">移至其他规则分组</span></button>
+                                <button type="button" class="blai-subrule-menu-item" data-subrule-action="remark" data-index="${i}"><i class="blai-ico blai-ico-message-circle-more" aria-hidden="true"></i>备注</button>
+                                <button type="button" class="blai-subrule-menu-item blai-subrule-menu-item--danger" data-subrule-action="delete" data-index="${i}"><i class="blai-ico blai-ico-trash-2" aria-hidden="true"></i>删除</button>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="blai-subrule-preview">
                     <span class="blai-subrule-preview-source">${tPreview}</span>
-                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    <i class="blai-ico blai-ico-arrow-right" aria-hidden="true"></i>
                     <span class="blai-subrule-preview-replacement">${rPreview}</span>
                 </div>
                 ${remarkHTML}
@@ -182,7 +182,7 @@ export function openEditModal(index = -1, options = {}) {
     const modal = $('#blai-rule-edit-modal');
 
     if (index === -1) {
-        $('#blai-edit-modal-title').text('新增规则分组');
+        $('#blai-edit-modal-title').text('新建分组');
         $('#blai-edit-name').val('');
         rulesUiState.currentEditingSubrules = [{ targets: [], replacements: [], mode: 'simple', enabled: true, isEditing: false }];
     } else {

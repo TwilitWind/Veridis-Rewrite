@@ -35,14 +35,14 @@ export function renderBindingHistory() {
         const $groupBody = $('<div>', { class: 'blai-binding-history-group-body' });
         if (!items.length) {
             const $empty = $('<p>', { class: 'blai-binding-history-empty' });
-            $('<i>', { class: 'fas fa-inbox', 'aria-hidden': 'true' }).appendTo($empty);
+            $('<i>', { class: 'blai-ico blai-ico-inbox', 'aria-hidden': 'true' }).appendTo($empty);
             $('<span>', { text: group.empty }).appendTo($empty);
             $empty.appendTo($groupBody);
         } else {
             items.forEach((entry) => {
                 const $row = $('<div>', { class: 'blai-binding-history-row' });
                 $('<span>', { class: 'blai-binding-history-name', text: entry.name || '未命名' }).appendTo($row);
-                $('<i>', { class: 'fas fa-arrow-right blai-binding-history-arrow', 'aria-hidden': 'true' }).appendTo($row);
+                $('<i>', { class: 'blai-ico blai-ico-arrow-right blai-binding-history-arrow', 'aria-hidden': 'true' }).appendTo($row);
                 $('<span>', { class: 'blai-binding-history-preset', text: entry.presetName }).appendTo($row);
                 if (!entry.valid) {
                     $('<span>', { class: 'blai-binding-history-badge', text: '预设已删除' }).appendTo($row);
@@ -57,7 +57,7 @@ export function renderBindingHistory() {
                     'data-binding-name': entry.name || '未命名',
                     'data-binding-preset': entry.presetName,
                 })
-                    .append($('<i>', { class: 'fas fa-xmark', 'aria-hidden': 'true' }))
+                    .append($('<i>', { class: 'blai-ico blai-ico-x', 'aria-hidden': 'true' }))
                     .appendTo($row);
                 $groupBody.append($row);
             });

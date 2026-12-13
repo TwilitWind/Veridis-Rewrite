@@ -11,7 +11,7 @@ import { isAssistantMessage } from '../diff/tracking.js';
 import { getMessageIndexFromEvent, setCurrentSwipeText } from '../chat/messageBranch.js';
 import { clearMessageDiffMeta, deleteMessageDiffSwipe, getMessageDiffMeta, isMessageDiffReverted } from '../diff/messageMeta.js';
 import { recordManualEditSession } from '../diff/manualEditSessions.js';
-import { omitVariableUpdates } from '../text/variableUpdates.js';
+import { stripNonBody } from '../text/nonBody.js';
 import { queueIncrementalChatSave } from '../chat/persistence.js';
 import { markHostChatDirtyFromIndex } from '../integrations/tauriTavern.js';
 import { getCurrentCharacterContext, getCurrentChatIdentity } from './context.js';
@@ -179,8 +179,8 @@ export function bindHostLifecycleEvents() {
                 if (getAppContext().chat?.[index] !== msg) return;
                 const meta = getMessageDiffMeta(msg);
                 if (meta && !isMessageDiffReverted(msg)) {
-                    const baseline = omitVariableUpdates(meta.programMes ?? '');
-                    const current = omitVariableUpdates(msg.mes ?? '');
+                    const baseline = stripNonBody(meta.programMes ?? '');
+                    const current = stripNonBody(msg.mes ?? '');
                     if (recordManualEditSession(msg, baseline, current)) {
                         markHostChatDirtyFromIndex(index);
                         queueIncrementalChatSave();

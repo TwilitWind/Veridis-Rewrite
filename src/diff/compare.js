@@ -1,6 +1,8 @@
 /** 按需的差异文档呈现与共享的深度净化文本原语；不涉及消息状态。 */
 import { splitTextRangeIntoSentences } from '../text/sentences.js';
 import { collectVariableUpdateRanges } from '../text/variableUpdates.js';
+import { collectReasoningChainRanges } from '../text/reasoningChains.js';
+import { mergeRanges } from '../text/ranges.js';
 import { collectAiScopeSegments } from '../aiRewrite/matching.js';
 
 export function escapeHtml(value = '') {
@@ -176,7 +178,19 @@ function projectDifferenceText(value) {
     const parts = [];
     let sourceStart = 0;
     let offset = 0;
-    for (const range of [...collectVariableUpdateRanges(source), { start: source.length, end: source.length }]) {
+    // 比较投影阶段剔除两类"非正文载荷"：MVU 变量更新块、模型原生思维链块。
+    // 思维链（<think>/<thinking>/<think-nyae> 等）会被规则当正文整段删除，
+    // 若参与比较就会在净化对比里冒出一大堆"删掉为空"的占位片段。
+    // 两侧文本都剔除、坐标仍映射回原文，片段/全文模式都不出现，撤回定位也不受影响。
+    const omittedRanges = [
+        ...mergeRanges([
+            ...collectVariableUpdateRanges(source),
+            ...collectReasoningChainRanges(source),
+        ]),
+        // 零长哨兵负责收尾剩余正文；mergeRanges 只保留 start < end，故在合并后单独追加。
+        { start: source.length, end: source.length },
+    ];
+    for (const range of omittedRanges) {
         if (sourceStart < range.start) {
             const text = source.slice(sourceStart, range.start);
             spans.push({ sourceStart, start: offset, end: offset + text.length });

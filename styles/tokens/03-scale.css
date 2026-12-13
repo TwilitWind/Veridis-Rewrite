@@ -67,15 +67,15 @@
   /* 等宽流程/计数文字：低于浅字档，双端固定，不跟随 5 档整体放大。 */
   --blai-fs-mono-template: 9px;
   --blai-fs-mono-counter: 10px;
+  /* 次级入口图标（AI 设置行 chevron、消息对比 history）：双端固定 11px，
+     不跟随手机字号放大，避免图标比入口文字还显眼。 */
+  --blai-fs-entry-icon: 11px;
 
 
   /* 字重：正文正常 400、按钮等控件中等 500、小标题加粗 600。 */
   --blai-weight-normal: 400;
   --blai-weight-medium: 500;
   --blai-weight-bold: 600;
-  /* Font Awesome 字形专用：'Font Awesome 6 Free' 的 Solid 字形必须 900 才渲染。
-     这不是正文排版字重，只用于图标伪元素，正文一律走上面两类。 */
-  --blai-weight-icon: 900;
 
   /* 动效节奏：短、快、不回弹；参考 Material Motion 的非对称节奏——退场比进场更短。 */
  --blai-duration-fast: 80ms;  /* 淡出、菜单、toast 退场 */
@@ -83,6 +83,17 @@
  --blai-duration-slow: 140ms; /* 弹卡、toast 与有位移的过渡 */
  /* 切页用独立短时长：全屏页面淡入淡出的等待最容易被感知，缩短后仍保留 fade through。 */
   --blai-ease-out: cubic-bezier(.22, .61, .36, 1); /* 平滑减速，不过冲回弹 */
+  /* 行入口 / 整行按钮的点击高亮：进场略快、退场稍慢，松手后底色自然淡掉，
+     不再瞬间抽走（用户明确要求"高亮态消失舒服"，不追求极短时长）。
+     只用于这类局部底色，不改变页面 / 弹窗切换的即时性。 */
+  --blai-duration-press-in: 90ms;
+  --blai-duration-press-out: 200ms;
+  /* 可点控件高亮底的统一几何：顶栏文字按钮、底栏导航项、整行入口共用同一组留白，
+     底色上下左右都不贴文案。改一处全局生效，不再逐控件写 padding 补丁。 */
+  --blai-highlight-radius: var(--blai-radius-8);
+  --blai-hit-pad-x: var(--blai-space-10);
+  --blai-hit-pad-y: var(--blai-space-4);
+  --blai-highlight-inset-x: var(--blai-hit-pad-x);
 
   /* 层级阶梯：全部浮层只从这里取值，不要在页面文件里写裸 z-index。
      从低到高：组件内部 < 页面浮层 < 导览 < 主面板/弹窗 < 菜单浮层 < toast。
@@ -101,7 +112,22 @@
   --blai-z-toast: 2147483647;     /* toast：最高层，盖住所有弹窗 */
 
   /* 交互控件的重复几何，收成单一出处：改写一处全站同步，避免各页写各自的字面量。 */
-  --blai-focus-offset: 2px;       /* :focus-visible 描边与控件的间距（按钮/开关/菜单项一致） */
+  --blai-focus-offset: 2px;       /* :focus-visible 描边与控件的间距（按钮/开关/菜单项统一） */
+  /* 图标 + 同排文字的垂直居中：统一走 flex 交叉轴，不再靠 vertical-align / transform 补偿。
+     所有此类行只引用这两个 token，行高与对齐力度只在 tokens 调；跨模块间距仍用各自的 *-gap。 */
+  --blai-icon-row-align: center;
+  --blai-icon-row-line-height: 1;
+  /* 仅给无法改成 flex 的 inline 图标/复选框用的唯一 em 级基线补偿。
+     flex 行会忽略 vertical-align，不受它影响；新代码优先把图标与文字放进 flex 行。 */
+  --blai-icon-inline-shift: -0.125em;
+  /* UI 图标字号只有两档，看这两行就知道图标该取哪档，不必逐处试 font-size：
+     - follow（通用同字号）：图标跟随所在行文字，基类 .blai-ico 默认取这一档，绝大多数图标不用单独声明。
+     - emphasis（导航强调）：只给「弹窗标题左侧返回箭头」「设置行右箭头（附加 / 生成参数）」两类 chevron，
+       双端固定 18px。线性 chevron 笔画细、墨迹面积远小于中文实心字，几何同字号时视觉明显偏小
+       （这是字形差异、不是字号设错），按「图标比同行文字大一圈」的光学补偿惯例放大一档。
+       垂直对齐仍走 icon-row 的 align / line-height token，不靠基线补偿。 */
+  --blai-icon-fs-follow: 1em;
+  --blai-icon-fs-emphasis: var(--blai-fs-hero);
   --blai-ring-inset: inset 0 0 0 var(--blai-border-1); /* 1px 内描边环，颜色由使用处叠加 */
   --blai-ring-focus: 0 0 0 var(--blai-border-1); /* 焦点环统一 1px、画在边框外侧不占内容区；避免 inset 时多出的宽度压进文字 */
   /* 说明按钮与说明气泡：工具页与 API 页共用同一套几何。 */
@@ -110,6 +136,8 @@
   --blai-info-popover-gap: var(--blai-space-8);
   --blai-info-popover-pad: var(--blai-space-12);
   --blai-info-popover-radius: var(--blai-radius-10);
+  /* 说明气泡是长文本：双端各自限高，超出部分滚动，不挤占正文。 */
+  --blai-info-popover-max-height: min(360px, 60vh);
   /* 纯 CSS 开关：轨道与滑块尺寸只在这里定义，组件文件不再写字面量。 */
   --blai-switch-track-width: var(--blai-size-32);
   --blai-switch-track-height: var(--blai-size-18);
@@ -403,6 +431,8 @@
   --blai-modal-btn-pad: var(--blai-btn-pad);
   /* 手机端只关模糊，压暗值仍与桌面共用。 */
   --blai-scrim-blur: 0px;
+  /* 手机说明气泡比桌面矮一档，留出正文可视区。 */
+  --blai-info-popover-max-height: min(300px, 52vh);
 }
 
 /* 手机端弹窗卡片与全局页头同档（14px）。必须与桌面 token 用同一选择器列表，
@@ -437,6 +467,7 @@
 
 #blai-purifier-popup.blai-app-shell .bottom-nav {
   --blai-nav-minh: var(--blai-size-36);
+  /* 导航项无高亮底、不再需要内部留白，容器 pad-y 回到加胶囊之前的档位。 */
   --blai-nav-pad-y: var(--blai-space-10);
   --blai-nav-pad-x: var(--blai-space-6);
 }

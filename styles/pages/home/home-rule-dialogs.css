@@ -243,7 +243,7 @@
 
 #blai-rule-edit-modal .blai-edit-filter-trigger {
     display: inline-flex;
-    align-items: center;
+    align-items: var(--blai-icon-row-align);
     /* 「漏斗 全部 ⌄」是一个整体：内部 4px，到叉号才用控件间距 12px。
        内部若也用 12px，「全部」和箭头会像两个独立项，产生歧义。 */
     gap: var(--blai-space-4);
@@ -255,8 +255,9 @@
     background: none;
     color: var(--text-main);
     font-size: var(--blai-fs-control);
-    font-weight: var(--blai-weight-bold);
-    line-height: 1.3;
+    /* 顶栏右侧筛选文案不抢标题层级：常规字重，选中态仍用强调色标识。 */
+    font-weight: var(--blai-weight-normal);
+    line-height: var(--blai-icon-row-line-height);
     white-space: nowrap;
     cursor: pointer;
 }@media (hover: hover) {
@@ -283,7 +284,7 @@
 #blai-rule-edit-modal .blai-edit-filter-label,
 #blai-rule-edit-modal .blai-edit-filter-arrow {
     flex: none;
-    line-height: 1;
+    line-height: var(--blai-icon-row-line-height);
 }
 
 #blai-rule-edit-modal .blai-edit-filter-icon {

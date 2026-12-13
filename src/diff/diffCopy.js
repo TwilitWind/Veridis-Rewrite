@@ -21,7 +21,7 @@ const DIFF_SOURCE_LEGEND_ITEMS = [
     { key: 'original', label: '原文', title: '原文' },
     { key: 'program', label: '程序', title: '程序改写', countId: 'blai-diff-stat-program' },
     { key: 'ai', label: 'AI', title: 'AI 改写', countId: 'blai-diff-stat-ai' },
-    { key: 'manual', label: '手改', title: '插件改写后的手动改动', countId: 'blai-diff-stat-manual' },
+    { key: 'manual', label: '手改', title: '插件改写后你在正文里的改动', countId: 'blai-diff-stat-manual' },
 ];
 
 export function mountDiffSourceLegend() {
@@ -30,11 +30,11 @@ export function mountDiffSourceLegend() {
 }
 
 const REWRITE_HELP_ROWS = [
-    ['自动改写', 'AI 回复完成后，插件把净化前的文本记为原文，再按当前模式改写。'],
-    ['新聊天旧消息', '没有改写记录时，可以把当前正文记为原文并立即改写。'],
-    ['撤回后重新净化', '以当前正文为输入，保留你的手动改动；手改后的正文会作为本次对比的原文。'],
-    ['撤回所选', '只处理勾选项；与手改重叠或无法定位的项会跳过。'],
-    ['手改显示', '手改内容会直接标在正文里；关闭编辑消息后统计，一次编辑算 1 次，按几次回车都不额外计数。'],
+    ['自动改写', 'AI 回复完成后，以净化前的文本为原文，按当前模式改写。'],
+    ['新聊天旧消息', '没有改写记录时，可将当前正文记为原文并立即改写。'],
+    ['撤回后重新净化', '以当前正文为输入，保留手改；该正文作为本次对比的原文。'],
+    ['撤回所选', '只处理勾选项；与手改重叠或无法定位的项跳过。'],
+    ['手改显示', '手改直接标在正文里；关闭编辑消息后统计，连续一段算 1 次，与回车次数无关。例如「123」改成「123abc」，abc 分 3 次输入仍算 1 次。'],
 ];
 
 export function renderDiffRewriteHelpHtml() {
@@ -49,7 +49,7 @@ export function mountDiffRewriteHelp() {
 
 export function buildBaselineEmptyHtml() {
     return '<div class="blai-diff-empty">'
-        + '<i class="fa-solid fa-circle-info" aria-hidden="true"></i>'
+        + '<i class="blai-ico blai-ico-info" aria-hidden="true"></i>'
         + '<span class="blai-diff-empty-text">这条消息还没有改写记录。确定正文写好后，可以把它记为原文并立即改写：'
         + '<button id="blai-diff-baseline-btn" type="button" class="blai-icon-btn blai-diff-baseline-btn" aria-label="按当前正文建立净化基线" title="按当前正文建立净化基线">建立基线</button>'
         + '</span></div>';
@@ -60,18 +60,18 @@ export function buildRevertedEmptyHtml(currentText) {
         ? '当前显示为原文。'
         : '当前文本与保留原文不同。';
     return '<div class="blai-diff-empty">'
-        + '<i class="fas fa-shield-halved" aria-hidden="true"></i>'
-        + `<span class="blai-diff-empty-text">此消息已撤回并处于免净化保护状态，${state}重新净化会以当前正文为输入，保留你的手动改动。`
-        + '点击 <span class="blai-diff-inline-action"><i class="fas fa-wand-magic-sparkles blai-diff-inline-icon" aria-hidden="true"></i><span>重新净化文本</span></span>'
+        + '<i class="blai-ico blai-ico-shield-half" aria-hidden="true"></i>'
+        + `<span class="blai-diff-empty-text">此消息已撤回并处于免净化保护状态，${state}重新净化会以当前正文为输入，保留你的手改。`
+        + '点击 <span class="blai-diff-inline-action"><i class="blai-ico blai-ico-wand-sparkles blai-diff-inline-icon" aria-hidden="true"></i><span>重新净化文本</span></span>'
         + '</span></div>';
 }
 
 export function buildRevertedHistoryLostHtml() {
     return '<div class="blai-diff-empty">'
-        + '<i class="fas fa-shield-halved" aria-hidden="true"></i>'
-        + '<span class="blai-diff-empty-text">历史对比文本已超出保留范围。重新净化会以当前正文为输入，保留你的手动改动。'
-        + '点击 <span class="blai-diff-inline-action"><i class="fas fa-wand-magic-sparkles blai-diff-inline-icon" aria-hidden="true"></i><span>重新净化文本</span></span>'
+        + '<i class="blai-ico blai-ico-shield-half" aria-hidden="true"></i>'
+        + '<span class="blai-diff-empty-text">历史对比文本已超出保留范围。重新净化会以当前正文为输入，保留你的手改。'
+        + '点击 <span class="blai-diff-inline-action"><i class="blai-ico blai-ico-wand-sparkles blai-diff-inline-icon" aria-hidden="true"></i><span>重新净化文本</span></span>'
         + '</span></div>';
 }
 
-export const DIFF_PICK_HINT = '手改覆盖或无法定位的项会跳过，正文中的手动改动会保留。';
+export const DIFF_PICK_HINT = '手改覆盖或无法定位的项会跳过，正文中的手改会保留。';

@@ -498,11 +498,14 @@
     box-shadow: none;
     font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-bold);
+    transition: background-color var(--blai-duration-press-out) var(--blai-ease-out),
+                color var(--blai-duration-press-out) var(--blai-ease-out);
 }
 
 #blai-purifier-popup.blai-app-shell .bottom-nav .nav-item.active {
     color: var(--accent-ink);
     font-weight: var(--blai-weight-bold);
+    transition-duration: var(--blai-duration-press-in);
 }
 
 #blai-purifier-popup.blai-app-shell .bottom-nav .nav-item > i {
@@ -514,10 +517,12 @@
    内容区 36px + 上下 10px + 顶边框约 1px，总高约 57px：不回到 60px 厚底栏。 */
 #blai-purifier-popup.blai-app-shell .bottom-nav .nav-item {
     min-height: var(--blai-size-34);
-    padding: 0;
+    padding: var(--blai-space-2) 0;
     gap: var(--blai-space-2);
     font-size: var(--blai-fs-note);
 }
+
+/* 当前页只提亮文字与图标（与桌面端同一套强调色），不铺常驻背景胶囊。 */
 
 #blai-purifier-popup.blai-app-shell .bottom-nav .nav-item > i {
     font-size: var(--blai-fs-sub);

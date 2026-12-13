@@ -260,6 +260,7 @@ export function bindDiffEventHandlers(core) {
         setDiffSearchMode(false, null);
     });
 
+    // 搜索框内部叉号：清空查询与高亮，保持焦点便于继续输入。
     $(document).off('click', '#blai-diff-search-clear').on('click', '#blai-diff-search-clear', (e) => {
         e.preventDefault();
         e.stopPropagation();

@@ -66,11 +66,11 @@ export function renderDeepCleanBatchProgress(progress = {}) {
         const state = index < activeIndex ? 'complete' : (index === activeIndex ? 'active' : 'pending');
         return `
                             <li class="is-${state}">
-                                <span class="blai-deep-clean-pipeline-marker">${state === 'complete' ? '<i class="fas fa-check" aria-hidden="true"></i>' : ''}</span>
+                                <span class="blai-deep-clean-pipeline-marker">${state === 'complete' ? '<i class="blai-ico blai-ico-check" aria-hidden="true"></i>' : ''}</span>
                                 <div>
                                     <strong>${deepCleanSafeHtml(entry.label)}</strong>
                                     ${state === 'active' ? `
-                                        <span>${entry.id === 'ai-processing' ? '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i>' : ''}${deepCleanSafeHtml(measuredProgress ? `${stage} · ${measuredProgress.current.toLocaleString('zh-CN')} / ${measuredProgress.total.toLocaleString('zh-CN')} · ${measuredProgress.percent}%` : stage)}</span>
+                                        <span>${entry.id === 'ai-processing' ? '<i class="blai-ico blai-ico-loader-circle blai-ico-spin" aria-hidden="true"></i>' : ''}${deepCleanSafeHtml(measuredProgress ? `${stage} · ${measuredProgress.current.toLocaleString('zh-CN')} / ${measuredProgress.total.toLocaleString('zh-CN')} · ${measuredProgress.percent}%` : stage)}</span>
                                         ${measuredProgress ? `<progress class="is-determinate" value="${measuredProgress.current}" max="${measuredProgress.total}" aria-label="${deepCleanSafeHtml(stage)}"></progress>` : ''}
                                     ` : ''}
                                 </div>
@@ -119,20 +119,20 @@ export function renderDeepCleanComplete(summary = {}) {
     let description = skipped > 0
         ? `本次清理已写入 ${applied} 个内容项，${skipped} 个已跳过。`
         : `本次清理已写入 ${applied} 个内容项。`;
-    let icon = 'fa-check';
+    let icon = 'blai-ico-check';
     if (noHits) {
         title = '没有找到需要清理的内容';
         description = '本次扫描命中 0 个内容项，未写入任何更改。';
-        icon = 'fa-circle-info';
+        icon = 'blai-ico-info';
     } else if (hasFailures) {
         title = '清理已结束，部分内容未写入';
         description = `${applied} 个内容项已写入，${failed} 个未写入；失败项保持原文。`;
-        icon = 'fa-triangle-exclamation';
+        icon = 'blai-ico-triangle-alert';
     }
     setDeepCleanWorkspaceHeader('', '');
     $('#blai-deep-clean-content').html(`
         <section class="blai-deep-clean-state blai-deep-clean-complete-state" aria-label="${deepCleanSafeHtml(title)}">
-            <i class="fas ${icon}" aria-hidden="true"></i>
+            <i class="blai-ico ${icon}" aria-hidden="true"></i>
             <h3>${deepCleanSafeHtml(title)}</h3>
             <p>${deepCleanSafeHtml(description)}</p>
             <div class="blai-deep-clean-completion-summary">

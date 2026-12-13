@@ -3,6 +3,12 @@
    放在样式表最后加载，统一压过各页桌面标题字号与两栏表单声明。 */
 
 @media (max-width: 600px) {
+    /* 手机端下拉更紧凑：列表项间距由 2px 收到 1px。令牌挂在 .blai-scope，
+       弹层菜单挂到 body 时也带这个类，所以页面内下拉与浮层菜单一并生效。 */
+    .blai-scope {
+        --blai-dropdown-gap: var(--blai-space-1);
+    }
+
     /* 五个页签共用同一条画布留白：左右从 6px 提到 12px，与上下一致。
        首页规则卡、反馈正文沿用同一变量，避免各页自己漂移。 */
     #blai-purifier-popup.blai-app-shell {
@@ -353,11 +359,11 @@
         min-height: var(--blai-size-36);
     }
 
-    :is(#blai-purifier-popup, .blai-modal-shell, body) :is(.blai-icon-btn, .blai-preset-actions-toggle, .blai-subrule-mini-btn, .blai-global-icon-button, .blai-home-card-pencil, .blai-home-card-menu-toggle) {
+    :is(#blai-purifier-popup, .blai-modal-shell, body) :is(.blai-icon-btn, .blai-subrule-mini-btn, .blai-global-icon-button, .blai-home-card-pencil, .blai-home-card-menu-toggle) {
         position: relative;
     }
 
-    :is(#blai-purifier-popup, .blai-modal-shell, body) :is(.blai-icon-btn, .blai-preset-actions-toggle, .blai-subrule-mini-btn, .blai-global-icon-button, .blai-home-card-pencil, .blai-home-card-menu-toggle)::after {
+    :is(#blai-purifier-popup, .blai-modal-shell, body) :is(.blai-icon-btn, .blai-subrule-mini-btn, .blai-global-icon-button, .blai-home-card-pencil, .blai-home-card-menu-toggle)::after {
         content: "";
         position: absolute;
         top: 50%;

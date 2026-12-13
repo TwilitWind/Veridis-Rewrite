@@ -46,22 +46,27 @@
 #blai-ai-toast-container > .blai-ai-rewrite-toast[data-type="warning"] { background-color: var(--blai-toast-warning-bg); }
 #blai-ai-toast-container > .blai-ai-rewrite-toast[data-type="info"] { background-color: var(--blai-toast-info-bg); }
 
-/* 语义图标与 .blai-toast 一致，用 FA 字形而不是宿主的 png。 */
+/* 语义图标与 .blai-toast 一致，用 Lucide mask 而不是宿主的 png。 */
 #blai-ai-toast-container > .blai-ai-rewrite-toast::before {
     position: absolute;
     left: var(--blai-space-16);
     top: 50%;
     transform: translateY(-50%);
-    font-family: "Font Awesome 6 Free";
-    font-weight: var(--blai-weight-icon);
-    font-size: var(--blai-fs-title);
-    color: var(--blai-toast-ink);
+    width: var(--blai-fs-title);
+    height: var(--blai-fs-title);
+    background-color: var(--blai-toast-ink);
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
     pointer-events: none;
 }
-#blai-ai-toast-container > .blai-ai-rewrite-toast[data-type="success"]::before { content: "\f058"; }
-#blai-ai-toast-container > .blai-ai-rewrite-toast[data-type="error"]::before { content: "\f057"; }
-#blai-ai-toast-container > .blai-ai-rewrite-toast[data-type="warning"]::before { content: "\f071"; }
-#blai-ai-toast-container > .blai-ai-rewrite-toast[data-type="info"]::before { content: "\f05a"; }
+#blai-ai-toast-container > .blai-ai-rewrite-toast[data-type="success"]::before { content: ''; -webkit-mask-image: var(--blai-ico-circle-check); mask-image: var(--blai-ico-circle-check); }
+#blai-ai-toast-container > .blai-ai-rewrite-toast[data-type="error"]::before { content: ''; -webkit-mask-image: var(--blai-ico-circle-x); mask-image: var(--blai-ico-circle-x); }
+#blai-ai-toast-container > .blai-ai-rewrite-toast[data-type="warning"]::before { content: ''; -webkit-mask-image: var(--blai-ico-triangle-alert); mask-image: var(--blai-ico-triangle-alert); }
+#blai-ai-toast-container > .blai-ai-rewrite-toast[data-type="info"]::before { content: ''; -webkit-mask-image: var(--blai-ico-info); mask-image: var(--blai-ico-info); }
 
 #blai-ai-toast-container > .blai-ai-rewrite-toast.blai-ai-rewrite-progress-toast {
     display: grid;
@@ -171,9 +176,10 @@
     align-items: stretch;
 }
 
-/* 全屏提示词编辑器属于大弹窗：卡片走画布底，抬起面只留给输入控件。 */
+/* 全屏提示词编辑器：卡片用容器色，输入框用输入框色，两层靠明度差分开。
+   此前卡片走画布底、输入框也接近画布色，各主题下都看不出字段边界。 */
 #blai-ai-prompt-modal .blai-ai-prompt-modal-card {
-    background: var(--bg-base);
+    background: var(--bg-surface);
     width: 100vw !important;
     height: var(--blai-viewport-h) !important;
     max-width: none !important;
@@ -281,9 +287,14 @@
     margin: 0 !important;
     margin-top: var(--blai-space-4) !important;
     color: var(--text-secondary) !important;
-    /* 标题下引导说明比次级标题小一档，用 body + 次级文字色，不再压到 note 档。 */
-    font-size: var(--blai-fs-body) !important;
+    /* 容器大标题下的说明走 body；二级模块（生成参数）说明降一档到 note，见下方规则。 */
+    font-size: var(--blai-fs-body);
     line-height: 1.45 !important;
+}
+/* 生成参数是二级标题：其说明文字号比容器大标题的说明降一档（note）。
+   选择器比通用规则多一层 id，优先级更高，无需再加 !important。 */
+#blai-purifier-popup.blai-app-shell #blai-ai-generation-section .blai-ai-section-header p {
+    font-size: var(--blai-fs-note);
 }
 
 /* 生成参数标题与说明按钮同排：问号紧贴标题右侧。 */
@@ -692,6 +703,8 @@
     background: var(--blai-field-bg);
 }
 
+/* API Key 的眼睛 / 清空按钮：双端统一正文色，不再用次级灰。
+   key-actions 外层另有字段底色规则，这里只管图标墨色，hover/focus/active 状态各自覆盖。 */
 #blai-purifier-popup.blai-app-shell .blai-ai-embedded-button {
     width: var(--blai-size-32);
     min-width: var(--blai-size-32);
@@ -701,7 +714,7 @@
     border: 0;
     border-radius: var(--blai-radius-sm);
     background: transparent;
-    color: var(--text-secondary);
+    color: var(--text-main);
     box-shadow: none;
 }
 

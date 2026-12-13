@@ -251,8 +251,7 @@
     --blai-dropdown-item-radius: var(--blai-radius-sm);
     --blai-dropdown-item-pad-x: var(--blai-space-10);
     --blai-dropdown-item-height: var(--blai-size-28);
-    /* 图标列固定宽度：不同 Font Awesome 字形本身宽窄不一，若让图标自适应，
-       同一列选项的文字起点会逐个错开；固定列宽后所有行文字严格对齐。 */
+    /* 图标列固定宽度：图标统一 1em 见方，固定列宽让所有行文字起点严格对齐。 */
     --blai-dropdown-icon-slot: var(--blai-size-16);
     /* 下拉列表内的字体一律不加粗；选中态用底色 / 文字色区分，不用字重。 */
     --blai-dropdown-item-weight: var(--blai-weight-normal);

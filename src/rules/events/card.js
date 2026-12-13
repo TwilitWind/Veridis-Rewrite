@@ -2,12 +2,12 @@
 import { getSelectedIndexesFromState, getBatchOperationContext, shouldBatchTransferRule, deleteRulesWithConfirm, renderTagsPreserveBatchSelection, batchMoveRules } from './shared.js';
 import { extensionName } from '../../settings/defaults.js';
 import { getAppContext } from '../../host/appContext.js';
-import { markRulesDataDirty, markRulesUiDirty, rulesUiState } from '.././state.js';
+import { markRulesDataDirty } from '.././state.js';
 import { getRuleActivationWarning, isRuleActivationWarningEnabled } from '.././model.js';
 import { deepClone } from '../../presets/model.js';
 import { showRiskInfoModal } from '../../ui/notifications.js';
 import { closeMenuPopover, getPortalMenu, openMenuPopover } from '../../ui/popover.js';
-import { openEditModal, openTransferModal, renderTags } from '.././view.js';
+import { openEditModal, openTransferModal } from '.././view.js';
 
 export function bindRuleCardEvents() {
     const { extension_settings, saveSettingsDebounced } = getAppContext();
@@ -63,41 +63,19 @@ export function bindRuleCardEvents() {
         closeRuleCardMenu();
         if (!Number.isInteger(index) || index < 0 || index >= rules.length) return;
 
-        if (action === 'up' || action === 'down' || action === 'pin-top' || action === 'pin-bottom') {
-            const isSortMode = rulesUiState.isSortMode === true;
-            if (!isSortMode) {
-                const ctx = getBatchOperationContext(index, rules);
-                if (ctx.shouldBatch) {
-                    if (!batchMoveRules(rules, ctx.selectedIndexes, action)) return;
-                    markRulesDataDirty();
-                    saveSettingsDebounced();
-                    renderTagsPreserveBatchSelection();
-                    return;
-                }
-            }
-            let moved = false;
-            if (action === 'up' && index > 0) {
-                [rules[index - 1], rules[index]] = [rules[index], rules[index - 1]];
-                moved = true;
-            } else if (action === 'down' && index < rules.length - 1) {
-                [rules[index], rules[index + 1]] = [rules[index + 1], rules[index]];
-                moved = true;
-            } else if ((action === 'pin-top' && index > 0) || (action === 'pin-bottom' && index < rules.length - 1)) {
-                const [item] = rules.splice(index, 1);
-                if (action === 'pin-top') rules.unshift(item);
-                else rules.push(item);
-                moved = true;
-            }
-            if (!moved) return;
-            if (isSortMode) {
-                // 排序模式的改动只在点「完成」时落盘；这里只重画，不碰预设快照。
-                markRulesUiDirty(true);
-                renderTags();
+        if (action === 'up' || action === 'down') {
+            const ctx = getBatchOperationContext(index, rules);
+            if (ctx.shouldBatch) {
+                if (!batchMoveRules(rules, ctx.selectedIndexes, action)) return;
             } else {
-                markRulesDataDirty();
-                saveSettingsDebounced();
-                renderTagsPreserveBatchSelection();
+                if (action === 'up' && index <= 0) return;
+                if (action === 'down' && index >= rules.length - 1) return;
+                const target = action === 'up' ? index - 1 : index + 1;
+                [rules[target], rules[index]] = [rules[index], rules[target]];
             }
+            markRulesDataDirty();
+            saveSettingsDebounced();
+            renderTagsPreserveBatchSelection();
             return;
         }
 

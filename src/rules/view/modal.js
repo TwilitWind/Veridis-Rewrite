@@ -20,7 +20,7 @@ export function renderRuleSearchModal() {
     if (!rulesUiState.ruleSearchHasSearched || !keyword) {
         $body.html(`${renderRuleSearchHistoryHtml()}
             <div class="blai-rule-search-empty">
-                <div class="blai-rule-search-empty-icon"><i class="fas fa-magnifying-glass"></i></div>
+                <div class="blai-rule-search-empty-icon"><i class="blai-ico blai-ico-search"></i></div>
                 <div class="blai-rule-search-empty-title">搜索规则</div>
                 <div class="blai-rule-search-empty-text">输入关键词并确认，即可在下方列出匹配规则</div>
             </div>
@@ -32,7 +32,7 @@ export function renderRuleSearchModal() {
     if (results.length === 0) {
         $body.html(`
             <div class="blai-rule-search-empty">
-                <div class="blai-rule-search-empty-icon"><i class="fas fa-circle-info"></i></div>
+                <div class="blai-rule-search-empty-icon"><i class="blai-ico blai-ico-info"></i></div>
                 <div class="blai-rule-search-empty-title">未找到匹配规则</div>
                 <div class="blai-rule-search-empty-text">${getRuleSearchScopeEmptyHint()}</div>
             </div>
@@ -63,12 +63,12 @@ export function renderRuleSearchModal() {
             <div class="blai-rule-search-result-card ${item.isEnabled ? '' : 'blai-is-disabled'}" data-rule-index="${item.ruleIndex}" data-subrule-index="${item.subRuleIndex}">
                 <div class="blai-rule-search-result-head">
                     <div class="blai-rule-search-result-group">
-                        <i class="fas fa-folder-open"></i>
+                        <i class="blai-ico blai-ico-folder-open"></i>
                         所属分组：${highlightSearchPreview(item.groupName, keyword)}
                     </div>
                     <div class="blai-rule-search-menu-wrap">
                         <button type="button" class="blai-icon-btn blai-rule-search-menu-toggle" data-key="${item.key}" title="更多操作">
-                            <i class="fas fa-ellipsis-vertical"></i>
+                            <i class="blai-ico blai-ico-ellipsis-vertical"></i>
                         </button>
                         ${menuHtml}
                     </div>
@@ -76,7 +76,7 @@ export function renderRuleSearchModal() {
                 <div class="blai-rule-search-result-preview">
                     <span class="blai-tag">${item.tagText}</span>
                     <span class="blai-source">${highlightSearchPreview(item.sourcePreview, keyword)}</span>
-                    <i class="fas fa-arrow-right blai-arrow"></i>
+                    <i class="blai-ico blai-ico-arrow-right blai-arrow"></i>
                     <span class="blai-target">${highlightSearchPreview(item.replacementPreview, keyword)}</span>
                 </div>
             </div>
@@ -216,10 +216,9 @@ export function renderTags() {
     const { extension_settings } = getAppContext();
     const rules = extension_settings[extensionName]?.rules || [];
     const activeFilter = rulesUiState.homeGroupFilter || 'all';
-    // 筛选只改展示集合，data-index 仍指向真实数组下标；排序模式看完整顺序，序号才不会跳号。
+    // 筛选只改展示集合，data-index 仍指向真实数组下标。
     const visibleEntries = rules.map((rule, index) => ({ rule, index }))
         .filter(({ rule }) => activeFilter === 'all' || (rule.enabled !== false) === (activeFilter === 'enabled'));
-    const sortMode = rulesUiState.isSortMode === true;
     const html = visibleEntries.map(({ rule: r, index: i }) => {
         const name = safeHtml(r.name) || `未命名规则分组 ${i + 1}`;
         const subRules = r.subRules || [];
@@ -245,7 +244,7 @@ export function renderTags() {
                         </div>
                         <span class="blai-home-source-text">${tPreview}</span>
                     </div>
-                    <i class="fas fa-arrow-right blai-home-rule-arrow" aria-hidden="true"></i>
+                    <i class="blai-ico blai-ico-arrow-right blai-home-rule-arrow" aria-hidden="true"></i>
                     <div class="blai-home-rule-target">
                         <span class="blai-home-preview-label">改写预览</span>
                         <span class="blai-home-target-text">${rPreview}</span>
@@ -262,7 +261,7 @@ export function renderTags() {
 
         const isEnabled = r.enabled !== false;
         const riskIndicatorHtml = isRuleActivationWarningEnabled(r)
-            ? `<i class="fas fa-circle-exclamation blai-rule-risk-indicator blai-home-card-risk"
+            ? `<i class="blai-ico blai-ico-circle-alert blai-rule-risk-indicator blai-home-card-risk"
                   data-index="${i}"
                   title="查看启用风险提示"
                   aria-label="查看高风险规则分组提示"
@@ -270,28 +269,16 @@ export function renderTags() {
                   tabindex="0"></i>`
             : '';
         const checkedAttr = isEnabled ? 'checked' : '';
-        const orderBadge = sortMode
-            ? `<span class="blai-home-card-order" title="第 ${i + 1} 位" aria-label="第 ${i + 1} 位">${i + 1}</span>`
-            : '';
-        const dragHandle = sortMode
-            ? '<button type="button" class="blai-home-card-drag-handle" title="拖动排序" aria-label="拖动排序"><i class="fas fa-grip-vertical" aria-hidden="true"></i></button>'
-            : '';
-        const menuItems = sortMode
-            ? `<button type="button" class="blai-rule-menu-item" data-rule-action="pin-top" data-index="${i}" ${i === 0 ? 'disabled' : ''}><i class="fas fa-angle-double-up" aria-hidden="true"></i>置顶</button>
-                                <button type="button" class="blai-rule-menu-item" data-rule-action="up" data-index="${i}" ${i === 0 ? 'hidden' : ''}><i class="fas fa-arrow-up" aria-hidden="true"></i>上移</button>
-                                <button type="button" class="blai-rule-menu-item" data-rule-action="down" data-index="${i}" ${i === rules.length - 1 ? 'hidden' : ''}><i class="fas fa-arrow-down" aria-hidden="true"></i>下移</button>
-                                <button type="button" class="blai-rule-menu-item" data-rule-action="pin-bottom" data-index="${i}" ${i === rules.length - 1 ? 'disabled' : ''}><i class="fas fa-angle-double-down" aria-hidden="true"></i>置底</button>`
-            : `<button type="button" class="blai-rule-menu-item" data-rule-action="up" data-index="${i}" ${i === 0 ? 'hidden' : ''}><i class="fas fa-arrow-up" aria-hidden="true"></i>上移</button>
-                                <button type="button" class="blai-rule-menu-item" data-rule-action="down" data-index="${i}" ${i === rules.length - 1 ? 'hidden' : ''}><i class="fas fa-arrow-down" aria-hidden="true"></i>下移</button>
-                                <button type="button" class="blai-rule-menu-item" data-rule-action="copy" data-index="${i}"><i class="fas fa-clone" aria-hidden="true"></i>复制</button>
-                                <button type="button" class="blai-rule-menu-item" data-rule-action="transfer" data-index="${i}"><i class="fas fa-arrows-turn-right" aria-hidden="true"></i>移动</button>
-                                <button type="button" class="blai-rule-menu-item blai-rule-menu-item--danger" data-rule-action="delete" data-index="${i}"><i class="fas fa-trash" aria-hidden="true"></i>删除</button>`;
+        const menuItems = `<button type="button" class="blai-rule-menu-item" data-rule-action="up" data-index="${i}" ${i === 0 ? 'hidden' : ''}><i class="blai-ico blai-ico-arrow-up" aria-hidden="true"></i>上移</button>
+                                <button type="button" class="blai-rule-menu-item" data-rule-action="down" data-index="${i}" ${i === rules.length - 1 ? 'hidden' : ''}><i class="blai-ico blai-ico-arrow-down" aria-hidden="true"></i>下移</button>
+                                <button type="button" class="blai-rule-menu-item" data-rule-action="copy" data-index="${i}"><i class="blai-ico blai-ico-copy" aria-hidden="true"></i>复制</button>
+                                <button type="button" class="blai-rule-menu-item" data-rule-action="transfer" data-index="${i}"><i class="blai-ico blai-ico-corner-up-right" aria-hidden="true"></i>移动</button>
+                                <button type="button" class="blai-rule-menu-item blai-rule-menu-item--danger" data-rule-action="delete" data-index="${i}"><i class="blai-ico blai-ico-trash-2" aria-hidden="true"></i>删除</button>`;
 
         return `
-            <article class="blai-home-card ${!isEnabled ? 'blai-is-disabled' : ''} ${sortMode ? 'blai-is-sortable' : ''}" data-index="${i}" ${sortMode ? 'draggable="true"' : ''}>
+            <article class="blai-home-card ${!isEnabled ? 'blai-is-disabled' : ''}" data-index="${i}">
                 <header class="blai-home-card-header">
                     <div class="blai-home-card-heading">
-                        ${orderBadge}
                         <label class="blai-batch-checkbox-label blai-home-selection-control" title="选择此规则分组">
                             <input type="checkbox" class="batch-item-checkbox" data-index="${i}">
                             <span class="blai-home-selection-indicator" aria-hidden="true"></span>
@@ -305,11 +292,10 @@ export function renderTags() {
                         </label>
                     </div>
                     <div class="blai-home-card-actions">
-                        ${dragHandle}
                         ${riskIndicatorHtml}
-                        <button class="blai-rule-edit blai-home-card-pencil" type="button" data-index="${i}" title="编辑分组" aria-label="编辑分组"><i class="fas fa-pen" aria-hidden="true"></i></button>
+                        <button class="blai-rule-edit blai-home-card-pencil" type="button" data-index="${i}" title="编辑分组" aria-label="编辑分组"><i class="blai-ico blai-ico-pencil" aria-hidden="true"></i></button>
                         <div class="blai-home-card-menu-wrap">
-                            <button class="blai-home-card-menu-toggle" type="button" data-index="${i}" title="更多操作" aria-label="更多操作" aria-haspopup="true" aria-expanded="false"><i class="fas fa-ellipsis-vertical" aria-hidden="true"></i></button>
+                            <button class="blai-home-card-menu-toggle" type="button" data-index="${i}" title="更多操作" aria-label="更多操作" aria-haspopup="true" aria-expanded="false"><i class="blai-ico blai-ico-ellipsis-vertical" aria-hidden="true"></i></button>
                             <div class="blai-home-card-menu" hidden>${menuItems}
                             </div>
                         </div>
@@ -320,8 +306,8 @@ export function renderTags() {
     }).join('');
 
     const emptyHtml = rules.length > 0
-        ? '<div class="blai-home-empty-state"><i class="fas fa-filter" aria-hidden="true"></i><strong>当前筛选下没有规则分组</strong><button type="button" id="blai-home-filter-reset">显示全部</button></div>'
-        : '<div class="blai-home-empty-state"><i class="fas fa-folder-open" aria-hidden="true"></i><strong>当前没有规则分组</strong><span>点击「添加」创建第一个规则分组</span></div>';
+        ? '<div class="blai-home-empty-state"><i class="blai-ico blai-ico-filter" aria-hidden="true"></i><strong>当前筛选下没有规则分组</strong><button type="button" id="blai-home-filter-reset">显示全部</button></div>'
+        : '<div class="blai-home-empty-state"><i class="blai-ico blai-ico-folder-open" aria-hidden="true"></i><strong>当前没有规则分组</strong><span>点击「添加」创建第一个规则分组</span></div>';
     container.html(html || emptyHtml);
     // 常态不写说明句：区块标题下再挂一句灰字只会和全局头描述打架。
     // 只有筛选生效时才用它显示「筛掉了多少」，避免筛选后没有反馈。

@@ -148,7 +148,7 @@
 }
 
 /* 漏斗是筛选的语义图标，不靠加粗区分入口；字号跟入口文字同一档。 */
-#blai-deep-clean-workspace .blai-deep-clean-preview-filter-trigger > .fa-filter {
+#blai-deep-clean-workspace .blai-deep-clean-preview-filter-trigger > .blai-ico-filter {
     color: var(--text-secondary);
     font-size: var(--blai-fs-control);
 }
@@ -481,8 +481,8 @@
 }
 
 /* 改写项：左侧复选框默认勾选；撤销后只显示原文、加来源色点，不铺底。
-   复选框按首行文字中线对齐：vertical-align:middle 的基线对齐点比字形中线低约
-   0.125em，用 em 级微调抵消，随字号缩放，多行也不漂。 */
+   复选框与正文同处 inline 流，不能拆成 flex 行；基线补偿只用全局唯一 token，
+   不在页面里散写 em 数值。 */
 #blai-deep-clean-workspace .blai-deep-clean-preview-change {
     display: inline;
 }
@@ -491,7 +491,7 @@
     align-items: center;
     vertical-align: middle;
     height: 1em;
-    transform: translateY(-0.125em);
+    transform: translateY(var(--blai-icon-inline-shift));
 }
 #blai-deep-clean-workspace .blai-deep-clean-preview-change-body {
     display: inline;

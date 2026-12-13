@@ -11,7 +11,7 @@ function showProgressOverlay({ title, statusText, cancelText = '停止', onCance
         <div id="blai-loading-overlay" class="blai-loading-overlay blai-scope" data-theme="${themeMode}" data-tt-mobile-surface="backdrop">
             <div class="blai-loading-panel" data-tt-mobile-surface="fullscreen-window" role="dialog" aria-modal="true" aria-labelledby="blai-loading-title">
                 <div class="blai-loading-head">
-                    <h2 id="blai-loading-title" class="blai-loading-title"><i class="fas fa-spinner fa-spin"></i> ${title}</h2>
+                    <h2 id="blai-loading-title" class="blai-loading-title"><i class="blai-ico blai-ico-loader-circle blai-ico-spin"></i> ${title}</h2>
                     <button id="blai-loading-cancel" type="button" class="blai-loading-cancel" title="${cancelText}">${cancelText}</button>
                 </div>
                 <p id="blai-loading-status">${statusText}</p>

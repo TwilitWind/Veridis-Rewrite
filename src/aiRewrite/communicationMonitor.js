@@ -75,15 +75,15 @@ export function formatAiCommunicationRecords() {
             `耗时：${record.durationMs} 毫秒`,
             '令牌用量：不可用',
             '',
-            '请求：本插件 → 酒馆助手（generateRaw）',
+            '请求：词汇映射 → 酒馆助手（generateRaw）',
             formatCommunicationText(record.requestJson),
             '',
         ];
         if (record.status === 'succeeded') {
-            lines.push('返回：酒馆助手（generateRaw） → 本插件', formatCommunicationText(record.response));
+            lines.push('返回：酒馆助手（generateRaw） → 词汇映射', formatCommunicationText(record.response));
         } else {
             lines.push(
-                '错误：酒馆助手（generateRaw） → 本插件',
+                '错误：酒馆助手（generateRaw） → 词汇映射',
                 `名称：${record.error.name ?? '不可用'}`,
                 `消息：${record.error.message ?? '不可用'}`,
             );

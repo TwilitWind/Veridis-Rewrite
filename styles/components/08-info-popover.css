@@ -58,6 +58,9 @@
     font-size: var(--blai-fs-note);
     line-height: 1.55;
     text-wrap: pretty;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 .blai-info-popover[hidden] {

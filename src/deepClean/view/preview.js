@@ -65,7 +65,7 @@ function renderPreviewList(preview, items) {
                 title="${deepCleanSafeHtml(compactIdentity(item))}">
                 <span class="blai-deep-clean-preview-row-index">${listIndex + 1}</span>
                 <span class="blai-deep-clean-preview-row-name">${deepCleanSafeHtml(compactIdentity(item))}</span>
-                <i class="fas ${included ? 'fa-circle-check' : 'fa-circle-minus'}" aria-hidden="true"></i>
+                <i class="blai-ico ${included ? 'blai-ico-circle-check' : 'blai-ico-circle-minus'}" aria-hidden="true"></i>
             </button>`;
     }).join('');
 }
@@ -158,7 +158,7 @@ function renderPreviewDiffDocument(preview, reviewItem) {
 function renderPreviewDocument(preview, itemIndex, entry) {
     const item = preview.run.contentItems[itemIndex];
     if (preview.loadingKey === previewKey(preview.mode, itemIndex)) {
-        return '<div class="blai-deep-clean-preview-loading"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i><p>正在生成预览…</p></div>';
+        return '<div class="blai-deep-clean-preview-loading"><i class="blai-ico blai-ico-loader-circle blai-ico-spin" aria-hidden="true"></i><p>正在生成预览…</p></div>';
     }
     if (!entry) {
         return '<p class="blai-deep-clean-empty">切换到「AI 预览」并点击「生成 AI 预览」。</p>';
@@ -213,12 +213,12 @@ export function renderDeepCleanPreview(preview) {
     // 预览设置 ⋮ 与关闭叉号同在工作区顶栏右侧，⋮ 紧挨叉号左边。
     const settingsActionHtml = `
         <div class="blai-deep-clean-preview-settings-wrap">
-            <button type="button" class="blai-deep-clean-preview-settings-trigger" data-deep-clean-preview-settings-toggle aria-haspopup="true" aria-expanded="false" aria-label="预览设置" title="预览设置"><i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i></button>
+            <button type="button" class="blai-deep-clean-preview-settings-trigger" data-deep-clean-preview-settings-toggle aria-haspopup="true" aria-expanded="false" aria-label="预览设置" title="预览设置"><i class="blai-ico blai-ico-ellipsis-vertical" aria-hidden="true"></i></button>
             <div class="blai-deep-clean-preview-filter-menu blai-deep-clean-preview-settings-menu" hidden>
-                <button type="button" class="blai-deep-clean-preview-filter-option" data-deep-clean-preview-pref="deepCleanPreviewViewMode" title="切换片段 / 全文模式"><i class="fa-solid fa-list-ul" data-deep-clean-preview-pref-icon="viewMode" aria-hidden="true"></i><span data-deep-clean-preview-pref-text="viewMode">片段模式</span></button>
-                <button type="button" class="blai-deep-clean-preview-filter-option" data-deep-clean-preview-pref="deepCleanPreviewFontSize" title="切换正文字号（片段与全文通用）"><i class="fa-solid fa-font" aria-hidden="true"></i><span data-deep-clean-preview-pref-text="fontSize">字号大小: 中</span></button>
-                <button type="button" class="blai-deep-clean-preview-filter-option" data-deep-clean-preview-pref="deepCleanPreviewLineHeight" title="切换正文行距（片段与全文通用）"><i class="fa-solid fa-text-height" aria-hidden="true"></i><span data-deep-clean-preview-pref-text="lineHeight">行高距离: 1.8</span></button>
-                <button type="button" class="blai-deep-clean-preview-filter-option" data-deep-clean-preview-pref="deepCleanPreviewParagraphGap" title="切换段落间距（片段与全文通用）"><i class="fa-solid fa-grip-lines" aria-hidden="true"></i><span data-deep-clean-preview-pref-text="paragraphGap">段落间距: 标准</span></button>
+                <button type="button" class="blai-deep-clean-preview-filter-option" data-deep-clean-preview-pref="deepCleanPreviewViewMode" title="切换片段 / 全文模式"><i class="blai-ico blai-ico-list" data-deep-clean-preview-pref-icon="viewMode" aria-hidden="true"></i><span data-deep-clean-preview-pref-text="viewMode">片段模式</span></button>
+                <button type="button" class="blai-deep-clean-preview-filter-option" data-deep-clean-preview-pref="deepCleanPreviewFontSize" title="切换正文字号（片段与全文通用）"><i class="blai-ico blai-ico-type" aria-hidden="true"></i><span data-deep-clean-preview-pref-text="fontSize">字号大小: 中</span></button>
+                <button type="button" class="blai-deep-clean-preview-filter-option" data-deep-clean-preview-pref="deepCleanPreviewLineHeight" title="切换正文行距（片段与全文通用）"><i class="blai-ico blai-ico-text-select" aria-hidden="true"></i><span data-deep-clean-preview-pref-text="lineHeight">行高距离: 1.8</span></button>
+                <button type="button" class="blai-deep-clean-preview-filter-option" data-deep-clean-preview-pref="deepCleanPreviewParagraphGap" title="切换段落间距（片段与全文通用）"><i class="blai-ico blai-ico-grip-horizontal" aria-hidden="true"></i><span data-deep-clean-preview-pref-text="paragraphGap">段落间距: 标准</span></button>
             </div>
         </div>`;
     setDeepCleanWorkspaceHeader(
@@ -257,9 +257,9 @@ export function renderDeepCleanPreview(preview) {
     // 正文下方细条只放改写项导航，两层导航不再按断点换位置。
     const itemNavHtml = () => `
         <nav class="blai-deep-clean-preview-item-nav" aria-label="条目导航">
-            <button type="button" data-deep-clean-preview-nav="previous" aria-label="上一个条目" title="上一个条目" ${position <= 0 ? 'disabled' : ''}><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+            <button type="button" data-deep-clean-preview-nav="previous" aria-label="上一个条目" title="上一个条目" ${position <= 0 ? 'disabled' : ''}><i class="blai-ico blai-ico-chevron-left" aria-hidden="true"></i></button>
             <span class="blai-deep-clean-preview-item-step">${position + 1}/${items.length}</span>
-            <button type="button" data-deep-clean-preview-nav="next" aria-label="下一个条目" title="下一个条目" ${position >= items.length - 1 ? 'disabled' : ''}><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" data-deep-clean-preview-nav="next" aria-label="下一个条目" title="下一个条目" ${position >= items.length - 1 ? 'disabled' : ''}><i class="blai-ico blai-ico-chevron-right" aria-hidden="true"></i></button>
         </nav>`;
     const entryBarHtml = () => `
         <div class="blai-deep-clean-preview-entry-bar">
@@ -269,20 +269,20 @@ export function renderDeepCleanPreview(preview) {
         </div>`;
     const changeNavHtml = blockCount ? `
         <div class="blai-deep-clean-preview-change-nav" aria-label="改写项导航">
-            <button type="button" data-deep-clean-preview-change="previous" aria-label="上一个改写项" title="上一个改写项"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-            <span class="blai-deep-clean-preview-change-counter ${currentRevertedCount ? 'has-reverted' : ''}" ${currentRevertedCount ? `title="本条目已撤销 ${currentRevertedCount} 项改写"` : ''}>改写 ${preview.changeIndex + 1}/${blockCount}${currentRevertedCount ? `<i class="fas fa-circle-minus blai-deep-clean-preview-change-reverted-dot" aria-hidden="true"></i>` : ''}</span>
-            <button type="button" data-deep-clean-preview-change="next" aria-label="下一个改写项" title="下一个改写项"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" data-deep-clean-preview-change="previous" aria-label="上一个改写项" title="上一个改写项"><i class="blai-ico blai-ico-chevron-left" aria-hidden="true"></i></button>
+            <span class="blai-deep-clean-preview-change-counter ${currentRevertedCount ? 'has-reverted' : ''}" ${currentRevertedCount ? `title="本条目已撤销 ${currentRevertedCount} 项改写"` : ''}>改写 ${preview.changeIndex + 1}/${blockCount}${currentRevertedCount ? `<i class="blai-ico blai-ico-circle-minus blai-deep-clean-preview-change-reverted-dot" aria-hidden="true"></i>` : ''}</span>
+            <button type="button" data-deep-clean-preview-change="next" aria-label="下一个改写项" title="下一个改写项"><i class="blai-ico blai-ico-chevron-right" aria-hidden="true"></i></button>
         </div>` : '';
 
     $('#blai-deep-clean-content').html(`
         <div class="blai-deep-clean-preview ${listOpen ? 'is-list-open' : ''}">
             <header class="blai-deep-clean-preview-header">
                 <div class="blai-deep-clean-preview-bar">
-                    <button type="button" class="blai-deep-clean-preview-list-toggle" data-deep-clean-preview-list-toggle aria-expanded="${listOpen}" aria-label="${listOpen ? '收起' : '展开'}条目 ${items.length}" title="${listOpen ? '收起' : '展开'}条目 ${items.length}"><i class="fas fa-list" aria-hidden="true"></i><span class="blai-deep-clean-preview-list-label">条目 ${items.length}</span></button>
+                    <button type="button" class="blai-deep-clean-preview-list-toggle" data-deep-clean-preview-list-toggle aria-expanded="${listOpen}" aria-label="${listOpen ? '收起' : '展开'}条目 ${items.length}" title="${listOpen ? '收起' : '展开'}条目 ${items.length}"><i class="blai-ico blai-ico-list" aria-hidden="true"></i><span class="blai-deep-clean-preview-list-label">条目 ${items.length}</span></button>
                     <div class="blai-deep-clean-preview-bar-trailing">
                         ${itemNavHtml()}
                         <div class="blai-deep-clean-preview-filter-wrap">
-                            <button type="button" class="blai-deep-clean-preview-filter-trigger" data-deep-clean-preview-filter-trigger aria-haspopup="true" aria-expanded="false" aria-label="筛选：${activeFilter[1]} ${activeFilter[2]}"><i class="fas fa-filter" aria-hidden="true"></i><span class="blai-deep-clean-preview-filter-trigger-label">${activeFilter[1]}</span><span class="blai-deep-clean-preview-filter-trigger-count">${activeFilter[2]}</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                            <button type="button" class="blai-deep-clean-preview-filter-trigger" data-deep-clean-preview-filter-trigger aria-haspopup="true" aria-expanded="false" aria-label="筛选：${activeFilter[1]} ${activeFilter[2]}"><i class="blai-ico blai-ico-filter" aria-hidden="true"></i><span class="blai-deep-clean-preview-filter-trigger-label">${activeFilter[1]}</span><span class="blai-deep-clean-preview-filter-trigger-count">${activeFilter[2]}</span><i class="blai-ico blai-ico-chevron-down" aria-hidden="true"></i></button>
                             <div class="blai-deep-clean-preview-filter-menu" hidden>
                                 ${filters.map(([value, label, count]) => `<button type="button" class="blai-deep-clean-preview-filter-option" data-deep-clean-preview-filter="${value}" aria-pressed="${preview.filter === value}"><span>${label}</span><span class="blai-deep-clean-preview-filter-option-count">${count}</span></button>`).join('')}
                             </div>
@@ -298,7 +298,7 @@ export function renderDeepCleanPreview(preview) {
                 </div>
             </main>
             <div class="blai-deep-clean-preview-toolbar">
-                ${revertedEntries.length ? `<button class="blai-deep-clean-preview-reverted-open" type="button" data-deep-clean-preview-reverted-open aria-label="查看已撤销改写（${revertedEntries.length}）" title="查看已撤销改写（${revertedEntries.length}）"><i class="fas fa-rotate-left" aria-hidden="true"></i>已撤销 ${revertedEntries.length}</button>` : ''}
+                ${revertedEntries.length ? `<button class="blai-deep-clean-preview-reverted-open" type="button" data-deep-clean-preview-reverted-open aria-label="查看已撤销改写（${revertedEntries.length}）" title="查看已撤销改写（${revertedEntries.length}）"><i class="blai-ico blai-ico-rotate-ccw" aria-hidden="true"></i>已撤销 ${revertedEntries.length}</button>` : ''}
                 <div class="blai-deep-clean-preview-nav-strip">
                     ${changeNavHtml}
                 </div>

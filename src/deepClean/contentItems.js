@@ -108,7 +108,11 @@ async function readCharacterItems(items, characterKey, fetchImpl, context, shoul
         });
     }
 
-    const entries = Array.isArray(data.character_book?.entries) ? data.character_book.entries : [];
+    // 内嵌世界书没有独立勾选项，其去留跟随「是否勾选了世界书资源」。
+    // 只勾聊天记录时 worldBookKeys 为空，此时不能把角色卡内嵌世界书偷渡进扫描范围。
+    const entries = options.includeEmbeddedWorldBook === true && Array.isArray(data.character_book?.entries)
+        ? data.character_book.entries
+        : [];
     const entryIdCounts = entries.reduce((counts, entry) => {
         if (Number.isInteger(entry?.id)) counts.set(entry.id, (counts.get(entry.id) || 0) + 1);
         return counts;
@@ -293,6 +297,9 @@ export async function readDeepCleanContentItems(frozenInput, options = {}) {
         if (options.shouldStop?.()) return items;
         if (!await readCharacterItems(items, characterKey, fetchImpl, context, options.shouldStop, {
             includeCharacterText: frozenInput.includeCharacterText !== false,
+            // 内嵌世界书与绑定的外部世界书属于同一勾选维度：没勾任何世界书就不读内嵌副本，
+            // 勾选了世界书时仍照常读取，再由 dedupeBoundEmbeddedEntries 处理重复。
+            includeEmbeddedWorldBook: Array.isArray(frozenInput.worldBookKeys) && frozenInput.worldBookKeys.length > 0,
         })) return items;
         current++;
         reportProgress();

@@ -241,7 +241,7 @@ export function bindAiSettingHandlers(core) {
             del.className = 'blai-icon-btn blai-ai-model-manage-delete';
             del.title = `清除 ${modelId}`;
             del.setAttribute('aria-label', `清除手动模型 ${modelId}`);
-            del.innerHTML = '<i class="fas fa-xmark" aria-hidden="true"></i>';
+            del.innerHTML = '<i class="blai-ico blai-ico-x" aria-hidden="true"></i>';
             del.addEventListener('click', async () => {
                 if (!await showConfirmModal(`清除手动模型“${modelId}”吗？`, { danger: true, okText: '清除' })) return;
                 const result = removeManualAiModel(modelId);
@@ -406,7 +406,7 @@ export function bindAiSettingHandlers(core) {
         const $input = $('#blai-ai-api-key');
         const nextType = $input.attr('type') === 'password' ? 'text' : 'password';
         $input.attr('type', nextType);
-        $(this).find('i').attr('class', nextType === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash');
+        $(this).find('i').attr('class', nextType === 'password' ? 'blai-ico blai-ico-eye' : 'blai-ico blai-ico-eye-off');
     });
 
 

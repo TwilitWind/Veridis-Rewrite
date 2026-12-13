@@ -132,7 +132,11 @@ function positionManually(anchor, menu) {
     menu.dataset.menuDirection = placement.flipUp ? 'up' : 'down';
     // 只按可用空间限高，不锁到测量高度：锁到自然高度会让亚像素误差变成假滚动条。
     // 短菜单拿到宽裕上限自然展开，只有真装不下时才滚；top 仍按内容高度贴锚点。
-    menu.style.setProperty('max-height', `min(var(--blai-dropdown-max-height), ${placement.available}px)`, 'important');
+    // 说明气泡是长文本，双端各自限高并滚动；下拉菜单仍走通用菜单上限。
+    const maxHeightVar = menu.classList.contains('blai-info-popover')
+        ? '--blai-info-popover-max-height'
+        : '--blai-dropdown-max-height';
+    menu.style.setProperty('max-height', `min(var(${maxHeightVar}), ${placement.available}px)`, 'important');
     menu.style.setProperty('position', 'fixed', 'important');
     menu.style.setProperty('left', `${Math.round(placement.left)}px`, 'important');
     menu.style.setProperty('top', `${Math.round(placement.top)}px`, 'important');

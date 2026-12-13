@@ -407,11 +407,13 @@
 
 .blai-checkbox-label input:checked + .blai-custom-checkbox::after
 {
-    content: '\f00c';
-    font-family: 'Font Awesome 6 Free';
-    font-weight: var(--blai-weight-icon);
+    content: '';
+    background-color: currentColor;
+    -webkit-mask: var(--blai-ico-check) center / contain no-repeat;
+    mask: var(--blai-ico-check) center / contain no-repeat;
     color: var(--accent-contrast);
-    font-size: var(--blai-fs-note);
+    width: var(--blai-fs-note);
+    height: var(--blai-fs-note);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -813,7 +815,7 @@
     color: inherit;
 }
 
-/* 滑动开关：纯 CSS 轨道 + 滑块，不依赖 Font Awesome / SVG。
+/* 滑动开关：纯 CSS 轨道 + 滑块，不依赖字体图标 / SVG。
    页面只保留一个空 track 节点，开启态由父级 :checked / aria-pressed / .is-on 决定。 */
 :is(.blai-ai-switch-track, .blai-clean-switch-track, .blai-tools-switch-track) {
     box-sizing: border-box;

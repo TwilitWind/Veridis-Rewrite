@@ -5,7 +5,7 @@
 
 /* AI 连接字段内的小图标、自绘下拉触发器、附加/生成参数入口整行空间不足，按下不铺色块：从通用 active 反馈里排除。
    下拉触发器按下若铺色，会在最外层焦点框内冒出一层与字段底色不同的亮块。 */
-#blai-purifier-popup button:not(:disabled):not(.accent):not([class*="primary"]):not(.blai-danger-btn):not(.blai-clean-danger-button):not(.is-danger):not([class*="--danger"]):not(.is-active):not([aria-pressed="true"]):not(.blai-ai-compound-control .blai-ai-icon-button):not(.blai-ai-key-control .blai-ai-embedded-button):not(.blai-native-select-trigger):not(.blai-ai-additional-open):not(.blai-ai-generation-open):active,
+#blai-purifier-popup button:not(:disabled):not(.accent):not([class*="primary"]):not(.blai-danger-btn):not(.blai-clean-danger-button):not(.is-danger):not([class*="--danger"]):not(.is-active):not([aria-pressed="true"]):not(.nav-item):not(.rail-btn):not([data-feedback-view]):not(.blai-ai-compound-control .blai-ai-icon-button):not(.blai-ai-key-control .blai-ai-embedded-button):not(.blai-native-select-trigger):not(.blai-ai-additional-open):not(.blai-ai-generation-open):active,
 #blai-purifier-popup .field.blai-proxy-field:not(.is-disabled):not(.is-active):active,
 .blai-modal-shell button:not(:disabled):not(.accent):not([class*="primary"]):not(.blai-danger-btn):not(.is-danger):not([class*="--danger"]):not(.is-active):not([aria-pressed="true"]):active,
 #blai-purifier-popup .blai-global-icon-button:active,
@@ -17,8 +17,6 @@
 #blai-purifier-popup.blai-app-shell .text-btn:not(:disabled):active,
 #blai-purifier-popup.blai-app-shell .mini-btn:not(:disabled):active,
 #blai-purifier-popup.blai-app-shell .round-btn:not(:disabled):active,
-#blai-purifier-popup.blai-app-shell .rail-btn:not(:disabled):active,
-#blai-purifier-popup.blai-app-shell .nav-item:not(:disabled):active,
 #blai-purifier-popup.blai-app-shell .blai-icon-btn:not(:disabled):active,
 #blai-purifier-popup .blai-tools-primary-button:active,
 /* 浮层菜单、加载遮罩、AI toast 不在 #blai-purifier-popup 里，单独接同一组 active。 */
@@ -40,7 +38,7 @@
 
 /* 选中项的点击反馈：同色加深，不用中性底覆盖持续态。 */
 :is(#blai-purifier-popup, .blai-modal-shell, #blai-tour-layer, .blai-portal-menu, .blai-native-select-menu)
-    :is([aria-pressed="true"], .is-active, [aria-selected="true"]):not(:disabled):active {
+    :is([aria-pressed="true"], .is-active, [aria-selected="true"]):not(.nav-item):not([data-feedback-view]):not(:disabled):active {
     background-color: var(--blai-state-selected-active-bg) !important;
 }
 

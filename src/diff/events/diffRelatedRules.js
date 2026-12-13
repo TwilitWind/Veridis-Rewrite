@@ -83,7 +83,7 @@ function setRelatedBody(headHtml, noteHtml, listHtml = '') {
 
 function showNotFound(clickedText, reason) {
     setRelatedBody(
-        `<strong><i class="fa-solid fa-magnifying-glass"></i> 找不到对应规则</strong>
+        `<strong><i class="blai-ico blai-ico-search"></i> 找不到对应规则</strong>
          <span>点击文本：${escapeHtml(clickedText || '（空）').slice(0, 120)}</span>`,
         escapeHtml(reason),
     );
@@ -121,7 +121,7 @@ export function showRelatedRulesForDiffElement(element) {
         ? '这些规则已被删除或修改，无法打开。'
         : '以下是实际改写该片段的规则，点击即可打开。';
     setRelatedBody(
-        `<strong><i class="fa-solid fa-crosshairs"></i> 改写这条片段的规则</strong>
+        `<strong><i class="blai-ico blai-ico-crosshair"></i> 改写这条片段的规则</strong>
          <span>点击文本：${escapeHtml(change.clickedText || '（空）').slice(0, 120)}</span>`,
         note,
         items,

@@ -5,19 +5,19 @@ import { withModalFocus } from './modalFocus.js';
 
 let dialogSeq = 0;
 
-// 语义类型 → Font Awesome 图标；默认 info。
+// 语义类型 → Lucide 图标；默认 info。
 const TOAST_ICONS = {
-    success: 'fa-circle-check',
-    error: 'fa-circle-xmark',
-    warning: 'fa-triangle-exclamation',
-    info: 'fa-circle-info',
+    success: 'blai-ico-circle-check',
+    error: 'blai-ico-circle-x',
+    warning: 'blai-ico-triangle-alert',
+    info: 'blai-ico-info',
 };
 
 export function showToast(message, description, type = 'info') {
     $('.blai-toast').remove();
     const themeMode = String($('#blai-purifier-popup').attr('data-theme') || 'auto');
     const semantic = Object.hasOwn(TOAST_ICONS, type) ? type : 'info';
-    const $toast = $(`<div class="blai-toast blai-scope" data-type="${semantic}" data-theme="${themeMode}" data-tt-mobile-surface="free-window" role="status" aria-live="polite"><i class="fas ${TOAST_ICONS[semantic]}"></i><span class="blai-toast-text"></span></div>`);
+    const $toast = $(`<div class="blai-toast blai-scope" data-type="${semantic}" data-theme="${themeMode}" data-tt-mobile-surface="free-window" role="status" aria-live="polite"><i class="blai-ico ${TOAST_ICONS[semantic]}"></i><span class="blai-toast-text"></span></div>`);
     $toast.find('.blai-toast-text').text(String(message || ''));
     const hasDescription = description !== undefined && description !== null && String(description);
     if (hasDescription) {

@@ -20,6 +20,20 @@ export function intersectRanges(leftRanges, rightRanges) {
     return intersections.sort((left, right) => left.start - right.start || left.end - right.end);
 }
 
+/** 合并重叠 / 相接的半开区间，输出按 start 排序；投影剔除多类块时先合并再遍历，避免重叠导致坐标回退。 */
+export function mergeRanges(ranges) {
+    const sorted = [...ranges]
+        .filter((range) => Number.isInteger(range?.start) && Number.isInteger(range?.end) && range.start < range.end)
+        .sort((left, right) => left.start - right.start || left.end - right.end);
+    const merged = [];
+    for (const range of sorted) {
+        const last = merged[merged.length - 1];
+        if (last && range.start <= last.end) last.end = Math.max(last.end, range.end);
+        else merged.push({ start: range.start, end: range.end });
+    }
+    return merged;
+}
+
 export function subtractRanges(sourceRanges, excludedRanges) {
     const excluded = [...excludedRanges]
         .filter((range) => Number.isInteger(range?.start) && Number.isInteger(range?.end) && range.start < range.end)

@@ -28,13 +28,22 @@
     display: flex;
 }
 
+/* 搜索框外层承担伸缩；清除叉号绝对定位在框内右侧，视觉上只留一个“内部叉号”。 */
+#blai-diff-modal .blai-diff-search-field {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
 /* 搜索框：单行输入，宽度自适应占满剩余空间；外观与工具行控件同档。 */
 #blai-diff-modal .blai-diff-search-input {
     flex: 1 1 auto;
+    width: 100%;
     min-width: 0;
     height: var(--blai-diff-head-control, var(--blai-size-28));
     margin: 0;
-    padding: 0 var(--blai-space-8);
+    padding: 0 var(--blai-space-24) 0 var(--blai-space-8);
     border: var(--blai-border-1) solid var(--border-color);
     border-radius: var(--blai-radius-sm);
     background: var(--bg-surface);
@@ -46,6 +55,37 @@
 
 #blai-diff-modal .blai-diff-search-input::placeholder {
     color: var(--text-secondary);
+}
+
+/* 隐藏 type=search 的原生灰底叉号，只保留下面自绘的 Lucide 叉号，避免框内出现两个叉号。
+   只写 appearance:none 在部分 Chrome 版本仍会露出原生叉号，必须同时 display:none。 */
+#blai-diff-modal .blai-diff-search-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none !important;
+}
+
+/* 内部叉号：与规则搜索同款 Lucide 叉号，正文色，输入框无内容时隐藏。 */
+#blai-diff-modal .blai-diff-search-clear {
+    position: absolute;
+    top: 50%;
+    right: var(--blai-space-6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--blai-size-28);
+    height: var(--blai-size-28);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-main);
+    font-size: var(--blai-fs-control-icon);
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+#blai-diff-modal .blai-diff-search-input:not(:placeholder-shown) + .blai-diff-search-clear {
+    display: inline-flex;
 }
 
 /* 搜索命中：字符级 <mark> 淡底，正文任意文字都能命中，不再只描整个改写项。 */

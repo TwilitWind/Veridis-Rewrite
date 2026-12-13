@@ -45,7 +45,7 @@ export function renderDeepCleanResourcePanel({ kind, title, items, selectionKeys
     const orderedItems = visibleItems;
     const searchField = showSearch ? `
                 <div class="blai-deep-clean-search-field">
-                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                    <i class="blai-ico blai-ico-search" aria-hidden="true"></i>
                     <input id="blai-deep-clean-${kind}-search" class="blai-deep-clean-input" type="search" data-deep-clean-search="${searchName}" value="${deepCleanSafeHtml(query)}" placeholder="搜索${title}" aria-label="搜索${title}">
                 </div>` : '';
     return `
@@ -72,7 +72,7 @@ export function renderDeepCleanResourcePanel({ kind, title, items, selectionKeys
 }
 /** 工作区右上角统一叉号：纯图标按钮，文字只留在无障碍名称里。 */
 export function deepCleanHeaderCloseAction() {
-    return '<button id="blai-deep-clean-close" class="blai-deep-clean-header-icon" type="button" aria-label="关闭" title="关闭"><i class="fas fa-xmark" aria-hidden="true"></i></button>';
+    return '<button id="blai-deep-clean-close" class="blai-deep-clean-header-icon" type="button" aria-label="关闭" title="关闭"><i class="blai-ico blai-ico-x" aria-hidden="true"></i></button>';
 }
 
 /** 三个处理阶段共用的「停止处理」按钮。 */
@@ -81,7 +81,7 @@ export function renderDeepCleanStopButton() {
 }
 
 export function deepCleanHeaderStopAction() {
-    return '<button id="blai-deep-clean-stop" class="blai-deep-clean-header-icon" type="button" aria-label="停止" title="停止"><i class="fas fa-xmark" aria-hidden="true"></i></button>';
+    return '<button id="blai-deep-clean-stop" class="blai-deep-clean-header-icon" type="button" aria-label="停止" title="停止"><i class="blai-ico blai-ico-x" aria-hidden="true"></i></button>';
 }
 
 export function setDeepCleanWorkspaceHeader(title, description, actionHtml = '', backHtml = '') {
@@ -97,7 +97,7 @@ export function setDeepCleanWorkspaceHeader(title, description, actionHtml = '',
 
 /** 顶栏标题左侧的无边框返回箭头；选择器沿用底栏按钮，不新增事件分支。 */
 export function deepCleanHeaderBackAction(attrs, label) {
-    return `<button ${attrs} class="blai-deep-clean-header-icon" type="button" aria-label="${label}" title="${label}"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>`;
+    return `<button ${attrs} class="blai-deep-clean-header-icon" type="button" aria-label="${label}" title="${label}"><i class="blai-ico blai-ico-chevron-left" aria-hidden="true"></i></button>`;
 }
 
 export function openDeepCleanInitialSelection(options = {}) {
@@ -107,7 +107,7 @@ export function openDeepCleanInitialSelection(options = {}) {
     setDeepCleanWorkspaceHeader('深度清理', '');
     $('#blai-deep-clean-content').html(`
         <section class="blai-deep-clean-state blai-deep-clean-loading-state" aria-label="正在读取可选资源">
-            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+            <i class="blai-ico blai-ico-loader-circle blai-ico-spin" aria-hidden="true"></i>
             <h3>正在读取可选资源</h3>
             <p>如果长时间没有响应，可以先关闭后重试。</p>
             <button id="blai-deep-clean-close" type="button">关闭</button>
@@ -130,7 +130,7 @@ export function showInitialSelectionError(error) {
     setDeepCleanWorkspaceHeader('深度清理无法完成', '请查看错误信息后结束当前工作区。');
     $('#blai-deep-clean-content').html(`
         <section class="blai-deep-clean-state blai-deep-clean-error-state" aria-label="深度清理错误">
-            <i class="fas fa-triangle-exclamation" aria-hidden="true"></i>
+            <i class="blai-ico blai-ico-triangle-alert" aria-hidden="true"></i>
             <p class="blai-deep-clean-error">${deepCleanSafeHtml(error?.message || error)}</p>
             <button id="blai-deep-clean-close" type="button">关闭</button>
         </section>
@@ -229,7 +229,7 @@ export function renderDeepCleanScanProgress(progress = {}) {
                 <ol class="blai-deep-clean-pipeline">
                     ${stages.map((entry, index) => `
                         <li class="is-${entry.state}">
-                            <span class="blai-deep-clean-pipeline-marker">${entry.state === 'complete' ? '<i class="fas fa-check" aria-hidden="true"></i>' : ''}</span>
+                            <span class="blai-deep-clean-pipeline-marker">${entry.state === 'complete' ? '<i class="blai-ico blai-ico-check" aria-hidden="true"></i>' : ''}</span>
                             <div>
                                 <strong>${deepCleanSafeHtml(entry.label)}</strong>
                                 ${index === activeIndex ? `

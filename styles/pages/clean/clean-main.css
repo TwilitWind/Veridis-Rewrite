@@ -106,7 +106,7 @@
 #blai-purifier-popup :is(.blai-clean-subhead, .blai-clean-list-label) {
     min-width: 0;
     display: flex;
-    align-items: center;
+    align-items: var(--blai-icon-row-align);
     gap: var(--blai-space-8);
 }
 
@@ -116,12 +116,14 @@
     /* 图标与二级标题同档、同色，不再单独用强调色或正文档，避免图标比文字小一号。 */
     color: inherit;
     font-size: var(--blai-fs-sub);
-    line-height: 1;
+    line-height: var(--blai-icon-row-line-height);
     text-align: center;
 }
 
+/* 文字与图标同字号、同行高、同一交叉轴对齐来源，避免字形重心错位（图3）。 */
 #blai-purifier-popup :is(.blai-clean-subhead, .blai-clean-list-label) > strong {
     font-size: var(--blai-fs-sub);
+    line-height: var(--blai-icon-row-line-height);
     font-weight: var(--blai-weight-bold);
 }
 
@@ -192,7 +194,7 @@
     background: var(--accent-color);
 }
 
-/* 图标统一走 Font Awesome 字体图标：只统一字号的垂直居中，不再有手绘 svg 的描边参数 */
+/* 图标统一走 Lucide mask：只统一行高，具体尺寸由图标基类负责 */
 #blai-purifier-popup :is(.blai-clean-mode-title, .blai-clean-toolbar-button, .blai-clean-tag-action, .blai-clean-warning, .blai-clean-danger-button) > i {
     line-height: 1;
 }
@@ -254,11 +256,6 @@
     display: flex;
     align-items: center;
     gap: var(--blai-space-8);
-}
-
-#blai-purifier-popup .blai-clean-list-label strong {
-    font-size: var(--blai-fs-body);
-    font-weight: var(--blai-weight-bold);
 }
 
 #blai-purifier-popup .blai-clean-count-badge {

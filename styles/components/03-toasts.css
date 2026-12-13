@@ -267,9 +267,13 @@
     border-radius: var(--blai-radius-lg);
 }}
 
-/* 所有弹窗标题统一 title 档；放在断点外，桌面端才不会落回浏览器默认 h3 样式。 */
+/* 所有弹窗标题统一 title 档；放在断点外，桌面端才不会落回浏览器默认 h3 样式。
+   图标 + 文字同处 flex 行、交叉轴居中，不再靠图标基类的 vertical-align 补偿。 */
 .blai-modal-shell .blai-edit-modal-title,
 .blai-modal-shell h3 {
+    display: flex;
+    align-items: var(--blai-icon-row-align);
+    gap: var(--blai-space-8);
     font-size: var(--blai-fs-title) !important;
     line-height: 1.2 !important;
     font-weight: var(--blai-weight-bold) !important;

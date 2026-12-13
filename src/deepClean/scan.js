@@ -114,6 +114,10 @@ export async function scanDeepCleanContentItems(input, contentItems, options = {
         const chunkEnd = Math.min(chunkStart + scanChunkSize, items.length);
         for (let itemIndex = chunkStart; itemIndex < chunkEnd; itemIndex++) {
             const item = items[itemIndex];
+            // 受保护条目（疑似 MVU 变量 / EJS 模板）在改写阶段一律跳过，扫描命中它们毫无意义：
+            // 会让空的 [initvar] 等条目出现在「预览并筛选」里却永远不会被改写，形成假命中。
+            // 与 programProcessing.js / aiPlanning.js 的跳过口径保持一致，从扫描源头排除。
+            if (item?.protectionReason) continue;
             const source = String(item?.originalText || '');
             const itemSettings = scopeSettingsForDeepCleanItem(settings, item);
             const programHits = item?.programEligible === true

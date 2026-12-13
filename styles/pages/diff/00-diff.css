@@ -2,7 +2,20 @@
 
 /* 普通差异弹窗、片段、相关规则 UI，以及消息差异按钮。 */
 
+/* 按钮自身只是容器，图标在内部 .blai-ico：hover 底色加在容器上，
+   不会覆盖子图标的 currentColor 填充，悬停时图标不再消失。
+   字号走 entry-icon token，双端固定，不跟随消息正文放大。 */
 .blai-diff-btn {
+    font-size: inherit;
+}
+
+.blai-diff-btn > .blai-ico {
+    font-size: var(--blai-fs-entry-icon);
+}
+
+/* 消息底部入口：图标跟随所在消息的原生字号，和右侧翻页箭头同一档；
+   外层盒继续用 26px 触点，不因图标放大而挤压行内其它元素。 */
+.blai-diff-btn-bottom > .blai-ico {
     font-size: inherit;
 }
 
@@ -317,23 +330,22 @@
     border: var(--blai-border-2) solid var(--text-secondary);
     border-radius: var(--blai-radius-4);
     background: var(--bg-surface);
-    /* 与所在行文本垂直居中：middle 的对齐点比字形中线低约 0.125em，
-       与深度清理预览同款上移校正，避免复选框看起来偏下。 */
+    /* 与所在行文本垂直居中：inline 流无法拆 flex，统一读唯一的基线补偿 token，
+       与深度清理预览同款校正，避免复选框看起来偏下。 */
     vertical-align: middle;
-    transform: translateY(-0.125em);
+    transform: translateY(var(--blai-icon-inline-shift));
     line-height: var(--blai-size-16);
     text-decoration: none;
     box-sizing: border-box;
 }
 
 .blai-diff-pick-mode .blai-diff-change-picked::before {
-    content: '\f00c';
-    font-family: 'Font Awesome 6 Free';
-    font-weight: var(--blai-weight-icon);
-    font-size: var(--blai-fs-note);
-    color: var(--accent-contrast);
-    background: var(--accent-color);
-    border-color: var(--blai-border-highlight);
+    content: '';
+    background-color: var(--accent-contrast);
+    -webkit-mask: var(--blai-ico-check) center / contain no-repeat;
+    mask: var(--blai-ico-check) center / contain no-repeat;
+    width: var(--blai-fs-note);
+    height: var(--blai-fs-note);
 }
 
 /* 勾选态用下划线标记，不用 outline 包裹：差异片段常在句中换行，

@@ -119,6 +119,13 @@
     font-size: var(--blai-fs-control-icon);
     box-shadow: none;
     cursor: pointer;
+}
+/* 标题左侧返回箭头与标题同字号；右上角叉号仍走控件图标档。 */
+#blai-deep-clean-reverted-modal .blai-deep-clean-reverted-back {
+    font-size: var(--blai-icon-fs-emphasis);
+    line-height: var(--blai-icon-row-line-height);
+    align-items: var(--blai-icon-row-align);
+    justify-content: var(--blai-icon-row-align);
 }@media (hover: hover) {
 
 #blai-deep-clean-reverted-modal .blai-deep-clean-reverted-back:hover,

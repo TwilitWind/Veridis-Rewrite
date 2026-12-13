@@ -159,12 +159,12 @@
         gap: var(--blai-panel-gap);
     }
 
-    /* 每个模块一张容器色卡：画布底与卡片之间靠明度差分区。 */
+    /* 每个模块一张容器色卡：与桌面端一致，靠明度差分区，不画边框。 */
     #blai-purifier-popup .blai-clean-page :is(.blai-clean-primary-column, .blai-clean-secondary-column) > .blai-clean-section {
         display: block;
         padding: var(--blai-space-14);
         background: var(--bg-surface);
-        border: var(--blai-border-1) solid var(--border-color);
+        border: 0;
         border-radius: var(--blai-radius-lg);
         box-sizing: border-box;
     }
@@ -173,5 +173,76 @@
     #blai-purifier-popup .blai-clean-primary-column > .blai-clean-section {
         grid-template-rows: none;
         align-content: start;
+    }
+
+    /* 首页顶栏：手机端一条上下文栏，预设在左、四个高频动作贴最右，均在同一行。 */
+    #blai-purifier-popup .blai-home-topbar {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: var(--blai-space-6);
+        padding: var(--blai-space-4) var(--blai-canvas-pad);
+    }
+
+    #blai-purifier-popup .blai-home-topbar-row,
+    #blai-purifier-popup .blai-home-topbar-row-primary,
+    #blai-purifier-popup .blai-home-topbar-row-secondary {
+        display: contents;
+    }
+
+    #blai-purifier-popup .blai-home-topbar .blai-home-dataset-actions,
+    #blai-purifier-popup .blai-home-topbar .blai-home-topbar-title {
+        display: none;
+    }
+
+    /* 预设字段可压缩让位；四个控件缩到最右，文字过长时预设按钮自身省略。 */
+    #blai-purifier-popup .blai-home-topbar .blai-home-preset-field {
+        flex: 0 1 auto;
+        min-width: 0;
+        max-width: none;
+    }
+
+    #blai-purifier-popup .blai-home-topbar .blai-home-toolbar-actions {
+        flex: 0 0 auto;
+        margin-left: auto;
+        gap: var(--blai-space-4);
+    }
+
+    #blai-purifier-popup .blai-home-topbar .blai-home-toolbar-button {
+        min-height: var(--blai-size-32);
+        padding-inline: var(--blai-space-6);
+    }
+
+    /* 手机顶栏隐藏了预设新建 / 重命名与批量 / 排序，这些入口只在手机端「更多」里出现。
+       菜单 portal 到 body，选择器不能带面板前缀。 */
+    #blai-home-more-menu .blai-more-mobile-only.blai-home-more-item {
+        display: flex;
+    }
+
+    #blai-home-more-menu .blai-more-mobile-only.blai-home-more-section {
+        display: block;
+    }
+
+    /* 旧版提示若出现，独占一行，不挤进上下文栏。 */
+    #blai-purifier-popup .blai-home-topbar #blai-legacy-purifier-warning {
+        flex: 1 0 100%;
+    }
+
+    /* 手机顶栏行距本来就比桌面小一档，批量模式沿用 6px，不吃桌面的 8px 覆盖。 */
+    #blai-purifier-popup.blai-is-batch-mode .blai-home-topbar {
+        row-gap: var(--blai-space-6);
+    }
+
+    /* 手机顶栏本就是纵向：批量面板按内容高度排，桌面那条 flex:1 0 100% 不能在这里撑高。
+       显式占满一行宽度，五个动作才能靠到最右侧，而不是缩在面板内容宽里。 */
+    #blai-purifier-popup .blai-home-batch-panel {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+
+    @media (max-width: 360px) {
+        #blai-purifier-popup .blai-home-topbar .blai-home-group-filter-label {
+            display: none;
+        }
     }
 }

@@ -209,8 +209,8 @@ $(document).off('change', '[data-deep-clean-preview-include]').on('change', '[da
         row.classList.toggle('is-skipped', !this.checked);
         const icon = row.querySelector('i');
         if (icon) {
-            icon.classList.toggle('fa-circle-check', this.checked);
-            icon.classList.toggle('fa-circle-minus', !this.checked);
+            icon.classList.toggle('blai-ico-circle-check', this.checked);
+            icon.classList.toggle('blai-ico-circle-minus', !this.checked);
         }
     }
     $('[data-deep-clean-preview-run]')

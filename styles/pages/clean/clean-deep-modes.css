@@ -271,13 +271,15 @@
 }
 
 /* 勾号跟随主题 accent-contrast，不再写死白色：浅色强调块（浅色/自动主题）上白勾会消失。
-   与通用 .blai-custom-checkbox 同一套 FA 字形，颜色由 tokens 统一提供。 */
+   与通用 .blai-custom-checkbox 同一套 Lucide 字形，颜色由 tokens 统一提供。 */
 #blai-deep-clean-workspace .blai-deep-clean-choice input:checked::after {
-    content: '\f00c';
-    font-family: 'Font Awesome 6 Free';
-    font-weight: var(--blai-weight-icon);
+    content: '';
+    background-color: currentColor;
+    -webkit-mask: var(--blai-ico-check) center / contain no-repeat;
+    mask: var(--blai-ico-check) center / contain no-repeat;
     color: var(--accent-contrast);
-    font-size: var(--blai-fs-note);
+    width: var(--blai-fs-note);
+    height: var(--blai-fs-note);
     line-height: 1;
     display: flex;
     align-items: center;
