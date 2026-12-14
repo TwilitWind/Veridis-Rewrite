@@ -37,21 +37,23 @@ function resolveNativeBottomAnchors(swipeBlock) {
 }
 
 // 原生行存在时，把尾部按钮贴在该行左侧并与箭头垂直居中。
+// 用绝对几何一次算准，不在旧 offset 上累加：撤销/重新净化/swipe 数量变化都会
+// 反复触发重新注入，增量式会把上一次的偏移再叠一遍，图标就会上移或与 1/1 重叠。
 function syncBottomDiffButtonOffset(button, anchors) {
     const apply = () => {
         if (!button.isConnected || !anchors) return;
         const b = button.getBoundingClientRect();
         const h = anchors.horizontal.getBoundingClientRect();
         const v = anchors.vertical.getBoundingClientRect();
-        if (!b.width || !h.width || !v.height) return;
+        const hostRect = button.offsetParent?.getBoundingClientRect();
+        if (!b.width || !h.width || !v.height || !hostRect) return;
 
-        const style = getComputedStyle(button);
-        const currentRight = parseFloat(style.right) || 48;
-        const currentBottom = parseFloat(style.bottom) || 6;
-        const nextRight = Math.max(8, currentRight + (b.right - (h.left - 8)));
-        const nextBottom = Math.max(0, currentBottom + ((b.top + b.height / 2) - (v.top + v.height / 2)));
-        button.style.setProperty('--blai-diff-swipe-offset', `${nextRight.toFixed(1)}px`);
-        button.style.setProperty('--blai-diff-bottom-offset', `${nextBottom.toFixed(1)}px`);
+        // right/bottom 是相对 offsetParent（.mes）的边距：
+        // 水平让按钮右边缘停在锚点左边缘前 8px，垂直让按钮中心对齐锚点中心。
+        const right = Math.max(0, hostRect.right - (h.left - 8));
+        const bottom = Math.max(0, hostRect.bottom - (v.top + v.height / 2 + b.height / 2));
+        button.style.setProperty('--blai-diff-swipe-offset', `${right.toFixed(1)}px`);
+        button.style.setProperty('--blai-diff-bottom-offset', `${bottom.toFixed(1)}px`);
     };
     apply();
     requestAnimationFrame(apply);

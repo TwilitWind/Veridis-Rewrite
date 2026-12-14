@@ -29,11 +29,6 @@
     padding: var(--blai-space-8) 0 var(--blai-space-12);
 }
 
-/* 酒馆原生抽屉靠 .up / .down 切换状态，这里用同一状态类换 Lucide 箭头方向。 */
-.blai-extension-settings-entry .inline-drawer-icon.blai-ico.blai-ico-chevron-down-circle.up {
-    --blai-ico: var(--blai-ico-chevron-up-circle);
-}
-
 .blai-extension-open-btn {
     width: min(var(--blai-size-260), 100%);
     min-height: var(--blai-size-38);

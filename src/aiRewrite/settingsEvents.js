@@ -6,6 +6,8 @@ import { bindAiSettingHandlers } from './settingsEvents/bindings.js';
 import { bindAiPromptGuide } from './promptGuide.js';
 
 export function bindAiSettingsEvents() {
-    bindAiSettingHandlers(createAiSettingsCore());
+    const core = createAiSettingsCore();
+    bindAiSettingHandlers(core);
     bindAiPromptGuide();
+    return core;
 }

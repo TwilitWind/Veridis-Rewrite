@@ -1,7 +1,7 @@
 /**
  * 负责 AI 提供方/设置以及 AI 通信监控的 UI 绑定。
  */
-import { defaultAiRewriteSettings, extensionName, normalizeAiSamplingSettings } from '../../settings/defaults.js';
+import { AI_SAMPLING_KEYS, defaultAiRewriteSettings, extensionName, normalizeAiSamplingSettings } from '../../settings/defaults.js';
 import { getAppContext } from '../../host/appContext.js';
 import { markRulesDataDirty } from '../../rules/state.js';
 import { hasAdditionalParameters } from '../additionalParameters.js';
@@ -16,6 +16,11 @@ const AI_API_CHECK_MESSAGES = {
     missing: '需要先填写 API 地址和 API Key。',
 };
 const API_PRESET_NAME_REQUIRED = 'API 预设名称不能为空';
+// API 预设覆盖的字段清单：选中预设时这些字段只是未保存的表单草稿，
+// 写入设置对象可以回显，但不该落盘；点保存才写进预设快照。
+const AI_API_SNAPSHOT_FIELDS = Object.freeze([
+    'baseUrl', 'apiKey', 'model', 'modelOptions', 'manualModels', ...AI_SAMPLING_KEYS,
+]);
 
 let aiApiCheckSequence = 0;
 
@@ -114,7 +119,7 @@ export function createAiSettingsCore() {
         if (!selectedModel && allModels.length > 0) {
             selectedModel = allModels[0];
             aiSettings.model = selectedModel;
-            saveSettingsDebounced();
+            if (!String(aiSettings.activeApiPreset || '')) saveSettingsDebounced();
         }
         const fragment = document.createDocumentFragment();
         if (allModels.length === 0) {
@@ -191,11 +196,18 @@ export function createAiSettingsCore() {
             if (Object.prototype.hasOwnProperty.call(aiSettings.apiPresets, name)
                 && !await showConfirmModal(`API 预设“${name}”已存在，是否覆盖？`, { okText: '覆盖' })) return false;
         }
-        aiSettings.apiPresets[name] = getCurrentAiApiPresetSnapshot(aiSettings);
+        // 新建 = 空白预设，不是「把当前配置另存一份」。快照和工作区同时置空，
+        // 否则新预设只是换名的副本，且脏判断会把旧表单当成它的改动。
+        const snapshot = forceNew
+            ? normalizeAiApiPresetSnapshot({})
+            : getCurrentAiApiPresetSnapshot(aiSettings);
+        aiSettings.apiPresets[name] = snapshot;
         aiSettings.activeApiPreset = name;
+        if (forceNew) Object.assign(aiSettings, snapshot);
         saveSettingsDebounced();
         syncAiRewriteSettingsUI();
-        showToast(`API 预设已保存：${name}`, undefined, 'success');
+        if (forceNew) resetAiApiCheckState();
+        showToast(forceNew ? `已新建空白 API 预设：${name}` : `API 预设已保存：${name}`, undefined, 'success');
         return true;
     };
 
@@ -262,7 +274,7 @@ export function createAiSettingsCore() {
             const modelIds = normalizeAiModelOptions(await tavernHelper.getModelList({ apiurl, key }));
             if (requestId !== aiApiCheckSequence) return false;
             aiSettings.modelOptions = modelIds;
-            saveSettingsDebounced();
+            if (!String(aiSettings.activeApiPreset || '')) saveSettingsDebounced();
             syncAiRewriteSettingsUI();
             const selectedModel = String(aiSettings.model || '').trim();
             const hasSelectedModel = !selectedModel || modelIds.includes(selectedModel);
@@ -329,12 +341,30 @@ export function createAiSettingsCore() {
 
     const updateAiRewriteSetting = (key, value, options = {}) => {
         const aiSettings = ensureAiRewriteSettings();
+        // 选中 API 预设时，快照字段的改动只是草稿：写内存供回显，但不落盘，
+        // 也不触发规则预设的「改动即存」。点保存按钮才写进预设快照。
+        const isPresetDraft = AI_API_SNAPSHOT_FIELDS.includes(key) && !!String(aiSettings.activeApiPreset || '');
         aiSettings[key] = value;
         if (['baseUrl', 'apiKey'].includes(key)) aiSettings.modelOptions = [];
-        if (options.markRulesDirty !== false) markRulesDataDirty({ rulesUi: false });
-        saveSettingsDebounced();
+        if (!isPresetDraft && options.markRulesDirty !== false) markRulesDataDirty({ rulesUi: false });
+        if (!isPresetDraft) saveSettingsDebounced();
         syncAiRewriteSettingsUI();
         if (['enabled', 'baseUrl', 'apiKey'].includes(key)) resetAiApiCheckState();
+    };
+
+    // 重开插件面板时丢弃未保存的 API 预设草稿，回到上次保存的快照。
+    const revertUnsavedAiApiPreset = () => {
+        const aiSettings = ensureAiRewriteSettings();
+        const activeName = String(aiSettings.activeApiPreset || '');
+        const preset = activeName ? aiSettings.apiPresets?.[activeName] : null;
+        if (!preset) return false;
+        const saved = normalizeAiApiPresetSnapshot(preset);
+        AI_API_SNAPSHOT_FIELDS.forEach((key) => {
+            aiSettings[key] = JSON.parse(JSON.stringify(saved[key]));
+        });
+        syncAiRewriteSettingsUI();
+        resetAiApiCheckState();
+        return true;
     };
 
     const openAiPromptEditor = () => {
@@ -421,7 +451,7 @@ export function createAiSettingsCore() {
             const remaining = [...normalizeAiModelOptions(aiSettings.manualModels), ...normalizeAiModelOptions(aiSettings.modelOptions)];
             aiSettings.model = remaining[0] || '';
         }
-        saveSettingsDebounced();
+        if (!String(aiSettings.activeApiPreset || '')) saveSettingsDebounced();
         syncAiRewriteSettingsUI();
         return { removed: true, wasSelected };
     };
@@ -452,6 +482,7 @@ export function createAiSettingsCore() {
         saveCurrentAiApiPreset,
         renameActiveAiApiPreset,
         applyAiApiPreset,
+        revertUnsavedAiApiPreset,
         runAiModelsHealthCheck,
         syncAiRewriteSettingsUI,
         updateAiRewriteSetting,

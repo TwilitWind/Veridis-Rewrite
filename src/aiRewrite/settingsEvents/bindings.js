@@ -211,7 +211,7 @@ export function bindAiSettingHandlers(core) {
         if (!manualModels.includes(value)) manualModels.push(value);
         aiSettings.manualModels = manualModels;
         aiSettings.model = value;
-        saveSettingsDebounced();
+        if (!String(aiSettings.activeApiPreset || '')) saveSettingsDebounced();
         syncAiRewriteSettingsUI();
     });
 

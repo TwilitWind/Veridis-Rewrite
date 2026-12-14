@@ -430,9 +430,8 @@
     justify-content: center;
 }
 
-#blai-purifier-popup .blai-clean-add-toggle > i {
-    width: auto;
-}
+/* 加号图标沿用工具栏按钮统一的 17px 档：不要设 width:auto——空 <i> 的 auto 宽
+   计算为 0，mask 图标会被压成一条线，红框里只剩空白按钮。 */
 
 /* 菜单会 portal 到 body，必须用无 ID 前缀的类选择器，样式才跟得过去。 */
 .blai-clean-add-menu {

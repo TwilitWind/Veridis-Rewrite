@@ -88,6 +88,9 @@
     --blai-state-danger-hover-bg: color-mix(in srgb, var(--status-danger) 10%, transparent);
     --blai-state-danger-hover-solid-bg: color-mix(in srgb, var(--status-danger) 16%, var(--bg-surface));
     --blai-state-danger-active-bg: color-mix(in srgb, var(--status-danger) 18%, transparent);
+    /* 删除/确认这类危险主按钮的实心底：掺固定中性灰压低饱和，红得稳重不刺眼。
+       不掺 --bg-surface——浅色主题它是白色，会把红冲成浅粉、白字读不清；固定灰让双端配色一致。 */
+    --blai-state-danger-solid-bg: color-mix(in srgb, var(--status-danger) 78%, #555555);
     --blai-state-danger-solid-active-bg: color-mix(in srgb, var(--status-danger) 82%, #000);
     --blai-state-row-hover-bg: color-mix(in srgb, var(--text-main) 5%, transparent);
     /* 危险实心块（删除类按钮）上的文字色 */

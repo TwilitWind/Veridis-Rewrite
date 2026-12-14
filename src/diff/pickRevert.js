@@ -12,28 +12,46 @@ const readNumber = (element, name) => {
     return Number.isFinite(value) ? value : null;
 };
 
-const isChangeElement = (node) => node?.nodeType === 1
-    && node.matches?.('del.blai-diff-change, ins.blai-diff-change');
-
 /**
- * 给渲染出的差异项编号，并把相邻的 del/ins 归入同一项。
+ * 给渲染出的差异项编号，并把同一处替换的 del/ins 归入同一项。
  * 序号在每次重渲染后按 DOM 顺序重建；文本不变时结果稳定。
+ *
+ * 配对按改写坐标，不看 DOM 相邻关系：一处替换的 del/ins 共享 newStart（改写落点），
+ * 且 del.oldEnd === ins.oldStart。equal 文本、句子切分、来源筛选都会打断 sibling，
+ * 靠 nextSibling 会把一处替换拆成两个 item（两个复选框），而只勾 del 那项撤销不生效。
  */
 export function assignDiffRevertItemIds(contentEl) {
     if (!contentEl) return;
     const changes = Array.from(contentEl.querySelectorAll('del.blai-diff-change, ins.blai-diff-change'))
         .filter(node => ['ai', 'program'].includes(node.getAttribute('data-blai-diff-section')));
+
+    // ins 侧按 section|newStart|oldStart 建索引，供 del 按落点精确找回配对。
+    const insByKey = new Map();
+    for (const node of changes) {
+        if (node.tagName !== 'INS') continue;
+        const section = node.getAttribute('data-blai-diff-section');
+        const newStart = readNumber(node, 'new-start');
+        const oldStart = readNumber(node, 'old-start');
+        if (section === null || newStart === null || oldStart === null) continue;
+        insByKey.set(`${section}|${newStart}|${oldStart}`, node);
+    }
+
     const paired = new Set();
     let itemIndex = 0;
     for (const element of changes) {
         if (paired.has(element)) continue;
-        const direction = element.tagName === 'DEL' ? 'nextSibling' : 'previousSibling';
-        const candidate = element[direction];
-        const pair = isChangeElement(candidate)
-            && candidate.getAttribute('data-blai-diff-section') === element.getAttribute('data-blai-diff-section')
-            ? candidate : null;
+        let pair = null;
+        if (element.tagName === 'DEL') {
+            const section = element.getAttribute('data-blai-diff-section');
+            const newStart = readNumber(element, 'new-start');
+            const oldEnd = readNumber(element, 'old-end');
+            if (section !== null && newStart !== null && oldEnd !== null) {
+                const candidate = insByKey.get(`${section}|${newStart}|${oldEnd}`);
+                if (candidate && !paired.has(candidate)) pair = candidate;
+            }
+        }
         const id = `blai-diff-item-${itemIndex++}`;
-        const group = pair && pair !== element ? [element, pair] : [element];
+        const group = pair ? [element, pair] : [element];
         group.forEach(node => {
             node.setAttribute('data-blai-revert-item', id);
             paired.add(node);

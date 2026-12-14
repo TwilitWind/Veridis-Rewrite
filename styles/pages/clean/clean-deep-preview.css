@@ -433,15 +433,6 @@
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
-/* 当前条目有撤销改写项时，计数徽章补一枚来源色点，不新增控件、不抬高顶栏。 */
-#blai-deep-clean-workspace .blai-deep-clean-preview-change-counter.has-reverted {
-    color: var(--blai-diff-source-manual-color);
-}
-#blai-deep-clean-workspace .blai-deep-clean-preview-change-reverted-dot {
-    margin-left: var(--blai-space-3);
-    font-size: var(--blai-fs-note);
-}
-
 #blai-deep-clean-workspace .blai-deep-clean-preview-projection {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -499,15 +490,6 @@
 /* 复选框几何与配色走全局 --blai-checkbox-* token 与 .blai-check-native，不在这里写字面量。 */
 #blai-deep-clean-workspace .blai-deep-clean-preview-change.is-reverted .blai-deep-clean-preview-change-body {
     opacity: .75;
-}
-#blai-deep-clean-workspace .blai-deep-clean-preview-change.is-reverted::before {
-    content: '';
-    display: inline-block;
-    width: var(--blai-size-6);
-    height: var(--blai-size-6);
-    border-radius: var(--blai-radius-full);
-    background: var(--blai-diff-source-manual-color);
-    transform: translateY(-2px);
 }
 /* 步骤导航定位到当前改写项：与净化对比一样只给 del/ins 节点上淡底，
    不描整段容器、不碰复选框；不再加描边，避免行尾出现加粗竖线像光标。 */

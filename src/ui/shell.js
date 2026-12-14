@@ -178,7 +178,7 @@ export async function setupUI(renderTemplate, templateDirectory) {
             <div id="blai-extension-settings-entry" class="inline-drawer blai-extension-settings-entry">
                 <div class="inline-drawer-toggle inline-drawer-header">
                     <b>词汇映射</b>
-                    <div class="inline-drawer-icon blai-ico blai-ico-chevron-down-circle down interactable" aria-hidden="true"></div>
+                    <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down interactable" aria-hidden="true"></div>
                 </div>
                 <div class="inline-drawer-content">
                     <button id="blai-wand-btn-panel" type="button" class="menu_button blai-extension-open-btn" aria-label="打开词汇映射" title="打开词汇映射">

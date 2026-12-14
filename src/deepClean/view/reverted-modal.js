@@ -23,8 +23,10 @@ export function openDeepCleanRevertedModal(entries, locate, onCloseAll) {
     const theme = String($('#blai-purifier-popup').attr('data-theme') || 'auto');
     // 独立遮罩铺满视口并压在深度清理工作区之上；卡片自身是 fixed 居中大弹窗，
     // 不能再像普通 .blai-modal-shell 那样靠自身背景当遮罩，否则卡片一收窄背景就漏出来。
-    const $backdrop = $(`<div id="${BACKDROP_ID}" class="blai-deep-clean-reverted-backdrop blai-modal-shell" data-theme="${theme}" aria-hidden="true"></div>`);
-    const $modal = $(`<div id="${MODAL_ID}" class="blai-modal-shell blai-deep-clean-reverted-modal" role="presentation" data-theme="${theme}"></div>`);
+    // 挂在 body 上、不在 #blai-purifier-popup 内，必须自带 blai-scope 才能拿到配色/尺寸 token，
+    // 否则卡片背景、文字色全部回退成宿主默认值（表现为「没有背景色」）。
+    const $backdrop = $(`<div id="${BACKDROP_ID}" class="blai-scope blai-deep-clean-reverted-backdrop blai-modal-shell" data-theme="${theme}" aria-hidden="true"></div>`);
+    const $modal = $(`<div id="${MODAL_ID}" class="blai-scope blai-modal-shell blai-deep-clean-reverted-modal" role="presentation" data-theme="${theme}"></div>`);
 
     $modal.append(`<header class="blai-deep-clean-reverted-header">
         <button type="button" class="blai-deep-clean-reverted-back" aria-label="返回审核页" title="返回审核页"><i class="blai-ico blai-ico-chevron-left" aria-hidden="true"></i></button>
@@ -36,17 +38,35 @@ export function openDeepCleanRevertedModal(entries, locate, onCloseAll) {
     </header>`);
 
     const $list = $('<div class="blai-deep-clean-reverted-list" role="list"></div>').appendTo($modal);
-    entries.forEach((entry, index) => {
-        const $row = $(`<div class="blai-deep-clean-reverted-row" role="listitem"></div>`).appendTo($list);
-        $row.append(`<div class="blai-deep-clean-reverted-row-head">
-            <span class="blai-deep-clean-reverted-index">${index + 1}</span>
-            <span class="blai-deep-clean-reverted-source"><i class="blai-ico blai-ico-map-pin" aria-hidden="true"></i>${escapeHtml(entry.source)}</span>
-            <button type="button" class="blai-deep-clean-reverted-locate" data-index="${index}" aria-label="定位到该改写项" title="定位到该改写项"><i class="blai-ico blai-ico-arrow-right" aria-hidden="true"></i>定位</button>
-        </div>`);
-        const $texts = $('<div class="blai-deep-clean-reverted-texts"></div>').appendTo($row);
-        $texts.append(`<div class="blai-deep-clean-reverted-text"><span class="blai-deep-clean-reverted-label">原改写</span><span class="blai-deep-clean-reverted-value is-new">${escapeHtml(entry.preview || '（空）')}</span></div>`);
-        $texts.append(`<div class="blai-deep-clean-reverted-text"><span class="blai-deep-clean-reverted-label">保留原文</span><span class="blai-deep-clean-reverted-value is-old">${escapeHtml(entry.original || '（空）')}</span></div>`);
-        $row.data('entry', entry);
+    // 同一个标题只出一张卡片：把该标题下的全部改写项收进这张卡片，
+    // 不再一条改写就重复一次标题。
+    const groups = new Map();
+    entries.forEach((entry) => {
+        const title = String(entry.source || '未标注来源');
+        if (!groups.has(title)) groups.set(title, []);
+        groups.get(title).push(entry);
+    });
+    let itemIndex = 0;
+    groups.forEach((groupEntries, title) => {
+        const $card = $(`<section class="blai-deep-clean-reverted-card" role="listitem"></section>`).appendTo($list);
+        $card.append(`<header class="blai-deep-clean-reverted-card-head">
+            <i class="blai-ico blai-ico-map-pin" aria-hidden="true"></i>
+            <h4>${escapeHtml(title)}</h4>
+            <span class="blai-deep-clean-reverted-card-count">${groupEntries.length} 项</span>
+        </header>`);
+        const $body = $('<div class="blai-deep-clean-reverted-card-body"></div>').appendTo($card);
+        groupEntries.forEach((entry) => {
+            const index = itemIndex++;
+            const $item = $(`<div class="blai-deep-clean-reverted-item"></div>`).appendTo($body);
+            $item.append(`<div class="blai-deep-clean-reverted-item-head">
+                <span class="blai-deep-clean-reverted-index">${index + 1}</span>
+                <button type="button" class="blai-deep-clean-reverted-locate" data-index="${index}" aria-label="定位到该改写项" title="定位到该改写项"><i class="blai-ico blai-ico-arrow-right" aria-hidden="true"></i>定位</button>
+            </div>`);
+            const $texts = $('<div class="blai-deep-clean-reverted-texts"></div>').appendTo($item);
+            $texts.append(`<div class="blai-deep-clean-reverted-text"><span class="blai-deep-clean-reverted-label">原改写</span><span class="blai-deep-clean-reverted-value is-new">${escapeHtml(entry.preview || '（空）')}</span></div>`);
+            $texts.append(`<div class="blai-deep-clean-reverted-text"><span class="blai-deep-clean-reverted-label">保留原文</span><span class="blai-deep-clean-reverted-value is-old">${escapeHtml(entry.original || '（空）')}</span></div>`);
+            $item.data('entry', entry);
+        });
     });
 
     // 返回箭头只关当前弹窗；叉号关整个深度清理，二次确认由调用方注入。
@@ -58,7 +78,7 @@ export function openDeepCleanRevertedModal(entries, locate, onCloseAll) {
     $backdrop.on('click', closeDeepCleanRevertedModal);
 
     $list.on('click', '.blai-deep-clean-reverted-locate', function () {
-        const row = $(this).closest('.blai-deep-clean-reverted-row');
+        const row = $(this).closest('.blai-deep-clean-reverted-item');
         const entry = row.data('entry');
         if (entry && typeof locate === 'function') locate(entry);
         closeDeepCleanRevertedModal();

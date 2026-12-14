@@ -1,11 +1,10 @@
 /* 分组排序弹窗：单列清单 + 启用开关 + 上下移动。
-   双端共用同一套几何，字号 / 间距只从语义令牌取值；草稿由事件层保存时才落盘。 */
+   属大弹窗分类（.blai-modal），卡片宽高由基类统一给；这里只管内部布局。
+   字号 / 间距只从语义令牌取值；草稿由事件层保存时才落盘。 */
 /* css-frame-guard: allow .blai-group-sort-row */
 /* css-frame-guard: allow .blai-group-sort-ghost */
 
 #blai-group-sort-modal > .blai-modal-card {
-    width: min(var(--blai-size-460), calc(100vw - var(--blai-modal-h-offset)));
-    max-height: calc(var(--blai-viewport-h) - var(--blai-modal-h-offset));
     display: flex;
     flex-direction: column;
     overflow: hidden;

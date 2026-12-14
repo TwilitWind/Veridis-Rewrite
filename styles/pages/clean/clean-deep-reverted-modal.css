@@ -1,3 +1,5 @@
+/* css-frame-guard: allow .blai-deep-clean-reverted-card-head */
+/* css-frame-guard: allow .blai-deep-clean-reverted-item */
 /* 「已撤销改写」独立弹窗：挂在 body 上，与深度清理工作区同一套居中大卡片规格
    （宽 560 / 高 viewport-28 / 手机全屏）。列表区吃掉剩余高度并自行滚动。
    层级必须压过深度清理工作区(--blai-z-modal=10000005)：它本身也是 .blai-modal-shell，
@@ -178,17 +180,55 @@
 }
 }
 
-/* 已撤销条目卡片。 */
-.blai-deep-clean-reverted-row {
+/* 同一标题只出一张卡片：标题在卡片头，全部改写项收在卡片体内。 */
+.blai-deep-clean-reverted-card {
     min-width: 0;
-    padding: var(--blai-space-8) var(--blai-space-10);
+    padding: var(--blai-space-12);
     border: var(--blai-border-1) solid var(--blai-border-soft);
     border-radius: var(--blai-radius-sm);
     background: var(--bg-surface);
 }
-.blai-deep-clean-reverted-row-head {
+.blai-deep-clean-reverted-card-head {
     display: flex;
     align-items: center;
+    gap: var(--blai-space-6);
+    padding-bottom: var(--blai-space-8);
+    border-bottom: var(--blai-border-1) solid var(--blai-border-soft);
+    color: var(--accent-ink);
+    font-size: var(--blai-fs-control-icon);
+}
+.blai-deep-clean-reverted-card-head h4 {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text-main);
+    font-size: var(--blai-fs-title);
+    font-weight: var(--blai-weight-bold);
+}
+.blai-deep-clean-reverted-card-count {
+    flex: 0 0 auto;
+    margin-left: auto;
+    color: var(--text-secondary);
+    font-size: var(--blai-fs-note);
+}
+.blai-deep-clean-reverted-card-body {
+    margin-top: var(--blai-space-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--blai-space-8);
+}
+.blai-deep-clean-reverted-item {
+    min-width: 0;
+    padding: var(--blai-space-8) var(--blai-space-10);
+    border-radius: var(--blai-radius-sm);
+    background: var(--bg-base);
+}
+.blai-deep-clean-reverted-item-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     gap: var(--blai-space-6);
 }
 .blai-deep-clean-reverted-index {
@@ -203,18 +243,6 @@
     color: var(--blai-diff-source-manual-color);
     font-size: var(--blai-fs-note);
     font-variant-numeric: tabular-nums;
-}
-.blai-deep-clean-reverted-source {
-    min-width: 0;
-    flex: 1 1 auto;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--blai-space-4);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: var(--accent-ink);
-    font-size: var(--blai-fs-control);
 }
 .blai-deep-clean-reverted-locate {
     flex: 0 0 auto;

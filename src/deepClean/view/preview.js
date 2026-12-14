@@ -207,7 +207,6 @@ export function renderDeepCleanPreview(preview) {
         .filter(index => index >= 0);
     const blockCount = changeBlockIndexes.length;
     if (preview.changeIndex >= blockCount) preview.changeIndex = Math.max(0, blockCount - 1);
-    const currentRevertedCount = getRevertedBlockSet(preview, preview.currentItemIndex)?.size || 0;
     const revertedEntries = listRevertedBlocks(preview);
 
     // 预览设置 ⋮ 与关闭叉号同在工作区顶栏右侧，⋮ 紧挨叉号左边。
@@ -270,7 +269,7 @@ export function renderDeepCleanPreview(preview) {
     const changeNavHtml = blockCount ? `
         <div class="blai-deep-clean-preview-change-nav" aria-label="改写项导航">
             <button type="button" data-deep-clean-preview-change="previous" aria-label="上一个改写项" title="上一个改写项"><i class="blai-ico blai-ico-chevron-left" aria-hidden="true"></i></button>
-            <span class="blai-deep-clean-preview-change-counter ${currentRevertedCount ? 'has-reverted' : ''}" ${currentRevertedCount ? `title="本条目已撤销 ${currentRevertedCount} 项改写"` : ''}>改写 ${preview.changeIndex + 1}/${blockCount}${currentRevertedCount ? `<i class="blai-ico blai-ico-circle-minus blai-deep-clean-preview-change-reverted-dot" aria-hidden="true"></i>` : ''}</span>
+            <span class="blai-deep-clean-preview-change-counter">改写 ${preview.changeIndex + 1}/${blockCount}</span>
             <button type="button" data-deep-clean-preview-change="next" aria-label="下一个改写项" title="下一个改写项"><i class="blai-ico blai-ico-chevron-right" aria-hidden="true"></i></button>
         </div>` : '';
 

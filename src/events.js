@@ -29,8 +29,11 @@ import { bindTourEvents, offerMainTourFirstUse } from './ui/tour.js';
 
 export function bindEvents() {
     const { extension_settings, saveSettingsDebounced, eventSource } = getAppContext();
+    let aiSettingsCore = null;
     // 工具栏入口与悬浮球入口共用刷新；仅球态展开恢复上次的页与滚动位置。
     const refreshPurifierUi = (options = {}) => {
+        // 重新打开面板时丢弃未保存的 API 预设草稿，回到上次保存的快照。
+        aiSettingsCore?.revertUnsavedAiApiPreset?.();
         updateToolbarUI();
         updateLegacyPurifierWarning();
         if (options.restorePage === true) {
@@ -188,7 +191,7 @@ export function bindEvents() {
     bindDiffEvents();
     bindThemeEvents();
     bindZhEvents();
-    bindAiSettingsEvents();
+    aiSettingsCore = bindAiSettingsEvents();
     bindPresetEvents();
     bindHostLifecycleEvents();
 }

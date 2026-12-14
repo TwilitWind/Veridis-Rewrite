@@ -317,6 +317,8 @@
    与原生的复选框同款视觉，避免淡边框看不出勾选态。 */
 .blai-diff-pick-mode .blai-diff-change {
     cursor: pointer;
+    /* 勾号 ::after 相对片段定位，叠在 ::before 方框中心。 */
+    position: relative;
 }
 
 /* 未勾选与已勾选两态的 ::before 必须同 display、同行高，否则空框按 inherited
@@ -341,13 +343,31 @@
     box-sizing: border-box;
 }
 
+/* 勾选态方框保留 border，只换成强调色底；勾号移到 ::after。
+   若把 mask 直接压在 ::before 上，遮罩会把整个伪元素（含 border）裁成勾形，
+   方框边就看不见了——这正是点击复选框后边框消失的根因。 */
 .blai-diff-pick-mode .blai-diff-change-picked::before {
+    border-color: var(--blai-border-highlight);
+    background-color: var(--accent-color);
+}
+
+/* 勾号绝对定位叠到 ::before 方框中心（::after 在 DOM 中位于文本之后，用负 margin
+   会叠到行尾，故用 absolute）。垂直算法与 ::before 的「居中 + 同一基线补偿 token」
+   保持一致；mask 只裁本伪元素，不再吃掉 ::before 的边框。 */
+.blai-diff-pick-mode .blai-diff-change-picked::after {
     content: '';
-    background-color: var(--accent-contrast);
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: var(--blai-size-16);
+    height: var(--blai-size-16);
+    transform: translateY(calc(-50% + var(--blai-icon-inline-shift)));
+    color: var(--accent-contrast);
+    background-color: currentColor;
     -webkit-mask: var(--blai-ico-check) center / contain no-repeat;
     mask: var(--blai-ico-check) center / contain no-repeat;
-    width: var(--blai-fs-note);
-    height: var(--blai-fs-note);
+    pointer-events: none;
+    box-sizing: border-box;
 }
 
 /* 勾选态用下划线标记，不用 outline 包裹：差异片段常在句中换行，

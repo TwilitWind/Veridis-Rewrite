@@ -1,4 +1,5 @@
 /* css-frame-guard: allow .blai-input */
+/* css-frame-guard: allow .blai-danger-btn */
 /* 通用控件：按钮、输入框、下拉框、开关、复选框、标签徽章。 */
 
 #blai-purifier-popup :is(.field, .clean-row) {
@@ -646,20 +647,26 @@
     width: auto;
     min-width: var(--blai-size-84);
     padding: var(--blai-modal-btn-pad);
-}@media (hover: hover) {
-
-
-.blai-plugin-dialog button.blai-danger-btn,
+}
+/* 删除/确认这类危险主按钮：低饱和红实心底、无描边，双端一致。
+   底色与交互态都不放进 @media (hover: hover)——触屏设备 hover:none，
+   若把基础红底一起包进去，手机端就会退化成透明底（用户看到的「无背景色」）。 */
+.blai-plugin-dialog button.blai-danger-btn {
+    background: var(--blai-state-danger-solid-bg);
+    border-color: transparent;
+    color: var(--danger-contrast);
+}
+@media (hover: hover) {
 .blai-plugin-dialog button.blai-danger-btn:hover {
-    background: var(--status-danger);
-    border-color: var(--status-danger);
+    background: var(--blai-state-danger-solid-active-bg);
+    border-color: transparent;
     color: var(--danger-contrast);
 }
 }
 /* 危险实心按钮点击：同色加深，双端生效；不放在 hover 查询里。 */
 .blai-plugin-dialog button.blai-danger-btn:active {
     background: var(--blai-state-danger-solid-active-bg) !important;
-    border-color: var(--status-danger);
+    border-color: transparent;
     color: var(--danger-contrast);
 }
 
