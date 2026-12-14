@@ -51,9 +51,9 @@
 /* 正文三档字号：只映射到现成的五档语义刻度，手机端整档 +1px 自动生效，
    不在档位里写裸 px。默认中档，JS 把选择写到 data-diff-font-size 上。 */
 #blai-diff-modal {
-    --blai-diff-font-small: var(--blai-fs-body);
-    --blai-diff-font-medium: var(--blai-fs-title);
-    --blai-diff-font-large: var(--blai-fs-hero);
+    --blai-diff-font-small: var(--blai-reading-font-small);
+    --blai-diff-font-medium: var(--blai-reading-font-medium);
+    --blai-diff-font-large: var(--blai-reading-font-large);
 }
 #blai-diff-modal[data-diff-font-size="small"] { --blai-diff-body-font-size: var(--blai-diff-font-small); }
 #blai-diff-modal[data-diff-font-size="large"] { --blai-diff-body-font-size: var(--blai-diff-font-large); }
@@ -201,12 +201,14 @@
 }
 
 /* 说明文字做成浅色提示块：与正文有底色、描边和段距三重区分，
-   不再和「原文 / 改写」正文混成一片。末条不留下方段距。 */
+   不再和「原文 / 改写」正文混成一片。末条不留下方段距。
+   行首图标与文字垂直居中，统一走图标行 token；图标基类上的 vertical-align
+   对 flex 子项无效，不能靠它对齐（加载 / 失败提示均为单行，图标贴顶会明显偏高）。 */
 #blai-diff-modal .blai-diff-modal-content .blai-diff-empty {
     margin: 0 0 var(--blai-space-12);
     padding: var(--blai-space-10) var(--blai-space-12);
     display: flex;
-    align-items: flex-start;
+    align-items: var(--blai-icon-row-align);
     gap: var(--blai-space-6);
     border: var(--blai-border-1) solid color-mix(in srgb, var(--blai-border-highlight) 26%, var(--border-color));
     border-radius: var(--blai-radius-8);

@@ -370,18 +370,18 @@
 }
 
 /* 复选框自绘：勾只用 background-image 画一份，不用伪元素——避免与主题注入的勾叠加成两个。 */
-/* 与主题其它自绘复选框同规格：15px、1.5px 边框、4px 圆角，不用偏大的 6px。 */
+/* 圆角方形复选框：尺寸/描边/圆角/配色全部走 --blai-checkbox-*，与净化对比撤销框同一套。 */
 #blai-deep-clean-workspace .blai-deep-clean-hidden-toggle input[type="checkbox"] {
-    width: var(--blai-size-15);
-    height: var(--blai-size-15);
-    min-width: var(--blai-size-15);
+    width: var(--blai-checkbox-size);
+    height: var(--blai-checkbox-size);
+    min-width: var(--blai-checkbox-size);
     margin: var(--blai-space-1) 0 0;
-    flex: 0 0 var(--blai-size-15);
+    flex: 0 0 var(--blai-checkbox-size);
     appearance: none;
     -webkit-appearance: none;
-    border: var(--blai-border-1-5) solid color-mix(in srgb, var(--text-main) 34%, var(--border-color));
-    border-radius: var(--blai-radius-4);
-    background: var(--bg-surface);
+    border: var(--blai-checkbox-border-width) solid var(--blai-checkbox-border);
+    border-radius: var(--blai-checkbox-radius);
+    background: var(--blai-checkbox-bg);
     background-repeat: no-repeat;
     background-position: center;
     background-size: var(--blai-size-10);
@@ -398,15 +398,15 @@
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-hidden-toggle input[type="checkbox"]:checked {
-    border-color: var(--blai-border-highlight);
-    background-color: var(--accent-color);
+    border-color: var(--blai-checkbox-checked-border);
+    background-color: var(--blai-checkbox-checked-bg);
     background-image: none;
 }
 
-/* 勾号跟随主题 accent-contrast，与通用复选框同一套 Lucide 字形，避免浅色主题上看不清。 */
+/* 勾号与通用复选框同一套 Lucide 字形与 token 色，避免浅色主题上看不清。 */
 #blai-deep-clean-workspace .blai-deep-clean-hidden-toggle input[type="checkbox"]:checked::after {
     content: '';
-    background-color: var(--accent-contrast);
+    background-color: var(--blai-checkbox-ink);
     -webkit-mask: var(--blai-ico-check) center / contain no-repeat;
     mask: var(--blai-ico-check) center / contain no-repeat;
     width: var(--blai-fs-note);

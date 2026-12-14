@@ -4,8 +4,6 @@ import { collectXmlCommentRanges, maskXmlCommentRanges } from './commentProtecti
 import { recordAiRewriteDebug } from './debug.js';
 import { collectVariableUpdateRanges } from '../text/variableUpdates.js';
 
-const responseGuard = `输出必须是一个 JSON 对象，键必须恰好为本次全部 rewrite_target 的 id。每个值必须是直接替换对应完整目标文本的完整结果字符串；空字符串表示删除整个目标文本。不得输出解释、代码块或标签外包装。`;
-
 export function normalizeLimit(value, fallback, min, max) {
     const parsed = Number(value);
     if (!Number.isFinite(parsed)) return fallback;
@@ -111,10 +109,19 @@ function getItemRewriteInstructions(item) {
         .filter(Boolean))];
 }
 
+export function normalizeStringList(values) {
+    return [...new Set((Array.isArray(values) ? values : [])
+        .map((value) => String(value || '').trim())
+        .filter(Boolean))];
+}
+
 function buildCompactPromptPayload(items) {
     const rewriteRules = {};
     const ruleIdByInstruction = new Map();
     const ruleIdsByItem = new Map();
+    const localFallbackCandidates = {};
+    const candidateIdByValues = new Map();
+    const candidateIdByItem = new Map();
 
     items.forEach((item) => {
         const ruleIds = getItemRewriteInstructions(item).map((instruction) => {
@@ -127,16 +134,32 @@ function buildCompactPromptPayload(items) {
             return ruleId;
         });
         ruleIdsByItem.set(item.id, ruleIds);
+
+        // 查找替换「替换」输入框的候选值，去重写成 c1/c2… 组，供模型按 candidates 引用参考。
+        const candidates = normalizeStringList(item.localFallbackCandidates);
+        if (candidates.length > 0) {
+            const candidateKey = JSON.stringify(candidates);
+            let candidateId = candidateIdByValues.get(candidateKey);
+            if (!candidateId) {
+                candidateId = `c${candidateIdByValues.size + 1}`;
+                candidateIdByValues.set(candidateKey, candidateId);
+                localFallbackCandidates[candidateId] = candidates;
+            }
+            candidateIdByItem.set(item.id, candidateId);
+        }
     });
 
     return {
         rewriteRulesJson: JSON.stringify(rewriteRules),
+        localFallbackCandidatesJson: JSON.stringify(localFallbackCandidates),
         ruleIdsByItem,
+        candidateIdByItem,
         ruleCount: ruleIdByInstruction.size,
+        candidateSetCount: candidateIdByValues.size,
     };
 }
 
-function buildAnnotatedSource(originalText, items, settings, maxContextChars, ruleIdsByItem, aiSettings, completeSource = false) {
+function buildAnnotatedSource(originalText, items, settings, maxContextChars, ruleIdsByItem, candidateIdByItem, aiSettings, completeSource = false) {
     const source = String(originalText || '');
     const sortedItems = [...items].sort((a, b) => a.start - b.start || a.end - b.end);
     const window = completeSource
@@ -162,7 +185,9 @@ function buildAnnotatedSource(originalText, items, settings, maxContextChars, ru
         rendered += redactSourceRange(source, cursor, item.start, protectedRanges);
         const ruleIds = ruleIdsByItem.get(item.id) || [];
         const rulesAttribute = ruleIds.length > 0 ? ` rules="${ruleIds.join(',')}"` : '';
-        rendered += `<rewrite_target id="${item.id}"${rulesAttribute}>${source.slice(item.start, item.end)}</rewrite_target>`;
+        const candidateId = candidateIdByItem.get(item.id) || '';
+        const candidatesAttribute = candidateId ? ` candidates="${candidateId}"` : '';
+        rendered += `<rewrite_target id="${item.id}"${rulesAttribute}${candidatesAttribute}>${source.slice(item.start, item.end)}</rewrite_target>`;
         cursor = item.end;
     });
 
@@ -187,21 +212,26 @@ export function groupRewriteItemsByPrompt(items, aiSettings) {
 function finishPromptRender(items, annotatedSource, promptTemplate, payload) {
     const template = String(promptTemplate || '');
     const hasRulesPlaceholder = template.includes('{{rewriteRulesJson}}');
+    const hasCandidatesPlaceholder = template.includes('{{localFallbackCandidatesJson}}');
     const hasSourcePlaceholder = template.includes('{{annotatedSource}}');
     let rendered = template
         .replaceAll('{{rewriteRulesJson}}', payload.rewriteRulesJson)
+        .replaceAll('{{localFallbackCandidatesJson}}', payload.localFallbackCandidatesJson)
         .replaceAll('{{annotatedSource}}', annotatedSource);
     if (!hasRulesPlaceholder) rendered += `\n\n<rewrite_rules>${payload.rewriteRulesJson}</rewrite_rules>`;
+    if (!hasCandidatesPlaceholder) rendered += `\n\n<local_fallback_candidates>${payload.localFallbackCandidatesJson}</local_fallback_candidates>`;
     if (!hasSourcePlaceholder) rendered += `\n\n<source>${annotatedSource}</source>`;
-    const expectedIds = items.map((item) => item.id);
+    // 提示词完全由用户全局模板决定，不再在末尾硬编码输出格式要求与本次 id。
     return {
-        prompt: `${rendered}\n\n${responseGuard}\n本次 id：${JSON.stringify(expectedIds)}。`,
+        prompt: rendered,
         metrics: {
             templateLength: template.length,
             annotatedSourceLength: annotatedSource.length,
             rewriteRulesLength: payload.rewriteRulesJson.length,
+            localFallbackCandidatesLength: payload.localFallbackCandidatesJson.length,
             itemCount: items.length,
             ruleCount: payload.ruleCount,
+            candidateSetCount: payload.candidateSetCount,
         },
     };
 }
@@ -214,6 +244,7 @@ function buildSingleSourcePromptRender(originalText, items, settings, aiSettings
         settings,
         aiSettings.maxContextChars,
         payload.ruleIdsByItem,
+        payload.candidateIdByItem,
         aiSettings
     );
     return finishPromptRender(items, annotatedSource, promptTemplate, payload);
@@ -232,6 +263,7 @@ export function renderMultiItemPromptPure(requestItems, settings, aiSettings, pr
             settings,
             0,
             payload.ruleIdsByItem,
+            payload.candidateIdByItem,
             aiSettings,
             true,
         );

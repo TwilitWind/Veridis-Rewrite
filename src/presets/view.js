@@ -175,7 +175,10 @@ export function updateToolbarUI() {
         $presetMenu.html(items);
         const $activeOption = $('#blai-preset-select').find('option:selected');
         const label = $activeOption.length ? $activeOption.text() : (activeName || '-- 临时规则 (未绑定预设) --');
-        $('#blai-preset-select-label').text(label || '-- 临时规则 (未绑定预设) --');
+        const fullLabel = label || '-- 临时规则 (未绑定预设) --';
+        $('#blai-preset-select-label').text(fullLabel);
+        // 顶栏预设名过长会被省略号截断；title 保留全名，hover / 长按可看完整名称。
+        $('#blai-preset-select-trigger').attr('title', fullLabel);
     }
     const rules = Array.isArray(settings.rules) ? settings.rules : [];
     const aiRuleCount = rules.reduce((count, rule) => count + (Array.isArray(rule?.subRules)

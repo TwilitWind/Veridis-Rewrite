@@ -1,8 +1,6 @@
 /** 按需的差异文档呈现与共享的深度净化文本原语；不涉及消息状态。 */
 import { splitTextRangeIntoSentences } from '../text/sentences.js';
-import { collectVariableUpdateRanges } from '../text/variableUpdates.js';
-import { collectReasoningChainRanges } from '../text/reasoningChains.js';
-import { mergeRanges } from '../text/ranges.js';
+import { collectNonBodyRanges } from '../text/nonBody.js';
 import { collectAiScopeSegments } from '../aiRewrite/matching.js';
 
 export function escapeHtml(value = '') {
@@ -178,15 +176,15 @@ function projectDifferenceText(value) {
     const parts = [];
     let sourceStart = 0;
     let offset = 0;
-    // 比较投影阶段剔除两类"非正文载荷"：MVU 变量更新块、模型原生思维链块。
+    // 比较投影阶段剔除三类"非正文载荷"：MVU 变量更新块、模型原生思维链块、
+    // MVU 提示词模板注入的 <StatusPlaceHolderImpl/>。清单与手改计数共用同一出处
+    // （见 text/nonBody.js），新增一类只改清单，两处口径不会错位。
     // 思维链（<think>/<thinking>/<think-nyae> 等）会被规则当正文整段删除，
-    // 若参与比较就会在净化对比里冒出一大堆"删掉为空"的占位片段。
+    // 占位符由外部插件生成完毕时写入，两者参与比较都会在净化对比里冒出
+    // "删掉为空"的占位片段或被记成手改。
     // 两侧文本都剔除、坐标仍映射回原文，片段/全文模式都不出现，撤回定位也不受影响。
     const omittedRanges = [
-        ...mergeRanges([
-            ...collectVariableUpdateRanges(source),
-            ...collectReasoningChainRanges(source),
-        ]),
+        ...collectNonBodyRanges(source),
         // 零长哨兵负责收尾剩余正文；mergeRanges 只保留 start < end，故在合并后单独追加。
         { start: source.length, end: source.length },
     ];

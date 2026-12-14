@@ -1,5 +1,6 @@
 /* css-frame-guard: allow .blai-input */
 /* css-frame-guard: allow .blai-danger-btn */
+/* css-frame-guard: allow .blai-custom-checkbox */
 /* 通用控件：按钮、输入框、下拉框、开关、复选框、标签徽章。 */
 
 #blai-purifier-popup :is(.field, .clean-row) {
@@ -380,6 +381,7 @@
     display: none;
 }
 
+/* 默认自绘复选框保持圆形——规则分组详情页的子规则启用开关就是圆形语义，不动它。 */
 .blai-custom-checkbox {
     width: var(--blai-size-16);
     height: var(--blai-size-16);
@@ -397,13 +399,26 @@
     box-sizing: border-box;
 }
 
+/* 圆角方形复选框（简繁词典等）：尺寸 / 描边 / 圆角 / 配色统一走 --blai-checkbox-*。 */
 .blai-custom-checkbox.blai-square {
-    border-radius: var(--blai-radius-4);
+    width: var(--blai-checkbox-size);
+    height: var(--blai-checkbox-size);
+    min-width: var(--blai-checkbox-size);
+    min-height: var(--blai-checkbox-size);
+    flex-basis: var(--blai-checkbox-size);
+    border: var(--blai-checkbox-border-width) solid var(--blai-checkbox-border);
+    border-radius: var(--blai-checkbox-radius);
+    background-color: var(--blai-checkbox-bg);
 }
 
 .blai-checkbox-label input:checked + .blai-custom-checkbox {
     background-color: var(--accent-color);
     border-color: var(--blai-border-highlight);
+}
+
+.blai-checkbox-label input:checked + .blai-custom-checkbox.blai-square {
+    background-color: var(--blai-checkbox-checked-bg);
+    border-color: var(--blai-checkbox-checked-border);
 }
 
 .blai-checkbox-label input:checked + .blai-custom-checkbox::after

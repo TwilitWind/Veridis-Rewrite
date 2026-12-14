@@ -40,10 +40,13 @@
     margin: 0 !important;
     padding: 0 var(--blai-space-8) !important;
     min-width: 0;
+    /* 顶栏所有可点控件共用一档高亮圆角，点击/激活底不出现直角。 */
+    border-radius: var(--blai-highlight-radius);
 }
 
 #blai-purifier-popup .blai-home-topbar .blai-home-dataset-actions button {
     min-height: var(--blai-size-30);
+    border-radius: var(--blai-highlight-radius);
 }
 
 /* 顶栏文字按钮：高亮底四边留白走统一 token，不再逐页写死 padding / 圆角。
@@ -58,6 +61,12 @@
 #blai-purifier-popup .blai-home-topbar-row-secondary {
     padding: 0 0 var(--blai-space-4);
     border-top: 0;
+}
+
+/* 批量模式：五个动作上方不画分隔线，顶栏只靠留白分区；
+   批量行自己的下边界仍保留，用来和正文卡片分开。双端一致。 */
+#blai-purifier-popup.blai-is-batch-mode .blai-home-topbar-row-secondary {
+    border-bottom: 0;
 }
 
 #blai-purifier-popup .blai-home-topbar-main {

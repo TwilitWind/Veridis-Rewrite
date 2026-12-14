@@ -88,6 +88,24 @@ function scrollPhoneTourTargetIntoView(target, card) {
     if (delta) scrollOwner.scrollTop += delta;
 }
 
+/** 导览聚光的真实矩形：桌面左栏只框到最后一个导航项，不把下方空白一起框进去。 */
+function tourSpotlightRect(target) {
+    const rect = target.getBoundingClientRect();
+    if (!target.matches('#blai-purifier-popup .rail')) return rect;
+    const lastNav = target.querySelector('[data-page-target="feedback"]');
+    if (!lastNav) return rect;
+    const lastRect = lastNav.getBoundingClientRect();
+    const bottom = Math.min(rect.bottom, lastRect.bottom);
+    return {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom,
+        width: rect.width,
+        height: Math.max(0, bottom - rect.top),
+    };
+}
+
 export function positionActiveTour() {
     if (!activeTour || activeTour.phase !== 'tour') return;
     const layer = document.getElementById('blai-tour-layer');
@@ -101,13 +119,20 @@ export function positionActiveTour() {
         return;
     }
     if (isPhone()) scrollPhoneTourTargetIntoView(target, card);
-    const rect = target.getBoundingClientRect();
+    const rect = tourSpotlightRect(target);
     const pad = 8;
     const spotlight = layer.querySelector('.blai-tour-spotlight');
-    spotlight.style.left = `${Math.max(0, rect.left - pad)}px`;
-    spotlight.style.top = `${Math.max(0, rect.top - pad)}px`;
-    spotlight.style.width = `${Math.min(window.innerWidth, rect.width + pad * 2)}px`;
-    spotlight.style.height = `${Math.min(window.innerHeight, rect.height + pad * 2)}px`;
+    const rawLeft = rect.left - pad;
+    const rawTop = rect.top - pad;
+    const left = Math.max(0, rawLeft);
+    const top = Math.max(0, rawTop);
+    // 贴边目标被夹紧后要扣掉被裁掉的那段 padding，否则框底会比目标多出一整档留白。
+    const width = Math.min(window.innerWidth - left, rect.width + pad * 2 - (left - rawLeft));
+    const height = Math.min(window.innerHeight - top, rect.height + pad * 2 - (top - rawTop));
+    spotlight.style.left = `${left}px`;
+    spotlight.style.top = `${top}px`;
+    spotlight.style.width = `${width}px`;
+    spotlight.style.height = `${height}px`;
     positionTourPopover(card, rect);
 }
 

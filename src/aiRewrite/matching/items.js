@@ -126,6 +126,12 @@ export function buildRewriteItems(text, matches, settings, aiSettings, options =
                 end: target.end,
                 relativeStart: target.start - segment.start,
                 text: source.slice(target.start, target.end),
+                // 查找替换的「替换」候选值作为 AI 改写参考；AI 路径的 copyRawOccurrence
+                // 会丢掉 replacements，所以从原始 match 收集，交给 planning 编组注入。
+                localFallbackCandidates: [...new Set(target.matches
+                    .flatMap((match) => (Array.isArray(match.replacements) ? match.replacements : []))
+                    .filter((value) => value !== undefined && value !== null)
+                    .map(String))],
                 matches: target.matches
                     .sort((left, right) => left.start - right.start || left.end - right.end)
                     .map((match) => copyRawOccurrence(match, target.start, source, options)),

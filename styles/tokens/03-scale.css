@@ -4,8 +4,8 @@
 
 :root {
   /* 挂在 :root 上：弹层、toast、巡览层都不在插件容器内，仍要能取到刻度。 */
-  /* 视口高度：手机端锁 small viewport；软键盘弹出时由 ui/viewportHeight.js
-     临时改成本变量的具体像素值，阻止宿主 interactive-widget=resizes-content 挤压全屏弹窗。 */
+  /* 视口高度：手机端锁 small viewport，避免宿主 interactive-widget=resizes-content
+     在软键盘弹出时压缩全屏弹窗、把底栏顶上去。此值不再被 JS 动态改写。 */
   --blai-viewport-h: 100vh;
   --blai-viewport-h: 100svh;
   /* 间距：padding / margin / gap / inset 共用一套刻度。 */
@@ -67,6 +67,13 @@
   /* 等宽流程/计数文字：低于浅字档，双端固定，不跟随 5 档整体放大。 */
   --blai-fs-mono-template: 9px;
   --blai-fs-mono-counter: 10px;
+  /* 净化对比 / 深度清理正文排版：两个弹窗各自记忆设置，但三档值共用同一套刻度，
+     避免一边改档另一边仍是旧值；字号跟随语义档，手机端自动 +1px。 */
+  --blai-reading-font-small: var(--blai-fs-body);
+  --blai-reading-font-medium: var(--blai-fs-title);
+  --blai-reading-font-large: var(--blai-fs-hero);
+  --blai-reading-line-height-standard: 1.5;
+  --blai-reading-paragraph-gap-standard: 8px;
   /* 次级入口图标（AI 设置行 chevron、消息对比 history）：双端固定 11px，
      不跟随手机字号放大，避免图标比入口文字还显眼。 */
   --blai-fs-entry-icon: 11px;
@@ -142,8 +149,9 @@
   --blai-switch-track-width: var(--blai-size-32);
   --blai-switch-track-height: var(--blai-size-18);
   --blai-switch-knob-size: var(--blai-size-14);
-  /* 自绘复选框：统一尺寸/圆角/对勾字号，全部插件内 checkbox 走这组值。 */
-  --blai-checkbox-size: var(--blai-size-15);
+  /* 自绘复选框：双端统一 16px 方块、4px 圆角（常规圆角复选框档位），
+     不用圆形、也不用介于圆形和圆角之间的 8px；全部插件内 checkbox 走这组值。 */
+  --blai-checkbox-size: var(--blai-size-16);
   --blai-checkbox-radius: var(--blai-radius-4);
   --blai-checkbox-border-width: var(--blai-border-1-5);
 

@@ -341,10 +341,12 @@
 }
 }
 
-/* 激活筛选是持续态，用强调色块；放在 hover 之后，鼠标停在激活项上也不会被中性 hover 抹掉。 */
+/* 激活筛选 / 批量模式是持续态，统一走 selected 语义令牌；hover 是瞬时中性反馈，二者不同色。
+   放在 hover 之后，鼠标停在激活项上也不会被中性 hover 抹掉。 */
 #blai-purifier-popup .blai-home-toolbar-button.blai-active {
-    background: var(--blai-focus-fill);
-    color: var(--blai-focus-ink);
+    background: var(--blai-state-selected-bg);
+    color: var(--blai-state-selected-ink);
+    border-radius: var(--blai-highlight-radius);
 }
 
 /* 主按钮常态保留强调色文字，悬停统一走中性圆角底 + 正文色，和图3图标按钮同一档。 */
@@ -385,7 +387,7 @@
     justify-content: center;
     gap: var(--blai-space-7);
     border: 0;
-    border-radius: var(--blai-radius-sm);
+    border-radius: var(--blai-highlight-radius);
     background: transparent;
     color: var(--text-main);
     box-shadow: none;
@@ -448,10 +450,12 @@
     cursor: pointer;
 }
 
+/* 批量选择是「勾选待操作对象」，用圆角方形；启用/停用是「开关条目」，保持圆形。
+   两者语义不同，批量模式里同时出现，不能再让一个控件顶替另一个。 */
 #blai-purifier-popup .blai-home-selection-control {
     display: none;
     align-items: center;
-    border-radius: 50%;
+    border-radius: var(--blai-radius-sm);
     cursor: pointer;
 }
 
@@ -465,7 +469,8 @@
     pointer-events: none;
 }
 
-#blai-purifier-popup :is(.blai-home-selection-indicator, .blai-home-enabled-indicator) {
+/* 启用开关保持原来的圆形样式，不接 checkbox 令牌，视觉不动。 */
+#blai-purifier-popup .blai-home-enabled-indicator {
     width: var(--blai-size-16);
     min-width: var(--blai-size-16);
     height: var(--blai-size-16);
@@ -477,13 +482,27 @@
     background: var(--bg-surface);
 }
 
-#blai-purifier-popup.blai-is-batch-mode .blai-home-enabled-indicator {
-    display: none;
+/* 批量选择是圆角方形性质：尺寸 / 描边 / 圆角 / 勾选态走 --blai-checkbox-*。 */
+#blai-purifier-popup .blai-home-selection-indicator {
+    width: var(--blai-checkbox-size);
+    min-width: var(--blai-checkbox-size);
+    height: var(--blai-checkbox-size);
+    display: inline-flex;
+    align-items: var(--blai-icon-row-align);
+    justify-content: var(--blai-icon-row-align);
+    border: var(--blai-checkbox-border-width) solid var(--blai-checkbox-border);
+    border-radius: var(--blai-checkbox-radius);
+    background: var(--blai-checkbox-bg);
 }
 
-#blai-purifier-popup .blai-home-selection-control input:checked + .blai-home-selection-indicator, #blai-purifier-popup .blai-home-enabled-control input:checked + .blai-home-enabled-indicator {
+#blai-purifier-popup .blai-home-enabled-control input:checked + .blai-home-enabled-indicator {
     border-color: var(--blai-border-highlight);
     background: var(--accent-color);
+}
+
+#blai-purifier-popup .blai-home-selection-control input:checked + .blai-home-selection-indicator {
+    border-color: var(--blai-checkbox-checked-border);
+    background: var(--blai-checkbox-checked-bg);
 }
 
 /* 选中对勾走 Lucide mask 图标：父级 flex 居中，伪元素只负责字形尺寸。

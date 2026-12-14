@@ -10,17 +10,9 @@ export function normalizeScopeTagMode(value) {
     return value === SCOPE_TAG_MODES.CLEANSE_INSIDE ? SCOPE_TAG_MODES.CLEANSE_INSIDE : SCOPE_TAG_MODES.PROTECT;
 }
 
-export function collectMvuStatusPlaceholderRanges(text) {
-    const source = String(text ?? '');
-    const literal = '<StatusPlaceHolderImpl/>';
-    const ranges = [];
-    let start = source.indexOf(literal);
-    while (start >= 0) {
-        ranges.push({ start, end: start + literal.length });
-        start = source.indexOf(literal, start + literal.length);
-    }
-    return ranges;
-}
+// 状态占位符的区间解析下沉到 text/ 层，供规则引擎、AI 匹配与非正文剔除共用同一份实现。
+// 此处重导出保留原有调用方的 import 名（规则引擎 / AI 匹配）。
+export { collectStatusPlaceholderRanges as collectMvuStatusPlaceholderRanges } from '../text/statusPlaceholders.js';
 
 const SCOPE_TAG_NAME_PATTERN = /^[\p{L}\p{N}_:][\p{L}\p{N}\p{M}_.:~-]*$/u;
 const SCOPE_TAG_START_PATTERN = /^<([\p{L}\p{N}_:][\p{L}\p{N}\p{M}_.:~-]*)>$/u;

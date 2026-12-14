@@ -3,13 +3,12 @@
    放在样式表最后加载，统一压过各页桌面标题字号与两栏表单声明。 */
 
 @media (max-width: 600px) {
-    /* 手机端下拉改连续列表：项间距与逐行圆角都归零，选中/悬停态连成整条横贯高亮。
-       外框圆角另由 --blai-dropdown-radius 控制，不受影响；菜单四方向仍有 padding，
-       高亮块不会贴到菜单边。令牌挂在 .blai-scope，弹层菜单挂到 body 时也带这个类，
-       所以页面内下拉与浮层菜单一并生效。 */
+    /* 手机端下拉与桌面端统一为圆角项：双端都用 --blai-radius-sm（6px）的小圆角，
+       高亮块仍不贴菜单边（菜单四方向有 padding）。令牌挂在 .blai-scope，弹层菜单
+       挂到 body 时也带这个类，所以页面内下拉与浮层菜单一并生效。 */
     .blai-scope {
-        --blai-dropdown-gap: 0;
-        --blai-dropdown-item-radius: 0;
+        --blai-dropdown-gap: var(--blai-space-2);
+        --blai-dropdown-item-radius: var(--blai-radius-sm);
     }
 
     /* 五个页签共用同一条画布留白：左右从 6px 提到 12px，与上下一致。

@@ -58,8 +58,9 @@
     --blai-scrollbar-thumb: var(--blai-scrollbar-thumb-color);
     --blai-scrollbar-thumb-hover: var(--blai-scrollbar-thumb-hover-color);
     --blai-scrollbar-track: transparent;
-    /* 自绘复选框：描边随正文色走，勾选态用强调色底 + 对比色对勾；不跟随酒馆原生控件。 */
-    --blai-checkbox-border: color-mix(in srgb, var(--text-main) 34%, var(--border-color));
+    /* 自绘复选框：描边随正文色走但要足够深，勾选态用强调色底 + 对比色对勾；
+       所有复选框共用这一组，不跟随酒馆原生控件。 */
+    --blai-checkbox-border: color-mix(in srgb, var(--text-main) 62%, var(--border-color));
     --blai-checkbox-bg: var(--bg-surface);
     --blai-checkbox-checked-bg: var(--accent-color);
     --blai-checkbox-checked-border: var(--blai-border-highlight);

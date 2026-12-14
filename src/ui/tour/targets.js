@@ -56,7 +56,10 @@ export function aiAdvancedGenerationTourTarget() {
 }
 
 export function currentRulesetTourTarget() {
-    return document.querySelector('#blai-preset-select')?.closest('.blai-home-topbar-row')
+    // 数据锚点 select 是 1px 视觉隐藏节点，顶栏行在桌面又是 display:contents；
+    // 两者都会让聚光框退化成 16×16 的小圆。指向真正可见的触发按钮，双端都是实框。
+    return document.getElementById('blai-preset-select-trigger')
+        || document.querySelector('#blai-purifier-popup .blai-home-preset-field')
         || document.querySelector('.blai-home-topbar');
 }
 
