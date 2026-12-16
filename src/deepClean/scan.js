@@ -33,6 +33,7 @@ export function scopeSettingsFromSemantics(semantics = {}) {
     return {
         scopeTags: semantics.scopeTags || [],
         scopeTagBuiltinDismissed: semantics.scopeTagBuiltinDismissed || [],
+        scopeTagGroups: semantics.scopeTagGroups || [],
         scopeTagMode: normalizeScopeTagMode(semantics.scopeTagMode),
     };
 }

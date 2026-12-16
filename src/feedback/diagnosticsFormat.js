@@ -26,9 +26,9 @@ export function formatDiagnosticTime(value) {
     return diagnosticClockFormatter.format(date).replace(/\//g, '-');
 }
 
-export function diagnosticTitle(base, record) {
-    const time = record?.endedAt ? formatDiagnosticTime(record.endedAt) : '';
-    return time ? `${base}（${time}）` : base;
+// 标题只保留基础名：时间放在摘要行里，标题再挂时间后缀会过长（手机端尤其明显）。
+export function diagnosticTitle(base) {
+    return base;
 }
 
 export function diagnosticSummaryRows(record) {

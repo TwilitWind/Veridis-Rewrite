@@ -123,19 +123,14 @@ export function renderScopeTagsModal({ animate = false } = {}) {
         const isCollapsed = collapsedGroups.has(group.id);
         const groupTitle = safeHtml(group.name || DEFAULT_SCOPE_TAG_GROUP_NAME);
         const isDefaultGroup = group.id === DEFAULT_SCOPE_TAG_GROUP_ID;
-        const activeCount = group.tags.filter((scopeTag) => scopeTag.enabled !== false).length;
-        const hasTags = group.tags.length > 0;
-        const isGroupEnabled = activeCount > 0;
-        const isGroupPartial = activeCount > 0 && activeCount < group.tags.length;
+        // 分组开关是独立状态，不再从组内标签的 enabled 派生，也不改写它们。
+        const isGroupEnabled = group.enabled !== false;
         const groupToggleClass = [
             'blai-clean-group-switch',
             isGroupEnabled ? 'is-on' : '',
-            isGroupPartial ? 'is-partial' : '',
         ].filter(Boolean).join(' ');
-        const groupToggleTitle = hasTags
-            ? (isGroupEnabled ? '关闭该分组内全部标签' : '启用该分组内全部标签')
-            : '此分组暂无标签';
-        const groupToggleDisabled = hasTags ? '' : 'disabled';
+        const groupToggleTitle = isGroupEnabled ? '停用该分组' : '启用该分组';
+        const groupToggleDisabled = '';
         const tagsHtml = group.tags.length > 0
             ? group.tags.map((scopeTag, tagIndex) => buildScopeTagChipHtml(scopeTag, editId, tagIndex, group.tags.length)).join('')
             : '<div class="blai-clean-group-empty">此分组暂无标签。</div>';

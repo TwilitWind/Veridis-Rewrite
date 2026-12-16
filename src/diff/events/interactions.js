@@ -4,18 +4,12 @@
  */
 import { extensionName } from '../../settings/defaults.js';
 import { getAppContext } from '../../host/appContext.js';
-import { refreshMessageDisplay } from '../../chat/display.js';
+import { settleMessageRerender } from '../../chat/display.js';
 import { markHostChatDirtyFromIndex } from '../../integrations/tauriTavern.js';
 import { queueIncrementalChatSave } from '../../chat/persistence.js';
 import { diffRuntimeState, getCurrentDiffIndex } from '../state.js';
 import { DIFF_SOURCE_SECTIONS, getVisibleDiffSections, sameVisibleSections } from '../sourceFilter.js';
-import { injectDiffButtons } from '../view.js';
-import {
-    clearMessageDisplayText,
-    commitCurrentMessageText,
-    getMessageDiffBranchKey,
-    syncCurrentSwipeExtra,
-} from '../../chat/messageBranch.js';
+import { commitCurrentMessageText, getMessageDiffBranchKey, syncCurrentSwipeExtra } from '../../chat/messageBranch.js';
 import {
     getMessageDiffMeta,
     isMessageDiffReverted,
@@ -370,7 +364,6 @@ export function createDiffInteractions({
 
         const commitResult = commitCurrentMessageText(msg, reverted.finalText, branchKey);
         if (!commitResult.ok) return;
-        clearMessageDisplayText(msg);
         syncCurrentSwipeExtra(msg);
         if (meta.aiMes === null) {
             writeMessageDiffProgram(msg, branchKey, reverted.original, reverted.programText);
@@ -386,8 +379,8 @@ export function createDiffInteractions({
     const refreshMessageAfterRevertToggle = (index, msg) => {
         const { chat } = getAppContext();
         if (!Number.isInteger(index) || index < 0 || !Array.isArray(chat) || !msg) return;
-        refreshMessageDisplay(index, { allowReloadFallback: true, emitRenderedEvent: 'auto' });
-        injectDiffButtons([index]);
+        // 统一收尾：快照释放后补渲染事件，再等锚点稳定重算按钮位置。
+        void settleMessageRerender(index);
         renderDiffModalContent(index);
         queueIncrementalChatSave();
     };
@@ -411,7 +404,6 @@ export function createDiffInteractions({
             if (!commitResult.ok) {
                 return;
             }
-            clearMessageDisplayText(msg);
             syncCurrentSwipeExtra(msg);
             setMessageDiffReverted(msg, true, branchKey);
             markHostChatDirtyFromIndex(index);

@@ -93,8 +93,8 @@
 
 /* 绑定项是整行无边框按钮，焦点态由 00-tools.css 改用底色反馈，不画直角外框。
    字段内图标、自绘下拉触发器已有 1.5px 内环，排除在外避免叠加蓝色外框。 */
-#blai-purifier-popup button:not(.blai-tools-binding-main-action):not(.blai-ai-icon-button):not(.blai-ai-embedded-button):not(.blai-native-select-trigger):not(.blai-preset-menu-item):focus-visible,
-#blai-modal-shell button:not(.blai-tools-binding-main-action):not(.blai-ai-icon-button):not(.blai-ai-embedded-button):not(.blai-native-select-trigger):not(.blai-preset-menu-item):focus-visible {
+#blai-purifier-popup button:not(.blai-tools-binding-main-action):not(.blai-ai-icon-button):not(.blai-ai-embedded-button):not(.blai-native-select-trigger):not(.blai-preset-menu-item):not([class*="switch"]):focus-visible,
+#blai-modal-shell button:not(.blai-tools-binding-main-action):not(.blai-ai-icon-button):not(.blai-ai-embedded-button):not(.blai-native-select-trigger):not(.blai-preset-menu-item):not([class*="switch"]):focus-visible {
     outline: var(--blai-border-1) solid color-mix(in srgb, var(--blai-border-highlight) 62%, transparent) !important;
     outline-offset: var(--blai-focus-offset) !important;
 }
@@ -519,7 +519,7 @@
     border: var(--blai-border-1) solid var(--border-color);
     background: var(--bg-surface);
     color: var(--text-main);
-    box-shadow: var(--blai-shadow-lg);
+    box-shadow: var(--blai-dialog-shadow);
 }
 
 /* 语义尺寸层：基础壳负责定位 / 显示 / 层级 / 遮罩，这两个类只决定卡片尺寸。 */
@@ -851,20 +851,24 @@
     border: 0;
     border-radius: var(--blai-radius-full);
     background: color-mix(in srgb, var(--text-secondary) 16%, var(--bg-surface));
-    transition: background-color var(--blai-duration-fast) var(--blai-ease-out), border-color var(--blai-duration-fast) var(--blai-ease-out);
+    transition: background-color var(--blai-duration-switch-track) var(--blai-ease-out), border-color var(--blai-duration-fast) var(--blai-ease-out);
 }
 
 :is(.blai-ai-switch-track, .blai-clean-switch-track, .blai-tools-switch-track)::before {
     width: var(--blai-switch-knob-size);
     height: var(--blai-switch-knob-size);
     flex: 0 0 auto;
-    margin-inline-start: var(--blai-switch-offset);
+    /* 滑块位移走 transform（合成层），不用 margin-inline-start——后者每帧触发重排，是滑动卡顿的根源。
+       起点固定在左内边距，选中态由 --blai-switch-offset 平移一个轨道行程。 */
+    margin-inline-start: var(--blai-space-0);
+    transform: translateX(var(--blai-switch-offset));
     border: 0;
     border-radius: var(--blai-radius-full);
     background: var(--blai-switch-knob);
     box-shadow: none;
     content: '';
-    transition: margin-inline-start var(--blai-duration-fast) var(--blai-ease-out), background-color var(--blai-duration-fast) var(--blai-ease-out);
+    transition: transform var(--blai-duration-switch-knob) var(--blai-ease-out),
+                background-color var(--blai-duration-fast) var(--blai-ease-out);
 }
 
 .blai-ai-switch input:checked ~ .blai-ai-switch-track,

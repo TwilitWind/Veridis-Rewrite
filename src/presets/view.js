@@ -180,11 +180,5 @@ export function updateToolbarUI() {
         // 顶栏预设名过长会被省略号截断；title 保留全名，hover / 长按可看完整名称。
         $('#blai-preset-select-trigger').attr('title', fullLabel);
     }
-    const rules = Array.isArray(settings.rules) ? settings.rules : [];
-    const aiRuleCount = rules.reduce((count, rule) => count + (Array.isArray(rule?.subRules)
-        ? rule.subRules.filter((sub) => sub?.rewriteMode === 'ai').length
-        : 0), 0);
-    $('#blai-rule-group-count').text(String(rules.length));
-    $('#blai-ai-rule-count').text(String(aiRuleCount));
     refreshCharacterBindingUI();
 }

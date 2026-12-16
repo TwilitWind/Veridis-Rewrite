@@ -8,6 +8,7 @@ import { logger } from '../log.js';
 import { fadeOutThen } from './motion.js';
 import { startNativeSelectEnhancer } from './nativeSelectMenu.js';
 import { initModalScrimSync } from './modalScrim.js';
+import { initViewportHeightLock } from './viewportLock.js';
 
 function applyTauriMobileSurface(selector, surface) {
     $(selector).attr('data-tt-mobile-surface', surface);
@@ -230,4 +231,5 @@ export async function setupUI(renderTemplate, templateDirectory) {
     annotateTauriMobileSurfaces();
     startNativeSelectEnhancer();
     initModalScrimSync();
+    initViewportHeightLock();
 }

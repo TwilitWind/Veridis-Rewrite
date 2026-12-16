@@ -18,13 +18,6 @@
 }
 .blai-ico-spin { animation: blai-ico-spin 1s linear infinite; }
 @keyframes blai-ico-spin { to { transform: rotate(360deg); } }
-/* fa-circle 曾用作实心状态点；Lucide circle 是空心，这里给状态点改回实心圆。 */
-.blai-ai-state-dot.blai-ico {
-    border-radius: 50%;
-    background-color: currentColor;
-    -webkit-mask-image: none;
-    mask-image: none;
-}
 .blai-ico-archive { --blai-ico: var(--blai-ico-archive); }
 .blai-ico-arrow-down { --blai-ico: var(--blai-ico-arrow-down); }
 .blai-ico-arrow-down-wide-narrow { --blai-ico: var(--blai-ico-arrow-down-wide-narrow); }
@@ -66,6 +59,7 @@
 .blai-ico-filter-x { --blai-ico: var(--blai-ico-filter-x); }
 .blai-ico-folder-open { --blai-ico: var(--blai-ico-folder-open); }
 .blai-ico-folder-plus { --blai-ico: var(--blai-ico-folder-plus); }
+.blai-ico-folder-plus-corner { --blai-ico: var(--blai-ico-folder-plus-corner); }
 .blai-ico-globe { --blai-ico: var(--blai-ico-globe); }
 .blai-ico-grip-horizontal { --blai-ico: var(--blai-ico-grip-horizontal); }
 .blai-ico-grip-vertical { --blai-ico: var(--blai-ico-grip-vertical); }

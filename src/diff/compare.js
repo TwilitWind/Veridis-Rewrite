@@ -143,8 +143,33 @@ function renderDiffOperation(operation, section) {
     return escapeHtml(operation.text);
 }
 
+/** 相邻的 del/ins 共用一个改写组容器：规则定位只把整组当成一个可点击锚点。 */
+function renderChangeGroup(group) {
+    return `<span class="blai-diff-change-group">${group.map(operation => renderDiffOperation(operation, operation.section)).join('')}</span>`;
+}
+
 function renderDiffOperations(operations = []) {
-    return operations.map(operation => renderDiffOperation(operation, operation.section)).join('');
+    const parts = [];
+    for (let i = 0; i < operations.length;) {
+        const operation = operations[i];
+        if (!operation?.text || operation.type === 'equal') {
+            if (operation?.text) parts.push(renderDiffOperation(operation, operation.section));
+            i++;
+            continue;
+        }
+        const group = [operation];
+        let j = i + 1;
+        while (j < operations.length
+            && operations[j]?.text
+            && operations[j].type !== 'equal'
+            && operations[j].section === operation.section) {
+            group.push(operations[j]);
+            j++;
+        }
+        parts.push(renderChangeGroup(group));
+        i = j;
+    }
+    return parts.join('');
 }
 
 /**
@@ -339,7 +364,7 @@ function groupComposedOperations(operations) {
             group.push(operations[j]);
             j++;
         }
-        const html = `<span class="blai-diff-change-group">${group.map(item => renderDiffOperation(item, item.section)).join('')}</span>`;
+        const html = renderChangeGroup(group);
         grouped.push({
             type: group.some(item => item.type === 'insert') ? 'insert' : 'delete',
             text: group.map(item => item.text).join(''),

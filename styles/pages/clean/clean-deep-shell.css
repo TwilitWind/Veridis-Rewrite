@@ -54,7 +54,7 @@
     box-sizing: border-box;
     border: var(--blai-border-1) solid var(--border-color);
     border-radius: var(--blai-radius-lg);
-    box-shadow: 0 18px 48px color-mix(in srgb, var(--bg-base) 28%, transparent);
+    box-shadow: var(--blai-panel-shadow);
 }
 
 #blai-deep-clean-workspace.blai-is-open {
@@ -113,7 +113,7 @@
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    gap: var(--blai-modal-head-row-gap);
+    gap: var(--blai-head-row-gap);
     border: 0;
     background: var(--bg-base);
 }
@@ -123,7 +123,7 @@
     display: flex;
     align-items: center;
     /* 标题与说明的间距跟随顶栏 row-gap，单一来源。 */
-    gap: var(--blai-modal-head-row-gap);
+    gap: var(--blai-head-row-gap);
 }
 
 /* 标题左侧返回箭头插槽：无内容时不占位，有内容时与标题垂直居中。 */

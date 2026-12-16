@@ -240,15 +240,10 @@
 }
 
 @media (max-width: 600px) {
+    /* 页内顶栏上留白统一由 layouts/01-responsive.css 的 --blai-head-row-gap
+       表达，这里只保留左右内边距；safe-area 已由全局头顶 padding 承担。 */
     #blai-feedback-workspace .blai-feedback-workspace-header {
-        padding: calc(var(--blai-space-2) + env(safe-area-inset-top, 0px)) var(--blai-canvas-pad) 0;
-    }
-
-    /* 页内顶栏的上内边距另有一条高特异性规则（layouts/01-responsive.css），
-       这里用同样的完整选择器压回去，与首页顶栏一起把「标题→首行控件」收紧到 15px。
-       3px + 全局头底部留白约 12.4px ≈ 15px；不要改回 2px，否则反馈页会比首页多空 1px。 */
-    #blai-purifier-popup .blai-feedback-page .blai-feedback-workspace-header {
-        padding-top: 3px;
+        padding-inline: var(--blai-canvas-pad);
     }
 
     #blai-feedback-workspace .blai-feedback-workspace-nav {

@@ -91,7 +91,7 @@
     }
 }
 #blai-group-sort-modal .blai-group-sort-handle:focus-visible {
-    outline: var(--blai-border-2) solid var(--accent-color);
+    outline: var(--blai-border-1) solid var(--accent-color);
     outline-offset: var(--blai-focus-offset);
     border-radius: var(--blai-radius-sm);
 }
@@ -129,11 +129,6 @@
     width: var(--blai-size-1);
     height: var(--blai-size-1);
     opacity: 0;
-}
-
-#blai-group-sort-modal .blai-group-sort-switch:focus-within .blai-ai-switch-track {
-    outline: var(--blai-border-2) solid var(--accent-color);
-    outline-offset: var(--blai-focus-offset);
 }
 
 #blai-group-sort-modal .blai-group-sort-moves {
@@ -253,4 +248,15 @@
 }
 #blai-group-sort-modal .blai-group-sort-insert-line::after {
     right: calc(var(--blai-space-4) * -1);
+}
+
+/* 手机端全屏：卡片通用规则给了 14px 内边距，head / list / actions 又各有
+   一档 --blai-modal-pad-x，左右双重叠加到 28px，白白吃掉列表行宽。
+   这里只把卡片横向内边距归零，纵向仍保留通用规则的 safe-area；
+   ID + 类选择器特异性高于 99-mobile.css 的通用卡片规则，覆盖生效。 */
+@media (max-width: 600px) {
+    #blai-group-sort-modal > .blai-modal-card {
+        padding-left: 0;
+        padding-right: 0;
+    }
 }

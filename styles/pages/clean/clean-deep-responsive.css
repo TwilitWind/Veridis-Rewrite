@@ -89,7 +89,7 @@
 #blai-deep-clean-workspace .blai-deep-clean-heading {
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--blai-modal-head-row-gap);
+    gap: var(--blai-head-row-gap);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-header #blai-deep-clean-description {
@@ -181,10 +181,9 @@
     padding: var(--blai-space-6) var(--blai-space-16) var(--blai-space-16);
 }
 
-#blai-deep-clean-workspace .blai-deep-clean-complete-state {
-    width: 100%;
-    padding: var(--blai-space-12) var(--blai-space-14);
-    place-content: start start;
+/* 完成态三段共用画布色；手机端只收紧左右留白，顶栏底栏仍不画分隔线。 */
+#blai-deep-clean-workspace :is(.blai-deep-clean-complete-topbar, .blai-deep-clean-complete-body, .blai-deep-clean-complete-bottombar) {
+    padding-inline: var(--blai-space-14);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-completion-metrics, #blai-deep-clean-workspace .blai-deep-clean-completion-metrics.is-ai {

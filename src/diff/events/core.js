@@ -4,7 +4,7 @@
 import { extensionName, minTrackedDiffMessages, maxTrackedDiffMessages, normalizeDiffTrackedMessageLimit } from '../../settings/defaults.js';
 import { getAppContext } from '../../host/appContext.js';
 import { cleanseMessageDataAtIndex } from '../../chat/cleanse.js';
-import { refreshMessageDisplay } from '../../chat/display.js';
+import { settleMessageRerender } from '../../chat/display.js';
 import { queueIncrementalChatSave } from '../../chat/persistence.js';
 import { diffRuntimeState, getDiffComparisonForMessage, refreshDiffViewer } from '../state.js';
 import { injectDiffButtons } from '../view.js';
@@ -17,7 +17,7 @@ import { showRecleanseFeedback } from '../recleanseFeedback.js';
 import { collectAiScopeSegments } from '../../aiRewrite/matching.js';
 import { getMessageDiffBranchKey } from '../../chat/messageBranch.js';
 import { getMessageDiffMeta, isMessageDiffReverted } from '../messageMeta.js';
-import { showRelatedRulesForDiffElement } from './diffRelatedRules.js';
+import { prepareRuleLocationAnchors, showRelatedRulesForDiffElement } from './diffRelatedRules.js';
 import { establishDiffBaselineAtIndex } from '../baseline.js';
 import { syncRelatedRuleRuntime } from '../preferences.js';
 import { syncDiffTypographyState } from '../typography.js';
@@ -43,8 +43,7 @@ export function recleanseDiffMessageAtIndex(index) {
         return requestManualAiRewriteForMessage(index, {
             recleanse: true,
             onSettled: () => {
-                refreshMessageDisplay(index, { allowReloadFallback: true, emitRenderedEvent: 'auto' });
-                injectDiffButtons([index]);
+                // 写回时已由 AI 提交路径统一收尾；这里只负责存盘，不重复触发渲染。
                 queueIncrementalChatSave();
             },
         });
@@ -63,9 +62,8 @@ export function recleanseDiffMessageAtIndex(index) {
         clearAiStage: true,
     });
     showRecleanseFeedback(String(msg.mes || '') !== beforeMes);
-    // 与 AI 提交路径对称：用旧 DOM 快照盖住这次重绘，赢过 Tauri 手机端宿主的窗口化重绘。
-    // 数据清理与标脏已在 cleanse 内完成；injectDiffButtons / 存盘由 toggleCurrentDiffRevert 收尾统一处理。
-    refreshMessageDisplay(index, { atomic: true, emitRenderedEvent: 'auto' });
+    // 数据清理与标脏已在 cleanse 内完成；渲染收尾与存盘由 toggleCurrentDiffRevert 统一处理，
+    // 避免内层抢在快照释放前补渲染事件，导致状态栏和按钮锚点跑在旧布局上。
     return changed;
 }
 
@@ -171,7 +169,7 @@ export function createDiffEventsCore() {
         const $modal = $('#blai-diff-related-modal');
         $('#blai-diff-related-body').empty();
         fadeOutThen($modal, () => $modal.hide());
-        if (clearSelection) $('#blai-diff-modal-content .blai-diff-change-selected').removeClass('blai-diff-change-selected');
+        if (clearSelection) $('#blai-diff-modal-content .blai-diff-change-anchor.is-anchor-selected').removeClass('is-anchor-selected');
     };
 
 
@@ -357,6 +355,7 @@ export function createDiffEventsCore() {
         contentEl.html(mode === 'full'
             ? `<div class="blai-diff-full-text">${rendered.join('') || empty}</div>`
             : rendered.join('<hr class="blai-diff-divider">') || empty);
+        prepareRuleLocationAnchors(contentEl.get(0), msg);
         assignDiffRevertItemIds($('#blai-diff-modal-content').get(0));
         reapplyDiffSearch();
         syncDiffStats(msg);

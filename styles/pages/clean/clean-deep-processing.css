@@ -313,7 +313,7 @@
     line-height: 1.5;
 }
 
-/* 分类只有两项，标题独占一行、两项紧贴内容同一行写完，不铺满整行。 */
+/* 命中内容分布：与扫描完成指标卡同款容器色卡片，不画边框，只靠背景分层。 */
 #blai-deep-clean-workspace .blai-deep-clean-scan-categories {
     margin-top: var(--blai-space-12);
     display: flex;
@@ -339,7 +339,7 @@
     align-items: flex-start;
     justify-content: center;
     gap: var(--blai-space-4);
-    border: var(--blai-border-1) solid var(--border-color);
+    border: 0;
     border-radius: var(--blai-radius-sm);
     background: var(--bg-surface);
 }
@@ -353,9 +353,9 @@
     display: inline-flex;
     align-items: baseline;
     gap: var(--blai-space-6);
-    border: var(--blai-border-1) solid var(--border-color);
+    border: 0;
     border-radius: var(--blai-radius-sm);
-    /* 计数沿用容器色，不用画布色，和上方三项扫描指标保持同一层级。 */
+    /* 计数沿用容器色，和上方扫描完成指标卡同一颜色、同一层级，不画边框。 */
     background: var(--bg-surface);
 }
 
@@ -423,29 +423,96 @@
     line-height: 1.55;
 }
 
-#blai-deep-clean-workspace .blai-deep-clean-complete-state {
+/* 完成态：顶栏 / 内容 / 底栏三段共用画布色，内容区独立滚动；顶栏底栏不画分隔线。
+   用复合类选择器（带 id 共 1,2,0）压过 polish 里 .blai-deep-clean-state 的 padding/gap 覆盖。 */
+#blai-deep-clean-workspace .blai-deep-clean-state.blai-deep-clean-complete-state {
     width: 100%;
+    height: 100%;
+    min-height: 0;
     margin: 0;
-    padding: var(--blai-space-16) var(--blai-space-18);
-    place-content: start start;
-    overflow-y: auto;
+    padding: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 0;
+    place-content: stretch stretch;
+    justify-items: stretch;
+    overflow: hidden;
+    text-align: left;
+    background: var(--bg-base);
 }
 
-#blai-deep-clean-workspace .blai-deep-clean-complete-state > p {
-    max-width: 52em;
+/* 顶栏：图标 + 标题 + 说明，画布色，无下沿分隔线。 */
+#blai-deep-clean-workspace .blai-deep-clean-complete-topbar {
+    min-width: 0;
+    padding: var(--blai-modal-head-pad-y) var(--blai-space-18);
+    display: flex;
+    align-items: center;
+    gap: var(--blai-space-10);
+    background: var(--bg-base);
+}
+
+#blai-deep-clean-workspace .blai-deep-clean-complete-topbar > i {
+    flex: 0 0 auto;
+    color: var(--accent-ink);
+    font-size: var(--blai-fs-title);
+}
+
+/* 复合选择器提权，压过 polish 里的 .blai-deep-clean-state h3 字号。 */
+#blai-deep-clean-workspace .blai-deep-clean-state.blai-deep-clean-complete-state .blai-deep-clean-complete-topbar h3 {
+    color: var(--text-main);
+    font-size: var(--blai-fs-title);
+    font-weight: var(--blai-weight-bold);
+}
+
+#blai-deep-clean-workspace .blai-deep-clean-complete-heading {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--blai-head-row-gap);
+}
+
+#blai-deep-clean-workspace .blai-deep-clean-complete-topbar p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--blai-fs-note);
+    line-height: 1.5;
+}
+
+/* 内容区：画布色，滚动；两张指标卡靠间距分开，不画横竖分隔线。 */
+#blai-deep-clean-workspace .blai-deep-clean-complete-body {
+    min-width: 0;
+    min-height: 0;
+    padding: var(--blai-space-6) var(--blai-space-18) var(--blai-space-14);
+    overflow-y: auto;
+    background: var(--bg-base);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-completion-summary {
     width: 100%;
-    margin-top: var(--blai-space-10);
-    border-block: var(--blai-border-1) solid var(--border-color);
+    margin: 0;
+    display: grid;
+    gap: var(--blai-panel-gap);
+    border: 0;
     text-align: left;
 }
 
-#blai-deep-clean-workspace .blai-deep-clean-completion-summary > section {
-    padding: var(--blai-space-13) 0 var(--blai-space-15);
+#blai-deep-clean-workspace .blai-deep-clean-completion-card {
+    min-width: 0;
+    padding: var(--blai-panel-pad);
+    border: 0;
+    border-radius: var(--blai-radius-14);
+    background: var(--bg-surface);
 }
 
-#blai-deep-clean-workspace .blai-deep-clean-completion-summary > section + section {
-    border-top: var(--blai-border-1) solid var(--border-color);
+/* 底栏：只有关闭按钮，画布色，无上沿分隔线。 */
+#blai-deep-clean-workspace .blai-deep-clean-complete-bottombar {
+    min-width: 0;
+    padding: var(--blai-space-8) var(--blai-space-18) var(--blai-space-16);
+    display: flex;
+    justify-content: flex-start;
+    background: var(--bg-base);
+}
+
+#blai-deep-clean-workspace .blai-deep-clean-complete-bottombar > button {
+    margin: 0;
 }

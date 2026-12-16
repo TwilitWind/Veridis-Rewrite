@@ -76,6 +76,11 @@
       "px": 0,
       "important": 21
     },
+    "pages/99-mobile-split.css": {
+      "hex": 0,
+      "px": 2,
+      "important": 1
+    },
     "pages/ai/00-ai.css": {
       "hex": 0,
       "px": 5,
@@ -99,7 +104,7 @@
     "pages/clean/clean-deep-preview.css": {
       "hex": 0,
       "px": 0,
-      "important": 0
+      "important": 1
     },
     "pages/clean/clean-deep-processing.css": {
       "hex": 0,
@@ -145,6 +150,11 @@
       "hex": 0,
       "px": 0,
       "important": 2
+    },
+    "pages/diff/02-diff-search.css": {
+      "hex": 0,
+      "px": 1,
+      "important": 1
     },
     "pages/feedback/feedback-diagnostics.css": {
       "hex": 0,

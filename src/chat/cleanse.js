@@ -8,7 +8,7 @@ import { isAssistantMessage } from '../diff/tracking.js';
 import { refreshDiffViewer } from '../diff/state.js';
 import { ensureMessageDiffButton, injectDiffButtons } from '../diff/view.js';
 import { getMessageDomNode } from '../dom/message.js';
-import { clearMessageDisplayText, commitCurrentMessageText, getMessageDiffBranchKey, getMessageIndexFromEvent, syncCurrentSwipeExtra } from './messageBranch.js';
+import { commitCurrentMessageText, getMessageDiffBranchKey, getMessageIndexFromEvent, syncCurrentSwipeExtra } from './messageBranch.js';
 import { getMessageDiffMeta, isMessageDiffReverted, migrateChatDiffMetadata, setMessageDiffProgramMes, writeMessageDiffProgram } from '../diff/messageMeta.js';
 import { maintainDiffRetention } from '../diff/retention.js';
 import { markHostChatDirtyFromIndex } from '../integrations/tauriTavern.js';
@@ -106,12 +106,8 @@ export function cleanseMessageDataAtIndex(index, options = {}) {
         }
     }
 
-    // 显式重新净化与 AI 提交路径对齐：先释放撤回态残留的 display_text（宿主优先显示它），
-    // 再同步当前 swipe，避免手机端正文被旧显示文本盖住、看起来像没重新改写。
-    if (options.explicitRecleanse === true) {
-        clearMessageDisplayText(msg);
-        syncCurrentSwipeExtra(msg);
-    }
+    // 显式重新净化同步当前 swipe；display_text 交给宿主正则重写，插件不删第三方显示稿。
+    if (options.explicitRecleanse === true) syncCurrentSwipeExtra(msg);
 
     // 显式重新净化默认只更新 programMes，保留最初的原文基线。
     // 如果当前正文已被手动编辑，就用手改后的当前正文建立本次对比基线，

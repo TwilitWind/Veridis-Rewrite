@@ -54,6 +54,8 @@ export function normalizeScopeTagGroupEntry(entry, fallbackIndex = 0) {
     return {
         id,
         name: normalizeScopeTagGroupName(entry.name) || fallbackName,
+        // 分组启用是分组自身的独立开关，默认开启；老数据缺字段时按启用处理。
+        enabled: entry.enabled !== false,
     };
 }
 
@@ -260,6 +262,27 @@ export function mergeScopeTagsWithBuiltins(entries, dismissedBuiltinKeys = []) {
     return merged;
 }
 
+/**
+ * 净化实际生效的标签：标签自身启用 且 所属分组启用。
+ * 分组开关与标签开关各自独立——关分组不改写任何 tag.enabled，只是在这里让该组标签整体不生效。
+ * 所有净化入口（程序改写 / AI 改写 / 深度清理）统一走这里，避免各处重复判定漂移。
+ * settings 未携带 scopeTagGroups 时视为无禁用分组（向后兼容老快照）。
+ */
+export function getEffectiveEnabledScopeTags(settings = {}) {
+    const scopeTags = mergeScopeTagsWithBuiltins(settings?.scopeTags, settings?.scopeTagBuiltinDismissed);
+    const disabledGroups = new Set(
+        normalizeScopeTagGroupList(settings?.scopeTagGroups)
+            .filter((group) => group.enabled === false)
+            .map((group) => group.id)
+    );
+    if (disabledGroups.size === 0) return scopeTags.filter((tag) => tag?.enabled !== false);
+    return scopeTags.filter((tag) => {
+        if (tag?.enabled === false) return false;
+        const groupId = String(tag.groupId || DEFAULT_SCOPE_TAG_GROUP_ID).trim() || DEFAULT_SCOPE_TAG_GROUP_ID;
+        return !disabledGroups.has(groupId);
+    });
+}
+
 // 在 fromIndex 之后找最早出现的 scope tag；同一位置多个标签时取 startTag 更长的（更具体）。
 // 规则引擎（applyScopedCompiledReplacements）与 AI 改写分组（collectScopeRanges）共用，避免两处实现漂移。
 export function findNextScopeTagMatch(text, fromIndex, scopeTags) {
@@ -276,9 +299,6 @@ export function findNextScopeTagMatch(text, fromIndex, scopeTags) {
 
 export function isCotScopeSkippingEnabled(settings = null) {
     const resolvedSettings = settings || getAppContext().extension_settings?.[extensionName] || {};
-    const scopeTags = mergeScopeTagsWithBuiltins(
-        resolvedSettings.scopeTags,
-        resolvedSettings.scopeTagBuiltinDismissed
-    );
-    return scopeTags.some((tag) => tag.enabled !== false && isCotScopeTagEntry(tag));
+    const scopeTags = getEffectiveEnabledScopeTags(resolvedSettings);
+    return scopeTags.some((tag) => isCotScopeTagEntry(tag));
 }

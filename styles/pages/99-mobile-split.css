@@ -179,63 +179,55 @@
         align-content: start;
     }
 
-    /* 顶栏第二行（图标行）的实际高度：44 热区 + 上下 4 留白 + 1px 分隔线。
-       批量行 sticky 时用它做 top，两行才能严丝合缝地叠在顶端。 */
+    /* 首页顶栏：手机端两行制。第一行 = 全局标题栏；
+       第二行 = 预设下拉 + 新建分组 / 批量编辑 / 更多三个动作图标。
+       顶栏整体 sticky 常驻；两个 row 摊平为 contents，让预设与动作落在同一条 flex 线上。 */
     #blai-purifier-popup .blai-home-page {
-        --blai-home-sticky-row-h: calc(var(--blai-size-44) + var(--blai-space-4) + var(--blai-space-4) + var(--blai-border-1));
+        --blai-home-sticky-row-h: calc(var(--blai-size-28) + var(--blai-space-4) + var(--blai-space-4) + var(--blai-border-1));
     }
 
-    /* 首页顶栏：双行上下文条。行一 = 当前预设 + 预设新建/重命名；
-       行二 = 新建规则/搜索/批量/筛选/排序/更多六个高频动作图标。
-       预设不再和控件抢同一行，长名不再被压成几个字；控件图标化全部露出，一键直达。
-       符合 Material large top app bar / iOS Large Title 的「上下文独占一行 + 图标动作行」结构。 */
-    /* 拆分吸顶：topbar 摊平为 contents，让两行直接成为滚动容器 page-panel 的项。
-       这样第一行（预设）能随列表滚走，第二行（六个图标）才能相对 page-panel sticky 常驻；
-       若把 sticky 留在 topbar 上，整体两行会一起吸顶，白占一行高度。 */
     #blai-purifier-popup .blai-home-topbar {
-        display: contents;
-    }
-
-    /* 两行恢复成真实布局盒（桌面端是 contents 摊平），各自占满顶栏宽度。 */
-    #blai-purifier-popup .blai-home-topbar-row-primary,
-    #blai-purifier-popup .blai-home-topbar-row-secondary {
         display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
         align-items: center;
-        min-width: 0;
-        width: 100%;
-        box-sizing: border-box;
-    }
-
-    /* 第一行：保留顶栏左右留白与上留白，随列表滚走，不再吸顶。 */
-    #blai-purifier-popup .blai-home-topbar-row-primary {
-        padding: var(--blai-space-4) var(--blai-canvas-pad) 0;
-        background: var(--bg-surface);
-    }
-
-    /* 第二行：六个图标 sticky 吸顶，只占一行高度。自带底色防止下方卡片透出，
-       并把原 topbar 的底部分隔线移到此处；z-index 盖住滚上来的规则卡。 */
-    #blai-purifier-popup .blai-home-topbar-row-secondary {
+        /* page-panel 是 grid，顶栏作为 item 默认 stretch；批量面板换行后行高被
+           算成 min-content（单行 53px），面板溢出盒子、和吸顶条断成两块。
+           align-self:start 让顶栏按内容撑高，把批量第三行一起包进同一块背景/边框。 */
+        align-self: start;
         position: sticky;
         top: 0;
         z-index: var(--blai-z-inner-raised);
+        box-sizing: border-box;
+        min-width: 0;
+        width: 100%;
+        gap: var(--blai-space-4);
         min-height: var(--blai-home-sticky-row-h);
-        padding: var(--blai-space-4) var(--blai-canvas-pad);
+        /* 上留白由 01-responsive.css 的 --blai-head-row-gap 单一表达；这里只给左右。 */
+        padding-inline: var(--blai-canvas-pad);
         background: var(--bg-surface);
         border-bottom: var(--blai-border-1) solid var(--border-color);
     }
 
-    /* 行一：预设字段吃掉整行剩余宽度，完整显示；新建/重命名预设两个图标靠右。
-       dataset-actions 在通用手机段被隐藏，这里按双行方案恢复。 */
-    #blai-purifier-popup .blai-home-topbar-row-primary {
-        gap: var(--blai-space-4);
+    /* 首页两行的三个图标与其他页面共用同一套几何：手机 28px 视觉盒、图标间距走全局
+       --blai-topbar-icon-gap，不放大本体、不裁切底色。触摸热区统一由 99-mobile.css 的
+       44px 透明 ::after 提供；两行右边界都贴 --blai-canvas-pad，三列中心仍逐列对齐。 */
+    #blai-purifier-popup.blai-app-shell[data-active-page="overview"] .blai-global-header {
+        /* 两行间距只由页内顶栏的 padding-top(--blai-head-row-gap) 表达，这里归零。 */
+        padding-bottom: var(--blai-space-0);
     }
 
+    /* 两个 row 摊平：其子元素直接成为顶栏 flex 项，两行视觉上并成一行。 */
+    #blai-purifier-popup .blai-home-topbar-row {
+        display: contents;
+    }
+
+    /* 左侧预设下拉吃满剩余宽度；超长名省略号由 title 兜底（view.js 写入）。 */
     #blai-purifier-popup .blai-home-topbar .blai-home-topbar-main {
         display: flex;
         flex: 1 1 auto;
         align-items: center;
         min-width: 0;
-        gap: var(--blai-space-4);
     }
 
     #blai-purifier-popup .blai-home-topbar .blai-home-preset-field {
@@ -244,92 +236,86 @@
         max-width: none;
     }
 
-    /* 超长预设名保留省略号，宽度上限交给整行而非固定 240px；完整名由 title 兜底（view.js 写入）。 */
     #blai-purifier-popup .blai-home-topbar .blai-preset-select-trigger #blai-preset-select-label {
         max-width: none;
     }
 
-    #blai-purifier-popup .blai-home-topbar .blai-home-dataset-actions {
-        display: inline-flex;
-        flex: 0 0 auto;
-        gap: var(--blai-space-2);
-    }
-
-    /* 行二：分区标题隐藏；六个动作图标整行均分、一键直达，不再收进「更多」。 */
-    #blai-purifier-popup .blai-home-topbar .blai-home-topbar-title {
+    /* 明面只留三个动作：新建预设 / 重命名预设 / 搜索 / 排序收进「更多」；分区标题不显示。 */
+    #blai-purifier-popup .blai-home-topbar .blai-home-dataset-actions,
+    #blai-purifier-popup .blai-home-topbar .blai-home-topbar-title,
+    #blai-purifier-popup .blai-home-topbar #blai-preset-search,
+    #blai-purifier-popup .blai-home-topbar .blai-home-sort-wrap {
         display: none;
     }
 
     #blai-purifier-popup .blai-home-topbar .blai-home-toolbar-actions {
         display: flex;
-        flex: 1 1 auto;
+        flex: 0 0 auto;
         margin-left: 0;
-        justify-content: space-between;
-        gap: var(--blai-space-2);
+        justify-content: flex-end;
+        /* 图标间距与其他页面同走 --blai-topbar-icon-gap（基础层已设），不再单独压小。 */
     }
 
-    /* 批量 / 排序从「更多」放回明面：覆盖 home-topbar.css 手机段的 display:none。 */
+    /* 新建分组 / 批量 / 更多常驻；排序由「更多」菜单承接。 */
     #blai-purifier-popup .blai-home-topbar #blai-batch-toggle,
-    #blai-purifier-popup .blai-home-topbar .blai-home-sort-wrap {
+    #blai-purifier-popup .blai-home-topbar .blai-home-more-wrap {
         display: inline-flex;
     }
 
-    /* 图标按钮：热区 44×44（iOS HIG / Material 下限），视觉中心只放图标；
-       文字 span 隐藏，表意靠 title + aria-label，屏幕阅读器与 hover 都能取到名字。
-       高亮几何：透明边框 6px + padding-box 裁切，底色只画在 32px 内区；
-       外圆角 = 内圆角 8px + 边框 6px，内缘才是真正可见的 8px 圆角。
-       不能用 background-clip: content-box——背景虽然收进内容盒，圆角却仍按外框算，视觉会变直角。 */
+    /* 图标按钮：视觉盒 = 高亮底 = 28px（与第一行全局图标同一基线），文字 span 隐藏，
+       表意靠 title + aria-label。44px 触摸热区由 99-mobile.css 的透明 ::after 提供，
+       与视觉底分离——高亮不会铺满热区，也不再需要透明边框 + padding-box 裁切补丁。 */
     #blai-purifier-popup .blai-home-topbar .blai-home-dataset-actions button,
     #blai-purifier-popup .blai-home-topbar .blai-home-toolbar-actions > button,
     #blai-purifier-popup .blai-home-topbar .blai-home-toolbar-actions > div > button {
-        width: var(--blai-size-44);
-        min-width: var(--blai-size-44);
-        height: var(--blai-size-44);
-        min-height: var(--blai-size-44);
+        width: var(--blai-size-28);
+        min-width: var(--blai-size-28);
+        height: var(--blai-size-28);
+        min-height: var(--blai-size-28);
         box-sizing: border-box;
         padding: 0;
-        border: var(--blai-space-6) solid transparent;
-        border-radius: calc(var(--blai-highlight-radius) + var(--blai-space-6));
-        background-clip: padding-box;
+        border: 0;
+        border-radius: var(--blai-highlight-radius);
         justify-content: center;
         gap: 0;
         /* 纯图标按钮内只有图标（1em），字号提到 title 档避免图标只有 12px 偏小。 */
         font-size: var(--blai-fs-title);
     }
 
-    /* 通用 hover 用 background 简写会把 padding-box 裁切重置成 border-box，
-       这里只补 background-color + 裁切，保持同一块 32px 圆角几何。 */
+    /* 高亮底画在 28px 视觉盒上：hover 中性反馈、selected 为持续激活态（批量模式已开启）。
+       active 令牌只用于瞬时按下，不拿来表示批量已开启。二者都走通用状态令牌，
+       不再逐态补 background-clip。 */
     @media (hover: hover) {
         #blai-purifier-popup .blai-home-topbar .blai-home-dataset-actions button:hover,
         #blai-purifier-popup .blai-home-topbar .blai-home-toolbar-actions > button:hover,
         #blai-purifier-popup .blai-home-topbar .blai-home-toolbar-actions > div > button:hover {
             background-color: var(--blai-state-hover-bg);
-            background-clip: padding-box;
             color: var(--blai-state-hover-ink);
         }
     }
 
-    /* 持续激活态与桌面端同一语义：selected 填充底 + selected 文字色，双端同色同几何。
-       active 令牌只用于瞬时按下，不能拿来表示批量模式已开启。 */
     #blai-purifier-popup .blai-home-topbar .blai-home-toolbar-actions > button.blai-active,
     #blai-purifier-popup .blai-home-topbar .blai-home-toolbar-actions > div > button.blai-active {
         background-color: var(--blai-state-selected-bg);
         color: var(--blai-state-selected-ink);
-        background-clip: padding-box;
     }
 
     #blai-purifier-popup .blai-home-topbar .blai-home-dataset-actions button > span,
     #blai-purifier-popup .blai-home-topbar .blai-home-toolbar-actions > button > span,
-    #blai-purifier-popup .blai-home-topbar .blai-home-toolbar-actions > div > button > span,
-    #blai-purifier-popup .blai-home-topbar .blai-home-group-filter-label {
+    #blai-purifier-popup .blai-home-topbar .blai-home-toolbar-actions > div > button > span {
         display: none;
     }
 
-    /* 「更多」已被掏空到只剩导入/导出/删除，手机端不再显示搬家的 mobile-only 项。
-       菜单 portal 到 body，选择器不能带面板前缀。 */
-    #blai-home-more-menu .blai-more-mobile-only.blai-home-more-item,
-    #blai-home-more-menu .blai-more-mobile-only.blai-more-mobile-section {
-        display: none;
+    /* 「更多」按「预设 / 分组」两个小标题收纳被顶栏移出的动作：
+       预设＝新建/重命名/导入/导出/删除，分组＝搜索/分组排序/分组反序。
+       桌面版 home-toolbar.css 用 blai-more-mobile-only 隐藏这些项；手机端在此恢复。
+       菜单 portal 到 body，选择器不能带面板前缀；批量编辑已上移到明面，菜单里不重复。 */
+    #blai-home-more-menu .blai-more-mobile-only.blai-home-more-item {
+        display: flex;
+    }
+
+    #blai-home-more-menu .blai-more-mobile-only.blai-home-more-section {
+        display: block;
     }
 
     /* 旧版提示若出现，仍独占一行，不挤进上下文条。 */
@@ -338,33 +324,17 @@
         width: 100%;
     }
 
-    /* 批量面板：作为顶栏第三行随第二行吸顶，不落进正文滚动区。
-       和第二行用同一支容器色与下边界，滚动时看起来就是顶栏多出的一行控件。 */
+    /* 批量面板：并入顶栏成为第三行，背景与底边框交给顶栏统一提供，
+       自身不再画一块独立底栏（否则和吸顶条断成两段）；只保留左右留白与居中。 */
     #blai-purifier-popup .blai-home-batch-panel {
-        position: sticky;
-        top: var(--blai-home-sticky-row-h);
-        z-index: var(--blai-z-inner-raised);
-        flex: 0 0 auto;
+        flex: 1 0 100%;
         width: 100%;
-        padding: 0 var(--blai-canvas-pad) var(--blai-space-4);
+        padding: 0 var(--blai-canvas-pad);
         box-sizing: border-box;
-        background: var(--bg-surface);
-        border-bottom: var(--blai-border-1) solid var(--border-color);
     }
 
     /* 五个动作整行居中；按钮自身仍保持紧凑热区与字号。 */
     #blai-purifier-popup .blai-home-batch-actions {
         justify-content: center;
-    }
-
-    @media (max-width: 360px) {
-        #blai-purifier-popup .blai-home-topbar .blai-home-toolbar-actions {
-            gap: var(--blai-space-1);
-        }
-    }
-    @media (max-width: 360px) {
-        #blai-purifier-popup .blai-home-topbar .blai-home-group-filter-label {
-            display: none;
-        }
     }
 }

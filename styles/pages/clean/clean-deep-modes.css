@@ -32,7 +32,7 @@
     flex: 0 0 var(--blai-size-15);
     appearance: none;
     -webkit-appearance: none;
-    border: var(--blai-border-1-5) solid color-mix(in srgb, var(--text-main) 34%, var(--border-color));
+    border: var(--blai-border-1) solid color-mix(in srgb, var(--text-main) 34%, var(--border-color));
     border-radius: 50%;
     background: var(--bg-surface);
     background-repeat: no-repeat;
@@ -213,7 +213,7 @@
     max-height: var(--blai-size-240);
     margin-top: var(--blai-space-6);
     overflow-y: auto;
-    padding: 0 var(--blai-scrollbar-gutter) 0 0;
+    padding: 0;
 }
 
 /* 行间分隔线已去掉：行高/内边距同步收紧，靠 hover 底色区分行，不再留分隔线的空档。 */
@@ -236,7 +236,7 @@
 }
 
 /* 复选框自绘：勾直接用 background-image 画，不用伪元素——避免与原生/其它勾叠加成两个。 */
-/* 与主题其它自绘控件同规格：15px、1.5px 边框、4px 圆角。 */
+/* 与主题其它自绘控件同规格：15px、1px 边框、4px 圆角。 */
 #blai-deep-clean-workspace .blai-deep-clean-choice input {
     width: var(--blai-size-15);
     height: var(--blai-size-15);
@@ -245,7 +245,7 @@
     flex: 0 0 var(--blai-size-15);
     appearance: none;
     -webkit-appearance: none;
-    border: var(--blai-border-1-5) solid color-mix(in srgb, var(--text-main) 34%, var(--border-color));
+    border: var(--blai-border-1) solid color-mix(in srgb, var(--text-main) 34%, var(--border-color));
     border-radius: var(--blai-radius-4);
     background: var(--bg-surface);
     background-repeat: no-repeat;

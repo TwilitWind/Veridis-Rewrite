@@ -156,19 +156,6 @@
     font-size: var(--blai-fs-note);
 }
 
-#blai-purifier-popup .blai-home-metrics {
-    width: auto;
-    min-width: 0;
-    flex: 1 1 auto;
-    justify-content: flex-end;
-    gap: var(--blai-space-8);
-    font-size: var(--blai-fs-note);
-}
-
-#blai-purifier-popup .blai-home-metric b {
-    font-size: var(--blai-fs-note);
-}
-
 #blai-purifier-popup .blai-home-dataset-actions {
     width: auto;
     display: inline-flex;
@@ -283,7 +270,7 @@
     border: var(--blai-border-1) solid var(--border-color);
     border-radius: var(--blai-radius-lg);
     background: var(--bg-surface);
-    box-shadow: var(--blai-shadow-lg);
+    box-shadow: var(--blai-dialog-shadow);
     box-sizing: border-box;
 }}
 

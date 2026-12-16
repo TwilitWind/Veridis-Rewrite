@@ -34,24 +34,28 @@ export function bindScopeEvents() {
         $('#blai-scope-tag-input').val(scopeTag ? tagName : '').data('scope-edit-id', scopeTag?.id || ''); $('#blai-scope-tag-label-input').val(scopeTag?.label || ''); clearScopeTagValidationState(); renderScopeTagsModal(); $('#blai-scope-tag-editor-modal').addClass('blai-is-open').attr('aria-hidden', 'false'); window.setTimeout(() => focusOnFinePointer($('#blai-scope-tag-input')), 20);
     };
     const setScopeTagMode = (mode) => { const nextMode = normalizeScopeTagMode(mode); if (settings.scopeTagMode === nextMode) { renderScopeTagsModal(); return; } settings.scopeTagMode = nextMode; saveSettingsDebounced(); renderScopeTagsModal(); };
+    // skipRender：开关切换只改一个 enabled 位，就地切 DOM 状态即可；整块重建会销毁节点、吞掉滑块 transition。
+    // 新建 / 删除 / 移动等改变列表结构的动作仍走整块重渲染，并在渲染后恢复滚动位置。
     const persistScopeTagGroups = (groups, options = {}) => {
-        // 新建/移动分组会整块重渲染列表；先记住滚动位置，渲染后原样放回。
-        // 手机端否则会因为新分组插到列表末尾而把当前视口带走。
+        const normalizedGroups = normalizeScopeTagGroupList(groups); settings.scopeTagGroups = normalizedGroups; settings.scopeTagCollapsedGroups = normalizeCollapsedGroupList(settings.scopeTagCollapsedGroups, normalizedGroups);
+        const knownGroupIds = new Set(normalizedGroups.map((group) => group.id)); const currentScopeTags = mergeScopeTagsWithBuiltins(settings.scopeTags, settings.scopeTagBuiltinDismissed);
+        settings.scopeTags = normalizeScopeTagList(currentScopeTags).map((tag) => { const groupId = String(tag.groupId || DEFAULT_SCOPE_TAG_GROUP_ID).trim() || DEFAULT_SCOPE_TAG_GROUP_ID; return knownGroupIds.has(groupId) ? tag : { ...tag, groupId: DEFAULT_SCOPE_TAG_GROUP_ID }; });
+        saveSettingsDebounced();
+        if (options.skipRender) return;
         const cleanPanel = document.querySelector('#blai-purifier-popup .page-panel[data-page="clean"]');
         const list = document.getElementById('blai-scope-tags-list');
         const panelScroll = cleanPanel?.scrollTop ?? 0;
         const listScroll = list?.scrollTop ?? 0;
-        const normalizedGroups = normalizeScopeTagGroupList(groups); settings.scopeTagGroups = normalizedGroups; settings.scopeTagCollapsedGroups = normalizeCollapsedGroupList(settings.scopeTagCollapsedGroups, normalizedGroups);
-        const knownGroupIds = new Set(normalizedGroups.map((group) => group.id)); const currentScopeTags = mergeScopeTagsWithBuiltins(settings.scopeTags, settings.scopeTagBuiltinDismissed);
-        settings.scopeTags = normalizeScopeTagList(currentScopeTags).map((tag) => { const groupId = String(tag.groupId || DEFAULT_SCOPE_TAG_GROUP_ID).trim() || DEFAULT_SCOPE_TAG_GROUP_ID; return knownGroupIds.has(groupId) ? tag : { ...tag, groupId: DEFAULT_SCOPE_TAG_GROUP_ID }; });
-        saveSettingsDebounced(); renderScopeTagsModal({ animate: true }); renderScopeTagGroupOptions($('#blai-scope-tag-group-select').val() || DEFAULT_SCOPE_TAG_GROUP_ID);
+        renderScopeTagsModal({ animate: true }); renderScopeTagGroupOptions($('#blai-scope-tag-group-select').val() || DEFAULT_SCOPE_TAG_GROUP_ID);
         if (cleanPanel) cleanPanel.scrollTop = panelScroll;
         if (list) list.scrollTop = listScroll;
     };
     const persistScopeTags = (scopeTags, options = {}) => {
         settings.scopeTagGroups = getScopeTagGroups(); const sourceScopeTags = normalizeScopeTagsToKnownGroups(scopeTags); const representedBuiltinKeys = new Set(sourceScopeTags.map((tag) => tag.builtinKey).filter(Boolean));
         const dismissedBuiltinKeys = normalizeScopeTagBuiltinDismissedList(options.dismissedBuiltinKeys ?? settings.scopeTagBuiltinDismissed).filter((builtinKey) => !representedBuiltinKeys.has(builtinKey));
-        const normalized = mergeScopeTagsWithBuiltins(sourceScopeTags, dismissedBuiltinKeys); settings.scopeTagBuiltinDismissed = dismissedBuiltinKeys; settings.scopeTags = normalizeScopeTagsToKnownGroups(normalized); saveSettingsDebounced(); renderScopeTagsModal({ animate: true }); return normalized;
+        const normalized = mergeScopeTagsWithBuiltins(sourceScopeTags, dismissedBuiltinKeys); settings.scopeTagBuiltinDismissed = dismissedBuiltinKeys; settings.scopeTags = normalizeScopeTagsToKnownGroups(normalized); saveSettingsDebounced();
+        if (!options.skipRender) renderScopeTagsModal({ animate: true });
+        return normalized;
     };
     const saveScopeTag = () => {
         const parsed = parseScopeTagInput(buildScopeTagInputFromEditor()); if (!parsed.ok) { applyScopeTagValidationError(parsed.error.message); $('#blai-scope-tag-input').trigger('focus'); return false; }
@@ -98,51 +102,41 @@ export function bindScopeEvents() {
         [scopeTags[indexA], scopeTags[indexB]] = [scopeTags[indexB], scopeTags[indexA]];
         persistScopeTags(scopeTags);
     };
-
-    $(document).off('click', '#blai-scope-tags-btn').on('click', '#blai-scope-tags-btn', () => {
-        openScopeTagsModal();
-    });
-    $(document).off('click', '#blai-scope-tag-menu-open').on('click', '#blai-scope-tag-menu-open', function(e) { e.preventDefault(); e.stopPropagation(); const $menu = $('#blai-scope-tag-action-menu'); const nextHidden = !$menu.prop('hidden'); $menu.prop('hidden', nextHidden); $(this).attr('aria-expanded', String(!nextHidden)); });
-    $(document).off('click', '#blai-scope-group-add').on('click', '#blai-scope-group-add', async () => {
-        closeScopeTagActionMenu(); closeScopeGroupMenus();
+    const createScopeGroup = async () => {
+        closeScopeTagActionMenu();
+        closeScopeGroupMenus();
         const groupName = String(await showPromptModal('新建分组', '', { placeholder: '输入分组名称', okText: '创建' }) || '').trim();
         if (!groupName) return;
         const groups = getScopeTagGroups();
         if (groups.some((group) => group.name === groupName)) { showToast('该分组已存在', undefined, 'error'); return; }
         persistScopeTagGroups([...groups, { id: createScopeTagGroupId(), name: groupName }]);
+    };
+
+    $(document).off('click', '#blai-scope-tags-btn').on('click', '#blai-scope-tags-btn', () => {
+        openScopeTagsModal();
     });
+    $(document).off('click', '#blai-scope-tag-menu-open').on('click', '#blai-scope-tag-menu-open', function(e) { e.preventDefault(); e.stopPropagation(); const $menu = $('#blai-scope-tag-action-menu'); const nextHidden = !$menu.prop('hidden'); $menu.prop('hidden', nextHidden); $(this).attr('aria-expanded', String(!nextHidden)); });
+    $(document).off('click', '#blai-scope-group-add').on('click', '#blai-scope-group-add', createScopeGroup);
     $(document).off('click', '#blai-scope-tag-new').on('click', '#blai-scope-tag-new', () => { closeScopeTagActionMenu(); closeScopeGroupMenus(); openScopeTagEditor(null); });
 
-    // 手机端「新建」加号菜单：把「新建标签 / 新建分组」收进一个浮层，点选后复用原有按钮逻辑。
-    const cleanAddToggle = document.getElementById('blai-clean-add-toggle');
-    const cleanAddMenu = document.getElementById('blai-clean-add-menu');
-    if (cleanAddToggle && cleanAddMenu) {
-        $(document).off('click', '#blai-clean-add-toggle').on('click', '#blai-clean-add-toggle', function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-            const isOpen = !cleanAddMenu.hasAttribute('hidden');
-            if (isOpen) {
-                cleanAddMenu.setAttribute('hidden', '');
-                cleanAddToggle.setAttribute('aria-expanded', 'false');
-                return;
-            }
-            cleanAddMenu.removeAttribute('hidden');
-            cleanAddToggle.setAttribute('aria-expanded', 'true');
-            openMenuPopover(cleanAddToggle, cleanAddMenu);
-        });
-        $(document).off('click', '.blai-clean-add-menu-item').on('click', '.blai-clean-add-menu-item', function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-            cleanAddMenu.setAttribute('hidden', '');
-            cleanAddToggle.setAttribute('aria-expanded', 'false');
-            closeMenuPopover(cleanAddMenu);
-            const action = String($(this).attr('data-blai-clean-add') || '');
-            const target = document.getElementById(action === 'group' ? 'blai-scope-group-add' : 'blai-scope-tag-new');
-            if (target && !target.disabled) target.click();
-        });
-    }
     $(document).off('click', '.blai-clean-tag-group-header').on('click', '.blai-clean-tag-group-header', function(e) { e.preventDefault(); if ($(e.target).closest('.blai-clean-group-controls').length > 0) return; if ($(e.target).closest('.blai-clean-group-edit').length > 0) return; const groupId = String($(this).closest('.blai-clean-tag-group').attr('data-group-id') || ''); if (!groupId) return; const groups = getScopeTagGroups(); const collapsed = new Set(normalizeCollapsedGroupList(settings.scopeTagCollapsedGroups, groups)); if (collapsed.has(groupId)) collapsed.delete(groupId); else collapsed.add(groupId); settings.scopeTagCollapsedGroups = normalizeCollapsedGroupList([...collapsed], groups); saveSettingsDebounced(); renderScopeTagsModal(); });
-    $(document).off('click', '.blai-clean-group-switch').on('click', '.blai-clean-group-switch', function(e) { e.preventDefault(); e.stopPropagation(); const groupId = String($(this).attr('data-group-id') || ''); if (!groupId || $(this).prop('disabled')) return; const nextEnabled = $(this).attr('aria-pressed') !== 'true'; const currentScopeTags = mergeScopeTagsWithBuiltins(settings.scopeTags, settings.scopeTagBuiltinDismissed); let changed = false; const scopeTags = currentScopeTags.map((tag) => { if (resolveScopeTagGroupId(tag.groupId) !== groupId) return tag; if ((tag.enabled !== false) === nextEnabled) return tag; changed = true; return { ...tag, enabled: nextEnabled }; }); if (!changed) return; persistScopeTags(scopeTags); });
+    // 分组开关只切分组自身的启用状态；组内各项标签的 enabled 保持原样、互不联动。
+    // 就地切 class / aria，不重建列表：节点保留，::before 滑块的 transform transition 才能播放。
+    $(document).off('click', '.blai-clean-group-switch').on('click', '.blai-clean-group-switch', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const $switch = $(this);
+        const groupId = String($switch.attr('data-group-id') || '');
+        if (!groupId || $switch.prop('disabled')) return;
+        const nextEnabled = $switch.attr('aria-pressed') !== 'true';
+        const groups = getScopeTagGroups();
+        const target = groups.find((group) => group.id === groupId);
+        if (!target || (target.enabled !== false) === nextEnabled) return;
+        $switch.toggleClass('is-on', nextEnabled)
+            .attr('aria-pressed', String(nextEnabled))
+            .attr('title', nextEnabled ? '停用该分组' : '启用该分组');
+        persistScopeTagGroups(groups.map((group) => group.id === groupId ? { ...group, enabled: nextEnabled } : group), { skipRender: true });
+    });
     $(document).off('click', '.blai-clean-group-menu-open').on('click', '.blai-clean-group-menu-open', function(e) {
         e.preventDefault();
         e.stopPropagation();
@@ -193,7 +187,26 @@ export function bindScopeEvents() {
         $(trigger).attr('aria-expanded', 'true');
     });
     $(document).off('click', '.blai-clean-tag-copy, .blai-clean-tag-edit').on('click', '.blai-clean-tag-copy, .blai-clean-tag-edit', function(e) { e.preventDefault(); e.stopPropagation(); closeScopeTagMenus(); const scopeTag = mergeScopeTagsWithBuiltins(settings.scopeTags, settings.scopeTagBuiltinDismissed).find((tag) => tag.id === String($(this).attr('data-id') || '')); if (scopeTag) openScopeTagEditor(scopeTag); });
-    $(document).off('change', '.blai-clean-tag-toggle-input').on('change', '.blai-clean-tag-toggle-input', function() { const tagId = String($(this).attr('data-id') || ''); const checked = $(this).prop('checked'); const currentScopeTags = mergeScopeTagsWithBuiltins(settings.scopeTags, settings.scopeTagBuiltinDismissed); const targetTag = currentScopeTags.find((tag) => tag.id === tagId); const togglesCotGroup = isCotScopeTagEntry(targetTag); persistScopeTags(currentScopeTags.map((tag) => togglesCotGroup && isCotScopeTagEntry(tag) ? { ...tag, enabled: checked } : tag.id === tagId ? { ...tag, enabled: checked } : tag)); });
+    // 标签开关：checkbox 原生切 checked 已驱动滑块 transition，这里不再整块重建列表。
+    // COT 思维链是多个内置标签合并展示，联动项需就地同步各自的 checked 与灰显类。
+    $(document).off('change', '.blai-clean-tag-toggle-input').on('change', '.blai-clean-tag-toggle-input', function() {
+        const tagId = String($(this).attr('data-id') || '');
+        const checked = $(this).prop('checked');
+        const currentScopeTags = mergeScopeTagsWithBuiltins(settings.scopeTags, settings.scopeTagBuiltinDismissed);
+        const targetTag = currentScopeTags.find((tag) => tag.id === tagId);
+        const togglesCotGroup = isCotScopeTagEntry(targetTag);
+        // COT 思维链在列表里合并成一个展示项，用 data-id 精确查不到全部联动节点；
+        // 直接遍历 DOM 上的开关，按它对应的 tag 判定是否需要同步。
+        $('.blai-clean-tag-toggle-input').each(function () {
+            const domId = String($(this).attr('data-id') || '');
+            const domTag = currentScopeTags.find((tag) => tag.id === domId);
+            const shouldSync = domId === tagId || (togglesCotGroup && isCotScopeTagEntry(domTag));
+            if (!shouldSync) return;
+            $(this).prop('checked', checked);
+            $(this).closest('.blai-clean-tag-item').toggleClass('is-disabled', !checked);
+        });
+        persistScopeTags(currentScopeTags.map((tag) => togglesCotGroup && isCotScopeTagEntry(tag) ? { ...tag, enabled: checked } : tag.id === tagId ? { ...tag, enabled: checked } : tag), { skipRender: true });
+    });
     $(document).off('click', '.blai-clean-tag-delete').on('click', '.blai-clean-tag-delete', async function(e) { e.preventDefault(); e.stopPropagation(); closeScopeTagMenus(); const tagId = String($(this).attr('data-id') || ''); const scopeTags = mergeScopeTagsWithBuiltins(settings.scopeTags, settings.scopeTagBuiltinDismissed); const scopeTag = scopeTags.find((tag) => tag.id === tagId); if (!scopeTag) return; const deletesCotGroup = isCotScopeTagEntry(scopeTag); const displayName = deletesCotGroup ? '<thinking> OR <think>' : scopeTag.startTag; if (!await showConfirmModal(`确定删除范围标签 ${displayName} 吗？`, { danger: true, okText: '删除' })) return; const dismissedBuiltinKeys = [...normalizeScopeTagBuiltinDismissedList(settings.scopeTagBuiltinDismissed)]; if (deletesCotGroup) dismissedBuiltinKeys.push(...getCotScopeTagBuiltinKeys()); else if (scopeTag.builtinKey) dismissedBuiltinKeys.push(scopeTag.builtinKey); persistScopeTags(deletesCotGroup ? scopeTags.filter((tag) => !isCotScopeTagEntry(tag)) : scopeTags.filter((tag) => tag.id !== tagId), { dismissedBuiltinKeys }); if (getScopeTagEditId() === tagId) resetScopeTagEditor(); showToast('范围标签已删除', undefined, 'success'); });
     $(document).off('click', '.blai-clean-tag-move-up').on('click', '.blai-clean-tag-move-up', function(e) { e.preventDefault(); e.stopPropagation(); if ($(this).prop('disabled')) return; closeScopeTagMenus(); moveScopeTag(String($(this).attr('data-id') || ''), 'up'); });
     $(document).off('click', '.blai-clean-tag-move-down').on('click', '.blai-clean-tag-move-down', function(e) { e.preventDefault(); e.stopPropagation(); if ($(this).prop('disabled')) return; closeScopeTagMenus(); moveScopeTag(String($(this).attr('data-id') || ''), 'down'); });

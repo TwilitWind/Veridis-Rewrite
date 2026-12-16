@@ -176,10 +176,9 @@ export function focusLatestRuleCard() {
 }
 
 /**
- * 打开规则分组转移弹窗。mode 为 'copy' / 'move' 时只留对应动作按钮，
- * 批量面板已经把复制与移动拆成两个入口；不传时仍保留原来的双按钮（规则卡菜单）。
+ * 打开规则分组转移弹窗。复制与移动已拆成两个入口，只留对应动作按钮。
  */
-export function openTransferModal(ruleIndexOrIndexes, mode = '') {
+export function openTransferModal(ruleIndexOrIndexes, mode = 'move') {
     const { extension_settings } = getAppContext();
     const settings = extension_settings[extensionName];
     const presets = settings?.presets || {};
@@ -197,9 +196,9 @@ export function openTransferModal(ruleIndexOrIndexes, mode = '') {
     const $select = $('#blai-transfer-target');
     $select.html(targetNames.map((name) => `<option value="${safeHtml(name)}">${safeHtml(name)}</option>`).join(''));
     const isCopy = mode === 'copy';
-    const isMove = mode === 'move';
-    $('#blai-transfer-title-text').text(isCopy ? '复制规则分组' : isMove ? '移动规则分组' : '复制或移动规则分组');
-    $('#blai-transfer-copy').toggle(!isMove);
+    $('#blai-transfer-title-text').text(isCopy ? '复制规则分组' : '移动规则分组');
+    $('#blai-transfer-title-icon').attr('class', `blai-ico ${isCopy ? 'blai-ico-copy' : 'blai-ico-corner-up-right'}`);
+    $('#blai-transfer-copy').toggle(isCopy);
     $('#blai-transfer-move').toggle(!isCopy);
     $('#blai-rule-transfer-modal').css('display', 'flex');
 }

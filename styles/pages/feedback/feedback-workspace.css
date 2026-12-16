@@ -1,5 +1,7 @@
 /* css-frame-guard: allow .blai-feedback-workspace-nav */
-/* css-frame-guard: allow .blai-feedback-area-chips */
+/* css-frame-guard: allow .blai-feedback-area-options */
+/* 涉及区域触发框是下拉式字段，按输入框口径允许边框与底色。 */
+/* css-frame-guard: allow .blai-feedback-area-trigger */
 /* 反馈页：工作区、视图标签、提交表单。 */
 
 /* 反馈工作区。 */
@@ -49,8 +51,9 @@
 #blai-feedback-workspace .blai-feedback-workspace-header {
     min-width: 0;
     /* 左右与全局页头、首页顶栏、正文卡片共用 --blai-canvas-pad，
-       三行左边缘同线；首标签的 padding-left 已在下方归零，不会二次叠加。 */
-    padding: var(--blai-space-2) var(--blai-canvas-pad) 0;
+       三行左边缘同线；首标签的 padding-left 已在下方归零，不会二次叠加。
+       上留白只由 layouts/01-responsive.css 的 --blai-head-row-gap 表达。 */
+    padding-inline: var(--blai-canvas-pad);
     /* 顶栏底边分隔线由 layouts/01-responsive.css 提供，此处不再声明第二条。 */
     display: grid;
     gap: 0;
@@ -469,36 +472,177 @@
     padding: var(--blai-input-pad-inline-compact);
 }
 
-/* 涉及区域：整组共用一块画布色容器，单个标签不再各自铺底色。
-   checkbox 本身就是业务读取源，选中态只换文字色，不加第二层边框。 */
-#blai-feedback-workspace .blai-feedback-area-chips {
-    /* 未选框与整组容器同色，只留描边；避免深色主题下出现亮的“洞”。 */
-    --blai-checkbox-bg: var(--bg-base);
-    padding: var(--blai-space-10);
-    border-radius: var(--blai-radius-10);
-    background: var(--bg-base);
+/* 涉及区域：收起时只是一行字段摘要，展开面板走 portal 挂到 body。
+   触发框与面板同用右栏容器色，只在边框与文字上做层级，不再出现独立深色块。 */
+#blai-feedback-workspace .blai-feedback-area-trigger {
+    width: 100%;
+    min-height: var(--blai-size-38);
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--blai-space-6);
-}
-
-#blai-feedback-workspace .blai-feedback-area-chip {
-    display: inline-flex;
     align-items: center;
-    gap: var(--blai-space-6);
-    min-height: var(--blai-size-30);
-    padding: var(--blai-space-4) var(--blai-space-9);
-    /* 显式清空宿主主题可能给 label 补的底色，整组只用外层容器色。 */
-    background: transparent;
+    gap: var(--blai-space-8);
+    box-sizing: border-box;
+    padding: var(--blai-input-pad-inline);
+    border: var(--blai-field-border);
+    border-radius: var(--blai-radius-10);
+    box-shadow: inset 0 0 0 var(--blai-border-1) var(--border-color);
+    background-color: var(--bg-surface);
     color: var(--text-main);
+    font: inherit;
     font-size: var(--blai-fs-body);
-    line-height: 1.4;
+    text-align: left;
     cursor: pointer;
 }
 
-#blai-feedback-workspace .blai-feedback-area-chip.is-checked {
-    color: var(--accent-ink);
+#blai-feedback-workspace .blai-feedback-area-summary {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: var(--blai-space-4);
+    min-width: 0;
+}
+
+#blai-feedback-workspace .blai-feedback-area-selected {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--blai-space-2) var(--blai-space-6);
+    border-radius: var(--blai-radius-8);
+    background: var(--blai-state-selected-bg);
+    color: var(--blai-state-selected-ink);
+    font-size: var(--blai-fs-note);
+    line-height: 1.4;
+}
+
+#blai-feedback-workspace .blai-feedback-area-summary-empty,
+#blai-feedback-workspace .blai-feedback-area-count {
+    color: var(--text-secondary);
+    font-size: var(--blai-fs-note);
+}
+
+#blai-feedback-workspace .blai-feedback-area-count {
+    flex: 0 0 auto;
+}
+
+.blai-feedback-area-options {
+    --blai-checkbox-bg: var(--bg-surface);
+    width: min(var(--blai-size-360), calc(100vw - var(--blai-size-32)));
+    box-sizing: border-box;
+    padding: var(--blai-space-12);
+    border: var(--blai-border-1) solid var(--border-color);
+    border-radius: var(--blai-radius-10);
+    background: var(--bg-surface);
+    color: var(--text-main);
+    box-shadow: var(--blai-dropdown-shadow);
+}
+
+.blai-feedback-area-options[hidden] {
+    display: none;
+}
+
+/* 面板头部：标题与「已选 N / 11」计数同一行，建立字段级层级。 */
+/* 面板展开后 portal 到 body，脱离 #blai-feedback-workspace；
+   因此面板内部样式一律以面板容器为根，挂到 body 后仍能命中。
+   配色也只能用 popover.js 的 copyThemeVars 已内联到菜单的变量（如 --bg-surface /
+   --text-main / --blai-state-selected-bg）；--blai-control-bg 不在复制名单里，
+   portal 后会回退到宿主的浅色值，故 chip 底色用 text-main 混 bg-surface 现算。 */
+.blai-feedback-area-options {
+    --blai-area-chip-bg: color-mix(in srgb, var(--text-main) 6%, var(--bg-surface));
+    --blai-area-chip-hover: color-mix(in srgb, var(--text-main) 12%, var(--bg-surface));
+}
+
+.blai-feedback-area-options .blai-feedback-area-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--blai-space-8);
+    margin-bottom: var(--blai-space-10);
+}
+
+.blai-feedback-area-options .blai-feedback-area-head-title {
+    color: var(--text-main);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-medium);
+}
+
+.blai-feedback-area-options .blai-feedback-area-head-count {
+    color: var(--text-secondary);
+    font-size: var(--blai-fs-note);
+}
+
+/* 选项网格：每项自带浅底 chip，靠整块底色表达选中，而非只换文字色。 */
+.blai-feedback-area-options .blai-feedback-area-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--blai-space-6);
+}
+
+.blai-feedback-area-options .blai-feedback-area-chip {
+    display: flex;
+    align-items: center;
+    gap: var(--blai-space-6);
+    min-height: var(--blai-size-32);
+    box-sizing: border-box;
+    padding: var(--blai-space-6) var(--blai-space-8);
+    border: var(--blai-border-1) solid transparent;
+    border-radius: var(--blai-radius-8);
+    background: var(--blai-area-chip-bg);
+    color: var(--text-main);
+    font-size: var(--blai-fs-note);
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background var(--blai-duration-base) ease, border-color var(--blai-duration-base) ease;
+}
+
+.blai-feedback-area-options .blai-feedback-area-chip:hover {
+    background: var(--blai-area-chip-hover);
+}
+
+.blai-feedback-area-options .blai-feedback-area-chip.is-checked {
+    border-color: color-mix(in srgb, var(--accent-color) 42%, transparent);
+    background: var(--blai-state-selected-bg);
+    color: var(--blai-state-selected-ink);
+    font-weight: var(--blai-weight-medium);
+}
+
+/* 11 项末项独占一行时居中，避免左侧落单。 */
+.blai-feedback-area-options .blai-feedback-area-chip:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    min-width: calc(50% - var(--blai-space-6) / 2);
+}
+
+/* 底部：说明作注脚，清空按钮与计数呼应，和选项之间用分隔线断开层级。 */
+.blai-feedback-area-options .blai-feedback-area-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--blai-space-8);
+    margin-top: var(--blai-space-10);
+    padding-top: var(--blai-space-10);
+    border-top: var(--blai-border-1) solid var(--border-color);
+}
+
+.blai-feedback-area-options .blai-feedback-area-hint {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--blai-fs-note);
+    line-height: 1.5;
+}
+
+.blai-feedback-area-options .blai-feedback-area-clear {
+    flex: 0 0 auto;
+    min-height: var(--blai-size-30);
+    padding: 0 var(--blai-space-8);
+    border: 0;
+    border-radius: var(--blai-radius-8);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: var(--blai-fs-note);
+    cursor: pointer;
+}
+
+.blai-feedback-area-options .blai-feedback-area-clear:hover {
+    background: var(--blai-area-chip-hover);
+    color: var(--text-main);
 }
 
 #blai-feedback-workspace .blai-feedback-control textarea {

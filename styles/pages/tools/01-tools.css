@@ -223,7 +223,7 @@
     box-sizing: border-box;
 }
 
-#blai-purifier-popup .blai-tools-version-update-action {
+#blai-purifier-popup .blai-tools-version-check-action {
     grid-column: 1;
     grid-row: auto;
     justify-self: end;

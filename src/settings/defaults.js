@@ -7,9 +7,10 @@ export const defaultTrackedDiffMessages = 3;
 export const maxTrackedDiffMessages = 20;
 export const diffLineHeightOptions = [1.5, 1.8];
 export const diffParagraphGapOptions = [4, 8, 12];
-/* 字号档位而非 px：桌面与手机各自映射到语义字号刻度，主题改字号时不会失真。 */
-export const diffFontSizeOptions = ['small', 'medium', 'large'];
-export const diffFontSizeLabels = { small: '小', medium: '中', large: '大' };
+/* 字号档位而非 px：桌面与手机各自映射到语义字号刻度，主题改字号时不会失真。
+   两档：small=标准（默认）、medium=放大；旧的 large 档已删除。 */
+export const diffFontSizeOptions = ['small', 'medium'];
+export const diffFontSizeLabels = { small: '标准', medium: '放大' };
 export const aiRewritePromptProtocolVersion = 8;
 
 export function normalizeDiffLineHeight(value) {
@@ -22,7 +23,8 @@ export function normalizeDiffParagraphGap(value) {
 }
 
 export function normalizeDiffFontSize(value) {
-    return diffFontSizeOptions.includes(value) ? value : 'medium';
+    // 旧存档的 large 档已删除，归一化回退到默认的标准档。
+    return diffFontSizeOptions.includes(value) ? value : 'small';
 }
 
 export const previousDefaultAiRewritePrompt = `身份确认: 你是文本改写助手。你需要严格按照以下的要求修改指定的文本。
@@ -376,10 +378,10 @@ export const defaultSettings = {
     diffRelatedRuleEnabled: false,
     diffLineHeight: 1.5,
     diffParagraphGap: 8,
-    diffFontSize: 'medium',
+    diffFontSize: 'small',
     // 深度清理预览的排版偏好与净化对比各自独立，默认值贴近深度清理原有视觉。
     deepCleanPreviewViewMode: 'snippet',
-    deepCleanPreviewFontSize: 'medium',
+    deepCleanPreviewFontSize: 'small',
     deepCleanPreviewLineHeight: 1.5,
     deepCleanPreviewParagraphGap: 8,
     diffButtonInExtraMenu: false,

@@ -7,8 +7,9 @@
    就会整页忽略 ::-webkit-scrollbar，导致伪元素里的宽度变量失效（此前变量失效却实测 16px 就是这个原因）。
    刻意隐藏的滚动条（后代显式 scrollbar-width: none / ::-webkit-scrollbar display:none）不受影响。 */
 @supports (-moz-appearance: none) {
-    :where(.blai-scope) {
-        scrollbar-width: thin;
+    :where(.blai-scope),
+    :where(.blai-scope) * {
+        scrollbar-width: var(--blai-scrollbar-mode, thin);
         scrollbar-color: var(--blai-scrollbar-thumb) var(--blai-scrollbar-track);
     }
 }
@@ -31,6 +32,7 @@
 .blai-native-select-menu ::-webkit-scrollbar {
     width: var(--blai-scrollbar-size, 8px);
     height: var(--blai-scrollbar-size, 8px);
+    display: var(--blai-scrollbar-display, block);
 }
 /* 浮层挂到 body 时自身就是滚动容器，上面带空格的后代选择器匹配不到它，
    酒馆全局 ::-webkit-scrollbar{width:.7rem} 会接管。实测浮层宽度曾变成宿主值
@@ -245,6 +247,16 @@ input[type="checkbox"].blai-check-native:disabled {
 
 #blai-purifier-popup .page-panel::-webkit-scrollbar, #blai-edit-subrules-container::-webkit-scrollbar {
     display: none;
+}
+
+/* 保留滚动条的例外：代码块靠横向条判断是否截断，长列表靠条长判断还有多少内容。 */
+#blai-feedback-workspace .blai-feedback-preview pre,
+#blai-feedback-workspace .blai-feedback-diagnostic-record pre,
+#blai-ai-model-manage-modal .blai-ai-model-manage-list,
+#blai-binding-history-modal .blai-binding-history-body,
+.blai-rule-search-body {
+    --blai-scrollbar-mode: thin;
+    --blai-scrollbar-display: block;
 }
 
 .blai-highlight-flash {

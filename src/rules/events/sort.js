@@ -1,8 +1,8 @@
-/** 规则事件：sort。分组筛选、反序与排序弹窗；排序只在弹窗保存时落盘。 */
+/** 规则事件：sort。分组反序与排序弹窗；排序只在弹窗保存时落盘。 */
 import { renderTagsPreserveBatchSelection } from './shared.js';
 import { extensionName } from '../../settings/defaults.js';
 import { getAppContext } from '../../host/appContext.js';
-import { markRulesDataDirty, markRulesUiDirty, rulesUiState } from '.././state.js';
+import { markRulesDataDirty, rulesUiState } from '.././state.js';
 import { closeMenuPopover, getPortalMenu, openMenuPopover } from '../../ui/popover.js';
 import { showToast, showRiskConfirmModal } from '../../ui/notifications.js';
 import { buildRuleActivationConfirmMessage, isRuleActivationWarningEnabled } from '.././model.js';
@@ -14,8 +14,6 @@ import {
     renderGroupSortModal,
 } from '../view/groupSortModal.js';
 import { withModalFocus } from '../../ui/modalFocus.js';
-
-const HOME_GROUP_FILTER_LABELS = { all: '全部', enabled: '已启用', disabled: '未启用' };
 
 export function bindRuleSortEvents() {
     const { extension_settings, saveSettingsDebounced } = getAppContext();
@@ -32,58 +30,6 @@ export function bindRuleSortEvents() {
         saveSettingsDebounced();
         renderTagsPreserveBatchSelection();
     }
-
-    // ---------------- 首页分组筛选：只改展示集合 ----------------
-    function closeGroupFilterMenu() {
-        const menu = document.getElementById('blai-home-group-filter-menu');
-        if (menu) {
-            closeMenuPopover(menu);
-            menu.setAttribute('hidden', '');
-        }
-        $('#blai-home-group-filter').attr('aria-expanded', 'false');
-    }
-
-    function syncGroupFilterUi() {
-        const filter = rulesUiState.homeGroupFilter || 'all';
-        $('#blai-home-group-filter .blai-home-group-filter-label')
-            .text(HOME_GROUP_FILTER_LABELS[filter] || HOME_GROUP_FILTER_LABELS.all);
-        $('#blai-home-group-filter').toggleClass('blai-active', filter !== 'all');
-        $('#blai-home-group-filter-menu .blai-home-group-filter-item').each(function syncItem() {
-            const active = String($(this).attr('data-group-filter') || '') === filter;
-            $(this).attr('aria-selected', String(active));
-        });
-    }
-
-    function applyGroupFilter(next) {
-        const filter = HOME_GROUP_FILTER_LABELS[next] ? next : 'all';
-        if ((rulesUiState.homeGroupFilter || 'all') === filter) return;
-        rulesUiState.homeGroupFilter = filter;
-        syncGroupFilterUi();
-        markRulesUiDirty(true);
-        renderTags();
-    }
-
-    $(document).off('click', '#blai-home-group-filter').on('click', '#blai-home-group-filter', function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        const menu = getPortalMenu(this, '.blai-home-group-filter-wrap', '.blai-home-group-filter-menu');
-        if (!menu) return;
-        const isOpen = !menu.hasAttribute('hidden');
-        closeGroupFilterMenu();
-        if (isOpen) return;
-        menu.removeAttribute('hidden');
-        $(this).attr('aria-expanded', 'true');
-        openMenuPopover(this, menu);
-    });
-
-    $(document).off('click', '.blai-home-group-filter-item').on('click', '.blai-home-group-filter-item', function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        closeGroupFilterMenu();
-        applyGroupFilter(String($(this).attr('data-group-filter') || 'all'));
-    });
-
-    $(document).off('click', '#blai-home-filter-reset').on('click', '#blai-home-filter-reset', () => applyGroupFilter('all'));
 
     // ---------------- 分组排序弹窗：草稿只在保存时写回 ----------------
     let releaseSortFocus = null;
@@ -115,7 +61,6 @@ export function bindRuleSortEvents() {
             showToast('至少需要两个分组');
             return;
         }
-        closeGroupFilterMenu();
         closeSortMenu();
         closeMoreMenu();
         rulesUiState.groupSortDraft = draftFromSource();
@@ -155,13 +100,13 @@ export function bindRuleSortEvents() {
         closeSortDialog();
     }
 
+    // 开关是原生 checkbox，切 checked 已驱动滑块 transition；这里只更新草稿，不重建整张列表。
+    // 重建会销毁节点、吞掉动画，并把焦点甩掉。顺序变化（上移/下移）仍走整块重建。
     $(document).off('change', '.blai-group-sort-toggle').on('change', '.blai-group-sort-toggle', function () {
         const draft = rulesUiState.groupSortDraft;
         const row = Number($(this).attr('data-row'));
         if (!Array.isArray(draft) || !draft[row]) return;
         draft[row].enabled = $(this).prop('checked');
-        renderGroupSortModal();
-        document.querySelector(`.blai-group-sort-toggle[data-row="${row}"]`)?.focus({ preventScroll: true });
     });
 
     $(document).off('click', '.blai-group-sort-move').on('click', '.blai-group-sort-move', function () {
@@ -347,6 +292,4 @@ export function bindRuleSortEvents() {
             if (action === 'mode') openSortDialog();
             if (action === 'batch') $('#blai-batch-toggle').click();
         });
-
-    syncGroupFilterUi();
 }

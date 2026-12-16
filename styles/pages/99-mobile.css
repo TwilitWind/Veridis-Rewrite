@@ -205,12 +205,12 @@
     }
 
     @media (hover: hover) {
-        .blai-diff-related-mode .blai-diff-change:hover {
+        .blai-diff-related-mode .blai-diff-change-anchor:hover {
             outline: none !important;
             box-shadow: var(--blai-ring-inset) var(--blai-border-highlight) !important;
         }
     }
-    .blai-diff-related-mode .blai-diff-change-selected {
+    .blai-diff-related-mode .blai-diff-change-anchor.is-anchor-selected {
         outline: none !important;
         box-shadow: var(--blai-ring-inset) var(--blai-border-highlight) !important;
     }
@@ -348,10 +348,12 @@
 }
 
 /* ---------------------------------------------------------------------------
- * 触控热区：菜单项在手机上直接用 44px 真实行高，布局尺寸 = 视觉尺寸。
- * 不要用 padding + 负 margin 伪造 28px 视觉行高：负 margin 会让首尾项溢出菜单容器，
- * scrollHeight 比 clientHeight 多几 px，overflow-y:auto 就冒出假滚动条。
- * popover.js 又把 max-height 锁成测量值，所有 portal 菜单都会中招。
+ * 触控热区与视觉底分离（全站唯一做法）：图标按钮视觉盒保持紧凑（28/32px），
+ * 44px 热区由透明 ::after 伪元素居中外扩，pointer-events:auto 让边缘也可点。
+ * 这样高亮底永远画在紧凑视觉盒上，不会随热区铺满 44px；不要再靠放大按钮本体
+ * + 透明边框 + background-clip 裁切去伪造——那套会让同一枚图标在首页比别处大一圈。
+ * 菜单项例外：直接用 44px 真实行高（布局尺寸=视觉尺寸），不用 padding+负 margin 伪造，
+ * 否则首尾项溢出菜单容器、scrollHeight 超标，popover.js 锁高后所有 portal 菜单冒假滚动条。
  * --------------------------------------------------------------------------- */
 @media (pointer: coarse) {
     /* 只有一条 min-height：新菜单只要走 .blai-portal-menu 就不会再出假滚动条。
@@ -361,11 +363,11 @@
         min-height: var(--blai-size-36);
     }
 
-    :is(#blai-purifier-popup, .blai-modal-shell, body) :is(.blai-icon-btn, .blai-subrule-mini-btn, .blai-global-icon-button, .blai-home-card-pencil, .blai-home-card-menu-toggle) {
+    :is(#blai-purifier-popup, .blai-modal-shell, body) :is(.blai-icon-btn, .blai-subrule-mini-btn, .blai-global-icon-button, .blai-home-toolbar-button, .blai-home-card-pencil, .blai-home-card-menu-toggle) {
         position: relative;
     }
 
-    :is(#blai-purifier-popup, .blai-modal-shell, body) :is(.blai-icon-btn, .blai-subrule-mini-btn, .blai-global-icon-button, .blai-home-card-pencil, .blai-home-card-menu-toggle)::after {
+    :is(#blai-purifier-popup, .blai-modal-shell, body) :is(.blai-icon-btn, .blai-subrule-mini-btn, .blai-global-icon-button, .blai-home-toolbar-button, .blai-home-card-pencil, .blai-home-card-menu-toggle)::after {
         content: "";
         position: absolute;
         top: 50%;

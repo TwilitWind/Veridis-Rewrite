@@ -1,5 +1,5 @@
 import { normalizeAiNumericSetting } from '../settings/defaults.js';
-import { mergeScopeTagsWithBuiltins, findNextScopeTagMatch, normalizeScopeTagMode, SCOPE_TAG_MODES } from '../scope/model.js';
+import { getEffectiveEnabledScopeTags, findNextScopeTagMatch, normalizeScopeTagMode, SCOPE_TAG_MODES } from '../scope/model.js';
 import { collectXmlCommentRanges, maskXmlCommentRanges } from './commentProtection.js';
 import { recordAiRewriteDebug } from './debug.js';
 import { collectVariableUpdateRanges } from '../text/variableUpdates.js';
@@ -11,8 +11,7 @@ export function normalizeLimit(value, fallback, min, max) {
 }
 
 function getEnabledScopeTags(settings) {
-    const scopeTags = mergeScopeTagsWithBuiltins(settings.scopeTags, settings.scopeTagBuiltinDismissed);
-    return scopeTags.filter((tag) => tag?.enabled !== false);
+    return getEffectiveEnabledScopeTags(settings);
 }
 
 /** 作用域扫描前的统一预处理：排除变量块与（可选）注释、html 代码块，保持坐标不变。 */

@@ -180,6 +180,7 @@ function frozenRunInput(selection, settings) {
         processingSemantics: {
             scopeTags: structuredClone(settings.scopeTags || []),
             scopeTagBuiltinDismissed: structuredClone(settings.scopeTagBuiltinDismissed || []),
+            scopeTagGroups: structuredClone(settings.scopeTagGroups || []),
             scopeTagMode: normalizeScopeTagMode(settings.scopeTagMode),
             zhVariantCompatEnabled: settings.zhVariantCompatEnabled === true,
             zhVariantCompatOptions: structuredClone(getZhVariantCompatOptions(settings)),

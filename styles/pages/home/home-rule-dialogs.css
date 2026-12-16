@@ -43,7 +43,7 @@
     padding: var(--blai-space-16) var(--blai-space-20) !important;
     background: var(--bg-surface) !important;
     border: 0 !important;
-    box-shadow: var(--blai-shadow-lg) !important;
+    box-shadow: var(--blai-dialog-shadow) !important;
 }
 
 /* 卡片内一律不画边框线 */

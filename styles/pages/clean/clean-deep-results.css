@@ -43,10 +43,6 @@
     font-variant-numeric: tabular-nums;
 }
 
-#blai-deep-clean-workspace .blai-deep-clean-complete-state > button {
-    margin-top: var(--blai-space-8);
-}
-
 #blai-deep-clean-workspace .blai-deep-clean-error-state > i, #blai-deep-clean-workspace .blai-deep-clean-error-state .blai-deep-clean-error {
     color: var(--status-danger);
 }

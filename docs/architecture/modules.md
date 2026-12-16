@@ -2,7 +2,7 @@
 
 各目录模块的职责与关键导出。鸟瞰、边界与不变量见根目录 [ARCHITECTURE.md](../../ARCHITECTURE.md)，改动落点见 [change-map.md](change-map.md)。
 
-### 入口与宿主
+## 入口与宿主
 
 | 模块 | 关键导出 / 职责 |
 | --- | --- |
@@ -12,7 +12,7 @@
 | `host/streaming.js`、`streamingState.js` | 流式 token 的视觉投影（只改显示，不改数据） |
 | `host/extensionIdentity.js`、`extensionManifest.js` | 路径反解、读自身 manifest |
 
-### UI 外壳
+## UI 外壳
 
 | 模块 | 说明 |
 | --- | --- |
@@ -21,10 +21,10 @@
 | `ui/popover.js` | `openMenuPopover` 等：菜单挂 body，纯手动按视口定位（不用 Popper.js）；关闭时复位锚点标记与活动 id |
 | `ui/infoPopover.js` | `bindInfoPopoverEvents`：所有 `data-blai-info-trigger` 说明按钮共用的点击展开/收起，复用 `ui/popover.js` 的 portal 定位 |
 | `ui/theme.js` | `bindThemeEvents`：主题清单 `THEME_MODES`（ auto/light/warm/dark/dim）、顶栏图标点开下拉选择、给容器写 `data-theme`；新增主题时同步 `migration.js` 的合法值 |
-| `ui/viewportHeight.js` | `initViewportHeightStabilizer`：统一 `--blai-viewport-h`（`100vh` 回退 / `100svh`），软键盘期间只给聚焦输入框的滚动容器补底部空间并滚到键盘上沿，顶栏、底栏与输入框高度不变 |
+| `ui/viewportLock.js` | `initViewportHeightLock`：手机端把 `--blai-viewport-h` 锁成固定像素高度，只在宽度变化（旋转）时重测；宿主 `resizes-content` 下软键盘压缩视口时高度不动，底栏不被顶到键盘上方，输入框由浏览器原生避让。桌面端保持 `100svh` 响应式 |
 | `ui/tour.js`、`ui/personaProtection.js`、`ui/html.js` | 导览定位、人设保护开关同步、`safeHtml` |
 
-### 文本内核
+## 文本内核
 
 | 模块 | 关键导出 |
 | --- | --- |
@@ -34,7 +34,7 @@
 | `rules/view.js` | 规则卡片与顶栏、编辑弹窗（`syncRuleEditFilterUi`）、规则搜索（`buildRuleSearchResults(keyword, scope)`、`syncRuleSearchScopeUi`、历史四件套；`localStorage blai-rule-search-history` 保留 10 条）。barrel 后接 `view-00-search` / `view-01-modal` / `view-02-panels` / `view-03-subrule-transfer`（子规则跨分组、跨预设移动） |
 | `text/sentences.js`、`text/variableUpdates.js` | 句子切分；`collectVariableUpdateRanges` / `omitVariableUpdates` 剥离完整变量块 |
 
-### AI 改写
+## AI 改写
 
 | 模块 | 关键导出 / 职责 |
 | --- | --- |
@@ -53,7 +53,7 @@
 
 **附加参数**：对齐酒馆原生 API 设置三项（主体参数 / 排除主体参数 / 包含请求标头），做成 API 连接区按钮 + 弹窗，按钮小圆点提示「未填写 / 已填写」。三个字段 `customIncludeBody` / `customExcludeBody` / `customIncludeHeaders` 是全局 AI 设置（不进 API 预设快照），存 YAML 文本。**关键在透传形态**：TavernHelper（JS-Slash-Runner）把 `custom_api` 三个字段各自 `YAML.stringify` 后交后端，故 `generation.js` 必须把用户文本解析成对象/数组再放入 `custom_api`，不能原样传字符串。`additionalParameters.js` 是零依赖 YAML 子集解析器（扁平键值、一层缩进对象、字符串数组、数字/布尔/null/引号串/行内 JSON、注释容错），非法行静默跳过。合并策略：用户 `custom_include_body` 为基础，插件必需的 `response_format:{type:'json_object'}` 与 UI 派生的 `repetition_penalty` 后置覆盖；`custom_exclude_body` / `custom_include_headers` 仅非空时加入。
 
-### 净化、差异与深度清理
+## 净化、差异与深度清理
 
 | 模块 | 关键导出 / 职责 |
 | --- | --- |
@@ -68,16 +68,16 @@
 | `diff/compare.js` + `background.js` + `worker.js` | 差异计算；`compareTextPairsInBackground` / `renderDiffDocumentInBackground` 可取消后台任务。片段块与全文块都写 `data-diff-section`（ai/program）供来源筛选按块隐藏；`renderFullTextDiffBlocks` 第 4 参 `section` 可选，深度清理不传则不产生该属性 |
 | `diff/tracking.js` / `retention.js` | 谁被记录、按设置裁剪历史 |
 | `rules/ruleIdentity.js` | 规则稳定身份：`computeRuleFingerprint(rule, sub)` 用「分组名+模式+查找词+替换词」算指纹（备注不纳入），`findRuleByFingerprint(rules, fp)` 精确回查。不往用户数据写 id，删改规则后指纹自然失配 |
-| `diff/ruleHitTrace.js` | 命中痕迹：净化时用 `collectRuleHits` 采集（坐标还原到原文），存 `msg.__blai_diff_rule_trace[branchKey]`（独立于 diff 阶段元数据）；`findHitsForChange` 按删除/插入文本加原文坐标匹配，并要求命中词属于该差异片段，`renderHitCandidate` 渲染可点击候选。窗口外消息清理时同步清除 |
+| `diff/ruleHitTrace.js` | 命中痕迹：净化时用 `collectRuleHits` 采集（坐标还原到原文），存 `msg.__blai_diff_rule_trace[branchKey]`（独立于 diff 阶段元数据）；`findHitsForChange` 文本为主、原文坐标为兼容兜底：先按删除/插入文本匹配，文本包含失败（公共字改写只留最小差异）时由 `belongsToChange` 以命中范围与差异片段的原文坐标重叠兜底，重叠用半开区间（`start < oldEnd && end > oldStart`）避免端点相接串入相邻规则；坐标锚定净化输入快照，手改属独立 manual 段不参与这套坐标。`renderHitCandidate` 渲染可点击候选。窗口外消息清理时同步清除 |
 | `diff/view.js` | 尾部透视按钮投影；`syncBottomDiffButtonOffset` 按 `.swipes-counter` 实测矩形反推 `right/bottom`，与分支计数同行并留 8px，兼容 99/99 |
 | `settings/defaults.js` | `diffLineHeight`（1.5 / 1.8）与 `diffParagraphGap`（4 / 8 / 12）唯一默认与归一化来源，菜单切换后写回并持久化 |
 | `dom/protection.js` | `isProtectedNode`、`isAllowedChatInputElement`：哪些节点可净化 |
 | `dom/message.js` / `observer.js` / `streaming.js` | DOM 取节点与原子换文、观察器、流式投影 |
 | `deepClean/` | `inventory`、`contentItems`、`scan`、`programProcessing` / `aiProcessing`、`review`、`apply/`（chat / worldBook / character / persona / io 分批落盘）、`lifecycle`（`startDeepCleanRun` / `runDeepCleanScan` / `runDeepCleanApply`、冻结 `frozenRunInput`）、`view`、`events`、`diagnostics` |
 
-### 其余
+## 其余
 
 - `presets/`：`bindings.js`（`getPresetBindingResolution` 三层解析、`getPresetBindingHistory` 含失效项、`cleanupInvalidPresetBindings`）、`application.js`（`applyPresetByName`、`applyCharacterPresetBinding`）、`view.js`（`updateToolbarUI`、`refreshCharacterBindingUI`、`renderBindingHistory`）。
 - `scope/`：`model.js` 标签/分组规范化与内置标签（CoT 跳过、MVU 占位符范围），`view.js` `renderScopeTagsModal`。
 - `feedback/`：payload 组装、附件校验（最多 5 个 / 每个 10 MiB）、提交客户端、四个页内标签。
-- `update/status.js`：版本检查与更新入口。`zh/`：简繁词典包安装与变体匹配，`conversion.js` 变体函数被 `engine.js` 直接消费。
+- `update/status.js`：手动版本检查、更新对话框与更新入口。`zh/`：简繁词典包安装与变体匹配，`conversion.js` 变体函数被 `engine.js` 直接消费。

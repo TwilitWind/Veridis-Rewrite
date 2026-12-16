@@ -112,7 +112,31 @@
     overflow: hidden;
 }
 
+/* 滑块：绝对定位在两项底层，随选中项用 transform 平移一个「项宽 + 间隙」。
+   transform 走合成层、不触发重排；按钮自己不再铺底色，只切文字色。
+   :has() 由 Chromium 原生支持（酒馆内核），无需 JS 计算位置。 */
+#blai-subrule-edit-modal .blai-subrule-rewrite-segment::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    top: var(--blai-space-4);
+    bottom: var(--blai-space-4);
+    left: var(--blai-space-4);
+    width: calc((100% - var(--blai-space-4) * 2 - var(--blai-space-4)) / 2);
+    border-radius: var(--blai-radius-8);
+    background: var(--accent-color);
+    transform: translateX(0);
+    transition: transform var(--blai-duration-base) var(--blai-ease-out);
+    pointer-events: none;
+}
+
+#blai-subrule-edit-modal .blai-subrule-rewrite-segment:has(.blai-subrule-rewrite-option:nth-child(2).is-active)::before {
+    transform: translateX(calc(100% + var(--blai-space-4)));
+}
+
 #blai-subrule-edit-modal .blai-subrule-rewrite-option {
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -129,13 +153,15 @@
     font-weight: var(--blai-weight-normal);
     white-space: nowrap;
     cursor: pointer;
-    transition: background-color var(--blai-duration-base) var(--blai-ease-out),
-                color var(--blai-duration-base) var(--blai-ease-out);
+    transition: color var(--blai-duration-base) var(--blai-ease-out);
 }
 
 #blai-subrule-edit-modal .blai-subrule-rewrite-option.is-active {
-    background: var(--accent-color);
     color: var(--accent-contrast);
+}
+
+#blai-subrule-edit-modal .blai-subrule-rewrite-segment:has(.blai-subrule-rewrite-option:nth-child(2).is-active) .blai-subrule-rewrite-option:nth-child(1) {
+    color: var(--text-secondary);
 }
 
 /* 名称字段与「映射规则列表」标签的上下留白收紧，让出高度给规则列表。 */
@@ -349,6 +375,9 @@
 
 @media (prefers-reduced-motion: reduce) {
     #blai-subrule-edit-modal .blai-subrule-rewrite-option {
+        transition: none;
+    }
+    #blai-subrule-edit-modal .blai-subrule-rewrite-segment::before {
         transition: none;
     }
 }

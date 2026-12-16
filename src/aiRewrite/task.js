@@ -32,6 +32,10 @@ export function snapshotAiRewriteTaskSettings(settings, aiSettings) {
         scopeTagBuiltinDismissed: Array.isArray(settings?.scopeTagBuiltinDismissed)
             ? [...settings.scopeTagBuiltinDismissed]
             : [],
+        // 分组开关独立影响净化：快照必须带上分组启用状态，否则 AI 异步改写会漏判。
+        scopeTagGroups: Array.isArray(settings?.scopeTagGroups)
+            ? settings.scopeTagGroups.map((group) => ({ ...group }))
+            : [],
     };
     const programProcessors = compileProcessors(settings?.rules || [], {
         useZhVariantCompat: settings?.zhVariantCompatEnabled === true && isZhDictionaryReady(settings),

@@ -2,7 +2,6 @@
 /* css-frame-guard: allow .blai-home-toolbar-button */
 /* css-frame-guard: allow .blai-home-card-menu-toggle */
 /* css-frame-guard: allow .blai-home-dataset */
-/* css-frame-guard: allow .blai-home-ai-badge */
 /* css-frame-guard: allow .blai-home-sort-menu-item */
 /* css-frame-guard: allow .blai-preset-select-trigger */
 /* css-frame-guard: allow .blai-home-more-item */
@@ -196,61 +195,7 @@
     box-shadow: var(--blai-ring-focus) var(--blai-border-highlight);
 }
 
-/* 顶栏只留上下文与动作；组数 / AI 数 / AI 状态不再占常驻区，正文分组本身已表达数量。 */
-#blai-purifier-popup .blai-home-topbar .blai-home-metrics {
-    display: none;
-}
-
-#blai-purifier-popup .blai-home-metrics {
-    display: inline-flex;
-    align-items: center;
-    flex: 0 0 auto;
-    gap: var(--blai-space-8);
-    color: var(--text-main);
-    font-size: var(--blai-fs-body);
-    white-space: nowrap;
-}
-
-#blai-purifier-popup .blai-home-metric b {
-    color: var(--text-main);
-    font-size: var(--blai-fs-body);
-    font-weight: var(--blai-weight-bold);
-}
-
-/* AI 改写是状态入口，不是第三个计数项：实心圆点只换颜色，文字固定「AI改写」。
-   不画竖线、不额外留白，与两个计数共用同一档 gap；圆点与文字走 inline-flex 交叉轴居中。 */
-#blai-purifier-popup .blai-home-ai-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--blai-space-5);
-    margin-left: 0;
-    padding-left: 0;
-    border: 0;
-    color: var(--text-main);
-    font-size: var(--blai-fs-note);
-    font-weight: var(--blai-weight-normal);
-}
-
-/* 纯 CSS 圆的几何中心就是行盒中心，不再需要字形补偿；对齐读统一 token。 */
-#blai-purifier-popup .blai-home-ai-badge .blai-ai-state-dot {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: var(--blai-icon-row-align);
-    justify-content: var(--blai-icon-row-align);
-    font-size: var(--blai-fs-mono-template);
-    line-height: var(--blai-icon-row-line-height);
-    color: currentColor;
-    opacity: .65;
-}
-
-#blai-purifier-popup .blai-home-ai-badge[data-on="true"] {
-    color: var(--accent-ink);
-}
-
-#blai-purifier-popup .blai-home-ai-badge[data-on="true"] .blai-ai-state-dot {
-    color: var(--accent-color);
-    opacity: 1;
-}
+/* 顶栏只留上下文与动作；组数 / AI 数 / AI 状态徽章已彻底删除，正文分组本身已表达数量。 */
 
 /* 新建 / 重命名常驻露出（桌面与手机），导入 / 导出 / 删除仍收在省略号菜单。 */
 #blai-purifier-popup .blai-home-dataset-actions {
@@ -313,8 +258,8 @@
     gap: var(--blai-topbar-icon-gap);
 }
 
-/* 右侧四个功能是纯文字动作：不画边框、不铺底色，只用字色区分主次与状态。
-   主操作「添加」保留品牌色文字、同样不铺底色，避免白色模块卡上多出一块实心块。 */
+/* 右侧四个功能是纯文字动作：不画边框、不铺底色，未点击时统一正文色。
+   主操作「新建分组」不再常驻强调色，与其它控件同色；激活态仍走 selected 语义。 */
 #blai-purifier-popup .blai-home-toolbar-button {
     min-height: var(--blai-size-34);
     padding: 0 var(--blai-space-10);
@@ -334,8 +279,7 @@
 }@media (hover: hover) {
 
 
-#blai-purifier-popup .blai-home-toolbar-button:hover,
-#blai-purifier-popup .blai-home-toolbar-button-primary:hover {
+#blai-purifier-popup .blai-home-toolbar-button:hover {
     background: var(--blai-state-hover-bg);
     color: var(--blai-state-hover-ink);
 }
@@ -347,11 +291,6 @@
     background: var(--blai-state-selected-bg);
     color: var(--blai-state-selected-ink);
     border-radius: var(--blai-highlight-radius);
-}
-
-/* 主按钮常态保留强调色文字，悬停统一走中性圆角底 + 正文色，和图3图标按钮同一档。 */
-#blai-purifier-popup .blai-home-toolbar-button-primary {
-    color: var(--accent-ink);
 }
 
 /* 批量面板只留五个动作：不再嵌套卡片，也不放说明行；底部留一档窄白。
@@ -616,15 +555,9 @@
 }
 
 /* ---------------------------------------------------------------------------
- * 首页分组筛选与排序入口。筛选只改展示集合；排序在独立弹窗里完成。
+ * 首页排序入口：排序在独立弹窗里完成。
  * --------------------------------------------------------------------------- */
-.blai-home-group-filter-wrap {
-    min-width: 0;
-    display: inline-flex;
-    align-items: center;
-}
-
-/* 排序与「更多」是下拉入口，按钮外观与其它工具一致，菜单沿用筛选那套下拉视觉。 */
+/* 排序与「更多」是下拉入口，按钮外观与其它工具一致。 */
 .blai-home-sort-wrap,
 .blai-home-more-wrap {
     position: relative;
@@ -679,53 +612,3 @@
     color: var(--blai-state-selected-ink);
 }
 
-/* 不能复用 .blai-preset-menu-item：那是预设切换的委托选择器，会误切预设并清空规则。 */
-.blai-home-group-filter-menu .blai-home-group-filter-item {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    min-height: var(--blai-dropdown-item-height);
-    padding: 0 var(--blai-dropdown-item-pad-x);
-    border: 0;
-    border-radius: var(--blai-dropdown-item-radius);
-    background: transparent;
-    color: var(--blai-dropdown-ink);
-    font: inherit;
-    font-size: var(--blai-fs-body);
-    font-weight: var(--blai-dropdown-item-weight);
-    text-align: left;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    cursor: pointer;
-    box-sizing: border-box;
-}
-
-.blai-home-group-filter-menu .blai-home-group-filter-item[aria-selected="true"] {
-    color: var(--accent-ink);
-}@media (hover: hover) {
-.blai-home-group-filter-menu .blai-home-group-filter-item:hover {
-    outline: none;
-    background: var(--blai-state-hover-bg);
-    color: var(--blai-state-hover-ink);
-    font-weight: var(--blai-dropdown-item-weight);
-}
-}
-.blai-home-group-filter-menu .blai-home-group-filter-item:focus-visible {
-    outline: none;
-    background: var(--blai-state-selected-bg);
-    color: var(--blai-state-selected-ink);
-    font-weight: var(--blai-dropdown-item-weight);
-}
-
-#blai-purifier-popup .blai-home-empty-state #blai-home-filter-reset {
-    min-height: var(--blai-size-30);
-    padding: 0 var(--blai-space-10);
-    border: 0;
-    border-radius: var(--blai-radius-sm);
-    background: transparent;
-    color: var(--accent-ink);
-    font: inherit;
-    font-size: var(--blai-fs-body);
-    cursor: pointer;
-}

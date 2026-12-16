@@ -1,5 +1,5 @@
 /** engine 的分块：replace。实现按依赖拓扑拆分，对外接口从同名 barrel 导出。 */
-import { SCOPE_TAG_MODES, mergeScopeTagsWithBuiltins, collectMvuStatusPlaceholderRanges, normalizeScopeTagMode } from '../../scope/model.js';
+import { SCOPE_TAG_MODES, getEffectiveEnabledScopeTags, collectMvuStatusPlaceholderRanges, normalizeScopeTagMode } from '../../scope/model.js';
 import { extensionName } from '../../settings/defaults.js';
 import { getAppContext } from '../../host/appContext.js';
 import { programRuntimeState } from '../state.js';
@@ -88,11 +88,7 @@ export function applyCompiledReplacementsWithTrackedRanges(originalText, process
 }
 
 function getEnabledScopeTagsForSettings(settings = {}) {
-    const scopeTags = mergeScopeTagsWithBuiltins(
-        settings?.scopeTags,
-        settings?.scopeTagBuiltinDismissed
-    );
-    return scopeTags.filter((tag) => tag.enabled !== false);
+    return getEffectiveEnabledScopeTags(settings);
 }
 
 function getScopeTagModeForSettings(settings = {}) {

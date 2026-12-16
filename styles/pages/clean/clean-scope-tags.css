@@ -17,7 +17,7 @@
     background: var(--bg-surface);
     color: var(--text-main);
     border: var(--blai-border-1) solid var(--border-color);
-    box-shadow: 0 24px 60px color-mix(in srgb, var(--bg-base) 28%, transparent);
+    box-shadow: var(--blai-panel-shadow);
     box-sizing: border-box;
 }
 

@@ -1,13 +1,12 @@
 import { getAppContext } from '../host/appContext.js';
 import { rangesOverlap } from '../text/ranges.js';
-import { refreshMessageDisplay } from '../chat/display.js';
+import { settleMessageRerender } from '../chat/display.js';
 import { queueIncrementalChatSave } from '../chat/persistence.js';
-import { clearMessageDisplayText, commitCurrentMessageText, getMessageDiffBranchKey, syncCurrentSwipeExtra } from '../chat/messageBranch.js';
+import { commitCurrentMessageText, getMessageDiffBranchKey, syncCurrentSwipeExtra } from '../chat/messageBranch.js';
 import { applyScopedCompiledReplacements } from '../rules/engine.js';
 import { refreshDiffViewer } from '../diff/state.js';
 import { maintainDiffRetention } from '../diff/retention.js';
 import { getMessageDiffMeta, writeMessageDiffAiStage, writeMessageDiffProgram } from '../diff/messageMeta.js';
-import { beginAtomicMessageDisplaySwap } from '../dom/message.js';
 import { markHostChatDirtyFromIndex } from '../integrations/tauriTavern.js';
 import { collectXmlCommentRanges } from './commentProtection.js';
 import { getOccurrenceProgramFallbackText, resolveRewriteTrackedRanges } from './matching.js';
@@ -68,43 +67,35 @@ function commitRewriteText(taskLike, prepared, mode) {
     }
 
     const textChanged = finalText !== currentText;
-    const atomicSwap = textChanged ? beginAtomicMessageDisplaySwap(index) : null;
-    try {
-        const textCommit = commitCurrentMessageText(msg, finalText, branchKey);
-        if (!textCommit.ok) {
-            atomicSwap?.release();
-            return { committed: false, reason: textCommit.reason };
-        }
-        clearMessageDisplayText(msg);
-        syncCurrentSwipeExtra(msg);
-
-        const metadataChanged = mode === 'ai'
-            ? writeMessageDiffAiStage(msg, branchKey, originalText, aiText, programText)
-            : writeMessageDiffProgram(msg, branchKey, originalText, programText);
-        maintainDiffRetention();
-        refreshDiffViewer(index);
-
-        if (textChanged || metadataChanged) {
-            markHostChatDirtyFromIndex(index);
-            queueIncrementalChatSave();
-        }
-        if (textChanged) {
-            refreshMessageDisplay(index, { atomic: true, atomicSwap, emitRenderedEvent: 'auto' });
-        } else {
-            atomicSwap?.release();
-        }
-        recordAiRewriteDebug('atomic-commit', {
-            generationId: taskLike.generationId || '',
-            index,
-            beforeLength: currentText.length,
-            afterLength: finalText.length,
-            mode,
-        });
-        return { committed: true, reason: '' };
-    } catch (error) {
-        atomicSwap?.release();
-        throw error;
+    const textCommit = commitCurrentMessageText(msg, finalText, branchKey);
+    if (!textCommit.ok) {
+        return { committed: false, reason: textCommit.reason };
     }
+    // display_text 可能由宿主正则状态栏写入，插件不清理第三方显示稿。
+    syncCurrentSwipeExtra(msg);
+
+    const metadataChanged = mode === 'ai'
+        ? writeMessageDiffAiStage(msg, branchKey, originalText, aiText, programText)
+        : writeMessageDiffProgram(msg, branchKey, originalText, programText);
+    maintainDiffRetention();
+    refreshDiffViewer(index);
+
+    if (textChanged || metadataChanged) {
+        markHostChatDirtyFromIndex(index);
+        queueIncrementalChatSave();
+    }
+    if (textChanged) {
+        // 快照、补渲染事件与按钮重定位统一交给收尾函数，避免正则状态栏画在隐藏节点上。
+        void settleMessageRerender(index);
+    }
+    recordAiRewriteDebug('atomic-commit', {
+        generationId: taskLike.generationId || '',
+        index,
+        beforeLength: currentText.length,
+        afterLength: finalText.length,
+        mode,
+    });
+    return { committed: true, reason: '' };
 }
 
 function applyRewritePlan(task, selectedReplacements, mode) {

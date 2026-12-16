@@ -86,7 +86,6 @@
     --blai-diff-manual: #E0A458;
     /* 底抬亮后遮罩与投影不必再压那么重，卡片边界靠明度差而不是靠黑边。 */
     --blai-scrim: rgba(0, 0, 0, 0.60);
-    --blai-modal-shadow: rgba(0, 0, 0, 0.44);
     /* 投影颜色恒为中性黑，夜间只加深浓度；所有浮层共用这组令牌。 */
     --blai-shadow-color: rgba(0, 0, 0, 0.42);
     /* 深底上滚动条拇指改为浅灰，否则黑色拇指在深卡上看不见。 */
@@ -155,7 +154,6 @@
     --blai-diff-ai: #B48EAD;
     --blai-diff-manual: #D08770;
     --blai-scrim: rgba(0, 0, 0, 0.62);
-    --blai-modal-shadow: rgba(0, 0, 0, 0.44);
     --blai-shadow-color: rgba(0, 0, 0, 0.44);
     --blai-scrollbar-thumb-color: rgba(255, 255, 255, 0.24);
     --blai-scrollbar-thumb-hover-color: rgba(255, 255, 255, 0.38);
@@ -245,7 +243,7 @@
     --blai-dropdown-radius: var(--blai-control-radius);
     /* 菜单四方向留白：上下左 6px、右侧再加 --blai-scrollbar-gutter，行间 2px，每行自带小圆角。
        高亮块不贴菜单边；右侧留白让滚动条不粘连文字（portal 菜单此前右侧没留，拇指会贴住选项）。 */
-    --blai-dropdown-pad: var(--blai-space-6) calc(var(--blai-space-6) + var(--blai-scrollbar-gutter)) var(--blai-space-6) var(--blai-space-6);
+    --blai-dropdown-pad: var(--blai-space-6);
     --blai-dropdown-gap: var(--blai-space-2);
     --blai-dropdown-shadow: var(--blai-shadow-sm);
     --blai-dropdown-item-radius: var(--blai-radius-sm);

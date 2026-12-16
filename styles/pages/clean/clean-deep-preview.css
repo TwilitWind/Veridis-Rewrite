@@ -118,23 +118,20 @@
 }
 
 /* 四项预览偏好各自记忆，但档位值与净化对比共用同一套 reading 令牌；
-   中档必须显式映射，否则 data 属性存在而 CSS 没规则，会一直停在默认小字号。 */
+   两档都必须显式映射，否则 data 属性存在而 CSS 没规则，会停在默认值。 */
 #blai-deep-clean-workspace {
     --blai-deep-clean-preview-font-small: var(--blai-reading-font-small);
     --blai-deep-clean-preview-font-medium: var(--blai-reading-font-medium);
-    --blai-deep-clean-preview-font-large: var(--blai-reading-font-large);
-    --blai-deep-clean-preview-body-font-size: var(--blai-deep-clean-preview-font-medium);
+    --blai-deep-clean-preview-body-font-size: var(--blai-deep-clean-preview-font-small);
     --blai-deep-clean-preview-line-height: var(--blai-reading-line-height-standard);
     --blai-deep-clean-preview-paragraph-gap: var(--blai-reading-paragraph-gap-standard);
 }
+/* small=标准（默认）、medium=放大。 */
 #blai-deep-clean-workspace[data-deep-clean-preview-font-size="small"] {
     --blai-deep-clean-preview-body-font-size: var(--blai-deep-clean-preview-font-small);
 }
 #blai-deep-clean-workspace[data-deep-clean-preview-font-size="medium"] {
     --blai-deep-clean-preview-body-font-size: var(--blai-deep-clean-preview-font-medium);
-}
-#blai-deep-clean-workspace[data-deep-clean-preview-font-size="large"] {
-    --blai-deep-clean-preview-body-font-size: var(--blai-deep-clean-preview-font-large);
 }
 
 /* 筛选入口与列表入口、翻页箭头同属顶栏文字控件：不画常驻边框与底色，

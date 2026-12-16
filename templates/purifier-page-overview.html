@@ -21,29 +21,15 @@
                                         <button type="button" title="重命名预设" aria-label="重命名预设" data-blai-click-proxy="#blai-preset-rename"><i class="blai-ico blai-ico-square-pen" aria-hidden="true"></i><span>重命名</span></button>
                                     </div>
                                 </div>
-                                <div class="blai-home-metrics" aria-label="预设统计">
-                                    <span class="blai-home-metric"><b id="blai-rule-group-count">0</b> 组</span>
-                                    <span class="blai-home-metric"><b id="blai-ai-rule-count">0</b> AI</span>
-                                    <span id="blai-ai-enabled-status" class="blai-home-ai-badge" title="AI 改写状态"></span>
-                                </div>
                             </div>
                             <div class="blai-home-topbar-row blai-home-topbar-row-secondary">
                                 <div class="blai-home-topbar-title">
                                     <strong>规则分组</strong>
-                                    <span id="blai-home-group-hint">按规则分组展示当前预设</span>
                                 </div>
                                 <div class="blai-home-toolbar-actions" aria-label="预设工具栏">
-                                    <button id="blai-open-new-rule-btn" type="button" class="blai-home-toolbar-button blai-home-toolbar-button-primary blai-home-normal-action" title="新建规则" aria-label="新建规则"><i class="blai-ico blai-ico-plus" aria-hidden="true"></i><span>新建</span></button>
+                                    <button id="blai-open-new-rule-btn" type="button" class="blai-home-toolbar-button blai-home-toolbar-button-primary blai-home-normal-action" title="新建分组" aria-label="新建分组"><i class="blai-ico blai-ico-folder-plus-corner" aria-hidden="true"></i><span>新建</span></button>
                                     <button id="blai-preset-search" type="button" class="blai-home-toolbar-button blai-home-normal-action" title="搜索规则" aria-label="搜索规则"><i class="blai-ico blai-ico-search" aria-hidden="true"></i><span>搜索</span></button>
                                     <button id="blai-batch-toggle" type="button" class="blai-home-toolbar-button blai-home-normal-action" title="批量编辑" aria-label="批量编辑" aria-expanded="false" aria-controls="blai-batch-operations"><i class="blai-ico blai-ico-list-check" aria-hidden="true"></i><span>编辑</span></button>
-                                    <div class="blai-home-group-filter-wrap blai-home-normal-action">
-                                        <button id="blai-home-group-filter" type="button" class="blai-home-toolbar-button" aria-haspopup="true" aria-expanded="false" title="按启用状态筛选分组" aria-label="按启用状态筛选分组"><i class="blai-ico blai-ico-filter" aria-hidden="true"></i><span class="blai-home-group-filter-label">全部</span></button>
-                                        <div id="blai-home-group-filter-menu" class="blai-preset-menu blai-home-group-filter-menu" hidden>
-                                            <button type="button" class="blai-home-group-filter-item" data-group-filter="all" aria-selected="true">全部</button>
-                                            <button type="button" class="blai-home-group-filter-item" data-group-filter="enabled" aria-selected="false">已启用</button>
-                                            <button type="button" class="blai-home-group-filter-item" data-group-filter="disabled" aria-selected="false">未启用</button>
-                                        </div>
-                                    </div>
                                     <div class="blai-home-sort-wrap blai-home-normal-action">
                                         <button id="blai-home-sort-toggle" type="button" class="blai-home-toolbar-button" aria-haspopup="menu" aria-expanded="false" title="排序" aria-label="排序"><i class="blai-ico blai-ico-arrow-up-down" aria-hidden="true"></i><span>排序</span></button>
                                         <div id="blai-home-sort-menu" class="blai-preset-menu blai-home-sort-menu" role="menu" aria-label="排序" hidden>
@@ -61,7 +47,7 @@
                                             <button type="button" class="blai-home-more-item" role="menuitem" data-blai-preset-action="#blai-preset-export"><i class="blai-ico blai-ico-file-output" aria-hidden="true"></i><span>导出</span></button>
                                             <button type="button" class="blai-home-more-item blai-preset-action-danger" role="menuitem" data-blai-preset-action="#blai-preset-delete"><i class="blai-ico blai-ico-trash-2" aria-hidden="true"></i><span>删除</span></button>
                                             <div class="blai-home-more-section blai-more-mobile-only" role="presentation">分组</div>
-                                            <button type="button" class="blai-home-more-item blai-more-mobile-only" data-sort-action="batch" role="menuitem"><i class="blai-ico blai-ico-list-check" aria-hidden="true"></i><span>批量编辑</span></button>
+                                            <button type="button" class="blai-home-more-item blai-more-mobile-only" role="menuitem" data-blai-click-proxy="#blai-preset-search"><i class="blai-ico blai-ico-search" aria-hidden="true"></i><span>搜索</span></button>
                                             <button type="button" class="blai-home-more-item blai-more-mobile-only" data-sort-action="mode" role="menuitem"><i class="blai-ico blai-ico-arrow-up-down" aria-hidden="true"></i><span>分组排序</span></button>
                                             <button type="button" class="blai-home-more-item blai-more-mobile-only" data-sort-action="reverse" role="menuitem"><i class="blai-ico blai-ico-arrow-down-wide-narrow" aria-hidden="true"></i><span>分组反序</span></button>
                                         </div>

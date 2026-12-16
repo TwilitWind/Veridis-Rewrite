@@ -206,7 +206,7 @@
     line-height: 1.55;
 }
 
-#blai-purifier-popup .blai-tools-version-update-action {
+#blai-purifier-popup .blai-tools-version-check-action {
     grid-column: 2;
     grid-row: 1;
     align-self: start;
@@ -215,24 +215,24 @@
     padding: 0 var(--blai-space-13);
     border: 0;
     border-radius: var(--blai-radius-sm);
-    background: var(--accent-color);
-    color: var(--accent-contrast);
+    background: transparent;
+    color: var(--text-main);
+    box-sizing: border-box;
     font: inherit;
     font-size: var(--blai-fs-control);
-    font-weight: var(--blai-modal-btn-font-weight);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    font-weight: var(--blai-weight-bold);
+    line-height: 1;
+    white-space: nowrap;
     cursor: pointer;
 }@media (hover: hover) {
 
 
-#blai-purifier-popup .blai-tools-version-update-action:hover:not(:disabled) {
-    background: var(--blai-state-primary-hover-bg);
+#blai-purifier-popup .blai-tools-version-check-action:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--text-main) 8%, transparent);
 }
 }
 
-#blai-purifier-popup .blai-tools-version-update-action:disabled {
+#blai-purifier-popup .blai-tools-version-check-action:disabled {
     opacity: .55;
     cursor: wait;
 }
@@ -262,7 +262,8 @@
     border-bottom: var(--blai-border-1) solid color-mix(in srgb, var(--border-color) 72%, transparent);
 }
 
-#blai-purifier-popup .blai-tools-switch:focus-visible, #blai-purifier-popup .blai-tools-primary-button:focus-visible, #blai-purifier-popup #blai-diff-limit-input:focus-visible {
+/* 滑动开关不画 focus 描边：状态由轨道底色 + 滑块位移表达。 */
+#blai-purifier-popup .blai-tools-primary-button:focus-visible, #blai-purifier-popup #blai-diff-limit-input:focus-visible {
     outline: var(--blai-border-1) solid color-mix(in srgb, var(--blai-border-highlight) 78%, transparent);
     outline-offset: var(--blai-focus-offset);
 }
@@ -280,15 +281,17 @@
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
     gap: var(--blai-space-8);
-    padding: var(--blai-row-pad) var(--blai-space-2);
+    /* 左右不留不对称的行内边距：高亮按钮铺满整行，两侧等宽。 */
+    padding: var(--blai-row-pad) 0;
 }
 
-/* 绑定行高亮：圆角内缩，底色左右各留一段空白，不紧贴文案；
+/* 绑定行高亮：按钮铺满整行，左右各用内边距留白，不紧贴文案；
+   不再用负 margin 外扩，否则桌面端左边溢出、右边内缩，看着一边长一边短。
    松手用 press-out 时长淡出，按下 press-in 即时给反馈。 */
 #blai-purifier-popup .blai-tools-binding-main-action {
     width: 100%;
     min-width: 0;
-    margin-inline: calc(-1 * var(--blai-hit-pad-x));
+    margin-inline: 0;
     padding: var(--blai-hit-pad-y) var(--blai-hit-pad-x);
     border: 0;
     border-radius: var(--blai-highlight-radius);

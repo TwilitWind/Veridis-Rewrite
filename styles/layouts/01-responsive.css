@@ -149,9 +149,11 @@
 }
 
 /* 首页与反馈页各有一条页内顶栏，两条分隔线中间夹着页内顶栏，看上去是双层顶栏。
-   这两页去掉全局顶栏的分隔线，把两条合成一条（页内顶栏自己的下边框保留）。 */
+   这两页去掉全局顶栏的分隔线，把两条合成一条（页内顶栏自己的下边框保留）。
+   两行间距只由页内顶栏的 padding-top(--blai-head-row-gap) 表达，全局头下留白归零。 */
 #blai-purifier-popup:is([data-active-page="overview"], [data-active-page="feedback"]) .blai-global-header {
     border-bottom: 0;
+    padding-bottom: var(--blai-space-0);
 }
 
 /* 页内顶栏本身就是白底，去掉圆角，让白底一直铺到两侧 */
@@ -162,21 +164,15 @@
     box-shadow: none;
 }
 
-/* 首页 / 反馈页内顶栏的 padding-top 与全局头底部留白（11px）相加，
-   共同构成「全局标题 → 下方首行控件」的空白。目标固定 15px：
-   桌面 = 15 - 11 = 4px；手机全局头留白约 12.4px，取 3px 凑整。
-   这里只收紧页内顶栏，不动全局头，避免影响 AI / 净化 / 工具页。 */
-@media (min-width: 601px) {
-    #blai-purifier-popup .blai-home-page .blai-home-topbar,
-    #blai-purifier-popup .blai-feedback-page .blai-feedback-workspace-header {
-        padding-top: var(--blai-space-4);
-    }}
-
-@media (max-width: 600px) {
-    #blai-purifier-popup .blai-home-page .blai-home-topbar,
-    #blai-purifier-popup .blai-feedback-page .blai-feedback-workspace-header {
-        padding-top: 3px;
-    }}
+/* 首页 / 反馈页的「全局标题 → 页内首行控件」间距 = 页内顶栏一条 padding-top，
+   双端统一读 --blai-head-row-gap（桌面 8 / 手机 6）；全局头下留白在
+   overview / feedback 页归零，避免两段 padding 相加。其它页全局头不动。 */
+#blai-purifier-popup :is(.blai-home-page .blai-home-topbar, .blai-feedback-page .blai-feedback-workspace-header) {
+    padding-top: var(--blai-head-row-gap);
+    /* 末行（首页第二行 / 批量行、日志标签行）到正文的统一下方留白，
+       双页同源，手机由 --blai-head-bottom-gap 自带 10px 覆盖，不再贴边。 */
+    padding-bottom: var(--blai-head-bottom-gap);
+}
 
 #blai-purifier-popup .blai-home-page .blai-home-rules {
     border-radius: var(--blai-radius-14);

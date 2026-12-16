@@ -114,8 +114,9 @@ const ICON_MAP = {
 };
 
 // 没有对应旧 FA 类名、但插件确实在用的图标补在这里：
-// chevron-up-circle 给酒馆抽屉展开态；link-2 给「词汇映射」入口（避免与已占用的 book-open / languages 重复）。
-const EXTRA_ICONS = ['chevron-up-circle', 'link-2'];
+// chevron-up-circle 给酒馆抽屉展开态；link-2 给「词汇映射」入口（避免与已占用的 book-open / languages 重复）；
+// folder-plus-corner 给首页「新建分组」。
+const EXTRA_ICONS = ['chevron-up-circle', 'link-2', 'folder-plus-corner'];
 const names = [...new Set([...Object.values(ICON_MAP), ...EXTRA_ICONS])].sort();
 const missing = names.filter((name) => !fs.existsSync(path.join(SRC, `${name}.svg`)));
 if (missing.length) {
@@ -172,13 +173,6 @@ const component = `/* 由 build-icons.mjs 生成，勿手改。所有插件图�
 }
 .blai-ico-spin { animation: blai-ico-spin 1s linear infinite; }
 @keyframes blai-ico-spin { to { transform: rotate(360deg); } }
-/* fa-circle 曾用作实心状态点；Lucide circle 是空心，这里给状态点改回实心圆。 */
-.blai-ai-state-dot.blai-ico {
-    border-radius: 50%;
-    background-color: currentColor;
-    -webkit-mask-image: none;
-    mask-image: none;
-}
 ${classLines.join('\n')}
 `;
 fs.writeFileSync(path.join(COMPONENTS, '00-icons.css'), component, 'utf8');

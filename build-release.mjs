@@ -90,7 +90,7 @@ function assertPackageDocsClean(files) {
     if (offenders.length) {
         throw new Error(
             '随包文档出现插件目录外的脚本/工具路径，已拦截打包。\n' +
-            '这些细节只写进源码仓库的 DEVELOPMENT.md，随包文档只写结论。\n' +
+            '这些细节不要写进随包文档，随包文档只写结论。\n' +
             offenders.join('\n')
         );
     }

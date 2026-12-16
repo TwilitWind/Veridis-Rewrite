@@ -1,11 +1,17 @@
-// 负责 Veridis 更新状态推导及其工具/反馈投影。
+// 负责 Veridis 版本检查、更新对话框与更新入口；检查由用户在工具页手动触发。
 import { getAppContext } from '../host/appContext.js';
 import { logger } from '../log.js';
+import { showConfirmModal, showToast } from '../ui/notifications.js';
 
 const remoteManifestRepository = 'TwilitWind/Veridis-Rewrite-Local';
 
 let updateState = null;
+let localVersion = '';
+let updateContext = { versionInfo: null, isGlobal: false };
+let checkInFlight = false;
 let updateInFlight = false;
+let statusMessage = '';
+let updateError = '';
 
 function makeElement(tagName, className, text = '') {
     const element = document.createElement(tagName);
@@ -22,7 +28,7 @@ function appendStatusRow(container, version, status, statusClass = '') {
     const row = makeElement('div', 'blai-tools-version-status-row');
     const current = makeElement('div', 'blai-tools-version-current');
     current.append(makeElement('span', 'blai-tools-version-label', '当前版本'));
-    current.append(makeElement('strong', 'blai-tools-version-value', `v${version}`));
+    current.append(makeElement('strong', 'blai-tools-version-value', version ? `v${version}` : '—'));
     row.append(current);
     row.append(makeElement('p', `blai-tools-version-status ${statusClass}`.trim(), status));
     container.append(row);
@@ -40,45 +46,42 @@ function appendReleaseNotes(container, note) {
     appendReleaseItems(container, releaseNoteItems(note));
 }
 
-function appendUpdateAction(container) {
-    const action = makeElement('button', 'blai-tools-version-update-action', '更新并刷新');
-    action.type = 'button';
-    action.dataset.updateAction = 'update';
-    container.append(action);
-    const error = makeElement('p', 'blai-tools-version-error');
-    error.id = 'blai-tools-version-error';
-    error.hidden = true;
-    container.append(error);
+function resolveStatus() {
+    if (updateInFlight) return '正在更新…';
+    if (checkInFlight) return '正在检查更新…';
+    if (statusMessage) return statusMessage;
+    if (updateState?.kind === 'latest') return '已是最新版本';
+    if (updateState?.kind === 'formal') return `检测到新版本 v${updateState.remoteVersion}`;
+    if (updateState) return '检测到修复更新';
+    return '点击检查更新获取版本信息';
 }
 
-function projectToolsVersion(message = '正在检查版本信息…') {
+function appendCheckAction(container) {
+    const action = makeElement('button', 'blai-tools-version-check-action', checkInFlight ? '检查中…' : updateInFlight ? '更新中…' : '检查更新');
+    action.type = 'button';
+    action.dataset.updateAction = 'check';
+    action.disabled = checkInFlight || updateInFlight;
+    container.append(action);
+}
+
+function projectToolsVersion() {
     const content = document.getElementById('blai-tools-version-content');
     if (!content) return;
     content.replaceChildren();
 
-    if (!updateState) {
-        content.append(makeElement('p', 'blai-tools-version-status', message));
-        return;
-    }
-
     const details = makeElement('div', 'blai-tools-version-details');
     const body = makeElement('div', 'blai-tools-version-body');
-    if (updateState.kind === 'latest') {
-        appendStatusRow(details, updateState.localVersion, '已是最新版本', 'is-latest');
-        appendReleaseNotes(body, updateState.updateNote);
-    } else {
-        if (updateState.kind === 'formal') {
-            appendStatusRow(details, updateState.localVersion, `检测到新版本 v${updateState.remoteVersion}`, 'is-update');
-            appendReleaseNotes(body, updateState.updateNote);
-        } else {
-            appendStatusRow(details, updateState.localVersion, '检测到小型修复更新', 'is-update');
-            appendReleaseNotes(body, updateState.updateNote);
-        }
-        appendUpdateAction(body);
-    }
-
+    const statusClass = updateState?.kind === 'latest' ? 'is-latest' : updateState ? 'is-update' : '';
+    appendStatusRow(details, localVersion, resolveStatus(), statusClass);
+    if (updateState) appendReleaseNotes(body, updateState.updateNote);
+    appendCheckAction(body);
     details.append(body);
     content.append(details);
+
+    const error = makeElement('p', 'blai-tools-version-error', updateError);
+    error.id = 'blai-tools-version-error';
+    error.hidden = !updateError;
+    content.append(error);
 }
 
 export function projectFeedbackUpdateWarning() {
@@ -89,7 +92,7 @@ export function projectFeedbackUpdateWarning() {
     content.querySelector('.blai-feedback-update-warning')?.remove();
     if (!updateState || updateState.kind === 'latest') return;
 
-    const warning = makeElement('p', 'blai-feedback-update-warning', '建议先更新，再提交反馈。');
+    const warning = makeElement('p', 'blai-feedback-update-warning', '请先更新插件，再提交反馈。');
     warning.setAttribute('role', 'note');
     content.insertBefore(warning, form);
 }
@@ -119,64 +122,83 @@ async function readRemoteMainCommitSha() {
 
 export async function initializeUpdateStatus({ versionInfo, isGlobal } = {}) {
     updateState = null;
+    updateContext = { versionInfo, isGlobal: isGlobal === true };
+    checkInFlight = false;
     updateInFlight = false;
-    projectUpdateSurfaces();
+    statusMessage = '';
+    updateError = '';
 
     const appContext = getAppContext();
-    let localManifest;
     try {
-        localManifest = await appContext.readExtensionManifest(appContext.veridisExternalId);
+        const manifest = await appContext.readExtensionManifest(appContext.veridisExternalId);
+        localVersion = String(manifest?.version || '').trim();
     } catch (error) {
-        logger.error('[Veridis Update] Failed to read the local manifest; update status will remain hidden.', error);
-        projectToolsVersion('暂时无法确认版本状态。');
-        return;
-    }
-
-    let remoteManifest;
-    try {
-        remoteManifest = await readRemoteManifest();
-    } catch (error) {
-        logger.error('[Veridis Update] Failed to retrieve or parse the remote manifest; update status will remain hidden.', error);
-        projectToolsVersion('暂时无法确认版本状态。');
-        return;
-    }
-
-    const localVersion = String(localManifest?.version || '').trim();
-    const remoteVersion = String(remoteManifest?.version || '').trim();
-    if (!localVersion || !remoteVersion) {
-        logger.error('[Veridis Update] Local or remote manifest does not provide a version; update status will remain hidden.');
-        projectToolsVersion('暂时无法确认版本状态。');
-        return;
-    }
-    if (remoteVersion !== localVersion) {
-        const updateNote = String(remoteManifest?.update_note || '').trim();
-        if (!updateNote) logger.warn('[Veridis Update] Formal remote version update has no update_note metadata.');
-        updateState = { kind: 'formal', localVersion, remoteVersion, updateNote, isGlobal: isGlobal === true };
-    } else {
-        const localFullCommitSha = String(versionInfo?.currentCommitHash || '').trim();
-        let remoteMainFullCommitSha;
-        try {
-            remoteMainFullCommitSha = await readRemoteMainCommitSha();
-        } catch (error) {
-            logger.error('[Veridis Update] Failed to retrieve or parse the remote main reference; update status will remain hidden.', error);
-            projectToolsVersion('暂时无法确认版本状态。');
-            return;
-        }
-        if (!/^[0-9a-f]{40}$/.test(localFullCommitSha) || !/^[0-9a-f]{40}$/.test(remoteMainFullCommitSha)) {
-            logger.error('[Veridis Update] Local or remote main reference does not provide a full commit SHA; update status will remain hidden.');
-            projectToolsVersion('暂时无法确认版本状态。');
-            return;
-        }
-        const isLatest = localFullCommitSha === remoteMainFullCommitSha;
-        updateState = {
-            kind: isLatest ? 'latest' : 'minor',
-            localVersion,
-            remoteVersion,
-            updateNote: String((isLatest ? localManifest : remoteManifest)?.update_note || '').trim(),
-            isGlobal: isGlobal === true,
-        };
+        localVersion = '';
+        statusMessage = '无法读取本地版本信息。';
+        logger.error('[Veridis Update] Failed to read the local manifest.', error);
     }
     projectUpdateSurfaces();
+}
+
+async function checkForUpdates() {
+    if (checkInFlight || updateInFlight) return;
+    checkInFlight = true;
+    statusMessage = '';
+    updateError = '';
+    projectToolsVersion();
+
+    try {
+        const appContext = getAppContext();
+        const manifest = await appContext.readExtensionManifest(appContext.veridisExternalId);
+        localVersion = String(manifest?.version || '').trim();
+        if (!localVersion) throw new Error('Local version is missing.');
+
+        const remoteManifest = await readRemoteManifest();
+        const remoteVersion = String(remoteManifest?.version || '').trim();
+        if (!remoteVersion) throw new Error('Remote version is missing.');
+
+        let kind;
+        let note;
+        if (remoteVersion !== localVersion) {
+            kind = 'formal';
+            note = String(remoteManifest?.update_note || '').trim();
+        } else {
+            const localSha = String(updateContext.versionInfo?.currentCommitHash || '').trim();
+            const remoteSha = await readRemoteMainCommitSha();
+            const comparable = /^[0-9a-f]{40}$/.test(localSha) && /^[0-9a-f]{40}$/.test(remoteSha);
+            const isLatest = !comparable || localSha === remoteSha;
+            kind = isLatest ? 'latest' : 'minor';
+            note = String((isLatest ? manifest : remoteManifest)?.update_note || '').trim();
+        }
+
+        updateState = { kind, localVersion, remoteVersion, updateNote: note, isGlobal: updateContext.isGlobal };
+        projectUpdateSurfaces();
+
+        if (kind === 'latest') {
+            showToast('已是最新版本', undefined, 'success');
+            return;
+        }
+
+        const lines = [
+            `当前版本 v${localVersion}`,
+            kind === 'formal' ? `最新版本 v${remoteVersion}` : '远端有新的修复提交',
+        ];
+        if (note) lines.push('', '更新说明', note);
+        const confirmed = await showConfirmModal(lines.join('\n'), {
+            title: kind === 'formal' ? `发现新版本 v${remoteVersion}` : '发现修复更新',
+            okText: '更新并刷新',
+            cancelText: '稍后',
+        });
+        if (confirmed) await updateAndReload();
+    } catch (error) {
+        logger.error('[Veridis Update] Failed to check for updates.', error);
+        statusMessage = '检查更新失败，请稍后重试。';
+        projectToolsVersion();
+        showToast('检查更新失败，请稍后重试。', undefined, 'error');
+    } finally {
+        checkInFlight = false;
+        projectToolsVersion();
+    }
 }
 
 async function updateAndReload() {
@@ -184,16 +206,15 @@ async function updateAndReload() {
     const context = getAppContext().getSillyTavernContext?.();
     const extensionFolderName = getAppContext().veridisExtensionFolderName;
     const getRequestHeaders = context?.getRequestHeaders;
-    const $button = $('#blai-tools-version-section [data-update-action="update"]');
     if (typeof getRequestHeaders !== 'function') {
-        const error = new Error('SillyTavern request headers are unavailable.');
-        logger.error('[Veridis Update] Extension update failed.', error);
-        $('#blai-tools-version-error').text(error.message).prop('hidden', false);
+        updateError = '无法获取酒馆请求凭据，请稍后重试。';
+        projectToolsVersion();
         return;
     }
 
     updateInFlight = true;
-    $button.prop('disabled', true).text('正在更新…');
+    updateError = '';
+    projectToolsVersion();
     try {
         // 先获取所有远程分支，包括浅层发布分支安装中的 main。
         const branchesResponse = await fetch('/api/extensions/branches', {
@@ -224,15 +245,15 @@ async function updateAndReload() {
         const message = error instanceof Error ? error.message : String(error);
         // 本地开发副本与装机副本共用目录，源码同步会让该 Git 工作区变脏；
         // SillyTavern 切分支会直接 500。此时不要把裸 HTTP 错误甩给用户。
-        const friendlyMessage = /HTTP 500|checkout|local changes/i.test(message)
-            ? '当前副本有未提交的改动，无法在线切换分支更新。请保留本地改动，不要使用「更新并刷新」。'
-            : message;
-        $('#blai-tools-version-error').text(friendlyMessage).prop('hidden', false);
-        $button.prop('disabled', false).text('更新并刷新');
+        updateError = /HTTP 500|checkout|local changes/i.test(message)
+            ? '当前副本有未提交的改动，无法在线更新。请保留本地改动，改用扩展管理更新。'
+            : '更新失败，请稍后重试。';
+    } finally {
         updateInFlight = false;
+        projectToolsVersion();
     }
 }
 
 export function bindUpdateStatusEvents() {
-    $(document).off('click', '#blai-tools-version-section [data-update-action="update"]').on('click', '#blai-tools-version-section [data-update-action="update"]', updateAndReload);
+    $(document).off('click', '#blai-tools-version-section [data-update-action="check"]').on('click', '#blai-tools-version-section [data-update-action="check"]', checkForUpdates);
 }

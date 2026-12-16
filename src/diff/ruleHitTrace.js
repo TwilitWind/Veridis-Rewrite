@@ -74,9 +74,11 @@ export function shiftRuleHitTraceAfterSwipeDelete(msg, deletedIndex) {
 }
 
 /**
- * 按差异片段文本与位置找对应命中。
- * 优先精确文本（删除文本 = 命中查找词 / 插入文本 = 替换结果），
- * 再退到原文坐标匹配；找不到返回空数组，由 UI 明确提示。
+ * 按差异片段找对应命中：文本为主、原文坐标为兼容兜底。
+ * 第一级看文本（删除文本 = 命中查找词 / 插入文本 = 替换结果）；当原文与改写后
+ * 共享字符时，diff 只留下最小差异（如「胯骨→胯部」实为删骨+插部），文本对不上，
+ * 此时由第二级用冻结在净化输入上的原文坐标重叠兜底。两级都不中才返回空数组，由 UI 提示。
+ * 注意坐标锚定在净化的原文快照，用户手改属于独立的 manual 段，不参与这套坐标。
  */
 export function findHitsForChange(trace = [], change = {}) {
     const deleted = String(change.deletedText || change.beforeText || '').trim();
@@ -84,14 +86,27 @@ export function findHitsForChange(trace = [], change = {}) {
     const oldStart = Number(change.oldStart);
     const oldEnd = Number(change.oldEnd);
     const hasRange = Number.isFinite(oldStart) && Number.isFinite(oldEnd);
+    // 命中范围与差异片段必须实质重叠：端点相接（如命中 [4,5] 与差异 [3,4]）不算同一处，
+    // 用半开区间避免把相邻规则串进当前片段。
+    const hitRange = (hit) => {
+        const start = Number(hit.scopeStart) + Number(hit.start);
+        return { start, end: start + String(hit.matchedText || '').length };
+    };
+    const overlapsChange = (range) => Number.isFinite(range.start)
+        && range.start < oldEnd && range.end > oldStart;
 
-    // 只按替换结果相同会把「都删成空」的规则串成一组；命中词必须真的属于这段差异。
-    const isTextCompatible = (hit) => {
+    // 判断命中是否属于这段差异：先文本、后坐标。
+    // 只按替换结果相同会把「都删成空」的规则串成一组，所以先看命中词是否落在差异里。
+    const belongsToChange = (hit) => {
         const matched = String(hit.matchedText || '').trim();
         const replacement = String(hit.replacement || '').trim();
-        if (deleted && matched && !deleted.includes(matched)) return false;
-        if (inserted && replacement && !inserted.includes(replacement)) return false;
-        return true;
+        const textOk = (!deleted || !matched || deleted.includes(matched))
+            && (!inserted || !replacement || inserted.includes(replacement));
+        if (textOk) return true;
+        // 第二级：文本对不上时的坐标兜底。公共字改写（胯骨→胯部，diff 实为「删骨+插部」）
+        // 的差异片段不含完整查找词/替换词，文本包含会误杀合法命中；此时以原文坐标重叠为准。
+        // diff 只保留最小差异、公共前后缀被 equal 吃掉，坐标锚定净化输入快照，不受手改影响。
+        return hasRange && overlapsChange(hitRange(hit));
     };
 
     const exact = trace.filter((hit) => {
@@ -99,17 +114,12 @@ export function findHitsForChange(trace = [], change = {}) {
         const replacement = String(hit.replacement || '').trim();
         const matchedDelete = deleted && matched === deleted;
         const matchedReplacement = inserted && !matchedDelete && replacement === inserted;
-        return isTextCompatible(hit) && (matchedDelete || matchedReplacement);
+        return belongsToChange(hit) && (matchedDelete || matchedReplacement);
     });
     if (exact.length > 0) return dedupeHits(exact);
 
     if (hasRange) {
-        const byRange = trace.filter((hit) => {
-            const absoluteStart = hit.scopeStart + hit.start;
-            const absoluteEnd = absoluteStart + String(hit.matchedText || '').length;
-            return isTextCompatible(hit)
-                && absoluteStart <= oldEnd && absoluteEnd >= oldStart;
-        });
+        const byRange = trace.filter((hit) => belongsToChange(hit) && overlapsChange(hitRange(hit)));
         if (byRange.length > 0) return dedupeHits(byRange);
     }
     return [];
@@ -149,7 +159,7 @@ export function renderHitCandidate(hit, found, ruleIndexHint, subRuleIndexHint) 
                 ${status}
                 <strong>${escapeHtml(heading)}</strong>
             </span>
-            <span class="blai-diff-related-candidate-preview">${target} → ${replacement}</span>
+            <span class="blai-diff-related-candidate-preview"><code>${target}</code><span class="blai-diff-related-arrow" aria-hidden="true">→</span><code>${replacement}</code></span>
             <span class="blai-diff-related-candidate-reason">${escapeHtml(note + remark)}</span>
         </button>
     `;

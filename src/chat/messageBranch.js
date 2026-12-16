@@ -23,12 +23,6 @@ function isObject(value) {
     return !!(value && typeof value === 'object');
 }
 
-function deleteValue(target, key) {
-    if (!Object.prototype.hasOwnProperty.call(target, key)) return false;
-    delete target[key];
-    return true;
-}
-
 export function getMessageSwipeIndex(msg) {
     if (!isObject(msg) || !Array.isArray(msg.swipes)) return -1;
     const index = msg.swipe_id;
@@ -123,9 +117,4 @@ export function commitCurrentMessageText(msg, text, expectedBranchKey = '') {
     const changed = msg.mes !== nextText;
     msg.mes = nextText;
     return { ok: true, changed, reason: '', branchKey, swipeIndex: -1 };
-}
-
-export function clearMessageDisplayText(msg) {
-    if (!isObject(msg) || !isObject(msg.extra)) return false;
-    return deleteValue(msg.extra, 'display_text');
 }

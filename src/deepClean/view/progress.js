@@ -132,46 +132,54 @@ export function renderDeepCleanComplete(summary = {}) {
     setDeepCleanWorkspaceHeader('', '');
     $('#blai-deep-clean-content').html(`
         <section class="blai-deep-clean-state blai-deep-clean-complete-state" aria-label="${deepCleanSafeHtml(title)}">
-            <i class="blai-ico ${icon}" aria-hidden="true"></i>
-            <h3>${deepCleanSafeHtml(title)}</h3>
-            <p>${deepCleanSafeHtml(description)}</p>
-            <div class="blai-deep-clean-completion-summary">
-                <section aria-labelledby="blai-deep-clean-completion-scope">
-                    <h4 id="blai-deep-clean-completion-scope">处理范围</h4>
-                    ${renderMetrics([
+            <header class="blai-deep-clean-complete-topbar">
+                <i class="blai-ico ${icon}" aria-hidden="true"></i>
+                <div class="blai-deep-clean-complete-heading">
+                    <h3>${deepCleanSafeHtml(title)}</h3>
+                    <p>${deepCleanSafeHtml(description)}</p>
+                </div>
+            </header>
+            <div class="blai-deep-clean-complete-body">
+                <div class="blai-deep-clean-completion-summary">
+                    <section class="blai-deep-clean-completion-card" aria-labelledby="blai-deep-clean-completion-scope">
+                        <h4 id="blai-deep-clean-completion-scope">处理范围</h4>
+                        ${renderMetrics([
         ['角色卡', summary.characterResourceCount],
         ['聊天记录', summary.chatBranchResourceCount],
         ['扫描内容项', summary.scannedItemCount],
         ['命中内容项', summary.affectedItemCount],
     ])}
-                </section>
-                <section aria-labelledby="blai-deep-clean-completion-outcome">
-                    <h4 id="blai-deep-clean-completion-outcome">处理结果</h4>
-                    ${renderMetrics([
+                    </section>
+                    <section class="blai-deep-clean-completion-card" aria-labelledby="blai-deep-clean-completion-outcome">
+                        <h4 id="blai-deep-clean-completion-outcome">处理结果</h4>
+                        ${renderMetrics([
         ['已写入', summary.appliedItemCount],
         ['保持原文', summary.retainedOriginalItemCount],
         ['写入失败', summary.failedItemCount],
         ['已跳过', summary.skippedItemCount],
     ])}
-                </section>
-                ${hasAiSummary ? `
-                    <section aria-labelledby="blai-deep-clean-completion-ai">
-                        <h4 id="blai-deep-clean-completion-ai">AI 调用</h4>
-                        ${renderMetrics([
+                    </section>
+                    ${hasAiSummary ? `
+                        <section class="blai-deep-clean-completion-card" aria-labelledby="blai-deep-clean-completion-ai">
+                            <h4 id="blai-deep-clean-completion-ai">AI 调用</h4>
+                            ${renderMetrics([
         ['AI 请求数', summary.totalAiRequestCount],
         ['成功请求', summary.successfulAiRequestCount],
         ['失败请求', summary.failedAiRequestCount],
         ['AI 失败项（保持原文）', summary.aiFailedOriginalItemCount],
         ['内容过长，未调用 AI', summary.oversizedAiItemCount],
     ], 'is-ai')}
-                        ${aiFailed > 0 ? '<p class="blai-deep-clean-ai-failure-reasons">AI 改写失败的内容保持原文，未执行程序改写。</p>' : ''}
-                        ${(summary.aiFailureReasons || []).length > 0 ? `
-                            <p class="blai-deep-clean-ai-failure-reasons">未执行原因：${summary.aiFailureReasons.map((reason) => deepCleanSafeHtml(reason)).join('；')}</p>
-                        ` : ''}
-                    </section>
-                ` : ''}
+                            ${aiFailed > 0 ? '<p class="blai-deep-clean-ai-failure-reasons">AI 改写失败的内容保持原文，未执行程序改写。</p>' : ''}
+                            ${(summary.aiFailureReasons || []).length > 0 ? `
+                                <p class="blai-deep-clean-ai-failure-reasons">未执行原因：${summary.aiFailureReasons.map((reason) => deepCleanSafeHtml(reason)).join('；')}</p>
+                            ` : ''}
+                        </section>
+                    ` : ''}
+                </div>
             </div>
-            <button id="blai-deep-clean-close" type="button">关闭</button>
+            <footer class="blai-deep-clean-complete-bottombar">
+                <button id="blai-deep-clean-close" type="button">关闭</button>
+            </footer>
         </section>
     `);
 }

@@ -234,12 +234,13 @@
 
         <div id="blai-rule-transfer-modal" style="display:none;" class="blai-scope">
             <div class="blai-transfer-content">
-                <h3 class="blai-edit-modal-title blai-transfer-title"><i class="blai-ico blai-ico-copy"></i> <span id="blai-transfer-title-text">复制或移动规则分组</span></h3>
+                <h3 class="blai-edit-modal-title blai-transfer-title"><i id="blai-transfer-title-icon" class="blai-ico blai-ico-corner-up-right"></i> <span id="blai-transfer-title-text">移动规则分组</span></h3>
+                <label class="blai-transfer-target-label" for="blai-transfer-target">目标预设</label>
                 <select id="blai-transfer-target" class="blai-input blai-transfer-target"></select>
-                <div class="blai-transfer-actions">
-                    <button id="blai-transfer-copy" class="blai-transfer-btn blai-transfer-copy">复制到此</button>
-                    <button id="blai-transfer-move" class="blai-transfer-btn blai-transfer-move">转移到此</button>
-                    <button id="blai-transfer-cancel" class="blai-transfer-btn">取消</button>
+                <div class="blai-modal-actions blai-transfer-actions">
+                    <button id="blai-transfer-copy" type="button" class="blai-transfer-btn blai-primary-btn">复制到此处</button>
+                    <button id="blai-transfer-move" type="button" class="blai-transfer-btn blai-primary-btn">移到此处</button>
+                    <button id="blai-transfer-cancel" type="button" class="blai-transfer-btn blai-secondary-btn">取消</button>
                 </div>
             </div>
         </div>

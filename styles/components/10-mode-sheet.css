@@ -76,7 +76,7 @@ body.blai-mode-sheet-open {
     padding: max(var(--blai-space-14), env(safe-area-inset-top)) var(--blai-space-14) var(--blai-space-14);
     border-radius: 0 0 var(--blai-radius-lg) var(--blai-radius-lg);
     background: var(--bg-surface);
-    box-shadow: var(--blai-shadow-lg);
+    box-shadow: var(--blai-dialog-shadow);
     transform: translateY(-100%);
     opacity: 0;
     transition: transform var(--blai-duration-slow) var(--blai-ease-out),

@@ -16,8 +16,8 @@ export function bindRuleListEvents() {
         const index = Number($(this).data('index'));
         const rules = extension_settings[extensionName].rules || [];
         if (!Number.isInteger(index) || index < 0 || index >= rules.length) return;
-        if (shouldBatchTransferRule(index, rules)) openTransferModal(getSelectedIndexesFromState(rules));
-        else openTransferModal(index);
+        if (shouldBatchTransferRule(index, rules)) openTransferModal(getSelectedIndexesFromState(rules), 'move');
+        else openTransferModal(index, 'move');
     });
 
     $(document).off('click', '.blai-rule-move-up').on('click', '.blai-rule-move-up', function() {

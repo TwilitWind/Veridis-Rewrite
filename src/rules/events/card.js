@@ -4,7 +4,6 @@ import { extensionName } from '../../settings/defaults.js';
 import { getAppContext } from '../../host/appContext.js';
 import { markRulesDataDirty } from '.././state.js';
 import { getRuleActivationWarning, isRuleActivationWarningEnabled } from '.././model.js';
-import { deepClone } from '../../presets/model.js';
 import { showRiskInfoModal } from '../../ui/notifications.js';
 import { closeMenuPopover, getPortalMenu, openMenuPopover } from '../../ui/popover.js';
 import { openEditModal, openTransferModal } from '.././view.js';
@@ -79,31 +78,10 @@ export function bindRuleCardEvents() {
             return;
         }
 
-        if (action === 'copy') {
-            const ctx = getBatchOperationContext(index, rules);
-            const indexes = (ctx.shouldBatch ? ctx.selectedIndexes : [index]).slice().sort((a, b) => a - b);
-            let copiedCount = 0;
-            let insertOffset = 1;
-            indexes.forEach((idx) => {
-                const source = rules[idx];
-                if (!source) return;
-                const copy = deepClone(source);
-                if (copy && typeof copy === 'object') copy.name = `${String(copy.name || '未命名规则分组')} 副本`;
-                // 每复制一个，源分组后面的插入点就整体后移一位；批量复制时副本紧跟各自来源。
-                rules.splice(idx + insertOffset, 0, copy);
-                insertOffset += 1;
-                copiedCount += 1;
-            });
-            if (copiedCount === 0) return;
-            markRulesDataDirty();
-            saveSettingsDebounced();
-            renderTagsPreserveBatchSelection();
-            return;
-        }
-
         if (action === 'transfer') {
-            if (shouldBatchTransferRule(index, rules)) openTransferModal(getSelectedIndexesFromState(rules));
-            else openTransferModal(index);
+            const mode = String($(this).attr('data-transfer-mode') || 'move');
+            if (shouldBatchTransferRule(index, rules)) openTransferModal(getSelectedIndexesFromState(rules), mode);
+            else openTransferModal(index, mode);
             return;
         }
 

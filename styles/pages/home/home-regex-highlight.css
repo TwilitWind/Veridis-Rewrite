@@ -424,7 +424,7 @@
     border-radius: var(--blai-radius-10);
     padding: var(--blai-space-12) var(--blai-space-14);
     margin-bottom: var(--blai-space-12);
-    box-shadow: 0 4px 10px color-mix(in srgb, var(--bg-base) 12%, transparent);
+    box-shadow: var(--blai-shadow-sm);
 }
 
 /* 图标与文字同处 flex 行，间距只由父级 gap 决定；图标不再写内联 margin。 */
@@ -492,45 +492,39 @@
     /* 内层控件离卡片边缘留一档呼吸，避免边框贴边的拥挤压迫感。
        移动规则弹窗由 #blai-subrule-transfer-modal 的 ID 规则覆盖为 0。 */
     padding: var(--blai-space-22);
-    box-shadow: 0 12px 24px color-mix(in srgb, var(--bg-base) 12%, transparent);
+    box-shadow: var(--blai-dialog-shadow);
 }
 
 .blai-transfer-title {
-    margin-bottom: var(--blai-space-8);
+    margin-bottom: var(--blai-space-12);
     font-size: var(--blai-fs-title);
+}
+
+.blai-transfer-target-label {
+    display: block;
+    margin-bottom: var(--blai-space-6);
+    color: var(--text-secondary);
+    font-size: var(--blai-fs-note);
 }
 
 .blai-transfer-target {
     font-size: var(--blai-fs-body) !important;
     padding: var(--blai-space-8) var(--blai-space-36) var(--blai-space-8) var(--blai-space-10) !important;
-    margin-bottom: var(--blai-space-12) !important;
+    margin-bottom: 0 !important;
 }
 
 .blai-transfer-actions {
     display: flex;
-    gap: var(--blai-space-12);
+    justify-content: flex-end;
+    gap: var(--blai-dialog-actions-gap, var(--blai-space-8));
     flex-wrap: nowrap;
-    margin-top: var(--blai-space-6);
+    margin-top: var(--blai-space-14);
 }
 
+/* 主次按钮、尺寸与内边距全部走通用对话框 token，这里只留最小布局约束。 */
 .blai-transfer-btn {
-    flex: 1;
-    padding: var(--blai-transfer-btn-pad);
-    border-radius: var(--blai-radius-sm);
-    border: var(--blai-border-1) solid var(--border-color);
-    background: var(--bg-surface);
-    color: var(--text-main);
     cursor: pointer;
-    transition: background 0.2s;
     white-space: nowrap;
-    font-size: var(--blai-fs-body);
-    line-height: 1.2;
-}@media (hover: hover) {
-
-
-.blai-transfer-btn:hover {
-    background: var(--blai-state-hover-bg) !important;
-}
 }
 
 #blai-preset-import-choice-modal {

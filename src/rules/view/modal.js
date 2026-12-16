@@ -215,10 +215,7 @@ export function renderTags() {
 
     const { extension_settings } = getAppContext();
     const rules = extension_settings[extensionName]?.rules || [];
-    const activeFilter = rulesUiState.homeGroupFilter || 'all';
-    // 筛选只改展示集合，data-index 仍指向真实数组下标。
-    const visibleEntries = rules.map((rule, index) => ({ rule, index }))
-        .filter(({ rule }) => activeFilter === 'all' || (rule.enabled !== false) === (activeFilter === 'enabled'));
+    const visibleEntries = rules.map((rule, index) => ({ rule, index }));
     const html = visibleEntries.map(({ rule: r, index: i }) => {
         const name = safeHtml(r.name) || `未命名规则分组 ${i + 1}`;
         const subRules = r.subRules || [];
@@ -271,8 +268,8 @@ export function renderTags() {
         const checkedAttr = isEnabled ? 'checked' : '';
         const menuItems = `<button type="button" class="blai-rule-menu-item" data-rule-action="up" data-index="${i}" ${i === 0 ? 'hidden' : ''}><i class="blai-ico blai-ico-arrow-up" aria-hidden="true"></i>上移</button>
                                 <button type="button" class="blai-rule-menu-item" data-rule-action="down" data-index="${i}" ${i === rules.length - 1 ? 'hidden' : ''}><i class="blai-ico blai-ico-arrow-down" aria-hidden="true"></i>下移</button>
-                                <button type="button" class="blai-rule-menu-item" data-rule-action="copy" data-index="${i}"><i class="blai-ico blai-ico-copy" aria-hidden="true"></i>复制</button>
-                                <button type="button" class="blai-rule-menu-item" data-rule-action="transfer" data-index="${i}"><i class="blai-ico blai-ico-corner-up-right" aria-hidden="true"></i>移动</button>
+                                <button type="button" class="blai-rule-menu-item" data-rule-action="transfer" data-transfer-mode="copy" data-index="${i}"><i class="blai-ico blai-ico-copy" aria-hidden="true"></i>复制</button>
+                                <button type="button" class="blai-rule-menu-item" data-rule-action="transfer" data-transfer-mode="move" data-index="${i}"><i class="blai-ico blai-ico-corner-up-right" aria-hidden="true"></i>移动</button>
                                 <button type="button" class="blai-rule-menu-item blai-rule-menu-item--danger" data-rule-action="delete" data-index="${i}"><i class="blai-ico blai-ico-trash-2" aria-hidden="true"></i>删除</button>`;
 
         return `
@@ -305,23 +302,8 @@ export function renderTags() {
             </article>`;
     }).join('');
 
-    const emptyHtml = rules.length > 0
-        ? '<div class="blai-home-empty-state"><i class="blai-ico blai-ico-filter" aria-hidden="true"></i><strong>当前筛选下没有规则分组</strong><button type="button" id="blai-home-filter-reset">显示全部</button></div>'
-        : '<div class="blai-home-empty-state"><i class="blai-ico blai-ico-folder-open" aria-hidden="true"></i><strong>当前没有规则分组</strong><span>点击「添加」创建第一个规则分组</span></div>';
+    const emptyHtml = '<div class="blai-home-empty-state"><i class="blai-ico blai-ico-folder-open" aria-hidden="true"></i><strong>当前没有规则分组</strong><span>点击「添加」创建第一个规则分组</span></div>';
     container.html(html || emptyHtml);
-    // 常态不写说明句：区块标题下再挂一句灰字只会和全局头描述打架。
-    // 只有筛选生效时才用它显示「筛掉了多少」，避免筛选后没有反馈。
-    const filterHint = activeFilter === 'enabled' ? '仅显示已启用'
-        : activeFilter === 'disabled' ? '仅显示未启用'
-        : '';
-    $('#blai-home-group-hint').text(activeFilter === 'all'
-        ? ''
-        : `${filterHint}（${visibleEntries.length}/${rules.length}）`);
-    const aiRuleCount = rules.reduce((count, rule) => count + (Array.isArray(rule?.subRules)
-        ? rule.subRules.filter((sub) => sub?.rewriteMode === 'ai').length
-        : 0), 0);
-    $('#blai-rule-group-count').text(String(rules.length));
-    $('#blai-ai-rule-count').text(String(aiRuleCount));
     markRulesUiDirty(false);
 }
 

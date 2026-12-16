@@ -27,10 +27,15 @@ import {
 import { clearAiCommunicationRecords } from '../aiRewrite/communicationMonitor.js';
 import { showConfirmModal } from '../ui/notifications.js';
 import { showToast } from '../ui/notifications.js';
+import { closeMenuPopover, getPortalMenu, openMenuPopover } from '../ui/popover.js';
 
 let previewPayloadJson = '';
 let previewAttachments = [];
 let previewRevision = 0;
+
+// 涉及区域面板首次展开后会 portal 到 body，checkbox 脱离 form。
+// 统一按面板容器查询，读写都不依赖它在 DOM 树里的位置。
+const areaInputs = () => [...document.querySelectorAll('#blai-feedback-area-options input[name="feedbackArea"]')];
 
 function currentWorkspaceText(kind) {
     const selector = kind === 'runtime'
@@ -129,7 +134,7 @@ function readFeedbackAttachments(form) {
 function readFeedbackForm(form) {
     return {
         type: form.querySelector('[name="feedbackType"]')?.value || '',
-        area: [...form.querySelectorAll('input[name="feedbackArea"]:checked')].map((input) => input.value),
+        area: areaInputs().filter((input) => input.checked).map((input) => input.value),
         title: form.querySelector('#blai-feedback-title')?.value || '',
         details: form.querySelector('#blai-feedback-details')?.value || '',
     };
@@ -278,8 +283,35 @@ function syncFeedbackRailToggle() {
 }
 
 export function bindFeedbackEvents() {
-    // 涉及区域改为直接勾选的胶囊；checkbox 本身就是业务读取源，只需回显选中态。
-    $(document).off('change', '#blai-feedback-workspace input[name="feedbackArea"]').on('change', '#blai-feedback-workspace input[name="feedbackArea"]', updateFeedbackAreaSummary);
+    // 涉及区域：checkbox 本身仍是业务读取源。change 由下方 feedbackDirtySelector 统一处理
+    // （含 portal 后的面板 checkbox），这里不再单独绑定失效的 workspace 选择器。
+
+    // 清空：直接取消面板内全部 checkbox 并回填摘要，再走与其他字段一致的「内容已更改」提示。
+    $(document).off('click', '#blai-feedback-area-clear').on('click', '#blai-feedback-area-clear', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        areaInputs().forEach((input) => { input.checked = false; });
+        updateFeedbackAreaSummary();
+        invalidateFeedbackPreview();
+        clearRenderedFeedbackPreview();
+        showFeedbackStatus('内容已更改，请重新生成预览。', 'notice');
+    });
+
+    $(document).off('click', '#blai-feedback-area-trigger').on('click', '#blai-feedback-area-trigger', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const menu = getPortalMenu(this, '.blai-feedback-area-field', '.blai-feedback-area-options');
+        if (!menu) return;
+        const isOpen = !menu.hidden;
+        closeMenuPopover(menu);
+        if (isOpen) {
+            this.setAttribute('aria-expanded', 'false');
+            return;
+        }
+        menu.hidden = false;
+        this.setAttribute('aria-expanded', 'true');
+        openMenuPopover(this, menu);
+    });
 
     // 右侧反馈栏：宽屏默认展开、窄屏默认收起；用户点击可覆盖当前断点默认值。
     $(document).off('click', '#blai-feedback-rail-toggle').on('click', '#blai-feedback-rail-toggle', function() {
@@ -311,7 +343,8 @@ export function bindFeedbackEvents() {
     document.addEventListener('touchend', onFeedbackSwipeEnd);
     document.addEventListener('touchcancel', onFeedbackSwipeCancel);
 
-    $(document).off('input change', '#blai-feedback-form input, #blai-feedback-form textarea, #blai-feedback-form select').on('input change', '#blai-feedback-form input, #blai-feedback-form textarea, #blai-feedback-form select', function() {
+    const feedbackDirtySelector = '#blai-feedback-form input, #blai-feedback-form textarea, #blai-feedback-form select, #blai-feedback-area-options input[name="feedbackArea"]';
+    $(document).off('input change', feedbackDirtySelector).on('input change', feedbackDirtySelector, function() {
         if (this.id === 'blai-feedback-confirm') return;
         if (this.name === 'feedbackArea') updateFeedbackAreaSummary();
         invalidateFeedbackPreview();
@@ -413,7 +446,7 @@ export function bindFeedbackEvents() {
     $(document).off('click', '#blai-feedback-submit').on('click', '#blai-feedback-submit', async function() {
         if (!previewPayloadJson || document.getElementById('blai-feedback-confirm')?.checked !== true) return;
         const form = this.form;
-        const submittedInputs = [...form.querySelectorAll('input, textarea, select')]
+        const submittedInputs = [...form.querySelectorAll('input, textarea, select'), ...areaInputs()]
             .filter((input) => !input.disabled);
         submittedInputs.forEach((input) => { input.disabled = true; });
         const previewButton = form.querySelector('#blai-feedback-preview-generate');
@@ -423,7 +456,10 @@ export function bindFeedbackEvents() {
         try {
             const result = await submitCurrentFeedbackPreview();
             form.reset();
+            // 面板已 portal 到 body 时 form.reset() 清不到这些 checkbox，显式清空。
+            areaInputs().forEach((input) => { input.checked = false; });
             updateFeedbackAreaSummary();
+            closeMenuPopover(document.getElementById('blai-feedback-area-options'));
             invalidateFeedbackPreview();
             showFeedbackSubmissionStatus(`提交成功。反馈 ID：${result.feedbackId}`, 'success');
             clearRenderedFeedbackPreview({ preserveSubmissionStatus: true });

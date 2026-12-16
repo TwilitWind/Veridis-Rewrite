@@ -11,11 +11,6 @@
     white-space: nowrap;
 }
 
-#blai-purifier-popup .blai-clean-group-switch:focus-visible .blai-clean-switch-track, #blai-purifier-popup .blai-clean-switch:focus-visible .blai-clean-switch-track, #blai-purifier-popup .blai-clean-tag-switch input:focus-visible + .blai-clean-switch-track, #blai-purifier-popup .blai-clean-checkbox-switch input:focus-visible + .blai-clean-switch-track {
-    outline: var(--blai-border-1) solid color-mix(in srgb, var(--blai-border-highlight) 58%, transparent);
-    outline-offset: var(--blai-focus-offset);
-}
-
 #blai-purifier-popup .blai-clean-tag-switch input, #blai-purifier-popup .blai-clean-checkbox-switch input {
     width: var(--blai-size-32);
     height: var(--blai-size-32);
@@ -213,9 +208,10 @@
     display: none !important;
 }
 
-/* 首项上移 / 末项下移不显示；display:flex 会盖掉原生 hidden，显式压回。 */
+/* 首项上移 / 末项下移不显示；[hidden] 属性选择器特异性高于 .blai-clean-group-menu-item，
+   display:none 已能盖住下面的 display:flex，无需 !important。 */
 .blai-clean-group-menu-item[hidden] {
-    display: none !important;
+    display: none;
 }
 
 .blai-clean-group-menu-item {
@@ -418,78 +414,5 @@
 }
 }
 
-/* 手机端「新建」加号菜单：两个文字按钮收进一个浮层，桌面端维持原样。 */
-#blai-purifier-popup .blai-clean-add-menu-wrap {
-    position: relative;
-    display: none;
-}
-
-#blai-purifier-popup .blai-clean-add-toggle {
-    min-width: var(--blai-size-32);
-    padding: 0;
-    justify-content: center;
-}
-
-/* 加号图标沿用工具栏按钮统一的 17px 档：不要设 width:auto——空 <i> 的 auto 宽
-   计算为 0，mask 图标会被压成一条线，红框里只剩空白按钮。 */
-
-/* 菜单会 portal 到 body，必须用无 ID 前缀的类选择器，样式才跟得过去。 */
-.blai-clean-add-menu {
-    z-index: var(--blai-z-menu);
-    min-width: var(--blai-size-148);
-    display: grid;
-    gap: var(--blai-dropdown-gap);
-    padding: var(--blai-dropdown-pad);
-    position: fixed;
-    max-height: var(--blai-dropdown-max-height);
-    overflow-y: auto;
-    border: var(--blai-border-1) solid var(--blai-dropdown-border);
-    border-radius: var(--blai-dropdown-radius);
-    background: var(--blai-dropdown-bg);
-    box-shadow: var(--blai-dropdown-shadow);
-}
-
-.blai-clean-add-menu[hidden] {
-    display: none;
-}
-
-.blai-clean-add-menu-item {
-    display: flex;
-    align-items: center;
-    gap: var(--blai-space-8);
-    width: 100%;
-    min-height: var(--blai-dropdown-item-height);
-    padding: 0 var(--blai-dropdown-item-pad-x);
-    border: 0;
-    border-radius: var(--blai-dropdown-item-radius);
-    background: transparent;
-    color: var(--blai-dropdown-ink);
-    font: inherit;
-    font-size: var(--blai-fs-body);
-    font-weight: var(--blai-dropdown-item-weight);
-    text-align: left;
-    cursor: pointer;
-    box-shadow: none;
-}
-
-.blai-clean-add-menu-item > i {
-    width: var(--blai-size-14);
-    font-size: var(--blai-fs-body);
-    text-align: center;
-}@media (hover: hover) {
-
-
-.blai-clean-add-menu-item:hover {
-    background: var(--blai-state-hover-bg);
-    color: var(--blai-state-hover-ink);
-}
-}
-
-@media (max-width: 600px) {
-    #blai-purifier-popup .blai-clean-list-actions > :is(#blai-scope-tag-new, #blai-scope-group-add) {
-        display: none;
-    }
-    #blai-purifier-popup .blai-clean-add-menu-wrap {
-        display: block;
-    }
-}
+/* 「标签」/「分组」两个按钮双端一律平铺在「标签列表」标题行最右侧；
+   手机端不再收进「+」浮层，两个按钮保持可见。 */

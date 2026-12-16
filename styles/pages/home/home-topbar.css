@@ -1,7 +1,7 @@
 /* 首页顶栏、卡片菜单、编辑弹窗筛选与规则搜索框。 */
 /* css-frame-guard: allow .blai-home-topbar */
 
-/* 首页顶栏两行：上排预设/规则操作与统计，下排分组标题与工具。 */
+/* 首页顶栏两行：上排预设与规则操作，下排分组标题与工具。 */
 #blai-purifier-popup .blai-home-topbar {
     position: sticky;
     top: 0;
@@ -10,10 +10,13 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    /* 预设 / 统计 / 工具三段只用留白分组，不画竖线；组间距离走父级 gap。 */
+    /* 预设 / 操作 / 工具三段只用留白分组，不画竖线；组间距离走父级 gap。 */
     gap: var(--blai-space-16);
-    /* 顶栏只压留白不压字号；左右与下方规则卡的 --blai-canvas-pad 同线。 */
-    padding: var(--blai-space-4) var(--blai-canvas-pad) var(--blai-space-4);
+    /* 上留白由 layouts/01-responsive.css 的 --blai-head-row-gap 表达；下方留白走
+       --blai-head-bottom-gap，与日志顶栏共用一档，批量行也跟着这条撑开。
+       左右与下方规则卡的 --blai-canvas-pad 同线。 */
+    padding-inline: var(--blai-canvas-pad);
+    padding-bottom: var(--blai-head-bottom-gap);
     /* 与卡片同为 --bg-surface，滚动时两者会糊成一片；用一条极淡底边划出边界。 */
     border: 0;
     border-bottom: var(--blai-border-1) solid var(--border-color);
@@ -38,7 +41,7 @@
 #blai-purifier-popup .blai-home-topbar .blai-home-preset-select {
     height: var(--blai-size-30);
     margin: 0 !important;
-    padding: 0 var(--blai-space-8) !important;
+    padding: 0 var(--blai-space-8);
     min-width: 0;
     /* 顶栏所有可点控件共用一档高亮圆角，点击/激活底不出现直角。 */
     border-radius: var(--blai-highlight-radius);
@@ -132,7 +135,10 @@
         flex-direction: column;
         align-items: stretch;
         gap: 0;
-        padding: var(--blai-space-5) var(--blai-canvas-pad) 0;
+        /* 上留白由 01-responsive.css 的 --blai-head-row-gap 表达，下方走
+           --blai-head-bottom-gap（手机 10px），第二行 / 批量行不再贴边。 */
+        padding-inline: var(--blai-canvas-pad);
+        padding-bottom: var(--blai-head-bottom-gap);
     }
 
     /* 手机恢复两行：row 重新成为布局盒，不再被桌面的 contents 摊平。 */
@@ -140,10 +146,10 @@
         display: flex;
     }
 
-    /* 行一：预设名 + 新建/重命名 + ⋮ 在左，统计贴最右；四列容纳常驻的预设操作。 */
+    /* 行一：预设名 + 新建/重命名在左；统计徽章已删除，只留两列。 */
     #blai-purifier-popup .blai-home-topbar-row-primary {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto auto auto;
+        grid-template-columns: minmax(0, 1fr) auto;
         align-items: center;
         gap: var(--blai-space-6) var(--blai-space-6);
     }
@@ -166,7 +172,7 @@
         min-width: 0;
     }
 
-    /* 预设名手机端比桌面大一档（note 12px → body 14px），不再挤成浅字小点。 */
+    /* 预设名走正文档，与它的说明文字同一字号；图标仍用 title 档。 */
     #blai-purifier-popup .blai-home-topbar .blai-home-preset-select {
         font-size: var(--blai-fs-body);
     }
@@ -187,15 +193,6 @@
 
     #blai-purifier-popup .blai-home-topbar .blai-home-dataset-actions button span {
         display: none;
-    }
-
-    #blai-purifier-popup .blai-home-metrics {
-        grid-column: 4;
-        grid-row: 1;
-        width: auto;
-        flex: none;
-        justify-self: end;
-        align-self: center;
     }
 
     /* 行二收敛：批量编辑与排序收进「更多」，只留新建 / 搜索 / 筛选 / 更多四个入口；
@@ -233,7 +230,8 @@
         flex: 0 0 auto;
         flex-wrap: nowrap;
         margin-left: auto;
-        gap: var(--blai-space-12);
+        /* 图标间距与全局头、其他页面同走一个 token，避免首页单独放大或缩小。 */
+        gap: var(--blai-topbar-icon-gap);
     }
 
     /* 内边距不再单独清零：与桌面共用 --blai-hit-pad-x/y，高亮底不贴文案。 */

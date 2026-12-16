@@ -2,15 +2,15 @@
 
 净化管道、撤回、深度清理范围、差异记录、页面导航、弹窗浮层、命名空间与存储键。鸟瞰与边界见根目录 [ARCHITECTURE.md](../../ARCHITECTURE.md)。
 
-## 四、关键机制
+## 关键机制
 
-### 净化管道
+## 净化管道
 
 `buildProcessors()` 每条规则编译成一个 processor。`compileProcessors` 调 `compileReplacementProcessors(rules, options, false)`——**永不收 AI 规则**，供最终写回；流式路径传 `settings.aiRewrite?.enabled === true` 作为 `includeAi`，只影响实时视觉投影。内层判断 `if (rewriteMode !== 'program' && !includeAi) continue;`。顺序固定：**先 AI 局部改写，再程序规则净化**；AI 结果经 `WithTrackedRanges` 变体精确写回命中范围，不重排整段文本。
 
 编译时每个 processor 携带 `source`（指纹+分组名+备注+模式）；文本规则被聚合成一个 processor，靠 `wordToSources[查找词]` 逐词记住来源，`getProcessorHitSources` 取回。替换回调在真实命中（非保护段）时按 `options.onRuleHit` 上报 `collectRuleHits` 收集。`collectRuleHits` 是纯采集、不消费流式随机候选，故只在 `chat/cleanse.js` 提交时写入痕迹，不接流式路径。
 
-### 撤回净化
+## 撤回净化
 
 `computeRevertedText(currentText, programText, originalText)` 把「原文 → 程序改写」与「程序改写 → 当前文本」两组差异合并成组：组内未被用户改动的部分还原原文，改过的保留用户文本，定位不到的替换跳过。**撤回按钮可用条件只看 `meta` 是否存在**，不要求当前正文与记录一致——这是「手动编辑后仍能撤回」的关键，别退回文本相等判断。
 
@@ -20,7 +20,7 @@
 
 手改不是只显示计数：渲染时额外加入 `manual` 对比段（`programMes → 当前正文`），用与图例一致的手改色标出真实片段。计数沿用 `diffStats.js` 的连续块口径：相邻增删算同一块，隔开的块分别计数。手改节点不带 `data-blai-revert-item`，因此可筛选、可高亮，但不会被「撤回所选」误选。
 
-### 深度清理范围
+## 深度清理范围
 
 只允许两类资源：当前角色卡的世界书、当前角色卡的聊天记录；`contentItems.js` 里 `includeCharacterText` 与 `includeShujuku` 显式传 `false`。`is_system === true` **不是**跳过条件——`/hide` 隐藏的楼层正是这种消息，要参与处理并标 `isHidden` 供复核界面显示「已隐藏」；`apply/chat.js` 与 `contentItems.js` 两处判断必须同步。运行设置的「规则预设」取自 `settings.presets`，经 `frozenRunInput` 冻结到本次运行，结束不写回全局当前预设。
 
@@ -28,11 +28,11 @@
 
 **预览是扫描后的可选层**：`scan.js` 在扫描时顺手记录 `affectedItemModes`，`preview.js` 据此提供「全部 / 程序改写 / AI 改写 / 已取消」筛选与逐条导航。程序预览用同一套规则引擎计算；AI 预览按需请求并缓存 `aiCandidate`，`executeDeepCleanAiRequests` 用 `previewCache` 跳过已生成条目的重复请求，正式执行仍是「AI 写回后再跑程序改写」。取消项只写进 `lifecycle.skippedItemIndexes`，`takeNextDeepCleanBatch` 直接跳过，完成页计入「已跳过」而不是伪装成成功写入。预览列表只渲染当前窗口条目，切换条目会取消上一个预览请求。
 
-### 差异记录与分支
+## 差异记录与分支
 
 每个 Swipe 分支独立一套 `__blai_diff_branch_meta`，键为 `getMessageDiffBranchKey` 结果。历史窗口只裁剪插件自己的元数据；旧记录退出保留范围后不再提供阶段对比，但撤回保护与「切回 Swipe 不重复净化」仍有效。文本比较走可取消后台任务，切换复核条目或应用前等待当前比较完成。
 
-### 页面与导航
+## 页面与导航
 
 五个 page id：`overview`、`ai`、`clean`、`tools`、`feedback`。宽屏 `.rail`、窄屏 `.bottom-nav`，**两处都要有 `[data-page-target]` 按钮**；容器 `.page-panel[data-page="<id>"]`，只有 `.active` 显示。
 
@@ -40,7 +40,7 @@
 
 新增一页的完整落点见 [change-map.md](change-map.md)。
 
-### 弹窗与浮层
+## 弹窗与浮层
 
 `window.confirm/alert/prompt` 一律禁用（渲染在窗口顶部、阻塞、脱离界面），统一走 `ui/notifications.js`：
 
@@ -57,17 +57,23 @@ const name = await showPromptModal('分组名', '', { placeholder: '分组名' }
 
 **层级阶梯**：所有 z-index 只在 `tokens/03-scale.css` 的 `--blai-z-*` 里定义，页面文件一律 `var(...)`，不写裸数字。从低到高：`--blai-z-inner`（组件内部高亮）/ `--blai-z-page`（页面浮层）/ `--blai-z-tour`（导览）/ `--blai-z-panel`（主面板）/ `--blai-z-loading`（加载遮罩）/ `--blai-z-shell`（大弹窗基底）/ `--blai-z-modal`（弹窗内再弹出的对话框，如备注、删除、重命名、风险确认）/ `--blai-z-modal-raised`（最终层）/ `--blai-z-menu`（下拉/省略号菜单）/ `--blai-z-toast`（toast，最高）。新增浮层先在这张表里选一档，不要另造数字。
 
+## toast 与提示
+
 **toast 必居最高层**：插件自己的 `.blai-toast` 和 `#blai-ai-toast-container` 都取 `--blai-z-toast`，所以透视弹窗（`--blai-z-shell`）不会盖住提示。**不改宿主 `#toast-container`**：它的位置、层级、配色保持酒馆原生，其他插件的 toastr 不受影响。
 
-**toast 语义色**：`showToast(message, description, type)`，`type` 取 `success` / `error` / `warning` / `info`（默认 info），图标随类型切换（`fa-circle-check` / `fa-circle-xmark` / `fa-triangle-exclamation` / `fa-circle-info`）。四种背景是 `01-palette.css` 里写死的 `--blai-toast-*-bg`（绿/红/橙/蓝实心 + 白字），**不跟随主题背景变化**，02-themes.css 不覆盖它们。这组 token 只挂在插件自有提示（`.blai-toast`、`#blai-ai-toast-container`）上，宿主 toastr 读不到。新增调用点按内容语义显式传 type，别留默认 info 造成成功/失败一个样。插件 toast 位置固定在顶部居中留白（`top: 24px`），不是贴边也不是屏幕正中。
+**toast 语义色**：`showToast(message, description, type)`，`type` 取 `success` / `error` / `warning` / `info`（默认 info），图标随类型切换（`blai-ico-circle-check` / `blai-ico-circle-x` / `blai-ico-triangle-alert` / `blai-ico-info`）。四种背景是 `01-palette.css` 里写死的 `--blai-toast-*-bg`（绿/红/橙/蓝实心 + 白字），**不跟随主题背景变化**，02-themes.css 不覆盖它们。这组 token 只挂在插件自有提示（`.blai-toast`、`#blai-ai-toast-container`）上，宿主 toastr 读不到。新增调用点按内容语义显式传 type，别留默认 info 造成成功/失败一个样。插件 toast 位置固定在顶部居中留白（`top: 24px`），不是贴边也不是屏幕正中。
 
 **AI 改写提示独立容器**：`notifyAiRewriteStatus` 在 `#blai-ai-toast-container` 里自建 `.blai-ai-rewrite-toast`，不碰宿主 `toastApi`。sticky、关闭/终止按钮、进度标题/正文、自动消失与悬停暂停齐备；`data-type` 决定语义色与 FA 字形图标。这样能压在透视弹窗上、顶部居中，且不动宿主和其他插件的 toastr。
+
+## 浮层几何与强声明
 
 四个大弹窗（搜索/编辑规则/编辑分组/子规则）在 `@media (min-width: 601px)` 下统一 `min(560px, 100vw - 28px)` 宽、`calc(var(--blai-viewport-h) - 28px)` 高、16px 圆角（`styles/pages/home/home-breakpoints.css`）；600px 以下整屏（`100vw` × `--blai-viewport-h`）、去圆角、适配安全区。视口高度只走 `--blai-viewport-h`（`100vh` 回退、支持时用 `100svh`），不写 `100dvh`：手机软键盘弹出时不重排布局。
 
 **`[hidden]` 失效**：`.blai-subrule-field{display:flex!important}` 会压掉默认 `[hidden]{display:none}`，靠 `prop('hidden', …)` 切换的块都要补 `.X[hidden]{display:none!important}`（`styles/pages/home/home-overview.css` 有先例）。
 
 **`!important` 治理**：默认禁止，准入仅三类——对抗宿主/主题的强声明、`[hidden]` 强开关、内联定位。量化基线见 `styles/quality-baseline.json`（计数只许降）。减量只能删「实测移除后计算样式零变化」的声明：用 CSSOM 临时去掉 `!important` 量真实计算值并比对，任一处变化就回退。已知必须保留的类别：魔法棒 `display/align-items/gap`（宿主输入栏强声明）、按钮禁用态 `opacity/filter`、全屏弹窗覆盖、输入框字号与边框色、菜单内联定位。`.blai-icon-btn` 的尺寸/阴影、输入框 `min-height/字色/阴影` 这类自有控件无对抗，已安全移除。
+
+## 下拉菜单
 
 **下拉菜单**一律走 `ui/popover.js` 挂 body，CSS `position:fixed` + 高 z-index，避免被父级 `overflow` 裁切；空间不足向上弹。所有下拉菜单（11 类 `-menu` 类）的首末/独行圆角统一在 `styles/components/07-menu-fill.css`：一份 `:is()` 清单配 `&:first-child/last-child/only-child` 原生嵌套，新增菜单类只补这一处清单（其余文件里的同类选择器只管各自配色/动画/定位，不重复圆角规则）。
 
@@ -85,11 +91,11 @@ const name = await showPromptModal('分组名', '', { placeholder: '分组名' }
 
 **模板里的隐藏真按钮**：`templates/purifier-shell.html` 底部 `.blai-hidden-real-controls` 藏着 `#blai-preset-rename/new/delete/import/export` 与 `#blai-default-toggle` 六个 id 锚点，靠 `styles/layouts/00-shell.css` 的 `display:none !important` 隐藏；删掉那条规则会露出灰按钮。
 
-### 设置命名空间
+## 设置命名空间
 
 `ultimate_purifier_ai_rewrite`（`settings/defaults.js` 的 `extensionName`）是数据主键，**改扩展显示名不要动它**，否则既有规则、预设、AI 配置全部读不到；迁移只处理 `..._modified` 与更早 legacy 键。加设置项的完整落点见 [change-map.md](change-map.md)。
 
-### 自持存储键
+## 自持存储键
 
 | 键 | 内容 | 位置 |
 | --- | --- | --- |

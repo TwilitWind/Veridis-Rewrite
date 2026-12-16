@@ -159,7 +159,8 @@ export function bindDiffEventHandlers(core) {
     $(document).off('click', '#blai-diff-baseline-btn').on('click', '#blai-diff-baseline-btn', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        establishDiffBaselineAtIndex(getCurrentDiffIndex());
+        const changed = establishDiffBaselineAtIndex(getCurrentDiffIndex());
+        if (!changed) showToast('当前正文没有可净化的内容，无需建立基线', undefined, 'info');
     });
 
 
@@ -201,11 +202,13 @@ export function bindDiffEventHandlers(core) {
             return;
         }
         if (diffRuntimeState.diffRelatedRuleMode !== true) return;
+        const anchor = this.closest('.blai-diff-change-anchor');
+        if (!anchor) return;
         e.preventDefault();
         e.stopPropagation();
-        $('#blai-diff-modal-content .blai-diff-change').removeClass('blai-diff-change-selected');
-        $(this).addClass('blai-diff-change-selected');
-        showRelatedRulesForDiffElement(this);
+        $('#blai-diff-modal-content .blai-diff-change-anchor.is-anchor-selected').removeClass('is-anchor-selected');
+        anchor.classList.add('is-anchor-selected');
+        showRelatedRulesForDiffElement(anchor);
     });
 
 

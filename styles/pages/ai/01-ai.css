@@ -1,11 +1,6 @@
 /* css-frame-guard: allow .blai-ai-prompt-input */
 /* AI 页：API 连接、生成参数、开关与两栏布局。 */
 
-#blai-purifier-popup.blai-app-shell .blai-ai-switch input:focus-visible ~ .blai-ai-switch-track {
-    outline: var(--blai-border-1) solid color-mix(in srgb, var(--blai-border-highlight) 40%, transparent) !important;
-    outline-offset: var(--blai-focus-offset) !important;
-}
-
 /* 未启用 AI 改写时，自动触发开关必须是不可交互状态 —— 灰掉并禁用指针。 */
 #blai-purifier-popup.blai-app-shell .blai-ai-switch.is-disabled {
     opacity: .45;
@@ -98,6 +93,12 @@
 
 #blai-purifier-popup.blai-app-shell .blai-ai-generation-open {
     display: none;
+}
+
+/* 焦点环缓冲放在基础层、双端都生效；不要写进下方 max-width:600px 块，
+   否则桌面端输入框贴边、外扩焦点环被 overflow 裁掉一段。 */
+#blai-ai-generation-modal .blai-ai-generation-modal-body {
+    padding: var(--blai-focus-ring-gutter);
 }
 
 @media (max-width: 1024px) {#blai-purifier-popup.blai-app-shell .blai-ai-columns {
@@ -211,7 +212,6 @@
 
 #blai-ai-generation-modal .blai-ai-generation-modal-body {
     min-height: 0;
-    padding-right: var(--blai-scrollbar-gutter);
     overflow-y: auto;
     overscroll-behavior: contain;
 }
@@ -465,9 +465,10 @@
     display: grid;
     align-content: start;
     gap: var(--blai-space-12);
-    padding-right: var(--blai-scrollbar-gutter);
     overflow-y: auto;
     overscroll-behavior: contain;
+    /* textarea 贴 body 四边；外扩焦点环需这一圈缓冲才不被 overflow 裁掉。 */
+    padding: var(--blai-focus-ring-gutter);
 }
 
 #blai-ai-additional-modal .blai-ai-additional-field {

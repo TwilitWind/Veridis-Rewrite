@@ -29,7 +29,7 @@
     border-radius: var(--blai-radius-lg);
     background: var(--bg-surface);
     border: var(--blai-border-1) solid var(--border-color);
-    box-shadow: 0 22px 58px color-mix(in srgb, var(--bg-base) 12%, transparent);
+    box-shadow: var(--blai-panel-shadow);
     box-sizing: border-box;
     overflow: auto;
     -webkit-overflow-scrolling: touch;

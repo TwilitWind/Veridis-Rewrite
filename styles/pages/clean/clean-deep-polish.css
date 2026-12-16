@@ -18,13 +18,14 @@
     gap: 0;
 }
 
-/* 处理设置、处理范围各成一张容器色卡片浮在画布底上，与手机端一页化同构。 */
+/* 处理设置、处理范围各成一张容器色卡片浮在画布底上，与手机端一页化同构。
+   只靠容器色背景分层，不画边框。 */
 #blai-deep-clean-workspace .blai-deep-clean-section,
 #blai-deep-clean-workspace .blai-deep-clean-resources {
     min-width: 0;
     margin: 0;
     padding: var(--blai-space-12) var(--blai-space-14);
-    border: var(--blai-border-1) solid var(--border-color);
+    border: 0;
     border-radius: var(--blai-radius-lg);
     background: var(--bg-surface);
 }
@@ -198,9 +199,10 @@
     margin-top: var(--blai-space-4);
 }
 
+/* 扫描完成指标卡：沿用容器色，不画边框（border 已在 processing 里归零，这里不再加色）。 */
 #blai-deep-clean-workspace .blai-deep-clean-scan-metrics > div {
     padding: var(--blai-space-8) var(--blai-space-10);
-    border-color: var(--blai-border-soft);
+    border: 0;
 }
 
 /* 通用 p{margin:0} 的选择器带元素名、优先级更高，这里必须同级同构才能生效。 */
@@ -218,12 +220,14 @@
     margin-bottom: var(--blai-space-2);
 }
 
+/* 命中内容分布标签：与扫描完成指标卡同为容器色、无边框。 */
 #blai-deep-clean-workspace .blai-deep-clean-scan-categories > div {
     width: auto;
     flex: 0 0 auto;
     padding: var(--blai-space-6) var(--blai-space-10);
-    border: var(--blai-border-1) solid var(--blai-border-soft);
+    border: 0;
     border-radius: var(--blai-radius-sm);
+    background: var(--bg-surface);
 }
 
 @container (max-width: 700px) {
@@ -242,20 +246,20 @@
     min-height: var(--blai-size-44);
     /* 预览页有两行顶栏：标题到工具栏只留 row-gap，顶栏到正文靠下方 pad 收口。
        原先上下都给 pad-y 又叠 preview-header 的 6px，实际变成 19px 空档。 */
-    padding: var(--blai-modal-head-pad-y) var(--blai-modal-head-pad-x) var(--blai-modal-head-row-gap);
+    padding: var(--blai-modal-head-pad-y) var(--blai-modal-head-pad-x) var(--blai-head-row-gap);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-preview-header {
     /* 上方留白已由 workspace 顶栏的 row-gap 给足，这里不再补 top padding；
        第二行工具行到正文仍只留一处 row-gap。 */
     padding-top: 0;
-    padding-bottom: var(--blai-modal-head-row-gap);
+    padding-bottom: var(--blai-head-row-gap);
 }
 
 #blai-deep-clean-workspace:has(> .blai-deep-clean-content > .blai-deep-clean-preview) .blai-deep-clean-heading {
     flex-direction: row;
     align-items: center;
-    gap: var(--blai-modal-head-row-gap);
+    gap: var(--blai-head-row-gap);
 }
 
 #blai-deep-clean-workspace:has(> .blai-deep-clean-content > .blai-deep-clean-preview) .blai-deep-clean-header h2 {

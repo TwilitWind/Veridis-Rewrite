@@ -1,10 +1,11 @@
 /* 差异弹窗：对比行、片段、相关规则、消息差异按钮。 */
+/* 选择模式的 ::before 是复选框视觉，按自定义复选框口径登记。 */
+/* css-frame-guard: allow .blai-diff-change */
 
 /* 普通差异弹窗、片段、相关规则 UI，以及消息差异按钮。 */
 
 /* 按钮自身只是容器，图标在内部 .blai-ico：hover 底色加在容器上，
-   不会覆盖子图标的 currentColor 填充，悬停时图标不再消失。
-   字号走 entry-icon token，双端固定，不跟随消息正文放大。 */
+   不会覆盖子图标的 currentColor 填充，悬停时图标不再消失。 */
 .blai-diff-btn {
     font-size: inherit;
 }
@@ -13,10 +14,16 @@
     font-size: var(--blai-fs-entry-icon);
 }
 
-/* 消息底部入口：与右侧翻页箭头同处一行，都用导航强调档（双端 18px）。
-   右箭头是 FA 实心 chevron，本图标是 Lucide 线性 history，几何同字号时
-   墨迹面积小一截，用 inherit（消息正文 13.5px）看着就偏小；按光学补偿
-   取强调档才能和箭头视觉齐平。外层盒保持 26px 触点，不挤压行内其它元素。 */
+/* 消息顶部操作栏的 history 入口：周围原生按钮是 FA 实心图标、字号 13.5px，
+   本图标是 Lucide 线性 history，同字号墨迹小一截；11px 看着明显缩水。
+   取控件图标档 16px 做光学补偿，和相邻原生图标视觉齐平。
+   只作用于内部图标，外层仍是原生 .mes_button，不挤压行内其它按钮。 */
+.blai-diff-btn-top > .blai-ico {
+    font-size: var(--blai-fs-control-icon);
+}
+
+/* 消息底部入口：与右侧翻页箭头同处一行，箭头是 FA 实心 chevron（双端 18px），
+   本图标仍是 Lucide 线性，取强调档 18px 才能和箭头视觉齐平。外层盒保持 26px 触点。 */
 .blai-diff-btn-bottom > .blai-ico {
     font-size: var(--blai-icon-fs-emphasis);
 }
@@ -24,8 +31,8 @@
 #blai-diff-modal {
     --blai-diff-body-line-height: 1.5;
     --blai-diff-body-paragraph-gap: var(--blai-space-8);
-    /* 两种模式正文的唯一字号来源：片段与全文必须一样大。 */
-    --blai-diff-body-font-size: var(--blai-diff-font-medium);
+    /* 两种模式正文的唯一字号来源：片段与全文必须一样大。默认标准档，放大档由 data 属性覆盖。 */
+    --blai-diff-body-font-size: var(--blai-diff-font-small);
     position: fixed;
     inset: 0;
     z-index: var(--blai-z-shell);
@@ -43,7 +50,7 @@
     background: var(--bg-surface);
     border-radius: var(--blai-radius-lg);
     border: var(--blai-border-1) solid var(--border-color);
-    box-shadow: 0 12px 30px color-mix(in srgb, var(--bg-base) 12%, transparent);
+    box-shadow: var(--blai-dialog-shadow);
     display: flex;
     flex-direction: column;
     /* clip 不能被程序化滚动：scrollIntoView 曾借 overflow:hidden 的滚动能力
@@ -107,7 +114,7 @@
 .blai-diff-toolbar {
     display: flex;
     align-items: center;
-    gap: var(--blai-space-8);
+    gap: var(--blai-modal-head-control-gap);
     /* 顶栏组统一给留白，工具行不再自带上下 padding。 */
     padding: 0;
     color: var(--text-secondary);
@@ -331,7 +338,7 @@
     width: var(--blai-size-16);
     height: var(--blai-size-16);
     margin-right: var(--blai-space-6);
-    border: var(--blai-border-2) solid var(--text-secondary);
+    border: var(--blai-border-1) solid var(--text-secondary);
     border-radius: var(--blai-radius-4);
     background: var(--bg-surface);
     /* 与所在行文本垂直居中：inline 流无法拆 flex，统一读唯一的基线补偿 token，
@@ -484,17 +491,21 @@
     gap: var(--blai-space-3);
 }
 
+/* 规则定位只认按命中归并后的整组锚点；组内 del/ins 保留语义配色但不各自响应点击。 */
 .blai-diff-related-mode .blai-diff-change {
+    cursor: inherit;
+}
+
+.blai-diff-related-mode .blai-diff-change-anchor {
     cursor: crosshair;
+    border-radius: var(--blai-radius-4);
     transition: outline-color 0.15s ease, box-shadow 0.15s ease;
-}@media (hover: hover) {
+}
 
-
-.blai-diff-related-mode .blai-diff-change:hover, .blai-diff-related-mode .blai-diff-change-selected {
+.blai-diff-related-mode .blai-diff-change-anchor:is(.is-anchor-selected, :hover) {
     outline: var(--blai-border-1) solid var(--blai-border-highlight) !important;
     outline-offset: var(--blai-focus-offset) !important;
     box-shadow: 0 0 0 var(--blai-border-1) color-mix(in srgb, var(--blai-border-highlight) 18%, transparent) !important;
-}
 }
 
 #blai-diff-related-modal {
@@ -535,19 +546,33 @@
     line-height: 1.5;
 }
 
-.blai-diff-related-head {
-    display: flex;
-    flex-direction: column;
-    gap: var(--blai-space-4);
-}
-
-.blai-diff-related-head strong {
+/* 弹窗 header 已有唯一标题，这里只展示被定位的原文片段：
+   小标签 + 等宽原文 chip，用底色把它与说明文字区分开，但不加边框、不加标题字号。 */
+.blai-diff-related-clicked {
     display: inline-flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: var(--blai-space-6);
+    min-width: 0;
 }
 
-.blai-diff-related-head span, .blai-diff-related-note {
+.blai-diff-related-clicked-label {
+    color: var(--text-secondary);
+    font-size: var(--blai-fs-note);
+}
+
+.blai-diff-related-clicked-text, .blai-diff-related-candidate-preview code {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: var(--blai-fs-note);
+    line-height: 1.4;
+    padding: var(--blai-space-2) var(--blai-space-6);
+    border-radius: var(--blai-radius-4);
+    background: color-mix(in srgb, var(--text-main) 8%, transparent);
+    color: var(--text-main);
+    overflow-wrap: anywhere;
+}
+
+.blai-diff-related-note {
     color: var(--text-secondary);
 }
 
@@ -604,8 +629,18 @@
 }
 
 .blai-diff-related-candidate-preview {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--blai-space-4);
     font-size: var(--blai-fs-body);
     color: var(--text-main);
+}
+
+/* 改写前后用等宽 chip 区分，箭头弱化，读起来是「原文 → 结果」一条链。 */
+.blai-diff-related-arrow {
+    color: var(--text-secondary);
+    flex: 0 0 auto;
 }
 
 .blai-diff-related-candidate-reason {
@@ -791,7 +826,7 @@
 .blai-diff-modal-header {
     flex-shrink: 0;
     flex-grow: 0;
-    gap: var(--blai-space-8);
+    gap: var(--blai-modal-head-control-gap);
     /* 顶栏组统一给留白，标题行不再自带上下 padding。 */
     padding: 0;
 }
@@ -919,7 +954,7 @@
 
 #blai-diff-modal .blai-diff-modal-header {
     flex-wrap: wrap;
-    row-gap: var(--blai-space-6);
+    row-gap: var(--blai-head-row-gap);
 }
 
 #blai-diff-modal .blai-diff-modal-content {
