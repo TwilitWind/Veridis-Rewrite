@@ -105,8 +105,8 @@
   /* 行入口 / 整行按钮的点击高亮：进场略快、退场稍慢，松手后底色自然淡掉，
      不再瞬间抽走（用户明确要求"高亮态消失舒服"，不追求极短时长）。
      只用于这类局部底色，不改变页面 / 弹窗切换的即时性。 */
-  --blai-duration-press-in: 90ms;
-  --blai-duration-press-out: 200ms;
+  --blai-duration-press-in: 140ms;
+  --blai-duration-press-out: 300ms;
   /* 可点控件高亮底的统一几何：顶栏文字按钮、底栏导航项、整行入口共用同一组留白，
      底色上下左右都不贴文案。改一处全局生效，不再逐控件写 padding 补丁。 */
   --blai-highlight-radius: var(--blai-radius-8);

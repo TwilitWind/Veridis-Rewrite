@@ -216,7 +216,7 @@ export function bindDiffEventHandlers(core) {
         e.preventDefault();
         e.stopPropagation();
         if ($(this).attr('data-missing') === 'true') {
-            showToast('这条规则已被删除或修改，无法打开。', undefined, 'error');
+            showToast('这条规则已失效，无法打开：可能被删除/修改，或预设被改动、换成了其他预设。', undefined, 'error');
             return;
         }
         const ruleIndex = Number($(this).attr('data-rule-index'));

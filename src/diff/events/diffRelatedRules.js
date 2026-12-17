@@ -195,7 +195,7 @@ export function showRelatedRulesForDiffElement(element) {
 
     const allMissing = located.every((entry) => !entry);
     const note = allMissing
-        ? '这些规则已被删除或修改，无法打开。'
+        ? '这些规则已失效，无法打开：可能是规则被删除或修改，也可能是预设被改动或换成了其他预设。'
         : '以下是实际改写该片段的规则，点击即可打开。';
     setRelatedBody(buildClickedHead(change.clickedText), note, items);
 }
