@@ -184,6 +184,10 @@
        顶栏整体 sticky 常驻；两个 row 摊平为 contents，让预设与动作落在同一条 flex 线上。 */
     #blai-purifier-popup .blai-home-page {
         --blai-home-sticky-row-h: calc(var(--blai-size-28) + var(--blai-space-4) + var(--blai-space-4) + var(--blai-border-1));
+        /* 第一行顶栏按内容撑高：批量编辑第三行出现后顶栏从一行涨到两行，
+           grid 行若仍按顶栏 min-height(37px) 计，溢出的那截会盖住下方规则卡，
+           导致滚到顶也看不到第一个卡片。max-content 让行高跟随顶栏实际高度。 */
+        grid-template-rows: max-content auto;
     }
 
     #blai-purifier-popup .blai-home-topbar {
