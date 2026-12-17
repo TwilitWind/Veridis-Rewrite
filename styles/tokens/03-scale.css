@@ -389,6 +389,10 @@
      桌面 8px / 手机 10px（手机贴边更明显，多留一档）；与 head-row-gap 分开，
      一个管行与行之间、一个管顶栏到正文，互不干扰。 */
   --blai-head-bottom-gap: var(--blai-space-8);
+  /* 顶栏自身内部留白：最后一行内容到顶栏底边的距离。首页加在顶栏 padding-bottom，
+     日志页加在标签 span 的 padding-bottom（指示条随 span 走、仍压住分隔线）。
+     与顶栏→正文的外部间距分开管，改它不会推动正文位置；双端同一档。 */
+  --blai-head-inner-gap: var(--blai-space-10);
   --blai-modal-head-control-gap: var(--blai-space-4);
   --blai-modal-head-toolbar-gap: var(--blai-space-8);
 

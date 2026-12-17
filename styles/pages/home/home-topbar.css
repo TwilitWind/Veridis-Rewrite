@@ -135,11 +135,11 @@
         flex-direction: column;
         align-items: stretch;
         gap: 0;
-        /* 上留白由 01-responsive.css 的 --blai-head-row-gap 表达；下方间距统一由
-           卡片容器 .blai-home-rules 的 padding-top(--blai-canvas-pad=12px) 承担，
-           与 AI 页同档，避免 sticky + grid 下的 margin/padding 塌陷。 */
+        /* 上留白由 01-responsive.css 的 --blai-head-row-gap 表达；顶栏自身内部
+           的下方留白走 --blai-head-inner-gap（同文件定义），避免最后一行贴边；
+           顶栏→卡片的外部间距仍由卡片 margin 单独承担，两者互不干扰。 */
         padding-inline: var(--blai-canvas-pad);
-        padding-bottom: 0;
+        padding-bottom: var(--blai-head-inner-gap);
     }
 
     /* 手机恢复两行：row 重新成为布局盒，不再被桌面的 contents 摊平。 */

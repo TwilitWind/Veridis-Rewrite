@@ -252,10 +252,11 @@
     }
 
     #blai-feedback-workspace .blai-feedback-workspace-nav button > span {
-        padding-bottom: var(--blai-space-5);
+        padding-bottom: var(--blai-head-inner-gap);
     }
 
-    /* 标签行整体压薄：按钮 28px + 指示条留白 5px，仍压在 nav 的分隔线上。
+    /* 标签行按钮压薄到 28px；文字到分隔线的留白走 --blai-head-inner-gap，
+       指示条仍压在 nav 的分隔线上。
        选择器必须带上 .blai-feedback-workspace-header，否则压不过 workspace.css 的同名规则。 */
     #blai-feedback-workspace .blai-feedback-workspace-header .blai-feedback-workspace-nav button {
         min-height: var(--blai-size-28);

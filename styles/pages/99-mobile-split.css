@@ -86,9 +86,9 @@
     #blai-feedback-workspace .blai-feedback-rail-toggle > span {
         display: inline-block;
         position: relative;
-        /* 与左侧四项标签同一档留白（feedback-diagnostics.css 手机端压到 space-5），
+        /* 与左侧四项标签同一档留白（--blai-head-inner-gap），
            指示条才能贴住同一条底边，不再比左侧高 3px。 */
-        padding-bottom: var(--blai-space-5);
+        padding-bottom: var(--blai-head-inner-gap);
         font-size: inherit;
         font-weight: inherit;
         color: inherit;

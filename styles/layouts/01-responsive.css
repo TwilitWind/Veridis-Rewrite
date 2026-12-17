@@ -173,6 +173,13 @@
     padding-top: var(--blai-head-row-gap);
 }
 
+/* 首页顶栏自身内部：最后一行（预设行 / 批量行）到顶栏底边留白，避免内容贴边。
+   这是顶栏内部 padding，不推动下方卡片；日志页不能照搬——它的分隔线必须压在
+   标签指示条上，内部留白改由标签 span 的 padding-bottom 表达（见 feedback-workspace.css）。 */
+#blai-purifier-popup .blai-home-page .blai-home-topbar {
+    padding-bottom: var(--blai-head-inner-gap);
+}
+
 /* 反馈页顶栏下方不留白：选中标签的指示条画在标签 span 底边，顶栏底部分隔线
    （border-bottom）必须压在同一像素行上，才是「指示条即下划线」的一条线观感。
    若在 header 再垫 --blai-head-bottom-gap，分隔线会落在指示条下方 8/10px，

@@ -177,11 +177,12 @@
     flex: 0 0 auto;
 }
 
-/* 指示条画在文字 span 上，宽度与标题文字严格一致；span 的下内边距就是与分隔线的距离。 */
+/* 指示条画在文字 span 上，宽度与标题文字严格一致；span 的下内边距就是与分隔线的距离。
+   顶栏自身 padding-bottom 恒为 0（分隔线要压在指示条上），内部留白只能加在这里。 */
 #blai-feedback-workspace .blai-feedback-workspace-nav button > span {
     display: inline-block;
     position: relative;
-    padding-bottom: var(--blai-space-8);
+    padding-bottom: var(--blai-head-inner-gap);
     /* 上面 .blai-feedback-workspace-header span 把 header 内所有 span 染成强调色，
        会误伤这四个标签；这里显式继承按钮色，未选中保持浅色、选中才由按钮规则变强调色。 */
     font-size: inherit;
