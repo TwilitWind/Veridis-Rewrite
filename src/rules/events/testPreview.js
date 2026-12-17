@@ -43,7 +43,15 @@ function buildReplacementText(sample, matches, mode, replacements) {
         // args 与 String.replace 回调参数同构（捕获组 + offset + input），由测试匹配处留存；
         // 合并区间可能吞掉后续命中，保留首个命中的捕获组用于 $1 展开。
         const args = Array.isArray(match.args) ? match.args : [];
-        const replacement = String(resolveProcessorReplacement({ kind, replacements: [chosen] }, original, args) ?? '');
+        // 随机宏与替换项共用「命中序号 + seed」的确定性随机，避免每敲一个字宏值就乱跳；
+        // 「换一组」改 seed 时宏值一起换，和替换项步调一致。
+        const macroRandom = (() => {
+            let call = 0;
+            return () => ((replacedCount + replacementSeed + call++) * 0.6180339887) % 1;
+        })();
+        const replacement = String(resolveProcessorReplacement(
+            { kind, replacements: [chosen] }, original, args, { random: macroRandom },
+        ) ?? '');
         html += '<del class="blai-regex-replace-del">' + escapeHtml(original) + '</del>'
             + '<ins class="blai-regex-replace-ins">' + escapeHtml(replacement) + '</ins>';
         replacedCount += 1;

@@ -8,6 +8,7 @@ import { computeRuleFingerprint } from '../ruleIdentity.js';
 import { logger } from '../../log.js';
 import { getZhVariantCompatOptions, isZhDictionaryReady } from '../../zh/dictionary.js';
 import { escapeRegExpLiteral } from '../../utils/lite.js';
+import { expandRandomMacros } from './randomMacro.js';
 
 export function buildTargetLiteralPattern(value = '', useZhVariantCompat = false, zhVariantOptions = {}) {
     return useZhVariantCompat ? buildChineseVariantPattern(value, zhVariantOptions) : escapeRegExpLiteral(value);
@@ -345,14 +346,15 @@ export function resolveProcessorReplacement(proc, match, args = [], options = {}
         const reps = proc.replacements;
         if (!reps || reps.length === 0) return '';
         const rep = pickProgramCandidate(reps, proc, match, options);
-        return renderRegexReplacementTemplate(rep, extractRegexCaptures(args));
+        const rendered = renderRegexReplacementTemplate(rep, extractRegexCaptures(args));
+        return expandRandomMacros(rendered, options);
     }
 
     if (proc?.kind === 'simple') {
         const reps = proc.replacements;
         if (!reps || reps.length === 0) return '';
         const rep = pickProgramCandidate(reps, proc, match, options);
-        return String(rep ?? '');
+        return expandRandomMacros(rep, options);
     }
 
     const exactReps = proc?.replacerMap?.[match];
@@ -360,7 +362,7 @@ export function resolveProcessorReplacement(proc, match, args = [], options = {}
     const reps = exactReps || targetEntry?.replacements;
     if (!reps || reps.length === 0) return '';
     const rep = pickProgramCandidate(reps, proc, match, options);
-    return rep;
+    return expandRandomMacros(rep, options);
 }
 
 export function projectTrackedRangesThroughReplacement(ranges, start, end, replacementLength) {

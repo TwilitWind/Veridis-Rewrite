@@ -8,7 +8,7 @@
 | --- | --- |
 | 加一个页面 | 模板 `section.page-panel` → `.rail` 与 `.bottom-nav` 各加按钮 → `ui/shell.js` 元数据 → 新建 `src/<page>/` |
 | 加一条设置项 | `settings/defaults.js` + `migration.js` 的 `ensureSettingsShape` + 对应页 view/events |
-| 改匹配或替换行为 | `rules/regex.js`（编译）与 `rules/engine.js`（替换） |
+| 改匹配或替换行为 | `rules/regex.js`（编译）与 `rules/engine.js`（替换）；替换文本的 `{{random::}}` 宏在 `rules/engine/randomMacro.js` 展开、`patterns.js` 的 `resolveProcessorReplacement` 三模式统一套用并透传 `streamingChoices`，匹配测试的确定性随机在 `rules/events/testPreview.js` 注入 |
 | 改正则报错文案 | `rules/regex.js` 的 `translateRegexError` |
 | 改 AI 改写调度 | `aiRewrite/runtime.js`；写回范围在 `matching.js`；终稿合并与 `chat/cleanse.js` 一起看 |
 | 改撤回算法 | 只改 `diff/revertMerge.js` |
