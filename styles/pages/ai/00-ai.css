@@ -546,15 +546,11 @@
     cursor: default;
 }
 
-/* API 预设删除项沿用全局危险实心按钮；这里只收口本菜单内的图标色。 */
-.blai-ai-preset-actions-menu .blai-preset-action-danger {
-    border: 0;
-    background: var(--blai-state-danger-solid-bg);
-    color: var(--danger-contrast);
-}
-
+/* API 预设菜单里的删除项：红字红图标，底仍透明，和同菜单其它动作同高。
+   顶栏那个删除图标按钮不是菜单项，仍走独立按钮的红色实心底。 */
+.blai-ai-preset-actions-menu .blai-preset-action-danger,
 .blai-ai-preset-actions-menu .blai-preset-action-danger i {
-    color: var(--danger-contrast);
+    color: var(--status-danger);
 }
 
 /* 自绘下拉触发器与字段统一 44px 高。 */

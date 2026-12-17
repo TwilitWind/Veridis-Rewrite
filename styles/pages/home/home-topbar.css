@@ -339,22 +339,16 @@
     cursor: default;
 }
 
-/* 规则 / 子规则删除项：实心危险底 + 白字白图标，常态就明确表达破坏性。 */
-:is(.blai-rule-menu-item--danger, .blai-subrule-menu-item--danger) {
-    border: 0;
-    background: var(--blai-state-danger-solid-bg);
-    color: var(--danger-contrast) !important;
-}
-
+/* 规则 / 子规则菜单里的删除项：红字红图标，底仍透明，和其它菜单项同高。
+   红色实心底只给底部按钮那种独立删除按钮，菜单项不做实心块。 */
+:is(.blai-rule-menu-item--danger, .blai-subrule-menu-item--danger),
 :is(.blai-rule-menu-item--danger, .blai-subrule-menu-item--danger) i {
-    color: var(--danger-contrast);
+    color: var(--status-danger);
 }@media (hover: hover) {
 
 
-:is(.blai-rule-menu-item--danger, .blai-subrule-menu-item--danger):hover:not(:disabled),
-:is(.blai-rule-menu-item--danger, .blai-subrule-menu-item--danger):hover:not(:disabled) i {
-    background-color: var(--blai-state-danger-solid-active-bg) !important;
-    color: var(--danger-contrast) !important;
+:is(.blai-rule-menu-item--danger, .blai-subrule-menu-item--danger):hover:not(:disabled) {
+    color: var(--status-danger) !important;
 }
 }
 
