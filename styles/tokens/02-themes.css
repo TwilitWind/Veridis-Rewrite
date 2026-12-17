@@ -35,6 +35,18 @@
     --blai-input-bg: var(--blai-control-bg);
 }
 
+/* auto 跟随酒馆：底色明暗由 theme.js 判定时给 .blai-scope 挂 data-scheme。
+   深底时套用与墨夜/柔灰相同的深底档固定色，浅底沿用 palette 默认浅底档。
+   纯 CSS 无法读取宿主底色做取反色，故借这个一次性判定的标记切表。 */
+.blai-scope[data-theme="auto"][data-scheme="dark"] {
+    --re-escape: #FB923C;
+    --re-class: #22D3EE;
+    --re-group: #C084FC;
+    --re-quant: #FB7185;
+    --re-anchor: #A3E635;
+    --re-error: #FB7185;
+}
+
 .blai-scope:is([data-theme="light"], [data-theme="warm"]) {
     /* 日间：最外层接近白的灰白画布。取纯中性灰（三通道齐平、不做蓝偏移），
        再往上就是纯白，会和卡片糊在一起；往下压会吃掉输入框与画布的层次。 */
@@ -91,12 +103,13 @@
     /* 深底上滚动条拇指改为浅灰，否则黑色拇指在深卡上看不见。 */
     --blai-scrollbar-thumb-color: rgba(255, 255, 255, 0.3);
     --blai-scrollbar-thumb-hover-color: rgba(255, 255, 255, 0.46);
-    --re-escape: color-mix(in srgb, #FF8F40 76%, var(--text-main));
-    --re-class: color-mix(in srgb, #39BAE6 76%, var(--text-main));
-    --re-group: color-mix(in srgb, #D2A6FF 76%, var(--text-main));
-    --re-quant: color-mix(in srgb, #F07178 76%, var(--text-main));
-    --re-anchor: color-mix(in srgb, #AAD94C 76%, var(--text-main));
-    --re-error: color-mix(in srgb, #D95757 76%, var(--text-main));
+    /* 深底档语法高亮：中明度饱和色，与浅灰正文拉开色相，对底色 4.5:1 以上。 */
+    --re-escape: #FB923C;
+    --re-class: #22D3EE;
+    --re-group: #C084FC;
+    --re-quant: #FB7185;
+    --re-anchor: #A3E635;
+    --re-error: #FB7185;
     /* 深底上适当提高浓度，柔和不刺眼 */
     --blai-test-match-bg: rgba(230, 170, 60, 0.38);
 }
@@ -122,12 +135,7 @@
     --blai-diff-program: #A85832;
     --blai-diff-ai: #8A6A9E;
     --blai-diff-manual: #8D7A3F;
-    --re-escape: color-mix(in srgb, #C25E00 72%, var(--text-main));
-    --re-class: color-mix(in srgb, #2A7B9B 72%, var(--text-main));
-    --re-group: color-mix(in srgb, #7A4FA8 72%, var(--text-main));
-    --re-quant: color-mix(in srgb, #C4463F 72%, var(--text-main));
-    --re-anchor: color-mix(in srgb, #5C7D00 72%, var(--text-main));
-    --re-error: color-mix(in srgb, #C4433F 72%, var(--text-main));
+    /* 语法高亮沿用 palette 浅底档固定色，不混正文色；米色底上仍 4.7:1 以上。 */
     --blai-test-match-bg: rgba(190, 150, 60, 0.30);
 }
 
@@ -157,12 +165,7 @@
     --blai-shadow-color: rgba(0, 0, 0, 0.44);
     --blai-scrollbar-thumb-color: rgba(255, 255, 255, 0.24);
     --blai-scrollbar-thumb-hover-color: rgba(255, 255, 255, 0.38);
-    --re-escape: color-mix(in srgb, #EBCB8B 76%, var(--text-main));
-    --re-class: color-mix(in srgb, #A3BE8C 76%, var(--text-main));
-    --re-group: color-mix(in srgb, #B48EAD 76%, var(--text-main));
-    --re-quant: color-mix(in srgb, #BF616A 76%, var(--text-main));
-    --re-anchor: color-mix(in srgb, #8FBCBB 76%, var(--text-main));
-    --re-error: color-mix(in srgb, #BF616A 76%, var(--text-main));
+    /* 语法高亮沿用上方 dark/dim 深底档固定色，不混正文色。 */
     --blai-test-match-bg: rgba(235, 203, 139, 0.32);
 }
 

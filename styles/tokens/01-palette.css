@@ -105,14 +105,16 @@
     /* 危险实心块（删除类按钮）上的文字色 */
     --danger-contrast: #FFFFFF;
 
-    /* 正则表达式语法高亮：保留色相，明度跟酒馆正文色混合。
-       浅色主题自动压暗、深色主题自动提亮，避免固定十六进制色在某一主题下发虚。 */
-    --re-escape: color-mix(in srgb, #C25E00 72%, var(--text-main));
-    --re-class: color-mix(in srgb, #2A7B9B 72%, var(--text-main));
-    --re-group: color-mix(in srgb, #7A4FA8 72%, var(--text-main));
-    --re-quant: color-mix(in srgb, #C4463F 72%, var(--text-main));
-    --re-anchor: color-mix(in srgb, #5C7D00 72%, var(--text-main));
-    --re-error: color-mix(in srgb, #C4433F 72%, var(--text-main));
+    /* 正则表达式语法高亮：固定色相饱和色，不混入正文色。
+       这里给出浅底档（素白/暖米/auto 浅底）；深底档（墨夜/柔灰/auto 深底）
+       在 02-themes.css 覆盖。混正文色会把浅色符号拉向正文、丢失色相，
+       故改为每套明暗各一张固定色表，由主题/酒馆明暗判定时切换。 */
+    --re-escape: #C2410C;
+    --re-class: #0E7490;
+    --re-group: #7E22CE;
+    --re-quant: #BE123C;
+    --re-anchor: #4D7C0F;
+    --re-error: #BE123C;
     /* 匹配测试区命中高亮：柔和琥珀，日间压低浓度，避免盖住文字 */
     --blai-test-match-bg: rgba(214, 158, 46, 0.32);
     /* 强调色拆三个角色，不可混用：

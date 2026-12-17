@@ -38,7 +38,7 @@
 - 确实拆不成 flex 的 inline 图标/复选框，基线补偿只写一次在 `--blai-icon-inline-shift`（`03-scale.css`），页面文件只引用该 token，不再散落 `translateY(-0.125em)` 之类的裸数值；flex 行会忽略 `vertical-align`，不受它影响。
 - UI 图标字号只有两档：`--blai-icon-fs-follow`（通用同字号 `1em`，基类 `.blai-ico` 默认取它，图标跟随所在文字）与 `--blai-icon-fs-emphasis`（导航强调档 `--blai-fs-hero`，双端 18px）。强调档只给两类 chevron：弹窗标题左侧返回箭头、附加/生成参数右箭头——线性 chevron 笔画细、墨迹面积小于中文实心笔画，几何同字号看着偏小，属字形差异而非字号错误，故放大一档做光学补偿；垂直居中仍走 icon-row 的 align / line-height。参数右箭头元素自带 32px 热区，`font-size` 与 `mask-size` 必须同时取强调档，只改 font-size 会被基类 `mask-size:contain` 撑满热区而无效。编辑规则 / 编辑规则分组顶栏右侧的语法模式文案与筛选文案用常规字重，只有左侧标题加粗。
 - 自绘复选框 / 对勾禁止 `position:absolute; inset:0` 又写死宽高（over-constrained 会把对勾贴到左上角）；对勾走父级 flex 居中，伪元素只负责字形尺寸。
-- 语法高亮保留色相、明度跟正文混色 `color-mix(in srgb, <hue> 72~76%, var(--text-main))`；高亮层与输入框同字号 / 行高 / 字重不加粗（固定色在某主题下发虚；加粗光标错位）。
+- 语法高亮用固定饱和色、不混正文色（混色会把浅色符号拉向正文、看不出着色）：浅底 / 深底各一张 `--re-*` 色表，跟随酒馆的 auto 按宿主底色明暗切档；高亮层与输入框同字号 / 行高 / 字重不加粗（加粗光标错位）。括号配对只给该对符号加下划线、不铺背景（背景+描边与符号固有色叠加发糊）。
 
 ## 术语
 

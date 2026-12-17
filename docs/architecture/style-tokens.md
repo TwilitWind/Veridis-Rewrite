@@ -60,7 +60,7 @@
 
 测试区命中高亮：overlay 叠在 textarea 之下，命中只把 `--blai-field-bg` 设为 `--blai-surface-none`；**可见文字与光标始终由 textarea 渲染**，overlay 文字（含 `<mark>`）一律 `color: transparent`、`mark` 不加水平 padding、只画底色块。反过来让 overlay 重画文字会因 mark padding 把字推离光标。overlay 与 textarea 边框 / 内边距必须完全一致，否则高亮块偏移。命中统计放测试框右上角。
 
-**查找框（`#blai-modal-sub-target`）语法高亮**与此相反：textarea 文字转 `transparent`、**光标保留**（`caret-color`），彩色字由 `.blai-regex-highlight` 逐 token 重画。两层度量必须逐项一致：`font-size` 同弹窗 13px、`line-height` 同 `.blai-regex-input-wrap .blai-textarea` 的 **1.55**（非普通 textarea 的 1.5）、`font-weight` 一律 **normal**、各 token **只颜色区分禁加粗**（`\A`、`(?<=` 加粗会叠字）；两层 `border:0`、padding 同 `--blai-input-pad-area`、`word-break:normal`。旧写法补 1px padding 抵边框，DPR≠1 时边框缩 0.51px 致错位；实测量「光标 x − 前一字符右边缘 x」并注入 bold 反证。配对符号与测试区底纹用直角（`border-radius:0`）。
+**查找框（`#blai-modal-sub-target`）语法高亮**与此相反：textarea 文字转 `transparent`、**光标保留**（`caret-color`），彩色字由 `.blai-regex-highlight` 逐 token 重画。两层度量必须逐项一致：`font-size` 同弹窗 13px、`line-height` 同 `.blai-regex-input-wrap .blai-textarea` 的 **1.55**（非普通 textarea 的 1.5）、`font-weight` 一律 **normal**、各 token **只颜色区分禁加粗**（`\A`、`(?<=` 加粗会叠字）；两层 `border:0`、padding 同 `--blai-input-pad-area`、`word-break:normal`。旧写法补 1px padding 抵边框，DPR≠1 时边框缩 0.51px 致错位；实测量「光标 x − 前一字符右边缘 x」并注入 bold 反证。配对符号只加下划线（`text-decoration`，不改字形度量）、不铺背景；测试区命中底纹仍用直角（`border-radius:0`，跨行接缝不留缺口）。
 
 配对高亮只在 `#blai-modal-sub-target` 真实 `click/keyup/select` 时调 `syncRegexBracketPairHighlight()`；打开弹窗 / 切模式 / 改开关 / 输入一律走无参 `renderRegexHighlightPreview()`，不读 `selectionStart`（刚 `.val()` 进去光标在开头符号会被误判贴括号）。
 

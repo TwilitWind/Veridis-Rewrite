@@ -9,6 +9,7 @@ import { buildSimpleTargetPattern, buildTargetLiteralPattern } from '../engine/p
 import { parseInputToWords } from '.././model.js';
 import { showConfirmModal, showToast } from '../../ui/notifications.js';
 import { clearRuleSearchEditFlow, pushRuleSearchHistory, focusLatestRuleCard, openEditModal, openSingleRuleModal, renderRuleSearchModal, renderTags } from '.././view.js';
+import { updateTestReplacement, resetTestReplacement } from './testPreview.js';
 
 const ruleObjectIdMap = new WeakMap();
 let nextRuleObjectId = 1;
@@ -487,7 +488,13 @@ export function runRegexTestPreview() {
         while (count < REGEX_TEST_MAX_MATCHES) {
             match = regex.exec(sample);
             if (!match) break;
-            matches.push({ start: match.index, end: match.index + match[0].length });
+            // 留存与 String.replace 回调同构的 args（捕获组 + offset + input），
+            // 供替换视图的 $1 展开复用真实处理器 resolveProcessorReplacement。
+            matches.push({
+                start: match.index,
+                end: match.index + match[0].length,
+                args: [...match.slice(1), match.index, sample],
+            });
             count += 1;
             if (match[0] === '') regex.lastIndex += 1;
         }
@@ -495,6 +502,7 @@ export function runRegexTestPreview() {
     }
 
     renderRegexTestOverlay(sample, matches);
+    updateTestReplacement(sample, matches, mode);
     if (matches.length) setRegexTestStat('命中 ' + matches.length + (capped ? '+' : ''), 'is-hit', matchers.length + ' 条规则 / ' + matches.length + ' 处命中');
     else setRegexTestStat('未命中', '', matchers.length + ' 条规则均未命中');
 }
@@ -503,6 +511,7 @@ export function clearRegexTestArea() {
     $('#blai-regex-test-text').val('');
     renderRegexTestOverlay('', []);
     setRegexTestStat('', '', '');
+    resetTestReplacement();
 }
 
 function escapeRegexTestHtml(value) {

@@ -7,6 +7,7 @@ import { getAppContext } from '../../host/appContext.js';
 import { formatReplacementPreview, getRewriteMode, getRuleSourcePreviewText, syncRuleEditFilterUi, clearRuleSearchEditFlow } from './search.js';
 import { setSingleRuleReplacementEditor } from './modal.js';
 import { closeSubruleModeSheet } from './mode-sheet.js';
+import { refreshAutoColorScheme } from '../../ui/theme.js';
 
 export function renderSubrulesToModal() {
     const container = $('#blai-edit-subrules-container');
@@ -121,6 +122,8 @@ export function openSingleRuleModal(index, options = {}) {
     const { extension_settings } = getAppContext();
     const settings = extension_settings[extensionName] || {};
     closeSubruleModeSheet();
+    // 宿主酒馆主题可能中途切换；打开编辑弹窗（语法高亮唯一使用场景）时重算 auto 明暗表。
+    refreshAutoColorScheme();
     rulesUiState.currentSubruleEditIndex = index;
     let mode = 'simple';
     let tStr = '';

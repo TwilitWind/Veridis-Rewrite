@@ -114,13 +114,15 @@
     color: var(--text-secondary) !important;
 }
 
-/* 括号配对底纹：光标贴着 []、()、{} 任一侧时，整对闭合范围铺主题强调色。
-   只用背景与内阴影，不加 padding/border/字号，避免高亮字形与输入框里的真字错位。 */
+/* 括号配对标记：光标贴着 []、()、{} 任一侧时，只给这一对括号符号加下划线。
+   旧写法铺绿底 + 绿描边， symbol 固有色被底色冲淡、描边又糊住边界，两套颜色打架看不清；
+   改成一条中性下划线——符号固有色保留、配对关系一眼可见，且 text-decoration 不改盒模型，
+   不影响高亮层与输入框的逐像素对齐。 */
 .blai-regex-bracket-pair {
-    background: color-mix(in srgb, var(--blai-border-highlight) 22%, transparent);
-    /* 直角底纹：圆角会把配对符号两端的底色吃掉，逐字符比对时不好认边界。 */
-    border-radius: 0;
-    box-shadow: var(--blai-ring-inset) color-mix(in srgb, var(--blai-border-highlight) 42%, transparent);
+    text-decoration: underline;
+    text-decoration-color: var(--blai-border-highlight);
+    text-decoration-thickness: var(--blai-border-1);
+    text-underline-offset: var(--blai-space-3);
 }
 
 .blai-regex-flags-hint {
@@ -190,9 +192,106 @@
     display: none;
 }
 
+/* 匹配 / 替换后双视图切换：与命中计数同一行之下，只在有命中时出现。
+   两个 tab + 换一组按钮共用一条分段控件，选中态用强调色填充。 */
+.blai-regex-test-tabs {
+    display: flex;
+    align-items: center;
+    gap: var(--blai-space-4);
+}
+
+.blai-regex-test-tabs[hidden] {
+    display: none;
+}
+
+.blai-regex-test-tab {
+    padding: var(--blai-space-4) var(--blai-space-10);
+    border: 0;
+    border-radius: var(--blai-radius-sm);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: var(--blai-fs-note);
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+/* 选中态只用强调文字色 + 下划线表达，不铺背景/边框/阴影：
+   避免给这个轻量分段控件加背景框（边框闸门也据此约束）。 */
+.blai-regex-test-tab.is-active {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--blai-border-highlight);
+    text-decoration-thickness: var(--blai-border-1);
+    text-underline-offset: var(--blai-space-3);
+}
+
+.blai-regex-test-reroll {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--blai-size-24);
+    min-height: var(--blai-size-24);
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--blai-radius-sm);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.blai-regex-test-reroll[hidden] {
+    display: none;
+}
+
+.blai-regex-test-reroll i {
+    font-size: var(--blai-fs-body);
+}
+
+/* 替换后结果层：与样本输入框同底色/同内边距/同字号，切换时视觉连续。
+   只读，不叠层——命中视图走输入框 + 高亮层，替换视图整块换成这里。 */
+.blai-regex-test-result {
+    min-height: var(--blai-size-88);
+    padding: var(--blai-space-10) var(--blai-space-12);
+    border-radius: var(--blai-radius-12);
+    background: var(--blai-input-bg);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: var(--blai-fs-body);
+    line-height: 1.55;
+    letter-spacing: normal;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    word-break: normal;
+    box-sizing: border-box;
+}
+
+.blai-regex-test-result[hidden] {
+    display: none;
+}
+
+.blai-regex-replace-del {
+    color: var(--status-danger);
+    text-decoration: line-through;
+    text-decoration-thickness: var(--blai-border-1);
+}
+
+.blai-regex-replace-ins {
+    color: var(--status-success);
+    font-weight: var(--blai-weight-bold);
+}
+
+.blai-regex-replace-hint {
+    color: var(--text-secondary);
+}
+
 .blai-regex-test-input-wrap {
     position: relative;
     display: block;
+}
+
+.blai-regex-test-input-wrap[hidden] {
+    display: none;
 }
 
 .blai-regex-test-input-wrap .blai-textarea {

@@ -1,5 +1,6 @@
 /** 规则事件：subruleEditor。实现从原 events.js 拆出，对外仍从 events.js 的 bindRuleEvents 进入。 */
 import { validateRegexTargetField, syncRegexHighlightScroll, renderRegexHighlightPreview, syncRegexBracketPairHighlight, runRegexTestPreview, syncRegexTestScroll, syncSubrulePrefMenuUi, subruleModeUIMap } from './shared.js';
+import { setTestReplacementView, rerollTestReplacement } from './testPreview.js';
 import { applySubruleModeUI, applySubruleRewriteModeUI } from './ui.js';
 import { extensionName } from '../../settings/defaults.js';
 import { getAppContext } from '../../host/appContext.js';
@@ -235,12 +236,27 @@ export function bindRuleSubruleEditorEvents() {
         runRegexTestPreview();
     });
 
+    $(document).off('click', '#blai-regex-test-tabs [data-test-view]').on('click', '#blai-regex-test-tabs [data-test-view]', function() {
+        setTestReplacementView(this.dataset.testView);
+    });
+
+    $(document).off('click', '#blai-regex-test-reroll').on('click', '#blai-regex-test-reroll', () => {
+        rerollTestReplacement();
+    });
+
+    // text/simple 模式替换项直接来自这个 textarea，输入时同步刷新替换后预览。
+    $(document).off('input', '#blai-modal-sub-rep').on('input', '#blai-modal-sub-rep', () => {
+        runRegexTestPreview();
+    });
+
     $(document).off('click', '#blai-modal-sub-regex-recognize').on('click', '#blai-modal-sub-regex-recognize', () => {
         const result = recognizeRegexReplacementInput();
         if (!result.ok) {
             $('#blai-modal-sub-rep').trigger('focus');
             return;
         }
+        // 替换项变了，重算替换后预览。
+        runRegexTestPreview();
     });
 
     $(document).off('click', '.blai-regex-replacement-chip-main').on('click', '.blai-regex-replacement-chip-main', function() {
@@ -253,5 +269,6 @@ export function bindRuleSubruleEditorEvents() {
         e.preventDefault();
         e.stopPropagation();
         removeRegexReplacementInput($(this).data('index'));
+        runRegexTestPreview();
     });
 }
