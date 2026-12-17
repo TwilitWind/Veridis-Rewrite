@@ -80,7 +80,7 @@ jQuery(() => { createDefaultSettings → 旧命名空间导入 → legacy 拷贝
 
 ## 四、边界与不变量
 
-从代码里不容易看出的约束，改动时先确认没有越界；展开与例外见 [mechanics.md](docs/architecture/mechanics.md)，样式侧见 [style-tokens.md](docs/architecture/style-tokens.md)。
+从代码里不容易看出的约束，改动时先确认没有越界；展开与例外见 [mechanics.md](docs/architecture/mechanics.md)，样式侧见 [style-tokens.md](docs/architecture/style-tokens.md)，`!important` 台账见 [important-exceptions.md](docs/architecture/important-exceptions.md)。
 
 - **宿主与数据**：宿主能力只走 `host/appContext.js` + `host/context.js` 两层；设置主键 `ultimate_purifier_ai_rewrite` 不随显示名改动。
 - **净化与撤回**：`compileProcessors` 不含 AI 规则，先 AI 后程序；撤回只看 `meta` 是否存在，手动编辑后仍可撤回。
@@ -95,7 +95,8 @@ jQuery(() => { createDefaultSettings → 旧命名空间导入 → legacy 拷贝
 | --- | --- | --- |
 | [modules.md](docs/architecture/modules.md) | 各目录模块职责、关键导出：入口与宿主、UI 外壳、文本内核、AI 改写、净化差异、其余 | 想知道"某功能由哪个模块实现" |
 | [mechanics.md](docs/architecture/mechanics.md) | 净化管道、撤回、深度清理范围、差异记录、页面导航、弹窗浮层、命名空间、存储键 | 要改机制或查运行约束 |
-| [style-tokens.md](docs/architecture/style-tokens.md) | 令牌分区、界面令牌落点、反馈页高亮、`!important` 例外登记 | 要改样式或令牌 |
+| [style-tokens.md](docs/architecture/style-tokens.md) | 令牌分区、界面令牌落点、反馈页高亮 | 要改样式或令牌 |
+| [important-exceptions.md](docs/architecture/important-exceptions.md) | `!important` 逐条台账：对抗对象、已排除方案、登记日期 | 构建闸门拦截强声明时核对 |
 | [change-map.md](docs/architecture/change-map.md) | "想改什么 → 改哪里"速查表、样式文件职责速查 | 动手前定位改动落点 |
 
 专项文档同样随插件发布；新增内容按上表归位，不要堆回本文件。本文件超过 150 行或细节喧宾夺主时继续下沉到专项文档。
