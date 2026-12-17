@@ -81,33 +81,17 @@
     white-space: nowrap;
 }
 
-/* 「更多」菜单按「预设 / 分组」文字小标题分区，不用竖线或色块。
-   小标题只做层级提示：次要色、小字、与菜单项同一左内边距。 */
+/* 「更多」菜单不再用「预设 / 分组」小标题占高，动作自身带后缀，
+   两组之间只留一条轻分隔线；桌面端分隔线随下组动作一起隐藏。 */
 .blai-home-more-menu {
     min-width: var(--blai-size-148);
 }
 
-.blai-home-more-section {
-    display: block;
-    padding: var(--blai-space-4) var(--blai-dropdown-item-pad-x) var(--blai-space-2);
-    color: var(--text-secondary);
-    font-size: var(--blai-fs-note);
-    line-height: 1.4;
-    white-space: nowrap;
-}
-
-.blai-home-more-section:not(:first-child) {
-    margin-top: var(--blai-space-4);
-}
-
-/* 小标题只做分段提示：上下留白取中间值，既不为列表撑高，也不把行挤在一起。 */
-.blai-home-more-menu .blai-home-more-section {
-    padding-top: var(--blai-space-3);
-    padding-bottom: var(--blai-space-2);
-}
-
-.blai-home-more-menu .blai-home-more-section:not(:first-child) {
-    margin-top: var(--blai-space-3);
+.blai-home-more-separator {
+    height: var(--blai-border-1);
+    margin: var(--blai-space-3) var(--blai-space-4);
+    border-radius: var(--blai-radius-full);
+    background: var(--blai-border-soft);
 }
 
 /* 菜单不重复顶栏已有的入口：手机端顶栏隐藏的预设新建/重命名与批量/排序，

@@ -310,15 +310,15 @@
         display: none;
     }
 
-    /* 「更多」按「预设 / 分组」两个小标题收纳被顶栏移出的动作：
-       预设＝新建/重命名/导入/导出/删除，分组＝搜索/分组排序/分组反序。
+    /* 「更多」收纳被顶栏移出的动作：预设＝新建/重命名/导入/导出/删除，
+       分组＝搜索规则/分组排序/分组反序，两组之间用一条分隔线断开。
        桌面版 home-toolbar.css 用 blai-more-mobile-only 隐藏这些项；手机端在此恢复。
        菜单 portal 到 body，选择器不能带面板前缀；批量编辑已上移到明面，菜单里不重复。 */
     #blai-home-more-menu .blai-more-mobile-only.blai-home-more-item {
         display: flex;
     }
 
-    #blai-home-more-menu .blai-more-mobile-only.blai-home-more-section {
+    #blai-home-more-menu .blai-more-mobile-only.blai-home-more-separator {
         display: block;
     }
 
@@ -340,5 +340,20 @@
     /* 五个动作整行居中；按钮自身仍保持紧凑热区与字号。 */
     #blai-purifier-popup .blai-home-batch-actions {
         justify-content: center;
+    }
+
+    /* 涉及区域：手机端贴底成抽屉，显式完成/取消后才退出，滑动屏幕不再误关。 */
+    #blai-feedback-area-modal {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    #blai-feedback-area-modal .blai-modal-card {
+        width: 100%;
+        max-width: none;
+        max-height: calc(var(--blai-viewport-h) - var(--blai-space-40));
+        border-radius: var(--blai-radius-lg) var(--blai-radius-lg) 0 0;
+        border-bottom: 0;
+        padding-bottom: max(var(--blai-modal-pad-x), env(safe-area-inset-bottom));
     }
 }

@@ -477,8 +477,8 @@
     padding: var(--blai-input-pad-inline-compact);
 }
 
-/* 涉及区域：收起时只是一行字段摘要，展开面板走 portal 挂到 body。
-   触发框与面板同用右栏容器色，只在边框与文字上做层级，不再出现独立深色块。 */
+/* 涉及区域：收起时只是一行字段摘要，展开走显式对话框。
+   触发框沿用字段外观，只在边框与文字上做层级，不再出现独立深色块。 */
 #blai-feedback-workspace .blai-feedback-area-trigger {
     width: 100%;
     min-height: var(--blai-size-38);
@@ -527,31 +527,14 @@
     flex: 0 0 auto;
 }
 
+/* 涉及区域对话框：外层卡片负责容器外观，这里只负责选项布局。 */
 .blai-feedback-area-options {
     --blai-checkbox-bg: var(--bg-surface);
-    width: min(var(--blai-size-360), calc(100vw - var(--blai-size-32)));
     box-sizing: border-box;
-    padding: var(--blai-space-12);
-    border: var(--blai-border-1) solid var(--border-color);
-    border-radius: var(--blai-radius-10);
-    background: var(--bg-surface);
+    width: 100%;
+    max-height: min(var(--blai-size-340), 52vh);
+    overflow-y: auto;
     color: var(--text-main);
-    box-shadow: var(--blai-dropdown-shadow);
-}
-
-.blai-feedback-area-options[hidden] {
-    display: none;
-}
-
-/* 面板头部：标题与「已选 N / 11」计数同一行，建立字段级层级。 */
-/* 面板展开后 portal 到 body，脱离 #blai-feedback-workspace；
-   因此面板内部样式一律以面板容器为根，挂到 body 后仍能命中。
-   配色也只能用 popover.js 的 copyThemeVars 已内联到菜单的变量（如 --bg-surface /
-   --text-main / --blai-state-selected-bg）；--blai-control-bg 不在复制名单里，
-   portal 后会回退到宿主的浅色值，故 chip 底色用 text-main 混 bg-surface 现算。 */
-.blai-feedback-area-options {
-    --blai-area-chip-bg: color-mix(in srgb, var(--text-main) 6%, var(--bg-surface));
-    --blai-area-chip-hover: color-mix(in srgb, var(--text-main) 12%, var(--bg-surface));
 }
 
 .blai-feedback-area-options .blai-feedback-area-head {
@@ -573,7 +556,7 @@
     font-size: var(--blai-fs-note);
 }
 
-/* 选项网格：每项自带浅底 chip，靠整块底色表达选中，而非只换文字色。 */
+/* 选项网格：每项只保留热区与边框，不再给每项铺底色。 */
 .blai-feedback-area-options .blai-feedback-area-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -587,23 +570,22 @@
     min-height: var(--blai-size-32);
     box-sizing: border-box;
     padding: var(--blai-space-6) var(--blai-space-8);
-    border: var(--blai-border-1) solid transparent;
+    border: var(--blai-border-1) solid var(--blai-border-soft);
     border-radius: var(--blai-radius-8);
-    background: var(--blai-area-chip-bg);
+    background: transparent;
     color: var(--text-main);
     font-size: var(--blai-fs-note);
     line-height: 1.4;
     cursor: pointer;
-    transition: background var(--blai-duration-base) ease, border-color var(--blai-duration-base) ease;
+    transition: border-color var(--blai-duration-base) ease, color var(--blai-duration-base) ease;
 }
 
 .blai-feedback-area-options .blai-feedback-area-chip:hover {
-    background: var(--blai-area-chip-hover);
+    border-color: color-mix(in srgb, var(--accent-color) 32%, var(--border-color));
 }
 
 .blai-feedback-area-options .blai-feedback-area-chip.is-checked {
     border-color: color-mix(in srgb, var(--accent-color) 42%, transparent);
-    background: var(--blai-state-selected-bg);
     color: var(--blai-state-selected-ink);
     font-weight: var(--blai-weight-medium);
 }
@@ -615,22 +597,13 @@
     min-width: calc(50% - var(--blai-space-6) / 2);
 }
 
-/* 底部：说明作注脚，清空按钮与计数呼应，和选项之间用分隔线断开层级。 */
+/* 底部只放清空动作；它属于对话框操作，不再画冗余分隔线。 */
 .blai-feedback-area-options .blai-feedback-area-foot {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: var(--blai-space-8);
-    margin-top: var(--blai-space-10);
-    padding-top: var(--blai-space-10);
-    border-top: var(--blai-border-1) solid var(--border-color);
-}
-
-.blai-feedback-area-options .blai-feedback-area-hint {
-    margin: 0;
-    color: var(--text-secondary);
-    font-size: var(--blai-fs-note);
-    line-height: 1.5;
+    margin-top: var(--blai-space-8);
 }
 
 .blai-feedback-area-options .blai-feedback-area-clear {
@@ -646,8 +619,44 @@
 }
 
 .blai-feedback-area-options .blai-feedback-area-clear:hover {
-    background: var(--blai-area-chip-hover);
+    background: var(--blai-state-hover-bg);
     color: var(--text-main);
+}
+
+/* 对话框壳：与普通 modal 共用遮罩和层级，卡片尺寸单独约束。 */
+#blai-feedback-area-modal .blai-modal-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--blai-space-12);
+    width: min(92vw, var(--blai-size-420));
+    max-width: var(--blai-size-420);
+    padding: var(--blai-modal-pad-x);
+    box-sizing: border-box;
+}
+
+#blai-feedback-area-modal .blai-feedback-area-dialog-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--blai-space-10);
+}
+
+#blai-feedback-area-modal .blai-feedback-area-dialog-head h3 {
+    margin: 0;
+    color: var(--text-main);
+    font-size: var(--blai-fs-sub);
+    font-weight: var(--blai-weight-bold);
+}
+
+#blai-feedback-area-modal .blai-feedback-area-dialog-head p {
+    margin: var(--blai-space-4) 0 0;
+    color: var(--text-secondary);
+    font-size: var(--blai-fs-note);
+    line-height: 1.5;
+}
+
+#blai-feedback-area-modal .blai-modal-actions {
+    justify-content: flex-end;
 }
 
 #blai-feedback-workspace .blai-feedback-control textarea {

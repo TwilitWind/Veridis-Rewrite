@@ -56,8 +56,9 @@
        需要长度提示的容器在组件里把这两个变量改回 thin / block。 */
     --blai-scrollbar-mode: none;
     --blai-scrollbar-display: none;
-    /* 透明内缩让拇指"浮"在轨道内，不贴内容/边框。 */
+    /* 透明内缩只留在滚动方向两端，避免拇指左右悬空；侧向贴住轨道不漏背景。 */
     --blai-scrollbar-inset: 1px;
+    --blai-scrollbar-inset-edge: 0;
     /* 真实颜色与生效颜色分两层：桌面用 @media (hover:hover) 在容器上把生效色置透明，
        :hover 时再取回真实色，实现"悬停容器才显示滚动条"且不新增 !important。 */
     --blai-scrollbar-thumb-color: rgba(0, 0, 0, 0.26);

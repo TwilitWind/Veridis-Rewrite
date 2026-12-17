@@ -539,6 +539,8 @@
     overflow-y: auto;
     border: var(--blai-border-1) solid var(--border-color);
     border-radius: var(--blai-radius-sm);
+    /* 滚动条端角不继承容器圆角，按同一圆角裁剪，避免拇指漏出背景块。 */
+    clip-path: inset(0 round var(--blai-radius-sm));
     background: var(--blai-input-bg);
 }
 

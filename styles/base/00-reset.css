@@ -43,6 +43,8 @@
 .blai-native-select-menu::-webkit-scrollbar {
     width: var(--blai-scrollbar-size, 8px);
     height: var(--blai-scrollbar-size, 8px);
+    /* portal 自身也要跟随插件显隐，否则触屏（hover:none）时宿主默认滚动条会接管。 */
+    display: var(--blai-scrollbar-display, block);
 }
 /* 【浮层自身滚动条】portal / popover 挂到 body，滚动容器就是元素本身（overflow:auto），
    必须用无空格的 `元素::-webkit-scrollbar-thumb`；上面带空格的后代选择器匹配不到自身。
@@ -60,7 +62,6 @@
 .blai-native-select-menu::-webkit-scrollbar-thumb:horizontal {
     background-color: var(--blai-scrollbar-thumb) !important;
     box-shadow: none !important;
-    border: var(--blai-scrollbar-inset, 2px) solid transparent !important;
     background-clip: padding-box !important;
 }@media (hover: hover) {
 
@@ -117,14 +118,57 @@
 .blai-native-select-menu ::-webkit-scrollbar-thumb:vertical,
 .blai-native-select-menu ::-webkit-scrollbar-thumb:horizontal {
     border-radius: var(--blai-scrollbar-radius, var(--blai-radius-full)) !important;
-    /* 透明边把拇指从轨道左沿/内容边框撑开 --blai-scrollbar-inset，
-       background-clip 让灰色只填内容盒，形成"悬浮细条"，双端都不贴边。 */
-    border: var(--blai-scrollbar-inset, 2px) solid transparent !important;
+    /* 透明边由下方按方向的 border-block / border-inline 提供；
+       background-clip 让灰色只填内容盒，形成细条，双端都不贴边。 */
     background-clip: padding-box !important;
     background-color: var(--blai-scrollbar-thumb) !important;
     /* 酒馆给 :vertical 加了 inset 黑边，一并清掉，保持纯灰。 */
     box-shadow: none !important;
-}@media (hover: hover) {
+}
+
+/* css-frame-guard: allow ::-webkit-scrollbar-thumb */
+/* 滚动条内缩按方向拆开：纵向只在上下两端收口、左右贴轨道；
+   横向只在左右两端收口、上下贴轨道。避免灰色拇指在 6px 槽里悬空。 */
+.blai-feedback-area-options::-webkit-scrollbar-thumb:vertical,
+.blai-portal-menu::-webkit-scrollbar-thumb:vertical,
+.blai-native-select-menu::-webkit-scrollbar-thumb:vertical,
+#blai-purifier-popup ::-webkit-scrollbar-thumb:vertical,
+.blai-modal-shell ::-webkit-scrollbar-thumb:vertical,
+#blai-scope-tag-editor-modal ::-webkit-scrollbar-thumb:vertical,
+#blai-rule-transfer-modal ::-webkit-scrollbar-thumb:vertical,
+#blai-diff-modal ::-webkit-scrollbar-thumb:vertical,
+#blai-rule-search-modal ::-webkit-scrollbar-thumb:vertical,
+#blai-preset-import-choice-modal ::-webkit-scrollbar-thumb:vertical,
+.blai-toast ::-webkit-scrollbar-thumb:vertical,
+#blai-loading-overlay ::-webkit-scrollbar-thumb:vertical,
+#blai-tour-layer ::-webkit-scrollbar-thumb:vertical,
+.blai-portal-menu ::-webkit-scrollbar-thumb:vertical,
+.blai-feedback-area-options ::-webkit-scrollbar-thumb:vertical,
+.blai-native-select-menu ::-webkit-scrollbar-thumb:vertical {
+    border-block: var(--blai-scrollbar-inset) solid transparent;
+    border-inline: var(--blai-scrollbar-inset-edge) solid transparent;
+}
+
+.blai-feedback-area-options::-webkit-scrollbar-thumb:horizontal,
+.blai-portal-menu::-webkit-scrollbar-thumb:horizontal,
+.blai-native-select-menu::-webkit-scrollbar-thumb:horizontal,
+#blai-purifier-popup ::-webkit-scrollbar-thumb:horizontal,
+.blai-modal-shell ::-webkit-scrollbar-thumb:horizontal,
+#blai-scope-tag-editor-modal ::-webkit-scrollbar-thumb:horizontal,
+#blai-rule-transfer-modal ::-webkit-scrollbar-thumb:horizontal,
+#blai-diff-modal ::-webkit-scrollbar-thumb:horizontal,
+#blai-rule-search-modal ::-webkit-scrollbar-thumb:horizontal,
+#blai-preset-import-choice-modal ::-webkit-scrollbar-thumb:horizontal,
+.blai-toast ::-webkit-scrollbar-thumb:horizontal,
+#blai-loading-overlay ::-webkit-scrollbar-thumb:horizontal,
+#blai-tour-layer ::-webkit-scrollbar-thumb:horizontal,
+.blai-portal-menu ::-webkit-scrollbar-thumb:horizontal,
+.blai-feedback-area-options ::-webkit-scrollbar-thumb:horizontal,
+.blai-native-select-menu ::-webkit-scrollbar-thumb:horizontal {
+    border-block: var(--blai-scrollbar-inset-edge) solid transparent;
+    border-inline: var(--blai-scrollbar-inset) solid transparent;
+}
+@media (hover: hover) {
 
 #blai-purifier-popup ::-webkit-scrollbar-thumb:hover,
 .blai-modal-shell ::-webkit-scrollbar-thumb:hover,

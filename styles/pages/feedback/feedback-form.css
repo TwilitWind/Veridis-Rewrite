@@ -158,6 +158,8 @@
     box-sizing: border-box;
     border: var(--blai-border-1) solid var(--border-color);
     border-radius: var(--blai-radius-9);
+    /* 圆角盒里的可见滚动条会把端角画到圆角外，按同一圆角裁掉。 */
+    clip-path: inset(0 round var(--blai-radius-9));
     background: var(--bg-base);
     color: var(--text-main);
     font-family: var(--blai-feedback-font);
@@ -176,6 +178,8 @@
     box-sizing: border-box;
     border: var(--blai-border-1) solid var(--border-color);
     border-radius: var(--blai-radius-9);
+    /* 圆角盒里的可见滚动条会把端角画到圆角外，按同一圆角裁掉。 */
+    clip-path: inset(0 round var(--blai-radius-9));
     background: var(--bg-base);
     color: var(--text-main);
     font-family: var(--blai-feedback-font);

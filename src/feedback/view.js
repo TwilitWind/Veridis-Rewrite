@@ -35,13 +35,12 @@ function feedbackAreaDisplayLabel(value) {
     return feedbackAreaLabels[value] || value;
 }
 
-/** 涉及区域：checkbox 仍是业务读取源，这里只同步浮层选中态与收起时的摘要 chips。 */
-export function updateFeedbackAreaSummary() {
+/** 涉及区域对话框：checkbox 是业务读取源，表单摘要与对话框计数分别同步。 */
+export function updateFeedbackAreaSummary({ updateForm = true } = {}) {
     const form = document.getElementById('blai-feedback-form');
-    if (!form) return;
-    // 面板展开后 portal 到 body，checkbox 与 chip 都脱离 form；按面板容器全局查询。
     const panel = document.getElementById('blai-feedback-area-options');
     const inputs = [...document.querySelectorAll('#blai-feedback-area-options input[name="feedbackArea"]')];
+    if (!form && updateForm) return;
     const checked = inputs.filter((input) => input.checked);
     panel?.querySelectorAll('.blai-feedback-area-chip').forEach((chip) => {
         const input = chip.querySelector('input[name="feedbackArea"]');
@@ -49,6 +48,7 @@ export function updateFeedbackAreaSummary() {
     });
     const headCount = panel?.querySelector('.blai-feedback-area-head-count');
     if (headCount) headCount.textContent = `已选 ${checked.length} / ${inputs.length}`;
+    if (!updateForm) return;
     const summary = form.querySelector('.blai-feedback-area-summary');
     if (summary) {
         summary.innerHTML = checked.length === 0
@@ -57,6 +57,18 @@ export function updateFeedbackAreaSummary() {
     }
     const count = form.querySelector('.blai-feedback-area-count');
     if (count) count.textContent = checked.length > 0 ? `已选 ${checked.length} 项` : '展开';
+}
+
+/** 对话框选项常驻 DOM，表单首次渲染时填一次即可，不随日志标签重绘。 */
+function renderFeedbackAreaOptions() {
+    const grid = document.getElementById('blai-feedback-area-grid');
+    if (!grid) return;
+    grid.innerHTML = feedbackAreas.map((area) => `
+        <label class="blai-feedback-area-chip">
+            <input class="blai-check-native" type="checkbox" name="feedbackArea" value="${escapeHtml(area)}">
+            <span>${escapeHtml(feedbackAreaDisplayLabel(area))}</span>
+        </label>
+    `).join('');
 }
 
 function escapeHtml(value) {
@@ -124,28 +136,10 @@ export function renderFeedbackForm(slots = {}) {
 
                 <div class="blai-feedback-control blai-feedback-area-field">
                     <span id="blai-feedback-area-label">涉及区域</span>
-                    <button type="button" id="blai-feedback-area-trigger" class="blai-feedback-area-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="blai-feedback-area-options" aria-labelledby="blai-feedback-area-label">
+                    <button type="button" id="blai-feedback-area-trigger" class="blai-feedback-area-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="blai-feedback-area-modal" aria-labelledby="blai-feedback-area-label">
                         <span class="blai-feedback-area-summary"></span>
                         <span class="blai-feedback-area-count">展开</span>
                     </button>
-                    <div id="blai-feedback-area-options" class="blai-feedback-area-options" hidden>
-                        <div class="blai-feedback-area-head">
-                            <span class="blai-feedback-area-head-title">涉及区域</span>
-                            <span class="blai-feedback-area-head-count">已选 0 / ${feedbackAreas.length}</span>
-                        </div>
-                        <div class="blai-feedback-area-grid">
-                            ${feedbackAreas.map((area) => `
-                                <label class="blai-feedback-area-chip">
-                                    <input class="blai-check-native" type="checkbox" name="feedbackArea" value="${escapeHtml(area)}">
-                                    <span>${escapeHtml(feedbackAreaDisplayLabel(area))}</span>
-                                </label>
-                            `).join('')}
-                        </div>
-                        <div class="blai-feedback-area-foot">
-                            <p class="blai-feedback-area-hint">可多选。跨区域问题可同时勾选相关区域。</p>
-                            <button type="button" class="blai-feedback-area-clear">清空</button>
-                        </div>
-                    </div>
                 </div>
 
                 <label class="blai-feedback-control">
@@ -204,6 +198,7 @@ export function renderFeedbackForm(slots = {}) {
         </form>
     `;
     feedbackDraftForm = document.getElementById('blai-feedback-form');
+    renderFeedbackAreaOptions();
     projectFeedbackUpdateWarning();
     updateFeedbackAreaSummary();
 }
