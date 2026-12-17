@@ -543,21 +543,10 @@
 }
 }
 
-#blai-deep-clean-workspace .blai-deep-clean-preview-diff :is(del, ins) {
-    color: var(--blai-diff-stage-color, var(--text-main));
-    font-weight: var(--blai-weight-normal);
-}
-
-#blai-deep-clean-workspace .blai-deep-clean-preview-diff del {
-    background: transparent;
-    text-decoration: line-through;
-    text-decoration-thickness: 2px;
-}
-
+/* del/ins 基础态（来源色/底纹/删除线/字重）收敛到 components/12-diff-change.css，
+   与净化对比同源；这里只保留深度清理预览自己的作用域微调。 */
 #blai-deep-clean-workspace .blai-deep-clean-preview-diff ins {
-    background: var(--blai-diff-stage-background, transparent);
     border-radius: var(--blai-radius-4);
-    text-decoration: none;
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-preview-loading {

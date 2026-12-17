@@ -297,7 +297,7 @@ export function renderDeepCleanPreview(preview) {
                 </div>
             </main>
             <div class="blai-deep-clean-preview-toolbar">
-                ${revertedEntries.length ? `<button class="blai-deep-clean-preview-reverted-open" type="button" data-deep-clean-preview-reverted-open aria-label="查看已撤销改写（${revertedEntries.length}）" title="查看已撤销改写（${revertedEntries.length}）"><i class="blai-ico blai-ico-rotate-ccw" aria-hidden="true"></i>已撤销 ${revertedEntries.length}</button>` : ''}
+                ${revertedEntries.length ? `<button class="blai-deep-clean-preview-reverted-open" type="button" data-deep-clean-preview-reverted-open aria-label="查看已撤回改写（${revertedEntries.length}）" title="查看已撤回改写（${revertedEntries.length}）"><i class="blai-ico blai-ico-rotate-ccw" aria-hidden="true"></i>已撤回 ${revertedEntries.length}</button>` : ''}
                 <div class="blai-deep-clean-preview-nav-strip">
                     ${changeNavHtml}
                 </div>

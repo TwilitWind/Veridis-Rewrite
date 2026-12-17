@@ -46,7 +46,7 @@
 | 改模型行操作 | 模板 `#blai-ai-model-actions-toggle` / `-menu` 复用 `.blai-preset-menu` 与 `popover.js`；菜单项保留原 `#blai-ai-model-manual-add` / `-manage` / `-fetch` 三个 id，绑定与禁用态不用改；入口在 `aiRewrite/settingsEvents/bindings.js` |
 | 改差异记录 | `diff/tracking.js`（谁被记录）+ `messageMeta.js`（存取）+ `view.js` / `compare.js`（渲染） |
 | 改命中规则定位 | `rules/ruleIdentity.js`（指纹）+ `engine/patterns.js`（processor 带来源）+ `replace.js`（命中回调）+ `diff/ruleHitTrace.js`（`findHitsForChange` 文本失败时以原文坐标重叠兜底、半开区间避免串相邻规则）+ `diff/events/diffRelatedRules.js`（`buildClickedHead` 只渲染定位片段 chip，弹窗 header 已有标题，body 不重复） |
-| 改全文改写上色 | `styles/pages/diff/00-diff.css`（`.blai-diff-modal-content ins/del` 用 `--blai-diff-stage-*`，片段/全文共用） |
+| 改全文改写上色 | 公共基础态在 `styles/components/12-diff-change.css`（`.blai-diff-change` + `data-blai-diff-type` 的删除线 / 底纹 / 字重，消费 `--blai-diff-stage-*`），净化对比与深度清理共用；`styles/pages/diff/00-diff.css` 只保留 `[data-blai-diff-section]` 的 stage 变量注入与 pick-mode 勾选态，`styles/pages/clean/clean-deep-preview.css` 只保留 ins 圆角微调。`--blai-checkbox-*` 统一复选框配色 / 尺寸，pick-mode 伪元素与原生 `.blai-check-native` 同源 |
 | 改深度清理范围 | `inventory.js`（列什么）+ `contentItems.js`（读什么）+ `apply/`（写回什么）+ `view.js`（界面说明） |
 | 改深度清理预览交互 | `deepClean/events/preview.js`（入口、筛选、逐条定位、差异勾选、取消在途请求）；主流程在 `deepClean/events.js`，执行阶段由 `startDeepCleanProcessing` 回调接回 |
 | 改扫描结果指标文案 / 布局 | `deepClean/view/selection.js` 的 `renderDeepCleanScanResult`（指标名 + 口径 + 按钮文案）+ `clean-deep-processing.css` + `clean-deep-responsive.css`；计数口径以 `deepClean/scan.js` 为准 |

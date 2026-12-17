@@ -31,8 +31,8 @@ export function openDeepCleanRevertedModal(entries, locate, onCloseAll) {
     $modal.append(`<header class="blai-deep-clean-reverted-header">
         <button type="button" class="blai-deep-clean-reverted-back" aria-label="返回审核页" title="返回审核页"><i class="blai-ico blai-ico-chevron-left" aria-hidden="true"></i></button>
         <div class="blai-deep-clean-reverted-heading">
-            <h3>已撤销改写</h3>
-            <p>这些改写已取消，执行时保留原文。</p>
+            <h3>已撤回改写</h3>
+            <p>这些改写已撤回，执行时保留原文。</p>
         </div>
         <button type="button" class="blai-deep-clean-reverted-close" aria-label="关闭深度清理" title="关闭深度清理"><i class="blai-ico blai-ico-x" aria-hidden="true"></i></button>
     </header>`);

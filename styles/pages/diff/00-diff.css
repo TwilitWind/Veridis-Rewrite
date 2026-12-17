@@ -320,8 +320,8 @@
     border-color: var(--blai-border-highlight);
 }
 
-/* 勾选模式：差异片段变成可点击的复选项。方框与对勾走内容与字体 token，
-   与原生的复选框同款视觉，避免淡边框看不出勾选态。 */
+/* 勾选模式：差异片段变成可点击的复选项。方框与对勾直接读 --blai-checkbox-*
+   全局 token，与深度清理预览的原生 .blai-check-native 完全同源——改主题色只改一处。 */
 .blai-diff-pick-mode .blai-diff-change {
     cursor: pointer;
     /* 勾号 ::after 相对片段定位，叠在 ::before 方框中心。 */
@@ -335,41 +335,41 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: var(--blai-size-16);
-    height: var(--blai-size-16);
+    width: var(--blai-checkbox-size);
+    height: var(--blai-checkbox-size);
     margin-right: var(--blai-space-6);
-    border: var(--blai-border-1) solid var(--text-secondary);
-    border-radius: var(--blai-radius-4);
-    background: var(--bg-surface);
+    border: var(--blai-checkbox-border-width) solid var(--blai-checkbox-border);
+    border-radius: var(--blai-checkbox-radius);
+    background: var(--blai-checkbox-bg);
     /* 与所在行文本垂直居中：inline 流无法拆 flex，统一读唯一的基线补偿 token，
        与深度清理预览同款校正，避免复选框看起来偏下。 */
     vertical-align: middle;
     transform: translateY(var(--blai-icon-inline-shift));
-    line-height: var(--blai-size-16);
+    line-height: var(--blai-checkbox-size);
     text-decoration: none;
     box-sizing: border-box;
 }
 
-/* 勾选态方框保留 border，只换成强调色底；勾号移到 ::after。
+/* 勾选态方框保留 border，只换成 token 的选中底与选中边框；勾号移到 ::after。
    若把 mask 直接压在 ::before 上，遮罩会把整个伪元素（含 border）裁成勾形，
    方框边就看不见了——这正是点击复选框后边框消失的根因。 */
 .blai-diff-pick-mode .blai-diff-change-picked::before {
-    border-color: var(--blai-border-highlight);
-    background-color: var(--accent-color);
+    border-color: var(--blai-checkbox-checked-border);
+    background-color: var(--blai-checkbox-checked-bg);
 }
 
 /* 勾号绝对定位叠到 ::before 方框中心（::after 在 DOM 中位于文本之后，用负 margin
    会叠到行尾，故用 absolute）。垂直算法与 ::before 的「居中 + 同一基线补偿 token」
-   保持一致；mask 只裁本伪元素，不再吃掉 ::before 的边框。 */
+   保持一致；mask 只裁本伪元素，不再吃掉 ::before 的边框。勾号色走 checkbox ink。 */
 .blai-diff-pick-mode .blai-diff-change-picked::after {
     content: '';
     position: absolute;
     left: 0;
     top: 50%;
-    width: var(--blai-size-16);
-    height: var(--blai-size-16);
+    width: var(--blai-checkbox-size);
+    height: var(--blai-checkbox-size);
     transform: translateY(calc(-50% + var(--blai-icon-inline-shift)));
-    color: var(--accent-contrast);
+    color: var(--blai-checkbox-ink);
     background-color: currentColor;
     -webkit-mask: var(--blai-ico-check) center / contain no-repeat;
     mask: var(--blai-ico-check) center / contain no-repeat;
@@ -691,29 +691,9 @@
     background: none;
 }
 
-/* 改写片段着色：片段与全文共用同一组 stage 变量。
-   data-blai-diff-section 写在 del/ins 自身，颜色由上面的属性选择器注入，
-   因此全文模式里每个 del/ins 都会取到与图例同色的阶段色与底纹。 */
-.blai-diff-modal-content del,
-.blai-diff-modal-content ins {
-    color: var(--blai-diff-stage-color, var(--text-main));
-    /* 原文与三种改写来源都只靠颜色/底纹区分，正文一律常规字重。 */
-    font-weight: var(--blai-weight-normal);
-}
-
-.blai-diff-modal-content del {
-    background: transparent;
-    text-decoration: line-through;
-    /* 删除线跟随来源色：程序 / AI / 手改各用图例同色，不再统一画红。 */
-    text-decoration-color: var(--blai-diff-stage-color, var(--status-danger));
-    text-decoration-thickness: 2px;
-    text-decoration-skip-ink: none;
-}
-
-.blai-diff-modal-content ins {
-    background: var(--blai-diff-stage-background, transparent);
-    text-decoration: none;
-}
+/* 改写片段的 del/ins 基础态（来源色/底纹/删除线/字重）已收敛到
+   components/12-diff-change.css，与深度清理预览同源。data-blai-diff-section
+   写在 del/ins 自身，由本文件上面的属性选择器注入 stage 变量供公共层消费。 */
 
 /* 全文模式把同一处改动合成内联来源组，供筛选按来源隐藏，不改变排版。 */
 .blai-diff-change-group {
