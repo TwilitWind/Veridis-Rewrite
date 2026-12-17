@@ -546,9 +546,15 @@
     cursor: default;
 }
 
-.blai-ai-preset-actions-menu .blai-preset-action-danger,
+/* API 预设删除项沿用全局危险实心按钮；这里只收口本菜单内的图标色。 */
+.blai-ai-preset-actions-menu .blai-preset-action-danger {
+    border: 0;
+    background: var(--blai-state-danger-solid-bg);
+    color: var(--danger-contrast);
+}
+
 .blai-ai-preset-actions-menu .blai-preset-action-danger i {
-    color: var(--status-danger);
+    color: var(--danger-contrast);
 }
 
 /* 自绘下拉触发器与字段统一 44px 高。 */
@@ -577,10 +583,28 @@
 }
 
 /* 连接区右侧 UI 图标已是独立控件：各自铺与输入框/下拉框相同的圆角底色，不再嵌在字段里。 */
-#blai-purifier-popup.blai-app-shell :is(.blai-ai-compound-control, .blai-ai-preset-actions-wrap) .blai-ai-icon-button,
+#blai-purifier-popup.blai-app-shell :is(.blai-ai-compound-control, .blai-ai-preset-actions-wrap) .blai-ai-icon-button:not(#blai-ai-api-preset-delete),
 #blai-purifier-popup.blai-app-shell .blai-ai-key-actions .blai-ai-embedded-button {
     background: var(--blai-field-bg);
     border-radius: var(--blai-control-radius);
+}
+
+/* 当前 API 预设删除：删除配置的危险动作，实心红底白图标，不随普通图标按钮回退成中性底。 */
+#blai-purifier-popup.blai-app-shell #blai-ai-api-preset-delete {
+    border: 0;
+    background: var(--blai-state-danger-solid-bg);
+    color: var(--danger-contrast);
+}@media (hover: hover) {
+
+
+#blai-purifier-popup.blai-app-shell #blai-ai-api-preset-delete:hover {
+    background: var(--blai-state-danger-solid-active-bg);
+    color: var(--danger-contrast);
+}
+}
+#blai-purifier-popup.blai-app-shell #blai-ai-api-preset-delete:active {
+    background: var(--blai-state-danger-solid-active-bg);
+    color: var(--danger-contrast);
 }
 
 @media (hover: hover) {

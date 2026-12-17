@@ -11,6 +11,8 @@
  *   - 卡片、容器等结构性边框默认不纳入清理；加 --include-structural 才计入违规。
  *   - 交互态（:hover / :active / :focus）的圆角高亮底是反馈，不是常驻背景框，
  *     不计入「新增背景框」违规；常驻态仍受约束。
+ *   - 危险实心按钮：删除 / 解除 / 移除 / 永久清空用 --blai-state-danger-solid-bg
+ *     做常驻红底，是明确的语义色而不是装饰性背景框，允许通过；可见边框仍受约束。
  *
  * 用法：
  *   node css-frame-guard.mjs                          # 提交钩子：只看暂存 CSS 的新增行
@@ -44,6 +46,7 @@ const BORDER_PROP_RE = /^border(?:-(?:top|right|bottom|left|block|inline|block-s
 const BACKGROUND_PROPS = new Set(['background', 'background-color']);
 const NO_BORDER_VALUE_RE = /^(?:0(?:px|em|rem|%)?(?:\s|$)|none|hidden|unset|initial|inherit|revert|revert-layer)$/i;
 const NO_BG_VALUE_RE = /^(?:transparent|none|unset|initial|revert|revert-layer)$/i;
+const DANGER_SOLID_BG_RE = /^var\(\s*--blai-state-danger-solid(?:-active)?-bg\s*\)$/i;
 
 const ROOT_WORDS = ['input', 'textarea', 'select', 'dropdown', 'field', 'control'];
 const SIDE_WORDS = ['prefix', 'suffix', 'affix', 'addon', 'arrow', 'left', 'right', 'leading', 'trailing', 'icon'];
@@ -84,6 +87,11 @@ function isTransparentBackground(decl) {
 
 function hasOpaqueBackground(decl) {
     return BACKGROUND_PROPS.has(decl.prop) && !isTransparentBackground(decl);
+}
+
+/* 危险动作的统一语义实心色：不是「顺手加个背景框」，因此不按装饰性底色拦截。 */
+function isSemanticDangerSolid(decl) {
+    return BACKGROUND_PROPS.has(decl.prop) && DANGER_SOLID_BG_RE.test(stripImportant(decl.value));
 }
 
 /* 交互态的底色是瞬时反馈，不是控件的常驻背景框。
@@ -288,7 +296,7 @@ export function analyzeCss(rel, css, addedLines) {
                 violations.push(`${rel}:${at} 新增无背景色 ${decl.prop}: ${decl.value}，但该规则带可见边框；请删掉边框或补齐背景。`);
             }
             const shadowDecl = decl.prop.toLowerCase() === 'box-shadow' && !/^\s*none\s*$/i.test(stripImportant(decl.value));
-            if (!isInteractionState(rule.selector) && (hasOpaqueBackground(decl) || shadowDecl) && isUiControl(selectorTokens(rule.selector)) && !ALLOWED_KINDS.has(kind) && !registered) {
+            if (!isInteractionState(rule.selector) && (hasOpaqueBackground(decl) || shadowDecl) && isUiControl(selectorTokens(rule.selector)) && !ALLOWED_KINDS.has(kind) && !registered && !isSemanticDangerSolid(decl)) {
                 violations.push(`${rel}:${at} 非白名单控件新增背景框 ${decl.prop}: ${decl.value}；请删掉背景框。`);
             }
         }
@@ -566,6 +574,9 @@ function runSelfTest() {
         { name: '组合控件允许边框', css: '.blai-input-addon { border: 1px solid var(--border-color); }', expect: null },
         { name: '登记豁免允许边框', css: '/* css-frame-guard: allow .foo */\n.foo { border: 1px solid var(--border-color); }', expect: null },
         { name: 'UI 控件新增背景框应拦截', css: '.blai-icon-btn { background: var(--bg-surface); }', expect: '请删掉背景框' },
+        { name: '危险实心按钮允许语义红底', css: '.blai-delete-btn--danger { border: 0; background: var(--blai-state-danger-solid-bg); color: var(--danger-contrast); }', expect: null },
+        { name: '危险按钮按下态允许加深红底', css: '.blai-delete-btn--danger:active { background: var(--blai-state-danger-solid-active-bg); }', expect: null },
+        { name: '危险按钮仍不能新增可见边框', css: '.blai-delete-btn--danger { border: 1px solid var(--border-color); background: var(--blai-state-danger-solid-bg); }', expect: '新增可见边框' },
         { name: 'hover 高亮底是反馈不拦截', css: '.blai-icon-btn:hover { background: var(--blai-state-hover-bg); }', expect: null },
         { name: 'active 按下底是反馈不拦截', css: '.blai-icon-btn:active { background: var(--blai-state-active-bg); }', expect: null },
         { name: 'box-shadow:none 是清除不是背景框', css: '.blai-icon-btn { box-shadow: none !important; }', expect: null },

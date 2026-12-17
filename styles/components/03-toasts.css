@@ -78,8 +78,8 @@
    早期这里给所有图标画 1px 描边方块，再用 :has()/border:0 逐个擦屁股，
    特异性越堆越高才反复漏出 0.5px 边框。描边只该写在允许它的控件上，
    图标按钮不属于白名单，这里不写 border / border-radius。 */
-#blai-purifier-popup .blai-icon-btn,
-.blai-modal-shell:not(#blai-rule-search-modal) .blai-icon-btn:not(.blai-subrule-pref-toggle):not(.blai-subrule-back-btn)
+#blai-purifier-popup .blai-icon-btn:not(.blai-ai-model-manage-delete):not(.blai-binding-history-delete),
+.blai-modal-shell:not(#blai-rule-search-modal) .blai-icon-btn:not(.blai-subrule-pref-toggle):not(.blai-subrule-back-btn):not(.blai-ai-model-manage-delete):not(.blai-binding-history-delete)
 {
     min-width: var(--blai-size-34);
     width: var(--blai-size-34);
@@ -90,11 +90,11 @@
 }@media (hover: hover) {
 
 
-#blai-purifier-popup .blai-icon-btn:hover,
+#blai-purifier-popup .blai-icon-btn:not(.blai-ai-model-manage-delete):not(.blai-binding-history-delete):hover,
 /* 与上面的常态规则用同一段选择器（含 :not(#blai-rule-search-modal)），
-   保证 hover 特异性不低于常态的 transparent!important；不再排除返回箭头，
-   让弹窗顶栏的叉号、返回箭头都拿到同一套圆角高亮。 */
-.blai-modal-shell:not(#blai-rule-search-modal) .blai-icon-btn:not(.blai-subrule-pref-toggle):hover
+   保证 hover 特异性不低于常态的 transparent!important；删除类图标按钮在这里排除，
+   由各自的危险实心态接管，避免被中性 hover 覆盖成透明底。 */
+.blai-modal-shell:not(#blai-rule-search-modal) .blai-icon-btn:not(.blai-subrule-pref-toggle):not(.blai-ai-model-manage-delete):not(.blai-binding-history-delete):hover
 {
     background: var(--blai-state-hover-bg) !important;
     color: var(--blai-state-hover-ink) !important;

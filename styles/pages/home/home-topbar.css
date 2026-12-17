@@ -339,23 +339,22 @@
     cursor: default;
 }
 
+/* 规则 / 子规则删除项：实心危险底 + 白字白图标，常态就明确表达破坏性。 */
 :is(.blai-rule-menu-item--danger, .blai-subrule-menu-item--danger) {
-    color: var(--status-danger) !important;
+    border: 0;
+    background: var(--blai-state-danger-solid-bg);
+    color: var(--danger-contrast) !important;
 }
 
-/* 危险项图标跟文字同色（删除项整条红） */
-.blai-rule-menu-item--danger i,
-.blai-subrule-menu-item--danger i {
-    color: var(--status-danger);
+:is(.blai-rule-menu-item--danger, .blai-subrule-menu-item--danger) i {
+    color: var(--danger-contrast);
 }@media (hover: hover) {
 
 
-.blai-rule-menu-item--danger:hover:not(:disabled),
-.blai-rule-menu-item--danger:hover:not(:disabled) i,
-.blai-subrule-menu-item--danger:hover:not(:disabled),
-.blai-subrule-menu-item--danger:hover:not(:disabled) i {
-    background-color: var(--blai-state-danger-hover-solid-bg) !important;
-    color: var(--status-danger) !important;
+:is(.blai-rule-menu-item--danger, .blai-subrule-menu-item--danger):hover:not(:disabled),
+:is(.blai-rule-menu-item--danger, .blai-subrule-menu-item--danger):hover:not(:disabled) i {
+    background-color: var(--blai-state-danger-solid-active-bg) !important;
+    color: var(--danger-contrast) !important;
 }
 }
 
@@ -446,11 +445,22 @@
     padding: 0 var(--blai-space-8);
     border: 0;
     border-radius: var(--blai-radius-6);
-    background: transparent;
-    color: var(--status-danger);
+    background: var(--blai-state-danger-solid-bg);
+    color: var(--danger-contrast);
     font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-bold);
     cursor: pointer;
+}@media (hover: hover) {
+
+
+#blai-rule-search-modal .blai-rule-search-history-clear:hover {
+    background: var(--blai-state-danger-solid-active-bg);
+    color: var(--danger-contrast);
+}
+}
+#blai-rule-search-modal .blai-rule-search-history-clear:active {
+    background: var(--blai-state-danger-solid-active-bg);
+    color: var(--danger-contrast);
 }
 
 #blai-rule-search-modal .blai-rule-search-history-list {

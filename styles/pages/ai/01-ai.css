@@ -574,9 +574,23 @@
     font-size: var(--blai-fs-body);
 }
 
+/* 手动模型移除：删除配置项的危险动作，实心红底白图标、无边框。 */
 #blai-ai-model-manage-modal .blai-ai-model-manage-delete {
     flex: 0 0 auto;
-    color: var(--status-danger);
+    border: 0;
+    background: var(--blai-state-danger-solid-bg);
+    color: var(--danger-contrast);
+}@media (hover: hover) {
+
+
+#blai-ai-model-manage-modal .blai-ai-model-manage-delete:hover {
+    background: var(--blai-state-danger-solid-active-bg);
+    color: var(--danger-contrast);
+}
+}
+#blai-ai-model-manage-modal .blai-ai-model-manage-delete:active {
+    background: var(--blai-state-danger-solid-active-bg);
+    color: var(--danger-contrast);
 }
 
 #blai-ai-model-manage-modal .blai-ai-model-manage-empty {

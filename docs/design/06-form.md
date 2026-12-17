@@ -19,3 +19,4 @@
 - 间距用 4px 主档 + 2px 半档（1/2/3/5/6/7/9/10/11/13/14/15/17/18/22/26 等已在 `03-scale.css` 登记），不批量改成 4 的倍数，避免牵动既有视觉。
 - 小数 px 只保留对抗宿主样式的必要值（如 1.5px 描边、0.51px DPR 补偿）；改动前先看相邻注释，不因「规范」直接删。
 - 滚动条默认隐藏但保留滚动：由 `--blai-scrollbar-mode` / `--blai-scrollbar-display` 统一关闭，只有代码块与长列表保留可见条；保留可见时尺寸走 `--blai-scrollbar-size`，内缩走 `--blai-scrollbar-inset`（滚动方向两端）与 `--blai-scrollbar-inset-edge`（侧向贴轨道），真值以 `styles/tokens/01-palette.css` 为准，不在文档写死像素。桌面只在悬停对应容器时显示；圆角盒里的滚动条按容器圆角裁剪端角。
+- 删除 / 解除绑定 / 移除模型 / 永久清空日志这类破坏性按钮统一用危险语义实心底：底色 `--blai-state-danger-solid-bg`，按下 `--blai-state-danger-solid-active-bg`，文字与图标 `--danger-contrast`，`border:0`。红底必须写在基础态，不能只写红字或只放进 `@media (hover:hover)`，否则触屏 `hover:none` 会退化成透明底描边；输入框清空、搜索关键词清空这类非破坏性动作不按此处理。

@@ -91,23 +91,30 @@
     gap: var(--blai-space-8);
 }
 
+/* 清空日志 / 模型返回 / 清理诊断：永久删除本地记录，按危险语义做实心按钮。 */
 #blai-feedback-workspace .blai-feedback-heading-action.is-danger {
-    color: var(--status-danger);
+    border: 0;
+    background: var(--blai-state-danger-solid-bg);
+    color: var(--danger-contrast);
 }
 
 #blai-feedback-workspace .blai-feedback-heading-action.is-danger i {
-    color: var(--status-danger);
+    color: var(--danger-contrast);
 }@media (hover: hover) {
 
 
 #blai-feedback-workspace .blai-feedback-heading-action.is-danger:hover {
-    background: var(--blai-state-danger-hover-bg);
-    color: var(--status-danger);
+    background: var(--blai-state-danger-solid-active-bg);
+    color: var(--danger-contrast);
 }
 }
 #blai-feedback-workspace .blai-feedback-heading-action.is-danger:active {
-    background: var(--blai-state-danger-active-bg);
-    color: var(--status-danger);
+    background: var(--blai-state-danger-solid-active-bg);
+    color: var(--danger-contrast);
+}
+#blai-feedback-workspace .blai-feedback-heading-action.is-danger:disabled {
+    opacity: .45;
+    cursor: not-allowed;
 }
 
 /* 日志类视图的按钮只留图标：尺寸与可点击区域保持一致，说明交给 title / aria-label。 */

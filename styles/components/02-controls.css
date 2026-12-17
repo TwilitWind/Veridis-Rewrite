@@ -668,20 +668,20 @@
    若把基础红底一起包进去，手机端就会退化成透明底（用户看到的「无背景色」）。 */
 .blai-plugin-dialog button.blai-danger-btn {
     background: var(--blai-state-danger-solid-bg);
-    border-color: transparent;
+    border: 0;
     color: var(--danger-contrast);
 }
 @media (hover: hover) {
 .blai-plugin-dialog button.blai-danger-btn:hover {
     background: var(--blai-state-danger-solid-active-bg);
-    border-color: transparent;
+    border: 0;
     color: var(--danger-contrast);
 }
 }
 /* 危险实心按钮点击：同色加深，双端生效；不放在 hover 查询里。 */
 .blai-plugin-dialog button.blai-danger-btn:active {
     background: var(--blai-state-danger-solid-active-bg) !important;
-    border-color: transparent;
+    border: 0;
     color: var(--danger-contrast);
 }
 

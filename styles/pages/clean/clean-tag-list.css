@@ -258,16 +258,22 @@
 }
 }
 
+/* 标签 / 分组删除项：实心危险底 + 白字白图标，常态即表达破坏性。 */
+.blai-clean-group-menu-item--danger {
+    border: 0;
+    background: var(--blai-state-danger-solid-bg);
+}
+
 .blai-clean-group-menu-item--danger,
 .blai-clean-group-menu-item--danger i {
-    color: var(--status-danger) !important;
+    color: var(--danger-contrast) !important;
 }@media (hover: hover) {
 
 
 .blai-clean-group-menu-item--danger:hover:not(:disabled),
 .blai-clean-group-menu-item--danger:hover:not(:disabled) i {
-    background-color: var(--blai-state-danger-hover-solid-bg) !important;
-    color: var(--status-danger) !important;
+    background-color: var(--blai-state-danger-solid-active-bg) !important;
+    color: var(--danger-contrast) !important;
 }
 }
 

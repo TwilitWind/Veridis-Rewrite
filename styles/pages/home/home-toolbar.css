@@ -82,9 +82,17 @@
 }
 
 /* 「更多」菜单不再用「预设 / 分组」小标题占高，动作自身带后缀，
-   两组之间只留一条轻分隔线；桌面端分隔线随下组动作一起隐藏。 */
+   两组之间只留一条轻分隔线；桌面端分隔线随下组动作一起隐藏。
+   这里只有 8 个短动作，按内容自然展开即可：解除通用下拉的 60vh 过激上限，
+   并隐藏滚动条视觉；overflow:auto 仍保留，供极端矮屏兜底。 */
 .blai-home-more-menu {
+    --blai-dropdown-max-height: var(--blai-size-340);
     min-width: var(--blai-size-148);
+    scrollbar-width: none;
+}
+
+.blai-home-more-menu::-webkit-scrollbar {
+    display: none;
 }
 
 .blai-home-more-separator {
@@ -100,9 +108,15 @@
     display: none;
 }
 
-.blai-home-more-item.blai-preset-action-danger,
-.blai-home-more-item.blai-preset-action-danger i {
-    color: var(--status-danger);
+/* 删除类菜单项按危险语义色做实心按钮：无边框、白字白图标，双端常态一致。 */
+:is(.blai-home-more-item, .blai-preset-menu-item).blai-preset-action-danger {
+    border: 0;
+    background: var(--blai-state-danger-solid-bg);
+    color: var(--danger-contrast);
+}
+
+:is(.blai-home-more-item, .blai-preset-menu-item).blai-preset-action-danger i {
+    color: var(--danger-contrast);
 }
 
 /* 自绘规则集下拉菜单：与卡片菜单同一套弹层风格（白底/圆角/边框/阴影）。
@@ -151,19 +165,30 @@
 }@media (hover: hover) {
 
 
-.blai-preset-menu .blai-preset-menu-item:hover {
+.blai-preset-menu .blai-preset-menu-item:not(.blai-preset-action-danger):hover {
     outline: none;
     background: var(--blai-state-hover-bg);
     color: var(--blai-state-hover-ink);
     font-weight: var(--blai-dropdown-item-weight);
 }
+.blai-preset-menu .blai-preset-menu-item.blai-preset-action-danger:hover,
+.blai-preset-menu .blai-preset-menu-item.blai-preset-action-danger:hover i {
+    background: var(--blai-state-danger-solid-active-bg);
+    color: var(--danger-contrast);
 }
-.blai-preset-menu .blai-preset-menu-item[aria-selected="true"],
-.blai-preset-menu .blai-preset-menu-item:focus-visible {
+}
+.blai-preset-menu .blai-preset-menu-item[aria-selected="true"]:not(.blai-preset-action-danger),
+.blai-preset-menu .blai-preset-menu-item:focus-visible:not(.blai-preset-action-danger) {
     outline: none;
     background: var(--blai-state-selected-bg);
     color: var(--blai-state-selected-ink);
     font-weight: var(--blai-dropdown-item-weight);
+}
+.blai-preset-menu .blai-preset-menu-item.blai-preset-action-danger:focus-visible {
+    outline: none;
+    background: var(--blai-state-danger-solid-active-bg);
+    box-shadow: var(--blai-ring-focus) var(--danger-contrast);
+    color: var(--danger-contrast);
 }
 @media (hover: hover) {
 
@@ -213,8 +238,16 @@
 }
 }
 
-#blai-purifier-popup .blai-home-danger-action, #blai-purifier-popup .blai-home-dataset-actions .blai-home-danger-action {
-    color: var(--status-danger);
+/* 批量删除是实心危险按钮，不用“中性按钮 + 红字红框”的弱语义。 */
+#blai-purifier-popup .blai-home-danger-action,
+#blai-purifier-popup .blai-home-dataset-actions .blai-home-danger-action {
+    border: 0;
+    background: var(--blai-state-danger-solid-bg);
+    color: var(--danger-contrast);
+}
+
+#blai-purifier-popup .blai-home-danger-action i {
+    color: var(--danger-contrast);
 }
 
 #blai-purifier-popup .blai-home-toolbar {
@@ -320,9 +353,14 @@
 }@media (hover: hover) {
 
 
-#blai-purifier-popup .blai-home-batch-actions button:hover {
+#blai-purifier-popup .blai-home-batch-actions button:not(.blai-home-danger-action):hover {
     background: var(--blai-state-hover-bg);
     color: var(--blai-state-hover-ink);
+}
+#blai-purifier-popup .blai-home-batch-actions .blai-home-danger-action:hover,
+#blai-purifier-popup .blai-home-batch-actions .blai-home-danger-action:hover i {
+    background: var(--blai-state-danger-solid-active-bg);
+    color: var(--danger-contrast);
 }
 }
 
@@ -583,16 +621,27 @@
 
 @media (hover: hover) {
     .blai-home-sort-menu-item:hover,
-    .blai-home-more-item:hover {
+    .blai-home-more-item:not(.blai-preset-action-danger):hover {
         outline: none;
         background: var(--blai-state-hover-bg);
         color: var(--blai-state-hover-ink);
     }
+    .blai-home-more-item.blai-preset-action-danger:hover,
+    .blai-home-more-item.blai-preset-action-danger:hover i {
+        background: var(--blai-state-danger-solid-active-bg);
+        color: var(--danger-contrast);
+    }
 }
 .blai-home-sort-menu-item:focus-visible,
-.blai-home-more-item:focus-visible {
+.blai-home-more-item:focus-visible:not(.blai-preset-action-danger) {
     outline: none;
     background: var(--blai-state-selected-bg);
     color: var(--blai-state-selected-ink);
+}
+.blai-home-more-item.blai-preset-action-danger:focus-visible {
+    outline: none;
+    background: var(--blai-state-danger-solid-active-bg);
+    box-shadow: var(--blai-ring-focus) var(--danger-contrast);
+    color: var(--danger-contrast);
 }
 
