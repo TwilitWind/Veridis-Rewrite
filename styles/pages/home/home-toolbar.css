@@ -232,16 +232,17 @@
 }
 }
 
-/* 批量删除是实心危险按钮，不用“中性按钮 + 红字红框”的弱语义。 */
+/* 危险动作与同排中性按钮同形态：透明底 + 红字红图标，不铺红底、不画边框。
+   一排纯文字按钮里冒出一块红底会鹤立鸡群；危险语义靠红色文字/图标表达即可。 */
 #blai-purifier-popup .blai-home-danger-action,
 #blai-purifier-popup .blai-home-dataset-actions .blai-home-danger-action {
     border: 0;
-    background: var(--blai-state-danger-solid-bg);
-    color: var(--danger-contrast);
+    background: transparent;
+    color: var(--status-danger);
 }
 
 #blai-purifier-popup .blai-home-danger-action i {
-    color: var(--danger-contrast);
+    color: var(--status-danger);
 }
 
 #blai-purifier-popup .blai-home-toolbar {
@@ -345,8 +346,8 @@
     font-size: var(--blai-fs-body);
     white-space: nowrap;
 }
-/* 批量删除是实心危险主按钮：通用 batch button 规则用 :not 排除它后，
-   236 行的红底才能生效；这里补齐同款尺寸，保持与其他四个动作等高。 */
+/* 通用 batch button 规则用 :not 排除 danger 按钮，好让 236 行的红字生效；
+   这里补齐同款尺寸，保持与其他四个动作等高。 */
 #blai-purifier-popup .blai-home-batch-actions .blai-home-danger-action {
     flex: 0 0 auto;
     min-height: var(--blai-size-38);
@@ -367,10 +368,12 @@
     background: var(--blai-state-hover-bg);
     color: var(--blai-state-hover-ink);
 }
+#blai-purifier-popup .blai-home-batch-actions .blai-home-danger-action:hover {
+    background: var(--blai-state-hover-bg);
+}
 #blai-purifier-popup .blai-home-batch-actions .blai-home-danger-action:hover,
 #blai-purifier-popup .blai-home-batch-actions .blai-home-danger-action:hover i {
-    background: var(--blai-state-danger-solid-active-bg);
-    color: var(--danger-contrast);
+    color: var(--status-danger);
 }
 }
 
