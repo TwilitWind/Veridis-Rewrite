@@ -52,8 +52,12 @@ export function assignDiffRevertItemIds(contentEl) {
         }
         const id = `blai-diff-item-${itemIndex++}`;
         const group = pair ? [element, pair] : [element];
-        group.forEach(node => {
+        group.forEach((node, groupIndex) => {
             node.setAttribute('data-blai-revert-item', id);
+            // 一处改写的 del/ins 只显示一个复选框：保留组首个节点的框，
+            // 后续节点打标记让 CSS 隐藏框与勾号（下划线与删除线仍保留）。
+            if (groupIndex > 0) node.classList.add('blai-diff-change-paired');
+            else node.classList.remove('blai-diff-change-paired');
             paired.add(node);
         });
     }

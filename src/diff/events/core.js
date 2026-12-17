@@ -17,6 +17,7 @@ import { showRecleanseFeedback } from '../recleanseFeedback.js';
 import { collectAiScopeSegments } from '../../aiRewrite/matching.js';
 import { getMessageDiffBranchKey } from '../../chat/messageBranch.js';
 import { getMessageDiffMeta, isMessageDiffReverted } from '../messageMeta.js';
+import { getRuleHitTrace } from '../ruleHitTrace.js';
 import { prepareRuleLocationAnchors, showRelatedRulesForDiffElement } from './diffRelatedRules.js';
 import { establishDiffBaselineAtIndex } from '../baseline.js';
 import { syncRelatedRuleRuntime } from '../preferences.js';
@@ -324,10 +325,13 @@ export function createDiffEventsCore() {
             syncDiffPickModeState(msg);
             return;
         }
+        // 程序阶段的规则命中痕迹随 pair 传给渲染 worker，用于把字符级 diff
+        // 折叠成整词改写（公共字不再留 equal）。AI / 手改段无痕迹，走字符级兜底。
+        const ruleHits = getRuleHitTrace(msg);
         const pairs = ['ai', 'program', 'manual'].flatMap(section => {
             const pair = getDiffComparisonForMessage(index, section);
             if (!pair) return [];
-            return [{ ...pair, section, ...(mode === 'full' || section === 'manual' ? {} : {
+            return [{ ...pair, section, ...(section === 'program' ? { ruleHits } : {}), ...(mode === 'full' || section === 'manual' ? {} : {
                 oldRanges: collectAiScopeSegments(pair.oldText),
                 newRanges: collectAiScopeSegments(pair.newText),
             }) }];

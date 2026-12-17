@@ -2,6 +2,7 @@
 import { splitTextRangeIntoSentences } from '../text/sentences.js';
 import { collectNonBodyRanges } from '../text/nonBody.js';
 import { collectAiScopeSegments } from '../aiRewrite/matching.js';
+import { refineProgramOperationsWithHits } from './wholeWord.js';
 
 export function escapeHtml(value = '') {
     return String(value)
@@ -400,10 +401,18 @@ export function renderDiffDocument(pairs, mode, { visibleSections = null } = {})
         || operation.type === 'equal'
         || sections.has(operation.section);
     const hasVisibleChange = operations => operations.some(operation => operation.type !== 'equal' && isVisible(operation));
-    const stageOperations = pairs.map(pair => ({
-        section: pair.section,
-        operations: getDifferencePairOperations(pair),
-    }));
+    const stageOperations = pairs.map(pair => {
+        const operations = getDifferencePairOperations(pair);
+        // 程序段有命中痕迹时折叠整词：整段查找词删除线 + 整段替换词，
+        // 公共字不再留 equal。坐标随文本同步，下游撤回无需改动。
+        // AI / 手改段无 ruleHits，保留字符级 diff。
+        return {
+            section: pair.section,
+            operations: pair.section === 'program' && Array.isArray(pair.ruleHits) && pair.ruleHits.length > 0
+                ? refineProgramOperationsWithHits(operations, pair.ruleHits)
+                : operations,
+        };
+    });
 
     if (mode === 'full') {
         // 全文模式把各阶段差异合成同一段正文：程序改动与用户手改不再各起一段。

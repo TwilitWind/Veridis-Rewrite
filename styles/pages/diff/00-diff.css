@@ -377,6 +377,14 @@
     box-sizing: border-box;
 }
 
+/* 一处改写只画一个复选框：del/ins 配对后，组内后续节点带 paired 标记，
+   隐藏其方框与勾号（下划线/删除线仍保留），避免一处出现两个勾选框。
+   组首个节点保留框，点击任一节点仍按 revert-item 整组切换。 */
+.blai-diff-pick-mode .blai-diff-change-paired::before,
+.blai-diff-pick-mode .blai-diff-change-paired::after {
+    display: none;
+}
+
 /* 勾选态用下划线标记，不用 outline 包裹：差异片段常在句中换行，
    outline 按盒模型逐行断开会割裂；下划线随文字逐行连续。del 保留删除线。 */
 .blai-diff-pick-mode .blai-diff-change-picked {

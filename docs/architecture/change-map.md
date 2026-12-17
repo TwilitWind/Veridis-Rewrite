@@ -13,6 +13,7 @@
 | 改 AI 改写调度 | `aiRewrite/runtime.js`；写回范围在 `matching.js`；终稿合并与 `chat/cleanse.js` 一起看 |
 | 改撤回算法 | 只改 `diff/revertMerge.js` |
 | 改撤回所选交互 / 性能 | `diff/pickRevert.js`（编号 + 采集索引）+ `diff/events/interactions.js`（计数缓存、apply 提交）+ `bindings.js`（勾选事件） |
+| 改改写显示粒度（整词 / 字符级） | `diff/wholeWord.js` 的 `refineProgramOperationsWithHits`（纯函数：用命中痕迹把字符级 del/ins 折叠成整词，文本与坐标同步扩展）；接入点 `diff/compare.js` 的 `renderDiffDocument`（compose 前只对 program 段折叠），命中痕迹由 `diff/events/core.js` 随 pair 传入 worker。无痕迹的 AI / 手改段保留字符级；撤回算法 `revertMerge.js` 不动——折叠后的坐标本就指向整词。一处一框在 `pickRevert.js` 的配对循环里给组内后续节点打 `blai-diff-change-paired`（`00-diff.css` 隐藏其复选框），计数按 revert-item id 去重 |
 | 改来源筛选 / 逐条定位 | `diff/state.js`（开关 / 多选 / 导航索引，会话内不持久化）+ `diff/events/interactions.js`（`syncDiffFilterState` 隐藏未选块、`navigateDiffItems` 跳转）+ `bindings.js`；块标记 `data-diff-section` 在 `compare.js`、DOM 在 `purifier-diff.html`。机制见 [mechanics.md](mechanics.md) |
 | 改改写项计数 / 来源图例 / 说明文字 | 计数 `diff/diffStats.js` 的 `collectDiffStats`（`interactions.js` 只回显）、投影 `diff/compare.js` 的 `projectDifferenceText`、非正文剔除 `text/nonBody.js` 的 `stripNonBody`、文案 / 图例 `diff/diffCopy.js` 的 `renderSourceLegend`（到 `#blai-diff-sources`，深度清理复用）；来源色 `--blai-diff-source-*`。口径见 [mechanics.md](mechanics.md) |
 | 改零命中空态文案 | `diff/emptyHint.js`（按 AI 开关与 AI 模式规则数给原因），由 `diff/events/core.js` 渲染；不要把长段说明塞回事件核心文件 |

@@ -43,10 +43,11 @@ export function createDiffInteractions({
 
 
     const syncDiffPickConfirmState = (countOverride) => {
-        // 传统计全表查询在几百条差异时每次勾选都要重扫；传入增量计数走缓存分支。
+        // 点击勾选走增量缓存；全量重算按 revert-item id 去重——一处改写的 del/ins
+        // 是同一项（一个复选框），数节点会把一处算成两处。
         const count = Number.isInteger(countOverride)
             ? countOverride
-            : $('#blai-diff-modal-content .blai-diff-change-picked').length;
+            : getVisibleRevertItems().filter(item => item.nodes.some(node => node.classList.contains('blai-diff-change-picked'))).length;
         $('#blai-diff-pick-confirm').prop('disabled', count === 0);
         $('#blai-diff-pick-hint').text(count > 0
             ? `已勾选 ${count} 个改写项`
