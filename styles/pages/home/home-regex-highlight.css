@@ -102,8 +102,10 @@
     color: var(--re-anchor) !important;
 }
 
+/* 分支符（简易的 , / 正则的 |）单独走 --re-alt，不再复用分组色：
+   简易语法只有 {} 分组、, 分支、*? 通配三类，分组和分支同色会让两色变一色（满屏紫的根因）。 */
 .blai-regex-tok--alternation {
-    color: var(--re-group) !important;
+    color: var(--re-alt) !important;
 }
 
 .blai-regex-tok--dot {

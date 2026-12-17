@@ -39,12 +39,13 @@
    深底时套用与墨夜/柔灰相同的深底档固定色，浅底沿用 palette 默认浅底档。
    纯 CSS 无法读取宿主底色做取反色，故借这个一次性判定的标记切表。 */
 .blai-scope[data-theme="auto"][data-scheme="dark"] {
-    --re-escape: #FB923C;
-    --re-class: #22D3EE;
-    --re-group: #C084FC;
-    --re-quant: #FB7185;
-    --re-anchor: #A3E635;
-    --re-error: #FB7185;
+    --re-escape: #D9A081;
+    --re-class: #4EC9B0;
+    --re-group: #6CB4E8;
+    --re-quant: #DCDCAA;
+    --re-anchor: #B5CEA8;
+    --re-alt: #5FB8C4;
+    --re-error: #F98D9A;
 }
 
 .blai-scope:is([data-theme="light"], [data-theme="warm"]) {
@@ -103,13 +104,16 @@
     /* 深底上滚动条拇指改为浅灰，否则黑色拇指在深卡上看不见。 */
     --blai-scrollbar-thumb-color: rgba(255, 255, 255, 0.3);
     --blai-scrollbar-thumb-hover-color: rgba(255, 255, 255, 0.46);
-    /* 深底档语法高亮：中明度饱和色，与浅灰正文拉开色相，对底色 4.5:1 以上。 */
-    --re-escape: #FB923C;
-    --re-class: #22D3EE;
-    --re-group: #C084FC;
-    --re-quant: #FB7185;
-    --re-anchor: #A3E635;
-    --re-error: #FB7185;
+    /* 深底档语法高亮：照 VSCode Dark Modern 取中明度的蓝 / 锈橙 / 青绿 / 麦黄，
+       对底色 4.5:1 以上即可，不用荧光高亮色（此前 Tailwind 400 级在深灰底上刺眼）。
+       --re-alt 为分支符专用色，与 group 蓝拉开。 */
+    --re-escape: #D9A081;
+    --re-class: #4EC9B0;
+    --re-group: #6CB4E8;
+    --re-quant: #DCDCAA;
+    --re-anchor: #B5CEA8;
+    --re-alt: #5FB8C4;
+    --re-error: #F98D9A;
     /* 深底上适当提高浓度，柔和不刺眼 */
     --blai-test-match-bg: rgba(230, 170, 60, 0.38);
 }
