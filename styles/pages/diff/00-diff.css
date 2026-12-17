@@ -872,10 +872,6 @@
     border-radius: var(--blai-radius-sm);
 }
 
-#blai-diff-mode-text {
-    display: none;
-}
-
 .blai-diff-actions-menu {
     width: min(var(--blai-size-220), 74vw);
 }

@@ -379,11 +379,8 @@
 #blai-diff-modal :is(.blai-diff-header-actions, .blai-diff-header-primary, .blai-diff-header-trailing) {
     gap: var(--blai-modal-head-control-gap);
 }
-/* 手机端顶栏只留「撤回所选/撤回」，全文模式收进 ⋮：顶栏隐藏、菜单保留镜像，避免两处重复。
-   菜单镜像项的显隐由 openDiffActionsMenu 按顶栏实际可见性处理，不在此用祖先选择器。 */
-#blai-diff-modal #blai-diff-mode-toggle {
-    display: none;
-}
+/* 阅读模式双端都固定在 ⋮ 菜单第一项，顶栏不再常驻；
+   撤回项的菜单镜像显隐由 openDiffActionsMenu 按顶栏实际可见性处理。 */
 }
 
 /* 桌面端：标题眼睛图标占一条左侧槽位，标题文字从同一竖线起。

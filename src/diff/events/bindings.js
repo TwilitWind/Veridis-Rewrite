@@ -128,6 +128,7 @@ export function bindDiffEventHandlers(core) {
         if (cycleDiffPreference('diffViewMode') === null) return;
         saveSettingsDebounced();
         syncDiffPreferenceMenuState();
+        closeDiffActionsMenu();
         refreshDiffViewer();
     });
 

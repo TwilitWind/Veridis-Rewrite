@@ -360,9 +360,10 @@
 }
 
 #blai-purifier-popup .blai-clean-group-caret {
-    width: var(--blai-size-14);
-    flex: 0 0 var(--blai-size-14);
-    font-size: var(--blai-fs-note);
+    width: var(--blai-icon-fs-action);
+    height: var(--blai-icon-fs-action);
+    flex: 0 0 var(--blai-icon-fs-action);
+    font-size: var(--blai-icon-fs-action);
     line-height: 1;
     text-align: center;
     color: var(--text-secondary);

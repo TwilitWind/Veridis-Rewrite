@@ -103,10 +103,9 @@ export function createDiffEventsCore() {
         const menu = $('#blai-diff-actions-menu').get(0);
         const toggle = $('#blai-diff-menu-toggle').get(0);
         if (!menu || !toggle) return;
-        // 顶栏有的功能不在 ⋮ 菜单里重复：镜像项按对应顶栏按钮的「真实可见性」决定显隐。
-        // 菜单会被 popover.js portal 到 body，CSS 祖先选择器失效，故在此运行时同步；
-        // 顶栏按钮的可见性同时受屏幕断点与状态（如 reverted 时隐藏全文模式）影响，
-        // 直接读 computed style 才能覆盖所有情况。
+        // 顶栏常驻的撤回项不在 ⋮ 菜单里重复：镜像项按对应顶栏按钮的「真实可见性」决定显隐。
+        // 阅读模式已固定为菜单第一项，不参与镜像；菜单会被 popover.js portal 到 body，
+        // CSS 祖先选择器失效，故顶栏镜像仍在此运行时同步。
         $('#blai-diff-actions-menu [data-blai-header-action]').each((_, item) => {
             const actionId = item.getAttribute('data-blai-header-action');
             const headerBtn = actionId ? document.getElementById(actionId) : null;
@@ -117,17 +116,17 @@ export function createDiffEventsCore() {
             // 若这里清空 style 会回退到基线而看不到，故放出时必须显式给 flex。
             item.style.display = headerVisible ? 'none' : 'flex';
 
-            // 镜像项文案跟随顶栏：撤回所选会切成「退出勾选」，模式按钮显示当前模式。
+            // 镜像项文案跟随顶栏：撤回所选会切成「退出勾选」。
             const labelId = item.getAttribute('data-blai-header-label');
             const text = labelId ? document.getElementById(labelId)?.textContent : null;
             const span = item.querySelector('span');
             if (span && text) span.textContent = text;
-            // 镜像项图标同样跟随顶栏：全文/片段切换后 ⋮ 里也要显示当前模式的图标。
+            // 镜像项图标同样跟随顶栏。
             const headerIcon = headerBtn?.querySelector('i');
             const itemIcon = item.querySelector('i');
             if (headerIcon && itemIcon) itemIcon.className = headerIcon.className;
         });
-        // 顶栏动作镜像与下方偏好项之间不加分隔线：手机端全文模式镜像本就是顶栏功能的延续。
+        // 顶栏动作镜像与下方偏好项之间不加分隔线，菜单保持一组连续动作。
         const divider = menu.querySelector('.blai-diff-menu-divider');
         if (divider) divider.style.display = 'none';
 
@@ -185,11 +184,11 @@ export function createDiffEventsCore() {
 
 
     const syncDiffModeToggleState = (mode) => {
-        // 与反馈界面的日期排序同一口径：按钮写当前状态，title 写点击后的动作。
+        // 阅读模式已统一收进 ⋮ 菜单第一项：菜单写当前状态，title 写点击后的动作。
         // 图标也跟随当前模式（全文=文件，片段=列表），不要再拿它表示「下一个模式」。
         const isFullMode = mode === 'full';
-        const currentText = isFullMode ? '全文模式' : '片段模式';
-        const nextTitle = isFullMode ? '点击切换为片段模式' : '点击切换为全文模式';
+        const currentText = isFullMode ? '阅读模式: 全文' : '阅读模式: 片段';
+        const nextTitle = isFullMode ? '点击切换为阅读模式: 片段' : '点击切换为阅读模式: 全文';
         $('#blai-diff-mode-text').text(currentText);
         $('#blai-diff-mode-icon').attr('class', isFullMode ? 'blai-ico blai-ico-file-text' : 'blai-ico blai-ico-list');
         $('#blai-diff-mode-toggle').attr('title', nextTitle).attr('aria-label', nextTitle);
@@ -266,7 +265,7 @@ export function createDiffEventsCore() {
         // 被手动编辑过的消息仍可撤回：未改动的区间回退到
         // 记录的 Original，用户自己的措辞则保留。
         $('#blai-diff-revert-toggle').attr('title', revertTitle).prop('disabled', !isReverted && !meta);
-        // 全文/片段模式常驻顶栏：撤回态没有差异可切换，置灰表示不可用，但按钮不消失。
+        // 阅读模式固定在 ⋮ 菜单首项：撤回态没有差异可切换，置灰表示不可用，但菜单项不消失。
         $('#blai-diff-mode-toggle').prop('disabled', isReverted);
     };
 

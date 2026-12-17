@@ -295,14 +295,20 @@
 :is(#blai-rule-edit-modal, #blai-subrule-edit-modal) {
     --blai-topbar-icon-inset: var(--blai-icon-action-inset);
 }
+/* 「漏斗 全部 ⌄」是文字组合，图标继续跟随 control 档；
+   其余纯图标按钮吃动作档，与全局纯图标按钮规则同源。 */
+#blai-rule-edit-modal .blai-edit-filter-trigger > i {
+    width: var(--blai-size-14);
+    text-align: center;
+}
 :is(
-    #blai-rule-edit-modal .blai-edit-filter-trigger,
     #blai-rule-edit-modal .blai-edit-pref-toggle,
     #blai-subrule-edit-modal .blai-subrule-pref-toggle,
     #blai-rule-edit-modal .blai-modal-close-x,
     #blai-subrule-edit-modal .blai-modal-close-x
 ) > i {
-    width: var(--blai-size-14);
+    width: var(--blai-icon-fs-action);
+    height: var(--blai-icon-fs-action);
     text-align: center;
 }
 :is(

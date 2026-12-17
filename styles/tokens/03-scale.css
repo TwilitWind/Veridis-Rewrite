@@ -59,9 +59,9 @@
   --blai-fs-sub: 14px;
   --blai-fs-title: 15px;
   --blai-fs-hero: 18px;
-  /* 弹窗顶栏控件：文字比正文小半档、图标比标题略大，
-     避免「标题已看清、右侧开关和叉号却像缩了一号」。 */
-  --blai-fs-control: 13px;
+  /* 弹窗顶栏控件：桌面与正文同档、手机保持同档；文字不再靠缩半档换空间。
+     线性图标的可见面积另有动作档补偿，不靠继续放大文字解决。 */
+  --blai-fs-control: 14px;
   --blai-fs-control-icon: 16px;
   /* 深度清理预览正文：连续长文按正文档读，双端同档 13px。
      不跟随手机 --blai-fs-body 的 +1px 放大，否则手机端比桌面大。 */
@@ -139,13 +139,17 @@
   /* 仅给无法改成 flex 的 inline 图标/复选框用的唯一 em 级基线补偿。
      flex 行会忽略 vertical-align，不受它影响；新代码优先把图标与文字放进 flex 行。 */
   --blai-icon-inline-shift: -0.125em;
-  /* UI 图标字号只有两档，看这两行就知道图标该取哪档，不必逐处试 font-size：
-     - follow（通用同字号）：图标跟随所在行文字，基类 .blai-ico 默认取这一档，绝大多数图标不用单独声明。
+  /* UI 图标尺寸按角色三档，不按图标名逐个列举：
+     - follow（通用同字号）：图标跟随所在行文字，基类 .blai-ico 默认取这一档，文字旁图标不用单独声明。
+     - action（动作 / 行尾档）：纯图标按钮与标签列表箭头、自绘下拉箭头用；见 --blai-icon-fs-action。
      - emphasis（导航强调）：只给「弹窗标题左侧返回箭头」「设置行右箭头（附加 / 生成参数）」两类 chevron，
        双端固定 18px。线性 chevron 笔画细、墨迹面积远小于中文实心字，几何同字号时视觉明显偏小
        （这是字形差异、不是字号设错），按「图标比同行文字大一圈」的光学补偿惯例放大一档。
        垂直对齐仍走 icon-row 的 align / line-height token，不靠基线补偿。 */
   --blai-icon-fs-follow: 1em;
+  /* 动作/行尾档：纯图标按钮与行尾提示箭头用，按线性图标墨迹面积补偿。
+     不是新的文字字号档，数值仍取自 --blai-fs-control-icon（桌面 16 / 手机 18）。 */
+  --blai-icon-fs-action: var(--blai-fs-control-icon);
   --blai-icon-fs-emphasis: var(--blai-fs-hero);
   --blai-ring-inset: inset 0 0 0 var(--blai-border-1); /* 1px 内描边环，颜色由使用处叠加 */
   --blai-ring-focus: 0 0 0 var(--blai-border-1); /* 焦点环统一 1px、画在边框外侧不占内容区；避免 inset 时多出的宽度压进文字 */

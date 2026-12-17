@@ -7,7 +7,7 @@ import { defaultSettings, extensionName, diffFontSizeLabels, diffParagraphGapOpt
 import { DIFF_GAP_LABELS } from '../diff/typography.js';
 import { getAppContext } from '../host/appContext.js';
 
-const VIEW_MODE_LABELS = { snippet: '片段模式', full: '全文模式' };
+const VIEW_MODE_LABELS = { snippet: '阅读模式: 片段', full: '阅读模式: 全文' };
 
 /** 从设置读回四项归一化值；缺键时按深度清理自己的默认值补齐并写回内存。 */
 export function readDeepCleanPreviewPreferences() {

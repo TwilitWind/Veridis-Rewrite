@@ -545,7 +545,8 @@
 }
 
 #blai-purifier-popup :is(.blai-home-card-menu-toggle, .blai-home-card-pencil, .blai-home-card-risk) > i {
-    width: var(--blai-size-14);
+    width: var(--blai-icon-fs-action);
+    height: var(--blai-icon-fs-action);
     text-align: center;
 }@media (hover: hover) {
 

@@ -280,7 +280,8 @@
 }
 
 #blai-edit-subrules-container .blai-subrule-action-btn > i {
-    width: var(--blai-size-14);
+    width: var(--blai-icon-fs-action);
+    height: var(--blai-icon-fs-action);
     text-align: center;
 }@media (hover: hover) {
 

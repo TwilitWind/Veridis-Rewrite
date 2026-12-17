@@ -162,8 +162,9 @@
 }
 
 #blai-purifier-popup .blai-clean-tag-action > i {
-    width: var(--blai-size-14);
-    font-size: var(--blai-fs-control);
+    width: var(--blai-icon-fs-action);
+    height: var(--blai-icon-fs-action);
+    font-size: var(--blai-icon-fs-action);
     line-height: 1;
     text-align: center;
     pointer-events: none;
