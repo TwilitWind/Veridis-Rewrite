@@ -35,10 +35,12 @@
    下拉触发器按下若铺色，会在最外层焦点框内冒出一层与字段底色不同的亮块。
    日志/提交反馈四个标签只靠强调色文字 + 指示条表达选中，按下不铺高亮底：
    [data-feedback-view] 是前三个标签，[data-feedback-mobile-view] 是第四个「提交反馈」。
-   滑动开关 [class*="switch"] 不铺按压底色：它只要滑块位移动画，底色由轨道自身表达。 */
-#blai-purifier-popup button:not(:disabled):not(.accent):not([class*="primary"]):not(.blai-danger-btn):not(.blai-clean-danger-button):not(.is-danger):not([class*="--danger"]):not(.is-active):not([aria-pressed="true"]):not([class*="switch"]):not(.nav-item):not(.rail-btn):not([data-feedback-view]):not([data-feedback-mobile-view]):not(.blai-ai-compound-control .blai-ai-icon-button):not(.blai-ai-key-control .blai-ai-embedded-button):not(.blai-native-select-trigger):not(.blai-ai-additional-open):not(.blai-ai-generation-open):active,
+   滑动开关 [class*="switch"] 不铺按压底色：它只要滑块位移动画，底色由轨道自身表达。
+   处理方式分段选择器 .blai-subrule-rewrite-option 同理：选中态由底层滑块平移表达，
+   按压不再铺高亮底，否则手机端点按会在滑块上冒出一块突兀的中性色。 */
+#blai-purifier-popup button:not(:disabled):not(.accent):not([class*="primary"]):not(.blai-danger-btn):not(.blai-clean-danger-button):not(.is-danger):not([class*="--danger"]):not(.is-active):not([aria-pressed="true"]):not([class*="switch"]):not(.blai-subrule-rewrite-option):not(.nav-item):not(.rail-btn):not([data-feedback-view]):not([data-feedback-mobile-view]):not(.blai-ai-compound-control .blai-ai-icon-button):not(.blai-ai-key-control .blai-ai-embedded-button):not(.blai-native-select-trigger):not(.blai-ai-additional-open):not(.blai-ai-generation-open):active,
 #blai-purifier-popup .field.blai-proxy-field:not(.is-disabled):not(.is-active):active,
-.blai-modal-shell button:not(:disabled):not(.accent):not([class*="primary"]):not(.blai-danger-btn):not(.is-danger):not([class*="--danger"]):not(.is-active):not([aria-pressed="true"]):not([class*="switch"]):active,
+.blai-modal-shell button:not(:disabled):not(.accent):not([class*="primary"]):not(.blai-danger-btn):not(.is-danger):not([class*="--danger"]):not(.is-active):not([aria-pressed="true"]):not([class*="switch"]):not(.blai-subrule-rewrite-option):active,
 #blai-purifier-popup .blai-global-icon-button:active,
 #blai-purifier-popup .blai-home-dataset-actions button:active,
 #blai-purifier-popup .blai-home-toolbar-button:active,
@@ -68,9 +70,10 @@
 }
 
 /* 选中项的点击反馈：同色加深，不用中性底覆盖持续态。
-   四个日志/提交反馈标签不参与：选中态只用强调色文字 + 指示条，按下不铺色块。 */
+   四个日志/提交反馈标签不参与：选中态只用强调色文字 + 指示条，按下不铺色块。
+   分段选择器 .blai-subrule-rewrite-option 也不参与：选中态由滑块表达，按压不铺高亮底。 */
 :is(#blai-purifier-popup, .blai-modal-shell, #blai-tour-layer, .blai-portal-menu, .blai-native-select-menu)
-    :is([aria-pressed="true"], .is-active, [aria-selected="true"]):not([class*="switch"]):not(.nav-item):not([data-feedback-view]):not([data-feedback-mobile-view]):not(:disabled):active {
+    :is([aria-pressed="true"], .is-active, [aria-selected="true"]):not([class*="switch"]):not(.blai-subrule-rewrite-option):not(.nav-item):not([data-feedback-view]):not([data-feedback-mobile-view]):not(:disabled):active {
     background-color: var(--blai-state-selected-active-bg) !important;
 }
 

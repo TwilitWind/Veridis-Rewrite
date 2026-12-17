@@ -5,10 +5,11 @@
 .blai-regex-input-wrap {
     position: relative;
     display: block;
-    /* 查找框的边框画在外壳上，不画在 textarea 上：textarea 与高亮层必须都无边框、
-       padding 相同，彩色字才能与光标逐像素对齐。外壳边框在两层之外，不改变文字起点；
-       圆角取与 textarea 同一档，二者边缘重合。 */
-    border: var(--blai-field-border);
+    /* 无常驻边框：与其他编辑弹窗输入框一致，只有底色 + 聚焦焦点环表达字段。
+       textarea 与高亮层都无边框、padding 相同（见下方规则），彩色字与光标逐像素对齐；
+       焦点反馈由 textarea 的 --blai-ring-focus 焦点环承担，不依赖这里的描边。
+       css-frame-guard: allow —— 与 home-rule-dialogs-detail.css 的弹窗输入框去边框同源。 */
+    border: 0;
     border-radius: var(--blai-control-radius);
     box-sizing: border-box;
 }

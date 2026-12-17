@@ -139,7 +139,12 @@ function openPluginDialog({ title = '提示', message, value = null, placeholder
         // click + touchend 双通道：部分手机 WebView 的合成 click 会丢失，
         // 触摸时 touchend 先到即生效；settled 保证两个事件只处理一次。
         // 用显式 data 判定结果，不靠样式类反推：样式变化不能再改变按钮行为。
-        $actions.on('click touchend', 'button', function () {
+        // 关键：touchend 分支必须 preventDefault 掐断浏览器随后合成的那次 click。
+        // 本按钮经 close() 同步移除（fadeOutThen 的 done 立即执行），若不拦截，
+        // 合成 click 会落到原坐标下方的卡片 / 铅笔按钮上，误开别的分组编辑界面——
+        // 这是「点删除却打开了另一分组编辑框」的根因。触摸通道接管后本就不再需要合成 click。
+        $actions.on('click touchend', 'button', function (event) {
+            if (event.type === 'touchend') event.preventDefault();
             const isOk = $(this).attr('data-dialog-result') === 'ok';
             if (!isOk) return close(value === null ? false : null);
             close(value === null ? true : String($input.val() || ''));
