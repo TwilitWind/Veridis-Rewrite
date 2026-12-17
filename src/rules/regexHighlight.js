@@ -192,15 +192,17 @@ function buildBracketPairMap(text) {
 
 /**
  * 光标贴着括号任意一侧时，返回这一对括号两个符号各自的下标（start/end 仍是小者/大者，
- * 但只表示这两个符号，不表示它们之间的文本）。
- * 光标优先取左侧字符（即点在某符号右侧），再取右侧字符（点在某符号左侧）。
+ * 但只表示这几个符号，不表示它们之间的文本）。
+ * 光标优先取右侧字符（点在某符号左侧，如 `(2)` 的 `(` 左边），再退回左侧字符。
+ * 右侧优先是为了处理相邻符号 `](`：光标落在两者之间时，`(` 才是用户刚点的括号，
+ * 若先取左侧会把 `[]` 高亮成「光标在英文括号却高亮方括号」的错觉。
  */
 export function findBracketPairAt(source, caret) {
     const text = String(source ?? '');
     const position = Number(caret);
     if (!Number.isInteger(position) || position < 0 || position > text.length) return null;
     const pairs = buildBracketPairMap(text);
-    for (const index of [position - 1, position]) {
+    for (const index of [position, position - 1]) {
         if (index < 0 || index >= text.length) continue;
         const partner = pairs.get(index);
         if (partner === undefined) continue;

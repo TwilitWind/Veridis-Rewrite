@@ -118,12 +118,14 @@
 
 /* 括号配对标记：光标贴着 []、()、{} 任一侧时，只给这一对括号符号加下划线。
    旧写法铺绿底 + 绿描边， symbol 固有色被底色冲淡、描边又糊住边界，两套颜色打架看不清；
-   改成一条中性下划线——符号固有色保留、配对关系一眼可见，且 text-decoration 不改盒模型，
-   不影响高亮层与输入框的逐像素对齐。 */
+   改成一条下划线——符号固有色保留、配对关系一眼可见，且 text-decoration 不改盒模型，
+   不影响高亮层与输入框的逐像素对齐。
+   线色走专用 --re-pair-underline（不复用焦点环，深底更亮），厚度 2px 而非 1px：
+   1px 淡线在密集正则里几乎看不见，2px 高对比线才够醒目；仍不加底纹。 */
 .blai-regex-bracket-pair {
     text-decoration: underline;
-    text-decoration-color: var(--blai-border-highlight);
-    text-decoration-thickness: var(--blai-border-1);
+    text-decoration-color: var(--re-pair-underline);
+    text-decoration-thickness: var(--blai-border-2);
     text-underline-offset: var(--blai-space-3);
 }
 
