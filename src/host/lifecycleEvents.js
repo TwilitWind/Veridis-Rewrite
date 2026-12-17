@@ -7,6 +7,7 @@ import {
     performIncrementalCleanse,
 } from '../chat/cleanse.js';
 import { diffRuntimeState, refreshDiffViewer, resetDiffRuntimeState } from '../diff/state.js';
+import { injectDiffButtons } from '../diff/view.js';
 import { isAssistantMessage } from '../diff/tracking.js';
 import { getMessageIndexFromEvent, setCurrentSwipeText } from '../chat/messageBranch.js';
 import { clearMessageDiffMeta, deleteMessageDiffSwipe, getMessageDiffMeta, isMessageDiffReverted } from '../diff/messageMeta.js';
@@ -234,18 +235,27 @@ export function bindHostLifecycleEvents() {
         if (typeof eventSource.makeFirst === 'function') eventSource.makeFirst(event_types.STREAM_TOKEN_RECEIVED, onStreamTokenReceived);
         else eventSource.on(event_types.STREAM_TOKEN_RECEIVED, onStreamTokenReceived);
     }
+    // 生成结束/失败/手动停止后，尾部行的显隐类可能已被宿主改完但没触发观察器；
+    // 统一在下一帧重投一次入口，避免流式期间遗留的旧绝对坐标（压住 1/1 或浮在代码块上）。
+    const reinjectDiffButtonsAfterGeneration = () => {
+        const reinject = () => injectDiffButtons();
+        if (typeof globalThis.requestAnimationFrame === 'function') globalThis.requestAnimationFrame(reinject);
+        else globalThis.setTimeout?.(reinject, 0);
+    };
     if (event_types.GENERATION_ENDED) eventSource.on(event_types.GENERATION_ENDED, (postOperationChatLength) => {
         streamingRuntimeState.isStreamingGeneration = false;
         recordAiRewriteRuntimeDebug('generation-ended-observed', {
             postOperationChatLength: Number.isInteger(postOperationChatLength) ? postOperationChatLength : null,
             generationId: generationLifecycle.getActive()?.generationId || '',
         });
+        reinjectDiffButtonsAfterGeneration();
     });
     if (event_types.GENERATION_STOPPED) eventSource.on(event_types.GENERATION_STOPPED, () => {
         streamingRuntimeState.isStreamingGeneration = false;
         recordAiRewriteRuntimeDebug('generation-stopped-observed', {
             generationId: generationLifecycle.getActive()?.generationId || '',
         });
+        reinjectDiffButtonsAfterGeneration();
     });
     const onMessageReceived = (messageId, hostGenerationType) => {
         const { chat } = getAppContext();

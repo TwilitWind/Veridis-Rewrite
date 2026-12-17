@@ -33,7 +33,11 @@ function collectDiffButtonIndex(messageNode, retainedDiffIndices, touchedMessage
 
 export function initDomObserver({ injectDiffButtons }) {
     const chatObserver = new MutationObserver((mutations) => {
-        if (isPurifying || streamingRuntimeState.isStreamingGeneration === true) return;
+        if (isPurifying) return;
+        // 流式生成期间宿主会切换 last_mes / swipes_visible 等类，这正是尾部入口在
+        // 「原生行 / 独立行」之间切换的依据；此时只放行这些 class 变化，新增节点
+        // 的常规投影仍等生成结束，避免和流式正文抢 DOM。
+        const placementOnly = streamingRuntimeState.isStreamingGeneration === true;
 
         const retainedDiffIndices = new Set(getLatestTrackableDiffIndices());
         const touchedMessageIndices = new Set();
@@ -41,14 +45,16 @@ export function initDomObserver({ injectDiffButtons }) {
         try {
             for (let mi = 0; mi < mutations.length; mi++) {
                 const m = mutations[mi];
-                for (let ni = 0; ni < m.addedNodes.length; ni++) {
-                    const node = m.addedNodes[ni];
-                    if (node.nodeType === 1) {
-                        const messageNodes = [];
-                        collectMessageNodes(node, messageNodes);
-                        messageNodes.forEach((mesNode) => {
-                            collectDiffButtonIndex(mesNode, retainedDiffIndices, touchedMessageIndices);
-                        });
+                if (!placementOnly) {
+                    for (let ni = 0; ni < m.addedNodes.length; ni++) {
+                        const node = m.addedNodes[ni];
+                        if (node.nodeType === 1) {
+                            const messageNodes = [];
+                            collectMessageNodes(node, messageNodes);
+                            messageNodes.forEach((mesNode) => {
+                                collectDiffButtonIndex(mesNode, retainedDiffIndices, touchedMessageIndices);
+                            });
+                        }
                     }
                 }
                 // 宿主用 .mes 上的 last_mes / swipes_visible / last_swipe 控制原生尾部行显隐。

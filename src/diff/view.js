@@ -22,6 +22,12 @@ function isEffectivelyVisible(element) {
     return rect.width > 0 && rect.height > 0;
 }
 
+function hasLayoutBox(element) {
+    if (!element) return false;
+    const rect = element.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0;
+}
+
 /**
  * 原生尾部行的实际锚点。
  * 横向仍让开分支计数（1/3 与 99/99 共用同一套算法），
@@ -30,9 +36,13 @@ function isEffectivelyVisible(element) {
 function resolveNativeBottomAnchors(swipeBlock) {
     const arrow = swipeBlock?.querySelector('.swipe_right');
     const counter = swipeBlock?.querySelector('.swipes-counter');
-    const horizontal = isEffectivelyVisible(counter) ? counter : (isEffectivelyVisible(arrow) ? arrow : null);
-    if (!horizontal) return null;
-    const vertical = isEffectivelyVisible(arrow) ? arrow : horizontal;
+    // 先按原生行是否真的可见决定「同排 / 独立行」。
+    if (!isEffectivelyVisible(counter) && !isEffectivelyVisible(arrow)) return null;
+    // 同排时水平锚点固定用分支计数：宿主淡出计数时仍保留它的布局盒，
+    // 回退到箭头会让按钮压在 1/1 上（箭头与计数并不左右对齐）。
+    const horizontal = hasLayoutBox(counter) ? counter : (hasLayoutBox(arrow) ? arrow : null);
+    const vertical = hasLayoutBox(arrow) ? arrow : horizontal;
+    if (!horizontal || !vertical) return null;
     return { horizontal, vertical };
 }
 
