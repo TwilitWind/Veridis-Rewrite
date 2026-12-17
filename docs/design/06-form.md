@@ -19,8 +19,9 @@
 - 间距用 4px 主档 + 2px 半档（1/2/3/5/6/7/9/10/11/13/14/15/17/18/22/26 等已在 `03-scale.css` 登记），不批量改成 4 的倍数，避免牵动既有视觉。
 - 小数 px 只保留对抗宿主样式的必要值（如 1.5px 描边、0.51px DPR 补偿）；改动前先看相邻注释，不因「规范」直接删。
 - 滚动条默认隐藏但保留滚动：由 `--blai-scrollbar-mode` / `--blai-scrollbar-display` 统一关闭，只有代码块与长列表保留可见条；保留可见时尺寸走 `--blai-scrollbar-size`，内缩走 `--blai-scrollbar-inset`（滚动方向两端）与 `--blai-scrollbar-inset-edge`（侧向贴轨道），真值以 `styles/tokens/01-palette.css` 为准，不在文档写死像素。桌面只在悬停对应容器时显示；圆角盒里的滚动条按容器圆角裁剪端角。
-- 删除 / 解除绑定 / 移除模型 / 永久清空日志这类破坏性动作按控件形态分三种表达，别让一排无底色图标里冒出一块红底：
-  - **文字主按钮**（确认框「删除」、首页批量删除）：底色 `--blai-state-danger-solid-bg`，按下 `--blai-state-danger-solid-active-bg`，文字与图标 `--danger-contrast`，`border:0`。红底必须写在基础态，不能只写红字或只放进 `@media (hover:hover)`，否则触屏 `hover:none` 会退化成透明底描边。
-  - **纯图标按钮**（API 预设删除、手动模型移除、绑定解除、日志 / 模型返回 / 诊断清空）：背景透明，只把图标染 `var(--status-danger)`，hover / active 走中性反馈；同排图标都没底色时不要铺红底。
-  - **菜单项**（更多 / 下拉 / 右键菜单里的删除项）：文字与图标用 `var(--status-danger)`，背景保持透明、与同组动作同高；hover / active 沿用普通菜单的中性反馈，不铺红底、不画边框。
+- 删除 / 解除绑定 / 移除模型 / 永久清空日志这类破坏性动作，**按控件形态分三类，别按「是不是删除」分**。判据是形态：一排同类图标里冒出一块红底就是错的；文字主按钮红底没生效多半是被高特异性规则盖了。
+  - **文字主按钮 → 红底无边框白字**：确认框「删除」、首页批量删除。底色 `--blai-state-danger-solid-bg`，按下 `--blai-state-danger-solid-active-bg`，文字与图标 `--danger-contrast`，`border:0`。红底必须写在基础态，不能只写红字或只放进 `@media (hover:hover)`，否则触屏 `hover:none` 会退化成透明底描边。
+  - **纯 UI 图标 → 透明底 + 红图标**：API 预设删除、手动模型移除、绑定解除、日志 / 模型返回 / 诊断清空。背景透明，只把图标染 `var(--status-danger)`，hover / active 走中性反馈；同排图标都没底色时绝不铺红底，别鹤立鸡群。
+  - **菜单删除项 → 红字透明底**：更多 / 规则 / 子规则 / 标签 / 分组 / API 预设菜单里的删除项。文字与图标用 `var(--status-danger)`，背景保持透明、与同组动作同高；hover / active 沿用普通菜单的中性反馈，不铺红底、不画边框。
   - 输入框清空、搜索关键词清空这类非破坏性动作不按危险样式处理。
+  - 两个高频覆盖坑（改这类样式先查）：`03-toasts.css` 的 `:is(...#id...) :is(.blai-secondary-btn, .blai-primary-btn)` 盖确认框红底、`home-toolbar.css` 的 `.blai-home-batch-actions button` 盖批量删除红底。修法是给 danger 按钮补同结构 + 类、或让通用规则 `:not()` 排除它，不用 `!important` 或逐条豁免。语义色与落点详见插件 `AGENTS.md`「删除 / 危险控件样式三分法」。
