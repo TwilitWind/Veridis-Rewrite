@@ -163,10 +163,19 @@ async function checkForUpdates() {
             kind = 'formal';
             note = String(remoteManifest?.update_note || '').trim();
         } else {
-            const localSha = String(updateContext.versionInfo?.currentCommitHash || '').trim();
-            const remoteSha = await readRemoteMainCommitSha();
-            const comparable = /^[0-9a-f]{40}$/.test(localSha) && /^[0-9a-f]{40}$/.test(remoteSha);
-            const isLatest = !comparable || localSha === remoteSha;
+            // 版本号一致即视为最新。仅当额外的 GitHub ref 请求成功、且两端
+            // commit sha 都是完整 40 位且不同时，才降级判为 minor（同版本补提交）。
+            // 该请求是非必需的增强比对：限流 / 断网 / 证书失败都不能让"已是最新版本"
+            // 变成"检查更新失败"——这正是用户看到的现象。
+            let isLatest = true;
+            try {
+                const localSha = String(updateContext.versionInfo?.currentCommitHash || '').trim();
+                const remoteSha = await readRemoteMainCommitSha();
+                const comparable = /^[0-9a-f]{40}$/.test(localSha) && /^[0-9a-f]{40}$/.test(remoteSha);
+                if (comparable) isLatest = localSha === remoteSha;
+            } catch (error) {
+                logger.warn('[Veridis Update] Commit sha comparison skipped.', error);
+            }
             kind = isLatest ? 'latest' : 'minor';
             note = String((isLatest ? manifest : remoteManifest)?.update_note || '').trim();
         }
@@ -192,9 +201,11 @@ async function checkForUpdates() {
         if (confirmed) await updateAndReload();
     } catch (error) {
         logger.error('[Veridis Update] Failed to check for updates.', error);
-        statusMessage = '检查更新失败，请稍后重试。';
+        // 检查更新失败只影响"能否读到远端版本"，不代表插件异常；文案说清这一点，
+        // 不再用笼统的"检查更新失败"吓人（当前版本始终照常显示，见 localVersion）。
+        statusMessage = '暂时无法连接更新源，请稍后重试';
         projectToolsVersion();
-        showToast('检查更新失败，请稍后重试。', undefined, 'error');
+        showToast('暂时无法连接更新源，请稍后重试', undefined, 'error');
     } finally {
         checkInFlight = false;
         projectToolsVersion();

@@ -12,11 +12,11 @@
     align-items: center;
     /* 预设 / 操作 / 工具三段只用留白分组，不画竖线；组间距离走父级 gap。 */
     gap: var(--blai-space-16);
-    /* 上留白由 layouts/01-responsive.css 的 --blai-head-row-gap 表达；下方留白走
-       --blai-head-bottom-gap，与日志顶栏共用一档，批量行也跟着这条撑开。
-       左右与下方规则卡的 --blai-canvas-pad 同线。 */
+    /* 上留白由 layouts/01-responsive.css 的 --blai-head-row-gap 表达；左右与规则卡同线。
+       下方 padding-bottom 由下方同选择器规则归零：顶栏到卡片间距只由卡片 margin-top
+       承担，避免两段在 sticky + grid 下互相抵消（用户反馈贴太近）。 */
     padding-inline: var(--blai-canvas-pad);
-    padding-bottom: var(--blai-head-bottom-gap);
+    padding-bottom: 0;
     /* 与卡片同为 --bg-surface，滚动时两者会糊成一片；用一条极淡底边划出边界。 */
     border: 0;
     border-bottom: var(--blai-border-1) solid var(--border-color);
@@ -135,10 +135,11 @@
         flex-direction: column;
         align-items: stretch;
         gap: 0;
-        /* 上留白由 01-responsive.css 的 --blai-head-row-gap 表达，下方走
-           --blai-head-bottom-gap（手机 10px），第二行 / 批量行不再贴边。 */
+        /* 上留白由 01-responsive.css 的 --blai-head-row-gap 表达；下方间距统一由
+           卡片容器 .blai-home-rules 的 padding-top(--blai-canvas-pad=12px) 承担，
+           与 AI 页同档，避免 sticky + grid 下的 margin/padding 塌陷。 */
         padding-inline: var(--blai-canvas-pad);
-        padding-bottom: var(--blai-head-bottom-gap);
+        padding-bottom: 0;
     }
 
     /* 手机恢复两行：row 重新成为布局盒，不再被桌面的 contents 摊平。 */

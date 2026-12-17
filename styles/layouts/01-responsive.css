@@ -66,7 +66,9 @@
     gap: var(--blai-panel-gap);
 }
 
-/* 首页规则卡与顶栏之间的缝隙走 token；反馈页留白由自身两栏主体的 canvas-pad 负责。 */
+/* 首页规则卡与顶栏之间的缝隙走 token；反馈页留白由自身两栏主体的 canvas-pad 负责。
+   上间距由卡片 margin-top(--blai-canvas-pad) 与顶栏 padding-bottom 二选一承担：
+   下方首页顶栏专用规则把 padding-bottom 归零，避免两段在 sticky+grid 下互相抵消。 */
 #blai-purifier-popup .blai-home-page .blai-home-rules {
     margin: var(--blai-canvas-pad) !important;
 }
@@ -169,8 +171,12 @@
    overview / feedback 页归零，避免两段 padding 相加。其它页全局头不动。 */
 #blai-purifier-popup :is(.blai-home-page .blai-home-topbar, .blai-feedback-page .blai-feedback-workspace-header) {
     padding-top: var(--blai-head-row-gap);
-    /* 末行（首页第二行 / 批量行、日志标签行）到正文的统一下方留白，
-       双页同源，手机由 --blai-head-bottom-gap 自带 10px 覆盖，不再贴边。 */
+}
+
+/* 末行到正文的下方留白：反馈页顶栏与日志标签行同源，走 --blai-head-bottom-gap；
+   首页顶栏不在此列——它的下方间距由卡片 .blai-home-rules 的 margin-top 单一承担
+   （--blai-canvas-pad，与 AI 页同档）。两段都留会在 sticky + grid 下互相抵消成 3px。 */
+#blai-purifier-popup .blai-feedback-page .blai-feedback-workspace-header {
     padding-bottom: var(--blai-head-bottom-gap);
 }
 

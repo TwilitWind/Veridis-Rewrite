@@ -490,7 +490,8 @@ body.blai-mode-sheet-open{overflow: hidden}
 #blai-purifier-popup .blai-global-header{border: 0;border-bottom: var(--blai-border-1) solid var(--blai-border-soft);box-shadow: none}
 #blai-purifier-popup:is([data-active-page="overview"],[data-active-page="feedback"]) .blai-global-header{border-bottom: 0;padding-bottom: var(--blai-space-0)}
 #blai-purifier-popup .blai-home-page .blai-home-topbar,#blai-purifier-popup .blai-feedback-page .blai-feedback-workspace-header{border-radius: 0;border-bottom: var(--blai-border-1) solid var(--blai-border-soft);box-shadow: none}
-#blai-purifier-popup :is(.blai-home-page .blai-home-topbar,.blai-feedback-page .blai-feedback-workspace-header){padding-top: var(--blai-head-row-gap);padding-bottom: var(--blai-head-bottom-gap)}
+#blai-purifier-popup :is(.blai-home-page .blai-home-topbar,.blai-feedback-page .blai-feedback-workspace-header){padding-top: var(--blai-head-row-gap)}
+#blai-purifier-popup .blai-feedback-page .blai-feedback-workspace-header{padding-bottom: var(--blai-head-bottom-gap)}
 #blai-purifier-popup .blai-home-page .blai-home-rules{border-radius: var(--blai-radius-14)}
 #blai-purifier-popup .blai-feedback-page .blai-feedback-workspace{padding: 0;border-radius: 0;background: transparent;box-shadow: none}
 #blai-purifier-popup .blai-feedback-page .blai-feedback-workspace-header{background: var(--bg-surface)}
@@ -884,7 +885,7 @@ body.blai-mode-sheet-open{overflow: hidden}
 #blai-rule-transfer-modal{inset: 0;width: 100vw;height: var(--blai-viewport-h);padding: max(var(--blai-space-20),env(safe-area-inset-top)) max(var(--blai-space-20),env(safe-area-inset-right)) max(var(--blai-space-20),env(safe-area-inset-bottom)) max(var(--blai-space-20),env(safe-area-inset-left));align-items: center;justify-content: center;background: color-mix(in srgb,var(--text-main) 38%,transparent);box-sizing: border-box}
 #blai-rule-transfer-modal>.blai-transfer-content{width: 100%;max-width: var(--blai-dialog-w);max-height: calc(var(--blai-viewport-h) - var(--blai-size-40));border: var(--blai-border-1) solid var(--border-color);border-radius: var(--blai-radius-lg);background: var(--bg-surface);box-shadow: var(--blai-dialog-shadow);box-sizing: border-box}}
 @media (min-width: 601px){#blai-rule-transfer-modal{padding: clamp(var(--blai-space-24),4vw,var(--blai-space-44));align-items: center;justify-content: center}}
-#blai-purifier-popup .blai-home-topbar{position: sticky;top: 0;z-index: var(--blai-z-inner-raised);min-width: 0;display: flex;flex-wrap: wrap;align-items: center;gap: var(--blai-space-16);padding-inline: var(--blai-canvas-pad);padding-bottom: var(--blai-head-bottom-gap);border: 0;border-bottom: var(--blai-border-1) solid var(--border-color);border-radius: 0;background: var(--bg-surface);box-shadow: none}
+#blai-purifier-popup .blai-home-topbar{position: sticky;top: 0;z-index: var(--blai-z-inner-raised);min-width: 0;display: flex;flex-wrap: wrap;align-items: center;gap: var(--blai-space-16);padding-inline: var(--blai-canvas-pad);padding-bottom: 0;border: 0;border-bottom: var(--blai-border-1) solid var(--border-color);border-radius: 0;background: var(--bg-surface);box-shadow: none}
 #blai-purifier-popup.blai-is-batch-mode .blai-home-topbar{row-gap: var(--blai-space-8)}
 #blai-purifier-popup .blai-home-topbar-row{display: contents}
 #blai-purifier-popup .blai-home-topbar .blai-home-preset-select{height: var(--blai-size-30);margin: 0 !important;padding: 0 var(--blai-space-8);min-width: 0;border-radius: var(--blai-highlight-radius)}
@@ -901,7 +902,7 @@ body.blai-mode-sheet-open{overflow: hidden}
 #blai-purifier-popup .blai-home-topbar .blai-home-toolbar-actions{margin-left: auto;flex-wrap: nowrap}
 @media (min-width: 601px) and (max-width: 900px){#blai-purifier-popup .blai-home-topbar{gap: var(--blai-space-8)}}
 @media (min-width: 601px) and (max-width: 780px){#blai-purifier-popup .blai-home-topbar .blai-home-preset-field{width: auto;flex: 0 1 auto;max-width: min(var(--blai-size-280),40vw)}}
-@media (max-width: 600px){#blai-purifier-popup .blai-home-topbar{display: flex;flex-direction: column;align-items: stretch;gap: 0;padding-inline: var(--blai-canvas-pad);padding-bottom: var(--blai-head-bottom-gap)}
+@media (max-width: 600px){#blai-purifier-popup .blai-home-topbar{display: flex;flex-direction: column;align-items: stretch;gap: 0;padding-inline: var(--blai-canvas-pad);padding-bottom: 0}
 #blai-purifier-popup .blai-home-topbar-row{display: flex}
 #blai-purifier-popup .blai-home-topbar-row-primary{display: grid;grid-template-columns: minmax(0,1fr) auto;align-items: center;gap: var(--blai-space-6) var(--blai-space-6)}
 #blai-purifier-popup .blai-home-topbar-main{display: contents}
