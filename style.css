@@ -2425,4 +2425,5 @@ body.blai-mode-sheet-open{overflow: hidden}
 #blai-purifier-popup .blai-home-topbar #blai-legacy-purifier-warning{flex: 0 0 auto;width: 100%}
 #blai-purifier-popup .blai-home-batch-panel{flex: 1 0 100%;width: 100%;padding: 0 var(--blai-canvas-pad);box-sizing: border-box}
 #blai-purifier-popup .blai-home-batch-actions{justify-content: center}}
+@media (max-width: 600px){:is(#blai-rule-edit-modal .blai-edit-modal-body,#blai-subrule-edit-modal .blai-subrule-modal-body).blai-keyboard-open{padding-bottom: var(--blai-keyboard-scroll-pad,var(--blai-keyboard-inset,0px))}}
 /*# sourceMappingURL=style.css.map */
