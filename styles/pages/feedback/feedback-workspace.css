@@ -100,7 +100,11 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--blai-size-360);
     gap: var(--blai-panel-gap);
+    /* 顶栏下留白原垫在 header 的 padding-bottom（--blai-head-bottom-gap），
+       那会让分隔线落在标签指示条下方、形成双线；现把同一段留白挪到这里，
+       分隔线得以上移到指示条处，正文相对视口的位置保持不变。 */
     padding: var(--blai-canvas-pad);
+    padding-top: calc(var(--blai-canvas-pad) + var(--blai-head-bottom-gap));
 }
 
 #blai-feedback-workspace .blai-feedback-workspace-header span {

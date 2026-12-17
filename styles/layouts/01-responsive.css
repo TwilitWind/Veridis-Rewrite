@@ -173,11 +173,15 @@
     padding-top: var(--blai-head-row-gap);
 }
 
-/* 末行到正文的下方留白：反馈页顶栏与日志标签行同源，走 --blai-head-bottom-gap；
-   首页顶栏不在此列——它的下方间距由卡片 .blai-home-rules 的 margin-top 单一承担
-   （--blai-canvas-pad，与 AI 页同档）。两段都留会在 sticky + grid 下互相抵消成 3px。 */
+/* 反馈页顶栏下方不留白：选中标签的指示条画在标签 span 底边，顶栏底部分隔线
+   （border-bottom）必须压在同一像素行上，才是「指示条即下划线」的一条线观感。
+   若在 header 再垫 --blai-head-bottom-gap，分隔线会落在指示条下方 8/10px，
+   形成“指示条在上、分隔线在下”的双线。这里把下留白归零，
+   同一段留白改由 .blai-feedback-workspace-body 的 padding-top 承担（见 feedback-workspace.css），
+   正文位置不变，只让分隔线上移到指示条处。首页不在此列——它的下方间距由卡片
+   .blai-home-rules 的 margin-top 单一承担。 */
 #blai-purifier-popup .blai-feedback-page .blai-feedback-workspace-header {
-    padding-bottom: var(--blai-head-bottom-gap);
+    padding-bottom: 0;
 }
 
 #blai-purifier-popup .blai-home-page .blai-home-rules {

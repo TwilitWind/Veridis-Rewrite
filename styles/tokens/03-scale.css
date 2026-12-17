@@ -381,6 +381,9 @@
      顶栏到正文不再额外叠 margin / 正文 padding，避免出现 24~36px 的大空档。 */
   --blai-modal-head-pad-y: var(--blai-space-12);
   --blai-modal-head-pad-x: var(--blai-modal-pad-x);
+  /* 编辑分组 / 编辑规则弹窗：顶栏到首行字段标签的留白。顶栏自身只有左右/上内边距，
+     正文首字段若不补这段就会紧贴顶栏下沿；与字段之间的节奏（field-label-gap-above）分开管。 */
+  --blai-modal-first-field-gap: var(--blai-space-8);
   --blai-head-row-gap: var(--blai-space-8);
   /* 页内顶栏（首页 / 日志）末行到正文的唯一下方留白：批量行也跟着顶栏走。
      桌面 8px / 手机 10px（手机贴边更明显，多留一档）；与 head-row-gap 分开，

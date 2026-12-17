@@ -94,10 +94,17 @@
     box-shadow: none;
 }
 
-#blai-rule-edit-modal #blai-edit-name,
-#blai-subrule-edit-modal .blai-input,
-#blai-subrule-edit-modal .blai-textarea {
-    background-color: var(--bg-surface);
+/* 两个编辑弹窗的输入控件不留常驻边框：底色已把字段和卡片面分开，边框只是多余的线。
+   03-toasts.css 的 `.blai-modal-shell .blai-input/textarea/select` 带 !important 画边框，
+   这里用同等 !important + 更具体的 ID 选择器盖回 0；保留底色和焦点环反馈。 */
+:is(#blai-rule-edit-modal, #blai-subrule-edit-modal)
+    :is(.blai-input, .blai-textarea, .blai-select-box) {
+    border: 0 !important;
+    background-color: var(--bg-surface) !important;
+}
+
+/* 处理方式的分段「滑动选择器」同样去边框：滑块底色已表达选中态，外框不再叠加。 */
+#blai-subrule-edit-modal .blai-subrule-rewrite-segment {
     border: 0;
 }
 
@@ -134,13 +141,14 @@
     margin-bottom: var(--blai-field-label-gap-below);
 }
 
-/* 顶栏后的第一个字段没有“上方控件”，不该再吃 15px 上方节奏。
-   否则会变成顶栏内边距 12 + 栏间空隙 12 + 标签上边距 15 的叠加。 */
+/* 顶栏后的第一个字段没有“上方控件”，不吃 15px 的字段间节奏；
+   但仍需一段与顶栏分开的留白，否则「分组名称 / 备注（可选）」紧贴顶栏下沿。
+   这段走独立 token，和字段之间的 15px 节奏分开调。 */
 :is(#blai-rule-edit-modal .blai-edit-modal-body,
     #blai-subrule-edit-modal .blai-subrule-modal-body)
     > :is(.blai-edit-field, .blai-subrule-field):first-child
     > .blai-field-label {
-    margin-top: 0;
+    margin-top: var(--blai-modal-first-field-gap);
 }
 
 /* 「替换为」标签与右侧操作按钮同排：间距落在同排容器上，
@@ -190,9 +198,8 @@
 }
 
 /* 规则卡只靠抬起面与卡间距表达层级，边框已在 home-rule-dialogs.css 清掉。
-   空态与替换项分段保留边界，它们不是「规则卡」。 */
-#blai-rule-edit-modal #blai-edit-subrules-container .blai-subrule-empty,
-#blai-subrule-edit-modal .blai-subrule-rewrite-segment {
+   空态提示保留边界，它不是「规则卡」；处理方式分段选择器已改为无边框（见上方）。 */
+#blai-rule-edit-modal #blai-edit-subrules-container .blai-subrule-empty {
     border: var(--blai-border-1) solid var(--border-color);
     border-radius: var(--blai-radius-lg);
     background: var(--bg-surface);
