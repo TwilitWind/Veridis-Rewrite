@@ -467,21 +467,21 @@
     font-size: var(--blai-fs-body);
 }
 
-#blai-feedback-workspace .blai-feedback-control input {
-    min-height: var(--blai-size-38);
-    padding: var(--blai-input-pad-inline);
-}
-
+/* 单行字段（类型 / 标题）与涉及区域触发框统一取 --blai-field-height，
+   和 AI 连接配置输入框同一档高度，避免相邻框高低不齐。 */
+#blai-feedback-workspace .blai-feedback-control input,
 #blai-feedback-workspace .blai-feedback-control select {
-    min-height: var(--blai-size-36);
-    padding: var(--blai-input-pad-inline-compact);
+    height: var(--blai-field-height);
+    min-height: var(--blai-field-height);
+    padding: var(--blai-input-pad-inline);
 }
 
 /* 涉及区域：收起时只是一行字段摘要，展开走显式对话框。
    触发框沿用字段外观，只在边框与文字上做层级，不再出现独立深色块。 */
 #blai-feedback-workspace .blai-feedback-area-trigger {
     width: 100%;
-    min-height: var(--blai-size-38);
+    height: var(--blai-field-height);
+    min-height: var(--blai-field-height);
     display: flex;
     align-items: center;
     gap: var(--blai-space-8);
@@ -489,7 +489,6 @@
     padding: var(--blai-input-pad-inline);
     border: var(--blai-field-border);
     border-radius: var(--blai-radius-10);
-    box-shadow: inset 0 0 0 var(--blai-border-1) var(--border-color);
     background-color: var(--bg-surface);
     color: var(--text-main);
     font: inherit;

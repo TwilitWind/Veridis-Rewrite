@@ -229,6 +229,9 @@
   --blai-icon-action-inset: calc((var(--blai-size-28) - var(--blai-size-14)) / -2);
   /* 顶栏/卡片头部的纯图标间距：比编辑弹窗大图标组紧凑得多。 */
   --blai-topbar-icon-gap: var(--blai-space-8);
+  /* 单行输入控件统一高度：反馈页类型/标题/涉及区域与 AI 连接配置输入框同取一档，
+     避免各页散落 size-36/38 导致相邻框高低不齐。改高度只动这一处。 */
+  --blai-field-height: var(--blai-size-44);
   /* 输入框内图标按钮的组间距：按钮盒 32px，组 gap 用本值，字形间距与顶栏同档。 */
   --blai-field-icon-gap: var(--blai-space-8);
   --blai-size-30: 30px;

@@ -425,8 +425,8 @@
 #blai-purifier-popup.blai-app-shell :is(.blai-ai-control > .blai-input, .blai-ai-compound-control > .blai-select-box, .blai-ai-compound-control > .blai-input, .blai-ai-key-control > .blai-input) {
     width: 100% !important;
     min-width: 0 !important;
-    height: var(--blai-size-44) !important;
-    min-height: var(--blai-size-44) !important;
+    height: var(--blai-field-height) !important;
+    min-height: var(--blai-field-height) !important;
     margin: 0 !important;
     padding: var(--blai-input-pad-inline) !important;
     box-sizing: border-box !important;
