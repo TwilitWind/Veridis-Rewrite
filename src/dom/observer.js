@@ -1,6 +1,6 @@
 /** 负责宿主 DOM 观察、Diff 按钮投影与聊天输入框改写。最终消息文本不在此处改写。 */
 import { getAppContext } from '../host/appContext.js';
-import { streamingRuntimeState } from '../host/streamingState.js';
+import { shouldDeferNodeProjection, isPlacementClassMutation, placementMessageNode } from '../diff/bottomEntryPlacement.js';
 import { programRuntimeState } from '../rules/state.js';
 import { applyScopedReplacements, buildProcessors } from '../rules/engine.js';
 import { isAllowedChatInputElement, isProtectedNode } from './protection.js';
@@ -34,10 +34,9 @@ function collectDiffButtonIndex(messageNode, retainedDiffIndices, touchedMessage
 export function initDomObserver({ injectDiffButtons }) {
     const chatObserver = new MutationObserver((mutations) => {
         if (isPurifying) return;
-        // 流式生成期间宿主会切换 last_mes / swipes_visible 等类，这正是尾部入口在
-        // 「原生行 / 独立行」之间切换的依据；此时只放行这些 class 变化，新增节点
-        // 的常规投影仍等生成结束，避免和流式正文抢 DOM。
-        const placementOnly = streamingRuntimeState.isStreamingGeneration === true;
+        // 流式生成期间只放行尾部入口的定位类变化，新增节点的常规投影仍等生成结束；
+        // 具体判定与三态定位都集中在 diff/bottomEntryPlacement.js。
+        const placementOnly = shouldDeferNodeProjection();
 
         const retainedDiffIndices = new Set(getLatestTrackableDiffIndices());
         const touchedMessageIndices = new Set();
@@ -57,11 +56,10 @@ export function initDomObserver({ injectDiffButtons }) {
                         }
                     }
                 }
-                // 宿主用 .mes 上的 last_mes / swipes_visible / last_swipe 控制原生尾部行显隐。
-                // 只关心这些 class 变化，尾部入口才能在新/旧对话之间切换独立行与同排模式。
-                if (m.type === 'attributes' && m.target.nodeType === 1
-                    && m.target.matches?.('.mes, .swipeRightBlock, .swipe_right, .swipes-counter')) {
-                    const mesNode = m.target.matches?.('.mes') ? m.target : m.target.closest?.('.mes');
+                // 宿主用 .mes / .swipeRightBlock 上的 class 控制原生尾部行显隐；
+                // 判定由定位模块统一给出，尾部入口才能在新/旧对话间切换独立行与同排。
+                if (isPlacementClassMutation(m)) {
+                    const mesNode = placementMessageNode(m);
                     collectDiffButtonIndex(mesNode, retainedDiffIndices, touchedMessageIndices);
                 }
             }
