@@ -78,6 +78,9 @@
    早期这里给所有图标画 1px 描边方块，再用 :has()/border:0 逐个擦屁股，
    特异性越堆越高才反复漏出 0.5px 边框。描边只该写在允许它的控件上，
    图标按钮不属于白名单，这里不写 border / border-radius。 */
+/* 图标按钮统一透明底 + 正文色；危险图标（模型移除 / 解绑）现在是透明底红字，
+   用各自文件里的 `--status-danger` 覆写图标色，这里的 `color` 不该再压成正文色，
+   故对它们排除，再单列危险图标规则保留透明底与红图标。 */
 #blai-purifier-popup .blai-icon-btn:not(.blai-ai-model-manage-delete):not(.blai-binding-history-delete),
 .blai-modal-shell:not(#blai-rule-search-modal) .blai-icon-btn:not(.blai-subrule-pref-toggle):not(.blai-subrule-back-btn):not(.blai-ai-model-manage-delete):not(.blai-binding-history-delete)
 {
@@ -87,18 +90,28 @@
     background: transparent !important;
     color: var(--text-main) !important;
     box-shadow: none;
+}
+/* 危险图标按钮：透明底、红色图标；与上面同结构以压过 transparent!important。 */
+#blai-purifier-popup .blai-icon-btn.blai-ai-model-manage-delete,
+.blai-modal-shell .blai-icon-btn.blai-binding-history-delete {
+    background: transparent;
+    color: var(--status-danger);
+    box-shadow: none;
 }@media (hover: hover) {
 
 
 #blai-purifier-popup .blai-icon-btn:not(.blai-ai-model-manage-delete):not(.blai-binding-history-delete):hover,
-/* 与上面的常态规则用同一段选择器（含 :not(#blai-rule-search-modal)），
-   保证 hover 特异性不低于常态的 transparent!important；删除类图标按钮在这里排除，
-   由各自的危险实心态接管，避免被中性 hover 覆盖成透明底。 */
 .blai-modal-shell:not(#blai-rule-search-modal) .blai-icon-btn:not(.blai-subrule-pref-toggle):not(.blai-ai-model-manage-delete):not(.blai-binding-history-delete):hover
 {
     background: var(--blai-state-hover-bg) !important;
     color: var(--blai-state-hover-ink) !important;
     transform: none !important;
+}
+/* 危险图标 hover 回退用中性反馈，图标保持红。 */
+#blai-purifier-popup .blai-icon-btn.blai-ai-model-manage-delete:hover,
+.blai-modal-shell .blai-icon-btn.blai-binding-history-delete:hover {
+    background: var(--blai-state-hover-bg);
+    color: var(--status-danger);
 }
 }
 
@@ -133,6 +146,13 @@
     font-size: var(--blai-fs-control);
     font-weight: var(--blai-modal-btn-font-weight);
     box-shadow: none;
+}
+/* 危险主按钮（确认框「删除」）：红底无边框。上面那条含 #id 的通用规则特异性更高，
+   会把它覆盖成透明底+边框；这里用同等结构 + :not + 类提升特异性夺回红底。 */
+:is(.blai-modal-shell, #blai-rule-transfer-modal) .blai-primary-btn.blai-danger-btn {
+    border: 0;
+    background: var(--blai-state-danger-solid-bg);
+    color: var(--danger-contrast);
 }
 :is(.blai-modal-shell, #blai-rule-transfer-modal) .blai-primary-btn:not(.blai-danger-btn) {
     background: var(--accent-color) !important;

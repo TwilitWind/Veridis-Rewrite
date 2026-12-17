@@ -446,7 +446,7 @@
     font-weight: var(--blai-weight-normal);
 }
 
-/* 每行右端的解绑叉号：删除绑定关系的危险动作，实心红底白图标、无边框。 */
+/* 每行右端的解绑叉号：纯图标按钮，透明底，只用危险色染红图标，不铺实心底。 */
 #blai-binding-history-modal .blai-binding-history-delete {
     flex: 0 0 auto;
     min-width: var(--blai-size-24);
@@ -458,8 +458,8 @@
     justify-content: center;
     border: 0;
     border-radius: var(--blai-radius-sm);
-    background: var(--blai-state-danger-solid-bg);
-    color: var(--danger-contrast);
+    background: transparent;
+    color: var(--status-danger);
     font-size: var(--blai-fs-note);
     line-height: 1;
     cursor: pointer;
@@ -467,17 +467,17 @@
 
 
 #blai-binding-history-modal .blai-binding-history-delete:hover {
-    background: var(--blai-state-danger-solid-active-bg);
-    color: var(--danger-contrast);
+    background: var(--blai-state-hover-bg);
+    color: var(--status-danger);
 }
 }
 #blai-binding-history-modal .blai-binding-history-delete:focus-visible {
-    background: var(--blai-state-danger-solid-active-bg);
-    color: var(--danger-contrast);
+    background: var(--blai-state-hover-bg);
+    color: var(--status-danger);
 }
 #blai-binding-history-modal .blai-binding-history-delete:active {
-    background: var(--blai-state-danger-solid-active-bg);
-    color: var(--danger-contrast);
+    background: var(--blai-state-active-bg);
+    color: var(--status-danger);
 }
 
 #blai-binding-history-modal .blai-binding-history-badge {

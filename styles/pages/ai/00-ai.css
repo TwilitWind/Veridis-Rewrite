@@ -585,22 +585,22 @@
     border-radius: var(--blai-control-radius);
 }
 
-/* 当前 API 预设删除：删除配置的危险动作，实心红底白图标，不随普通图标按钮回退成中性底。 */
+/* 当前 API 预设删除：纯图标按钮，和旁边「编辑」图标一样透明底，只用危险色染红图标。 */
 #blai-purifier-popup.blai-app-shell #blai-ai-api-preset-delete {
     border: 0;
-    background: var(--blai-state-danger-solid-bg);
-    color: var(--danger-contrast);
+    background: transparent;
+    color: var(--status-danger);
 }@media (hover: hover) {
 
 
 #blai-purifier-popup.blai-app-shell #blai-ai-api-preset-delete:hover {
-    background: var(--blai-state-danger-solid-active-bg);
-    color: var(--danger-contrast);
+    background: var(--blai-state-hover-bg);
+    color: var(--status-danger);
 }
 }
 #blai-purifier-popup.blai-app-shell #blai-ai-api-preset-delete:active {
-    background: var(--blai-state-danger-solid-active-bg);
-    color: var(--danger-contrast);
+    background: var(--blai-state-active-bg);
+    color: var(--status-danger);
 }
 
 @media (hover: hover) {

@@ -62,9 +62,11 @@
     background-color: var(--blai-state-active-bg) !important;
 }
 
-/* 独立危险按钮按下同色加深；菜单里的删除项走上面的普通菜单 active，不再铺红底。 */
-:is(#blai-purifier-popup, .blai-modal-shell, .blai-portal-menu)
-    :is(.is-danger, .blai-home-danger-action, .blai-ai-model-manage-delete, .blai-binding-history-delete, .blai-rule-search-history-clear):not(:disabled):not(.blai-danger-btn):active {
+/* 只有红底文字主按钮（确认框「删除」、批量删除）按下同色加深。
+   纯图标危险按钮（日志清空、API 预设删除、模型移除、解绑、搜索历史清除）
+   与菜单删除项一样走普通中性 active，不铺红底。 */
+:is(#blai-purifier-popup, .blai-modal-shell)
+    :is(.blai-home-danger-action, .blai-rule-search-history-clear):not(:disabled):active {
     background-color: var(--blai-state-danger-solid-active-bg) !important;
     color: var(--danger-contrast);
 }

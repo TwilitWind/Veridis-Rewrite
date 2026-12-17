@@ -328,7 +328,7 @@
     gap: var(--blai-space-10);
 }
 
-#blai-purifier-popup .blai-home-batch-actions button {
+#blai-purifier-popup .blai-home-batch-actions button:not(.blai-home-danger-action) {
     flex: 0 0 auto;
     min-height: var(--blai-size-38);
     padding: 0 var(--blai-space-12);
@@ -340,6 +340,22 @@
     border-radius: var(--blai-highlight-radius);
     background: transparent;
     color: var(--text-main);
+    box-shadow: none;
+    font: inherit;
+    font-size: var(--blai-fs-body);
+    white-space: nowrap;
+}
+/* 批量删除是实心危险主按钮：通用 batch button 规则用 :not 排除它后，
+   236 行的红底才能生效；这里补齐同款尺寸，保持与其他四个动作等高。 */
+#blai-purifier-popup .blai-home-batch-actions .blai-home-danger-action {
+    flex: 0 0 auto;
+    min-height: var(--blai-size-38);
+    padding: 0 var(--blai-space-12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--blai-space-7);
+    border-radius: var(--blai-highlight-radius);
     box-shadow: none;
     font: inherit;
     font-size: var(--blai-fs-body);
