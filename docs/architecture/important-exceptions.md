@@ -1,4 +1,4 @@
-# 词汇映射 · !important 例外登记
+# !important 例外台账
 
 > 随包文档。这里记录「为什么必须保留这处 `!important`」，供构建闸门拦截时核对。常规样式写法与令牌见 [style-tokens.md](style-tokens.md)，实现约束见 [mechanics.md](mechanics.md)。
 

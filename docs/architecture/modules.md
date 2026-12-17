@@ -1,4 +1,4 @@
-# 词汇映射 · 模块索引
+# 模块索引
 
 各目录模块的职责与关键导出。鸟瞰、边界与不变量见根目录 [ARCHITECTURE.md](../../ARCHITECTURE.md)，改动落点见 [change-map.md](change-map.md)。
 

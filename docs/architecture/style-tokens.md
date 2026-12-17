@@ -1,12 +1,10 @@
-# 词汇映射 · 样式体系
+# 样式体系
 
-令牌分区、界面令牌落点、反馈页高亮约束。逐条 `!important` 登记见 [important-exceptions.md](important-exceptions.md)，样式文件职责见 [change-map.md](change-map.md)「样式文件职责速查」；构建工具细节不在随包文档重复。
+令牌分区、界面令牌落点、反馈页高亮约束。`!important` 台账见 [important-exceptions.md](important-exceptions.md)，样式文件职责见 [change-map.md](change-map.md)「样式文件职责速查」。
 
 ## 样式体系
 
 `styles/` 是唯一真源，五层。`styles/ORDER.json` 的 `order` 数组即层叠顺序：同特异性靠先后决胜，**调顺序会改视觉结果**，故顺序写在 JSON 而非脚本；新增分文件只改 ORDER.json。
-
-审计入口、调试与发布流程由维护者按工作区协作约定执行，不在随包文档重复。
 
 | 目录 | 职责 | 约束 |
 | --- | --- | --- |
@@ -20,7 +18,7 @@
 
 三个令牌文件：`01-palette.css`（状态色、正则高亮 `--re-*`、差异来源色）、`02-themes.css`（auto/light/dark 的 `--bg-*` / `--text-*` / `--border-color` / `--accent-*`）、`03-scale.css`（`--blai-space-*` / `--blai-fs-*` 字号档 / `--blai-radius-*` / `--blai-border-*` / `--blai-size-*` 与语义层）。同类重复值先在 `03-scale.css` 找，别在各页重写字面量。
 
-- **过渡节奏**（`03-scale.css`）：`--blai-duration-fast` 80ms（微过渡）、`--blai-duration-base` 120ms（segmented 滑块）、`--blai-duration-switch-knob` 180ms / `--blai-duration-switch-track` 120ms、`--blai-duration-slow` 140ms、`--blai-duration-press-in` 90ms / `--blai-duration-press-out` 200ms（按压：进场略快、松手更慢）、`--blai-ease-out`。只用于控件微交互；切页 / 弹窗 / 下拉即时显示（`04-motion.css` 只留注释、`motion.js` 返回 0）。新增 transition 必须在 `@media (prefers-reduced-motion: reduce)` 下降级 `transition:none`，降级规则与定义写同文件末尾。
+- **过渡节奏**（`03-scale.css`）：`--blai-duration-fast` 80ms（微过渡）、`--blai-duration-base` 120ms（segmented 滑块）、`--blai-duration-switch-knob` 180ms / `--blai-duration-switch-track` 120ms、`--blai-duration-slow` 140ms、`--blai-duration-press-in` 90ms / `--blai-duration-press-out` 200ms（按压：进场略快、松手更慢）、`--blai-ease-out`。只用于控件微交互；切页 / 弹窗 / 下拉即时显示（见 [mechanics.md](mechanics.md)）。新增 transition 必须在 `@media (prefers-reduced-motion: reduce)` 下降级 `transition:none`，降级规则与定义写同文件末尾。
 - **动效只动合成层**：位移用 `transform: translateX`（开关 `--blai-switch-offset` = 轨道宽 − 滑块宽 − 左右内边距，不用 `margin-inline-start` 免重排）；高亮淡入淡出用 `background-color`/`color`，transition 写基础态，`:active` 只以 `--blai-duration-press-in` 加速进场、松手走 200ms 退场；编辑弹窗 segmented 用容器 `::before` 滑块 + `:has(.option:nth-child(2).is-active)` 平移，按钮只切文字色。
 - **高亮几何**（`03-scale.css`）：`--blai-highlight-radius`(8px)、`--blai-hit-pad-x`(10px)、`--blai-hit-pad-y`(4px)、`--blai-highlight-inset-x` 为横向别名；顶栏文字按钮 / 整行入口 / 工具绑定行共用，底色四边不贴文案。底栏导航不铺高亮底，选中只换强调色文字 / 图标。
 - **导航字号**：桌面 `.rail-btn` 与手机 `.nav-item` 各 5 项，flex column 图标上、文案下；共用 `--blai-nav-icon-size`（桌 20 / 手 18px）与 `--blai-nav-label-size`（`--blai-fs-nav-label` 双端 11px、`--blai-weight-normal`，不随手机放大、不加粗）。选中只换 `--accent-ink`；新增项只加按钮节点。
@@ -35,7 +33,7 @@
 
 ### 界面令牌落点
 
-项目偏好与术语见源码仓库 [`DESIGN.md`](../../DESIGN.md) 索引及 [`docs/design/`](../design/) 分册（不随发布包）；本节只记插件令牌与坑。
+术语与项目偏好见 [`DESIGN.md`](../../DESIGN.md) 与 [`docs/design/`](../design/)；本节只记插件令牌与坑。
 
 - **颜色三层**：`--bg-base`（画布）→ `--bg-surface`（卡片）→ `--blai-control-bg`（仅 AI 字段）。静态主题控件色 solid：light `#F6F7F9`、warm `#F2EEE5`、dark `#31353E`、dim `#3B4048`，hover/pressed 再抬一档。auto 跟宿主，容器从酒馆底色提白 12%，控件色只混少量 `--text-main`（94/6、88/12、82/18），不混强调色。
 - **字段表面**：`--blai-field-bg / --blai-field-bg-hover / --blai-field-border`：非 AI 页与对话框取容器表面 + 1px 边框，只有 AI 页 / AI 弹窗白名单接 `--blai-input-bg` 并去边框；非 AI 不写 `background:transparent`。
@@ -56,7 +54,7 @@
 
 ### 反馈页与高亮的实现约束
 
-详细实现约束见不随包的 [`docs/design/`](../design/) 分册（03-text-icon「字号与字重」、01-overlay「字段与占位符」）；本节只留随包需要知道的关键约束。
+实现约束详见 [`docs/design/`](../design/)（03-text-icon「字号与字重」、01-overlay「字段与占位符」）；本节只留关键约束。
 
 反馈页桌面高度随内容增长（不用 `minmax(0,1fr)+height:100%` 锁死），否则「涉及区域」展开会越过 footer 盖住隐私说明；隐私说明设 `min-height` 防跳动。查找区高亮态 `color: transparent` 与 token 颜色保留强声明（控件基线同属性带 `!important`，加特异性压不住）。
 
@@ -70,4 +68,4 @@
 
 ### !important 例外登记
 
-逐条登记（对抗对象、已排除方案、登记日期）已拆到独立台账 [important-exceptions.md](important-exceptions.md)，构建闸门拦截时按此核对。闸门按「相对基线的单次累计增量」设 3 处上限：`+1~+2` 记 info、达 3 直接拦截。新增条目须写明原因与已排除方案，并同步 `styles/quality-baseline.json`，不要只改基线绕过闸门。
+逐条台账与闸门上限见 [important-exceptions.md](important-exceptions.md)，拦截时按此核对。

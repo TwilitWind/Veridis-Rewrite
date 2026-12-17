@@ -1,4 +1,4 @@
-# 词汇映射 · 关键机制
+# 关键机制
 
 净化管道、撤回、深度清理范围、差异记录、页面导航、弹窗浮层、命名空间与存储键。鸟瞰与边界见根目录 [ARCHITECTURE.md](../../ARCHITECTURE.md)。
 
@@ -67,7 +67,7 @@ const name = await showPromptModal('分组名', '', { placeholder: '分组名' }
 
 ## 浮层几何与强声明
 
-四个大弹窗（搜索/编辑规则/编辑分组/子规则）在 `@media (min-width: 601px)` 下统一 `min(560px, 100vw - 28px)` 宽、`calc(var(--blai-viewport-h) - 28px)` 高、16px 圆角（`styles/pages/home/home-breakpoints.css`）；600px 以下整屏（`100vw` × `--blai-viewport-h`）、去圆角、适配安全区。视口高度只走 `--blai-viewport-h`（`100vh` 回退、支持时用 `100svh`），不写 `100dvh`：手机软键盘弹出时不重排布局。
+四个大弹窗（搜索/编辑规则/编辑分组/子规则）在 `@media (min-width: 601px)` 下统一 `min(560px, 100vw - 28px)` 宽、`calc(var(--blai-viewport-h) - 28px)` 高、16px 圆角（`styles/pages/home/home-breakpoints.css`）；600px 以下整屏（`100vw` × `--blai-viewport-h`）、去圆角、适配安全区。视口高度 `--blai-viewport-h` 的取值与软键盘处理见 [style-tokens.md](style-tokens.md)。
 
 **`[hidden]` 失效**：`.blai-subrule-field{display:flex!important}` 会压掉默认 `[hidden]{display:none}`，靠 `prop('hidden', …)` 切换的块都要补 `.X[hidden]{display:none!important}`（`styles/pages/home/home-overview.css` 有先例）。
 

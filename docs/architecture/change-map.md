@@ -1,4 +1,4 @@
-# 词汇映射 · 改动的典型落点
+# 改动落点速查
 
 「想改什么 → 改哪里」速查表与样式文件职责速查。模块职责见 [modules.md](modules.md)，机制约束见 [mechanics.md](mechanics.md)。
 
@@ -18,7 +18,7 @@
 | 改零命中空态文案 | `diff/emptyHint.js`（按 AI 开关与 AI 模式规则数给原因），由 `diff/events/core.js` 渲染；不要把长段说明塞回事件核心文件 |
 | 改「更多操作」菜单偏好 | `diff/preferences.js` 的 `SPECS` 加一项（取值 + read/write）→ 模板按钮加 `data-blai-pref="<键>"`；键名必须与 SPECS 一致，否则点击无效 |
 | 改移动规则弹窗步骤 | `rules/view/subrule-transfer.js`（步骤切换）+ `templates/purifier-modals.html` 的 `#blai-subrule-transfer-*` + `styles/pages/home/home-overview.css`（`.blai-transfer-step`） |
-| 改分组排序弹窗 | 模板 `purifier-modals.html` 的 `#blai-group-sort-modal`；行渲染 / 开合 `rules/view/groupSortModal.js`，草稿 / 保存 `rules/events/sort.js`（`groupSortDraft` / `groupSortBaseline` 在 `rules/state.js`）；样式 `pages/home/home-group-sort-modal.css` 登记 ORDER.json。页内排序模式已删，勿挂回卡片 |
+| 改分组排序弹窗 | 模板 `purifier-modals.html` 的 `#blai-group-sort-modal`；行渲染 / 开合 `rules/view/groupSortModal.js`，草稿 / 保存 `rules/events/sort.js`（`groupSortDraft` / `groupSortBaseline` 在 `rules/state.js`）；样式 `pages/home/home-group-sort-modal.css` 登记 ORDER.json。页内排序勿挂回卡片 |
 | 换图标 / 加图标 | 改 `build-icons.mjs` 的 `ICON_MAP` / `EXTRA_ICONS` → `npm install && node build-icons.mjs`；产物 `tokens/04-icons-*.css` + `components/00-icons.css`（已登记 ORDER.json）。用 `blai-ico blai-ico-<名>`，动态拼类带基础类；生成文件勿手改。抽屉展开态在 `components/01-entry.css` 按宿主 `.up`/`.down` 换 mask |
 | 改下拉滚动关闭行为 | `ui/popover.js` 的 scroll 捕获：portal 菜单内部滚动必须 return，外部才 `closeAllMenuPopovers` |
 | 改反馈页「涉及区域」交互 | 模板 `purifier-modals.html` 的 `#blai-feedback-area-modal`（常驻对话框）+ `#blai-feedback-area-grid`；`feedback/view.js` 填选项同步计数 / 摘要，`feedback/events.js` 快照草稿（完成才写回、取消 / Esc 还原、清空只改草稿）；样式 `feedback-workspace.css` + `99-mobile-split.css`。清空按钮走 class，勿按 id 绑定 |
@@ -35,10 +35,10 @@
 | 改反馈页提交按钮位置 | 桌面：`feedback/view.js` 的 `.blai-feedback-form-actions` 位于右列附件区之后，`feedback-workspace.css` 靠右、与附件区 10px，底栏只留隐私说明；手机：提交反馈是第 4 个页内标签，表单作正文单栏显示且切页保留内容 |
 | 给原生 select 选项加图标 | `ui/nativeSelectMenu.js` 读 `data-blai-icon`（值须匹配 `blai-ico-*`），自绘 trigger / menu 渲染 `<i class="blai-ico …">`；图标类须在 `build-icons.mjs` 映射中存在 |
 | 改交互反馈态 | `tokens/01-palette.css` 的 `--blai-state-*` 是唯一语义入口（hover/active/selected/primary/danger），组件不写裸 `color-mix()`；hover 包 `@media (hover:hover)`、其余不包；按下集中在 `components/11-feedback-states.css`，portal 菜单在 `popover.js` 的 `THEME_VARS` 复制状态令牌。`css-frame-guard: allow` 只给紧贴输入框 / 下拉框的组合控件；不铺按压底的开关 / 分段用 `:not()` 排除 |
-| 改删除 / 危险按钮外观 | **按控件形态三分**：文字主按钮（确认框 / 批量删除）`--blai-state-danger-solid-bg` 实心红底 + `--danger-contrast` 白字 + `border:0`；纯图标按钮透明底、图标染 `var(--status-danger)`、hover/active 中性；菜单删除项红字透明底。**红底被覆盖两坑**：`03-toasts.css` 的 `:is(...#id...) :is(.blai-secondary-btn,.blai-primary-btn)` 盖确认框（单列 `.blai-primary-btn.blai-danger-btn` 夺回）、`home-toolbar.css` 的 `.blai-home-batch-actions button` 盖批量（通用规则加 `:not(.blai-home-danger-action)`）。完整规范见插件 `AGENTS.md` + `docs/design/06-form.md` |
+| 改删除 / 危险按钮外观 | 按控件形态三分：文字主按钮红底白字、纯图标红字透明底、菜单项红字透明底；规范见插件 `AGENTS.md` + `docs/design/06-form.md`。**红底被覆盖两坑**：`03-toasts.css` 的 `:is(...#id...) :is(.blai-secondary-btn,.blai-primary-btn)` 盖确认框、`home-toolbar.css` 的 `.blai-home-batch-actions button` 盖批量 |
 | 改首页「更多」菜单高度 | `pages/home/home-toolbar.css` 的 `.blai-home-more-menu` 单独把 `--blai-dropdown-max-height` 降到 340px、去掉全局 60vh，并隐藏滚动条视觉；`ui/popover.js` 的 portal 可用空间限高仍保留，极矮屏仍可滚。不要用 `overflow:visible` |
 | 改深色控件底色 | `styles/tokens/02-themes.css` 的 dark / dim 段：墨夜 `#31353E / #3C4048 / #474B53`，柔灰 `#3B4048 / #454A51 / #4E535B`；只比容器微亮并沿用本主题色相，别再让柔灰借墨夜的深蓝灰 |
-| 改首页顶栏布局 | 模板 `purifier-page-overview.html` 的 `.blai-home-topbar`；统计 / 状态徽章已删，只留标题 + 三图标。统一视觉盒（桌 32 / 手 28px）、间距 `--blai-topbar-icon-gap`、44px 热区由 `99-mobile.css` 透明 `::after` 外扩、行距 `--blai-head-row-gap`。手机 `99-mobile-split.css` 摊平为 sticky 一条（左预设、右新建 / 批量 / 更多），顶栏 `align-self:start`。更多菜单绑定在 `rules/events/sort.js` 的 `bindTopbarMenu`（portal）；样式 `home-topbar.css` / `home-toolbar.css`，菜单坑见 [mechanics.md](mechanics.md) |
+| 改首页顶栏布局 | 模板 `purifier-page-overview.html` 的 `.blai-home-topbar`；只留标题 + 三图标。统一视觉盒（桌 32 / 手 28px）、间距 `--blai-topbar-icon-gap`、44px 热区由 `99-mobile.css` 透明 `::after` 外扩、行距 `--blai-head-row-gap`。手机 `99-mobile-split.css` 摊平为 sticky 一条（左预设、右新建 / 批量 / 更多），顶栏 `align-self:start`。更多菜单绑定在 `rules/events/sort.js` 的 `bindTopbarMenu`（portal）；样式 `home-topbar.css` / `home-toolbar.css`，菜单坑见 [mechanics.md](mechanics.md) |
 | 改弹窗顶栏字号 | `styles/tokens/03-scale.css` 的 `--blai-fs-control`（桌面 13 / 手机 14）：顶栏所有字形统一这一档，不再用 `--blai-fs-control-icon`；两弹窗顶栏几何在 `home-breakpoints.css`，关闭叉号在 `home-rule-edit-modal.css`，按钮盒仍 28px |
 | 改处理方式分段切换 | 模板 `#blai-modal-sub-rewrite-mode-segment` 是视觉层，`#blai-modal-sub-rewrite-mode` 仍是隐藏数据锚点（`.blai-visually-hidden`，不被自绘 select 接管）；`rules/events/ui.js` 的 `applySubruleRewriteModeUI()` 同步选中态与 AI 输入框显隐，点击绑定在 `subrule.js` |
 | 改正则语法高亮配色 | `tokens/01-palette.css` / `02-themes.css` 的 `--re-*`：保留色相、`color-mix(...,var(--text-main))` 跟主题明度；`home-regex-highlight.css` 覆盖层与 textarea 同字号 / 行高 / 字重，禁止加粗 |

@@ -1,6 +1,6 @@
-# 词汇映射 架构说明（开发者）
+# 架构说明（开发者）
 
-面向改代码的人：先建立鸟瞰与边界，再按索引进专项文档。本文件只写不常变的东西（运行形态、初始化链、模块分层、边界与不变量）；机制细节、令牌清单与改动落点已下沉到 [docs/architecture/](docs/architecture/)。安装与使用见 [README.md](README.md)，版本差异见 [CHANGELOG.md](CHANGELOG.md)。构建流程与开发工具由维护者按工作区协作约定执行，不随发布包提供。
+面向改代码的人：先建立鸟瞰与边界，再按索引进专项文档。本文件只写不常变的东西（运行形态、初始化链、模块分层、边界与不变量）；机制细节、令牌清单与改动落点见 [docs/architecture/](docs/architecture/)。安装与使用见 [README.md](README.md)，版本差异见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 一、运行形态
 
@@ -11,12 +11,12 @@ SillyTavern 扩展，无打包器、无 npm 依赖。`manifest.json` 只声明�
 | `index.js` | 手写 | ESM 入口，直接 `import` `src/` 模块，源码即产物 |
 | `style.css` | 按 `styles/ORDER.json` 拼接压缩 `styles/` 分文件生成 | 产物勿手改 |
 
-写产物前做 token 级等价校验（源码与产物 token 序列逐项相同），不一致即报错、不写文件。构建流程由维护者执行，细节不在随包文档重复。
+写产物前做 token 级等价校验（源码与产物 token 序列逐项相同），不一致即报错、不写文件。
 
 四条硬约束：
 
 1. **安装 zip 带运行闭包和样式源码**：`src/` `templates/` `vendor/` `images/` 必须随扩展安装，`index.js` 会直接 import / 读取它们；`styles/` 是唯一样式真源并固定随包，根 `style.css` 是构建产物，禁止 `@import` 外壳。
-2. 样式只改 `styles/` 分文件；改完由维护者按工作区约定执行构建与闸门，再生成安装 zip。源码以 GitHub 仓库为准。
+2. 样式只改 `styles/` 分文件；改完构建并过闸门，再生成安装 zip。源码以 GitHub 仓库为准。
 3. 改完刷新酒馆页面：ESM 与 CSS 都走浏览器缓存。
 4. 不引入打包器；校验靠 `node --check` 与真机刷新核对。
 
@@ -34,8 +34,6 @@ Veridis-Rewrite/
 ├── images/
 └── vendor/                 pinyin-pro、sql.js（本地化）
 ```
-
-构建、闸门与自查脚本属于维护者开发工具，不随发布包提供；实现与调用方式不在随包文档重复，由维护者按工作区约定执行。
 
 ## 二、初始化链
 
@@ -99,4 +97,4 @@ jQuery(() => { createDefaultSettings → 旧命名空间导入 → legacy 拷贝
 | [important-exceptions.md](docs/architecture/important-exceptions.md) | `!important` 逐条台账：对抗对象、已排除方案、登记日期 | 构建闸门拦截强声明时核对 |
 | [change-map.md](docs/architecture/change-map.md) | "想改什么 → 改哪里"速查表、样式文件职责速查 | 动手前定位改动落点 |
 
-专项文档同样随插件发布；新增内容按上表归位，不要堆回本文件。本文件超过 150 行或细节喧宾夺主时继续下沉到专项文档。
+专项文档同样随插件发布；新增内容按上表归位，不要堆回本文件。
