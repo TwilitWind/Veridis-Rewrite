@@ -385,12 +385,10 @@
      正文首字段若不补这段就会紧贴顶栏下沿；与字段之间的节奏（field-label-gap-above）分开管。 */
   --blai-modal-first-field-gap: var(--blai-space-8);
   --blai-head-row-gap: var(--blai-space-8);
-  /* 首页顶栏→规则卡、日志页顶栏→正文的统一留白，双端同一档 22px。
-     两段都从顶栏下方那层加（卡片 margin-top / 正文 padding-top），顶栏自身
-     padding-bottom 恒为 0：日志页分隔线才能压在标签指示条上，首页也不会在
-     sticky + grid 下与卡片 margin 叠加塌陷。22 = 桌面 14+8 / 手机 12+10 的
-     旧合成值，作为单一真源，两页不再各算各的。 */
-  --blai-head-content-gap: var(--blai-space-22);
+  /* 页内顶栏（首页 / 日志）末行到正文的唯一下方留白：批量行也跟着顶栏走。
+     桌面 8px / 手机 10px（手机贴边更明显，多留一档）；与 head-row-gap 分开，
+     一个管行与行之间、一个管顶栏到正文，互不干扰。 */
+  --blai-head-bottom-gap: var(--blai-space-8);
   --blai-modal-head-control-gap: var(--blai-space-4);
   --blai-modal-head-toolbar-gap: var(--blai-space-8);
 
@@ -481,6 +479,7 @@
 .blai-scope {
   --blai-modal-pad-x: var(--blai-space-14);
   --blai-head-row-gap: var(--blai-space-6);
+  --blai-head-bottom-gap: var(--blai-space-10);
   --blai-modal-head-control-gap: var(--blai-space-2);
   --blai-modal-head-toolbar-gap: var(--blai-space-2);
 }

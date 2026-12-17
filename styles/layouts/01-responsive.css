@@ -66,12 +66,11 @@
     gap: var(--blai-panel-gap);
 }
 
-/* 首页规则卡与顶栏之间的缝隙走 token；反馈页留白由自身两栏主体的 padding 负责。
-   上间距只由卡片 margin-top(--blai-head-content-gap，双端 22px) 承担：顶栏
-   padding-bottom 恒为 0，避免两段在 sticky + grid 下互相抵消。左右 / 下方仍走
-   canvas-pad，不跟着上间距一起放大。 */
+/* 首页规则卡与顶栏之间的缝隙走 token；反馈页留白由自身两栏主体的 canvas-pad 负责。
+   上间距由卡片 margin-top(--blai-canvas-pad) 与顶栏 padding-bottom 二选一承担：
+   下方首页顶栏专用规则把 padding-bottom 归零，避免两段在 sticky+grid 下互相抵消。 */
 #blai-purifier-popup .blai-home-page .blai-home-rules {
-    margin: var(--blai-head-content-gap) var(--blai-canvas-pad) var(--blai-canvas-pad) !important;
+    margin: var(--blai-canvas-pad) !important;
 }
 
 #blai-purifier-popup :is(.blai-global-header, .rail, .bottom-nav) {
@@ -176,11 +175,11 @@
 
 /* 反馈页顶栏下方不留白：选中标签的指示条画在标签 span 底边，顶栏底部分隔线
    （border-bottom）必须压在同一像素行上，才是「指示条即下划线」的一条线观感。
-   若在 header 再垫留白，分隔线会落到指示条下方，形成“指示条在上、分隔线在下”
-   的双线。这里把下留白归零，改由 .blai-feedback-workspace-body 的 padding-top
-   承担（见 feedback-workspace.css），与首页卡片 margin-top 同源走
-   --blai-head-content-gap（双端 22px），分隔线上移到指示条处、正文仍有呼吸空间。
-   首页顶栏同样不在此列——它的下方间距由卡片 .blai-home-rules 单独承担。 */
+   若在 header 再垫 --blai-head-bottom-gap，分隔线会落在指示条下方 8/10px，
+   形成“指示条在上、分隔线在下”的双线。这里把下留白归零，
+   同一段留白改由 .blai-feedback-workspace-body 的 padding-top 承担（见 feedback-workspace.css），
+   正文位置不变，只让分隔线上移到指示条处。首页不在此列——它的下方间距由卡片
+   .blai-home-rules 的 margin-top 单一承担。 */
 #blai-purifier-popup .blai-feedback-page .blai-feedback-workspace-header {
     padding-bottom: 0;
 }
@@ -207,12 +206,11 @@
 }
 
 @media (max-width: 600px) {
-    /* 手机端首页规则卡左右 12px，与顶栏文字起点对齐；上间距单独走
-       --blai-head-content-gap（22px，与日志页同源），不跟着左右档缩小。
-       反馈页留白由两栏主体的 padding 负责，不在这里再叠一层 margin。 */
-    /* 左右档默认在 tokens/03-scale.css，实际档位由 99-mobile.css 覆盖。 */
+    /* 手机端首页规则卡外边距 12px，与顶栏文字起点对齐；顶栏自身不动。
+       反馈页留白由两栏主体的 canvas-pad 负责，不在这里再叠一层 margin。 */
+    /* 默认档在 tokens/03-scale.css，实际档位由 99-mobile.css 覆盖。 */
     #blai-purifier-popup .blai-home-page .blai-home-rules {
-        margin: var(--blai-head-content-gap) var(--blai-mobile-content-margin) var(--blai-mobile-content-margin) !important;
+        margin: var(--blai-mobile-content-margin) !important;
     }
 
     /* 五页背景左右内边距统一：.pages 不留白，AI/净化/工具内容容器自己收 6px；
