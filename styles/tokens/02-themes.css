@@ -42,7 +42,7 @@
     --re-escape: #D9A081;
     --re-class: #4EC9B0;
     --re-group: #6CB4E8;
-    --re-quant: #DCDCAA;
+    --re-quant: #D4AC5C;
     --re-anchor: #B5CEA8;
     --re-alt: #5FB8C4;
     --re-error: #F98D9A;
@@ -104,13 +104,15 @@
     /* 深底上滚动条拇指改为浅灰，否则黑色拇指在深卡上看不见。 */
     --blai-scrollbar-thumb-color: rgba(255, 255, 255, 0.3);
     --blai-scrollbar-thumb-hover-color: rgba(255, 255, 255, 0.46);
-    /* 深底档语法高亮：照 VSCode Dark Modern 取中明度的蓝 / 锈橙 / 青绿 / 麦黄，
+    /* 深底档语法高亮：照 VSCode Dark Modern 取中明度的蓝 / 锈橙 / 青绿 / 棕黄，
        对底色 4.5:1 以上即可，不用荧光高亮色（此前 Tailwind 400 级在深灰底上刺眼）。
+       量词 / 通配原本用浅麦黄 #DCDCAA，和这里 #E0E2E6 / #D5D9E0 的浅色正文几乎同亮度，
+       深底上分不出着色；改棕黄 #D4AC5C（墨夜输入框 5.77:1 / 柔灰 4.90:1），与冷灰正文拉开色相。
        --re-alt 为分支符专用色，与 group 蓝拉开。 */
     --re-escape: #D9A081;
     --re-class: #4EC9B0;
     --re-group: #6CB4E8;
-    --re-quant: #DCDCAA;
+    --re-quant: #D4AC5C;
     --re-anchor: #B5CEA8;
     --re-alt: #5FB8C4;
     --re-error: #F98D9A;
