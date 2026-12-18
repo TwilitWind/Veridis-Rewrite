@@ -1,6 +1,8 @@
 /* 启用控件的位置与形态：单条「启用/停用」是状态开关，不是多选复选框。
    编辑分组规则行与首页分组卡片一致：都排在铅笔右侧、⋮ 左侧。
-   批量多选复选框仍在行首左侧，两者语义与形态都不同。 */
+   批量多选复选框仍在行首左侧，两者语义与形态都不同。
+   启用开关与同排的铅笔 / ⋮ 用同一套中性线性语言：透明底、文字色描边、文字色对勾，
+   不铺强调色实心底（此前实心绿勾在淡灰图标排里过于突兀）。状态靠有无对勾区分。 */
 
 /* 编辑分组规则行：启用开关从左侧徽标区移到右侧动作区后，
    取消原来为贴紧徽标而设的负 margin，改成与 28px 动作按钮同口径的触点。 */
@@ -15,10 +17,33 @@
     padding: 0;
 }
 
-/* 开关本体用圆角胶囊而非方形复选框：面积小、与旁边的铅笔图标区分开。
-   选中态走强调色底 + 对勾，未选中是空心描边，沿用现有自定义复选框令牌。 */
+/* 编辑分组规则行：开关本体保持圆形，但改为中性线性形态——
+   透明底 + 文字色描边 + 文字色对勾，与铅笔 / ⋮ 一套语言。 */
 #blai-edit-subrules-container .blai-subrule-enable-label .blai-custom-checkbox {
     border-radius: var(--blai-radius-full);
+    border-color: var(--text-secondary);
+    /* 透明底写在不含 input 的基础选择器上：闸门禁止 input 选择器块里出现 transparent，
+       而这里着色的是自绘 span（真实 input 已被 display:none），选中态只改描边与对勾色。 */
+    background-color: transparent;
+}
+#blai-edit-subrules-container .blai-subrule-enable-label input:checked + .blai-custom-checkbox {
+    border-color: var(--text-main);
+}
+#blai-edit-subrules-container .blai-subrule-enable-label input:checked + .blai-custom-checkbox::after {
+    color: var(--text-main);
+}
+
+/* 首页分组卡片：同一口径的线性启用开关。 */
+#blai-purifier-popup .blai-home-card-actions .blai-home-enabled-indicator {
+    border-color: var(--text-secondary);
+    background: transparent;
+}
+#blai-purifier-popup .blai-home-card-actions .blai-home-enabled-control input:checked + .blai-home-enabled-indicator {
+    border-color: var(--text-main);
+    color: var(--text-main);
+}
+#blai-purifier-popup .blai-home-card-actions .blai-home-enabled-control input:checked + .blai-home-enabled-indicator::after {
+    color: var(--text-main);
 }
 
 /* 首页分组卡片：启用开关在动作区里与铅笔、⋮ 同排，

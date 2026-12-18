@@ -415,7 +415,12 @@ button>.blai-ico:only-child{width: var(--blai-icon-fs-action);height: var(--blai
 #blai-modal-sub-mode-pill[data-blai-mode]{color: var(--blai-mode-ink)}
 .blai-mode-sheet-option[data-blai-mode].is-active .blai-mode-sheet-option-title{color: var(--blai-mode-ink)}
 #blai-edit-subrules-container .blai-subrule-enable-label{display: inline-flex;align-items: center;justify-content: center;flex: 0 0 var(--blai-size-28);width: var(--blai-size-28);height: var(--blai-size-28);margin: 0;padding: 0}
-#blai-edit-subrules-container .blai-subrule-enable-label .blai-custom-checkbox{border-radius: var(--blai-radius-full)}
+#blai-edit-subrules-container .blai-subrule-enable-label .blai-custom-checkbox{border-radius: var(--blai-radius-full);border-color: var(--text-secondary);background-color: transparent}
+#blai-edit-subrules-container .blai-subrule-enable-label input:checked + .blai-custom-checkbox{border-color: var(--text-main)}
+#blai-edit-subrules-container .blai-subrule-enable-label input:checked + .blai-custom-checkbox::after{color: var(--text-main)}
+#blai-purifier-popup .blai-home-card-actions .blai-home-enabled-indicator{border-color: var(--text-secondary);background: transparent}
+#blai-purifier-popup .blai-home-card-actions .blai-home-enabled-control input:checked + .blai-home-enabled-indicator{border-color: var(--text-main);color: var(--text-main)}
+#blai-purifier-popup .blai-home-card-actions .blai-home-enabled-control input:checked + .blai-home-enabled-indicator::after{color: var(--text-main)}
 #blai-purifier-popup .blai-home-card-actions .blai-home-enabled-control{display: inline-flex;align-items: center;justify-content: center;flex: 0 0 var(--blai-size-28);width: var(--blai-size-28);height: var(--blai-size-28)}
 #blai-purifier-popup .dot{width: var(--blai-size-7);min-width: var(--blai-size-7);height: var(--blai-size-7);padding: 0;border: 0;border-radius: 50%;display: inline-block;opacity: 0.82;background: currentColor;box-shadow: none}
 #blai-purifier-popup .rail{min-height: 0;border-right: var(--blai-border-1) solid var(--blai-border-soft);padding: var(--blai-space-12) var(--blai-space-10);display: grid;align-content: start;gap: var(--blai-space-8)}
