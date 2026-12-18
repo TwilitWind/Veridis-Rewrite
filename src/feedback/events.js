@@ -28,6 +28,7 @@ import { clearAiCommunicationRecords } from '../aiRewrite/communicationMonitor.j
 import { showConfirmModal } from '../ui/notifications.js';
 import { showToast } from '../ui/notifications.js';
 import { withModalFocus } from '../ui/modalFocus.js';
+import { scrollIntoContainer } from '../ui/scrollContainer.js';
 
 let previewPayloadJson = '';
 let previewAttachments = [];
@@ -411,7 +412,10 @@ export function bindFeedbackEvents() {
             previewPayloadJson = payloadJson;
             previewAttachments = capturedAttachments;
             renderFeedbackPreview(payloadJson, capturedAttachments);
-            document.getElementById('blai-feedback-preview-section')?.scrollIntoView({ block: 'start' });
+            // 只滚反馈栏：scrollIntoView 会连带滚动弹窗祖先与手机 visualViewport，
+            // 高度锁定后偏移无处消化，页面会被顶出并露出宿主黑底。
+            const previewSection = document.getElementById('blai-feedback-preview-section');
+            scrollIntoContainer(previewSection, previewSection?.closest('#blai-feedback-rail'), { block: 'start' });
             showFeedbackStatus('预览已生成。请检查完整 JSON 和所选文件后确认提交。', 'success');
         } catch (error) {
             if (revision !== previewRevision || !feedbackPreviewInputsStillMatch(form, capturedForm, capturedDiagnostics, capturedAttachments)) return;

@@ -16,7 +16,7 @@ export function tourError(operation, error) {
     layer.innerHTML = `<section class="blai-tour-card blai-tour-centered" role="alertdialog" aria-modal="true" aria-labelledby="blai-tour-error-title"><p class="blai-tour-kicker">导览无法继续</p><h2 id="blai-tour-error-title">${escapeHtml(operation)}</h2><p>${escapeHtml(error instanceof Error ? error.message : error)}</p><div class="blai-tour-actions"><button type="button" data-tour-action="close-error">关闭</button></div></section>`;
     annotateTauriMobileSurfaces();
     positionCenteredTour(layer.querySelector('.blai-tour-card'));
-    layer.querySelector('button')?.focus();
+    layer.querySelector('button')?.focus({ preventScroll: true });
     layer.addEventListener('click', (event) => {
         if (event.target.closest('[data-tour-action="close-error"]')) layer.remove();
     });
@@ -30,7 +30,7 @@ export function closeGuidedTour({ restore = true } = {}) {
     removeLayer();
     if (!tour) return;
     if (restore) restoreTourPresentation(tour);
-    if (tour.launcher?.isConnected) tour.launcher.focus();
+    if (tour.launcher?.isConnected) tour.launcher.focus({ preventScroll: true });
 }
 
 function onTourResize() {
@@ -145,9 +145,11 @@ export function renderActiveTourStep() {
     annotateTauriMobileSurfaces();
     const target = step.previewTarget ? requiredTarget(step) : (!step.centered && !step.preview ? activeMainTourTarget(step) : null);
     layer.classList.toggle('blai-tour-has-spotlight', Boolean(target));
+    // 手机改走 scrollPhoneTourTargetIntoView（只滚 .page-panel / 选择区），
+    // 避免 scrollIntoView 连带滚动祖先与 visualViewport 把弹窗顶出露黑底。
     if (target && !isPhone()) target.scrollIntoView({ block: 'center', inline: 'nearest' });
     positionActiveTour();
-    layer.querySelector('[data-tour-action="next"], [data-tour-action="finish"], [data-tour-action="previous"]:not(:disabled)')?.focus();
+    layer.querySelector('[data-tour-action="next"], [data-tour-action="finish"], [data-tour-action="previous"]:not(:disabled)')?.focus({ preventScroll: true });
     return target;
 }
 
@@ -190,10 +192,10 @@ function onTourKeydown(event) {
     const last = focusable[focusable.length - 1];
     if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
-        last.focus();
+        last.focus({ preventScroll: true });
     } else if (!event.shiftKey && (document.activeElement === last || !layer.contains(document.activeElement))) {
         event.preventDefault();
-        first.focus();
+        first.focus({ preventScroll: true });
     }
 }
 
@@ -220,7 +222,7 @@ export function showWelcome(kind, launcher) {
     positionCenteredTour(layer.querySelector('.blai-tour-card'));
     layer.addEventListener('click', onTourClick);
     document.addEventListener('keydown', onTourKeydown, true);
-    layer.querySelector('[data-tour-action="start"]')?.focus();
+    layer.querySelector('[data-tour-action="start"]')?.focus({ preventScroll: true });
 }
 
 export function offerFirstUse(kind) {

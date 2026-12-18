@@ -271,7 +271,7 @@ export function bindDiffEventHandlers(core) {
         const input = document.getElementById('blai-diff-search-input');
         if (input) input.value = '';
         runDiffSearch('');
-        if (input) input.focus();
+        if (input) input.focus({ preventScroll: true });
     });
 
     // 中文输入法合成期间，Enter 是候选确认键，不能被“跳下一条”抢走。

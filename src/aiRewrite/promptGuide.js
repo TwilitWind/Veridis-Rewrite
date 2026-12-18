@@ -26,7 +26,7 @@ export function bindAiPromptGuide() {
     const closeGuide = () => {
         if (!$guide.hasClass('blai-is-open')) return;
         $guide.removeClass('blai-is-open').attr('aria-hidden', 'true');
-        if (guideOpener && document.contains(guideOpener)) guideOpener.focus();
+        if (guideOpener && document.contains(guideOpener)) guideOpener.focus({ preventScroll: true });
         guideOpener = null;
     };
 

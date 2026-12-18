@@ -22,6 +22,7 @@ import { computeRevertedText } from '../revertMerge.js';
 import { collectPickedDiffItems, computePickedRevert } from '../pickRevert.js';
 import { DIFF_PICK_HINT } from '../diffCopy.js';
 import { findSearchHitMarks, syncSearchCount, clearSearchState } from '../search.js';
+import { scrollIntoContainer } from '../../ui/scrollContainer.js';
 
 export function createDiffInteractions({
     getDiffMessageByIndex,
@@ -150,18 +151,8 @@ export function createDiffInteractions({
         clearNavHighlight();
         const target = items[next];
         target.nodes.forEach(node => node.classList.add('blai-diff-nav-current'));
-        // 只滚正文容器，不用 scrollIntoView：后者会连带滚动祖先与手机 visualViewport，
-        // 每次定位累积一点偏移，最终把整块顶栏推出屏幕（净化对比吸顶失效的根因）。
-        const content = document.getElementById('blai-diff-modal-content');
-        const node = target.nodes[0];
-        if (content && node) {
-            const nodeRect = node.getBoundingClientRect();
-            const contentRect = content.getBoundingClientRect();
-            const nodeTop = nodeRect.top - contentRect.top + content.scrollTop;
-            const center = nodeTop - (content.clientHeight - nodeRect.height) / 2;
-            const max = Math.max(0, content.scrollHeight - content.clientHeight);
-            content.scrollTo({ top: Math.min(Math.max(0, center), max), behavior: 'smooth' });
-        }
+        // 只滚正文容器；scrollIntoContainer 不会连带滚动祖先与手机 visualViewport。
+        scrollIntoContainer(target.nodes[0], document.getElementById('blai-diff-modal-content'));
         syncDiffNavState();
     };
 
@@ -180,15 +171,7 @@ export function createDiffInteractions({
     // 把命中项的序号映射到 getVisibleRevertItems 的顺序，再滚动到该项。
     const scrollToItem = (item) => {
         if (!item || !item.nodes?.length) return;
-        const content = document.getElementById('blai-diff-modal-content');
-        const node = item.nodes[0];
-        if (!content || !node) return;
-        const nodeRect = node.getBoundingClientRect();
-        const contentRect = content.getBoundingClientRect();
-        const nodeTop = nodeRect.top - contentRect.top + content.scrollTop;
-        const center = nodeTop - (content.clientHeight - nodeRect.height) / 2;
-        const max = Math.max(0, content.scrollHeight - content.clientHeight);
-        content.scrollTo({ top: Math.min(Math.max(0, center), max), behavior: 'smooth' });
+        scrollIntoContainer(item.nodes[0], document.getElementById('blai-diff-modal-content'));
     };
 
     // 命中的 mark 节点缓存在闭包里，与 state 的命中序号数组按下标一一对应。
@@ -307,7 +290,7 @@ export function createDiffInteractions({
         if (next) {
             captureDiffSearchBase(document.getElementById('blai-diff-modal-content'));
             const input = document.getElementById('blai-diff-search-input');
-            if (input) requestAnimationFrame(() => { input.focus(); input.select(); });
+            if (input) requestAnimationFrame(() => { input.focus({ preventScroll: true }); input.select(); });
         } else {
             const content = document.getElementById('blai-diff-modal-content');
             clearDiffSearchUi(content);

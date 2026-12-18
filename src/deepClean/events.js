@@ -166,7 +166,7 @@ $(document).off('click', '#blai-deep-clean-process-program').on('click', '#blai-
 const focusDeepCleanReviewBlock = (blockIndex, branch) => {
     const target = document.querySelector(`[data-deep-clean-review-block-branch="${branch}"][data-deep-clean-review-block-index="${blockIndex}"]`);
     if (!(target instanceof HTMLElement)) return;
-    target.focus();
+    target.focus({ preventScroll: true });
     if (target.matches('[data-deep-clean-review-empty-branch]')) return;
     const selection = window.getSelection();
     if (!selection) return;
@@ -308,7 +308,7 @@ $(document).off('input', '[data-deep-clean-search]').on('input', '[data-deep-cle
     renderDeepCleanSelection();
     const input = document.querySelector(`[data-deep-clean-search="${searchName}"]`);
     if (input instanceof HTMLInputElement) {
-        input.focus();
+        input.focus({ preventScroll: true });
         input.setSelectionRange(value.length, value.length);
     }
 });

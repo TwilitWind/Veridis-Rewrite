@@ -14,6 +14,7 @@ import { splitTextRangeIntoSentences } from '../../text/sentences.js';
 import { deepCleanRuntimeState } from '../state.js';
 import { resolveReviewRunsText } from '../review.js';
 import { syncDeepCleanPreviewTypography } from '../previewTypography.js';
+import { scrollIntoContainer } from '../../ui/scrollContainer.js';
 
 function previewKey(mode, itemIndex) {
     return `${mode}:${itemIndex}`;
@@ -314,7 +315,7 @@ export function renderDeepCleanPreview(preview) {
     if (list) {
         list.scrollTop = Number(preview.listScrollTop) || 0;
         const active = list.querySelector('.blai-deep-clean-preview-row.is-active');
-        if (active && preview.revealActiveRow === true) active.scrollIntoView({ block: 'nearest' });
+        if (active && preview.revealActiveRow === true) scrollIntoContainer(active, list, { block: 'nearest', behavior: 'auto' });
     }
     preview.revealActiveRow = false;
     const documentPane = content?.querySelector('.blai-deep-clean-preview-document');

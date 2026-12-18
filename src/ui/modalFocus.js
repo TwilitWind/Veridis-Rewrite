@@ -48,13 +48,13 @@ export function withModalFocus(card, options = {}) {
             ? (index <= 0 ? items.length - 1 : index - 1)
             : (index === -1 || index === items.length - 1 ? 0 : index + 1);
         event.preventDefault();
-        items[nextIndex].focus();
+        items[nextIndex].focus({ preventScroll: true });
     };
     sessions.push(session);
     document.addEventListener('keydown', session.onKeydown, true);
     const target = resolveInitialFocus(card, options.initialFocus) || focusableIn(card)[0];
     window.requestAnimationFrame(() => {
-        if (document.contains(card) && target?.getClientRects().length) target.focus();
+        if (document.contains(card) && target?.getClientRects().length) target.focus({ preventScroll: true });
     });
     return () => {
         document.removeEventListener('keydown', session.onKeydown, true);

@@ -93,6 +93,8 @@ export function bindEvents() {
         const legacyEntry = document.getElementById('bl-extension-settings-entry') || document.getElementById('bl-wand-btn');
         if (legacyEntry) {
             $('#blai-purifier-popup').fadeOut(getFadeDuration('out'));
+            // 这里的目标在插件弹窗之外，滚动宿主页面本身就是目的；弹窗正在淡出，
+            // 不会像插件内部定位那样因祖先偏移累积而露出黑底，故保留 scrollIntoView。
             legacyEntry.scrollIntoView({ behavior: 'smooth', block: 'center' });
             legacyEntry.classList.remove('blai-legacy-target-flash');
             void legacyEntry.offsetWidth;

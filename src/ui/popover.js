@@ -29,7 +29,7 @@ export function focusOnFinePointer(target) {
     if (!target) return;
     if (window.matchMedia?.('(max-width: 600px), (pointer: coarse)').matches) return;
     if (typeof target.trigger === 'function') target.trigger('focus');
-    else target.focus?.();
+    else target.focus?.({ preventScroll: true });
 }
 
 function copyThemeVars(anchor, menu) {

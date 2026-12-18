@@ -6,6 +6,7 @@ import { getAppContext } from '../../host/appContext.js';
 import { showAlertModal } from '../../ui/notifications.js';
 import { closeMenuPopover, getPortalMenu, openMenuPopover } from '../../ui/popover.js';
 import { fadeOutThen } from '../../ui/motion.js';
+import { scrollIntoContainer } from '../../ui/scrollContainer.js';
 
 export function formatReplacementCandidatePreview(value) {
     const normalized = String(value ?? '').replace(/\r/g, '');
@@ -158,20 +159,13 @@ export function focusLatestRuleCard() {
     const latestCard = cards[cards.length - 1];
     if (!latestCard) return;
 
-    // 只滚规则列表所在的 .page-panel，不用 scrollIntoView：
-    // 后者会连带滚动祖先与手机 visualViewport，弹窗高度被 viewportLock 锁死后，
-    // 外层偏移无处消化，底部就露出宿主黑底且上滑不消失（与净化对比页同一类问题）。
+    // 只滚规则列表所在的 .page-panel，不连带滚动祖先或手机 visualViewport。
     const scrollPane = container.closest('.page-panel') || container.parentElement;
     const paneRect = scrollPane.getBoundingClientRect();
     const cardRect = latestCard.getBoundingClientRect();
     const isVisible = cardRect.top >= paneRect.top && cardRect.bottom <= paneRect.bottom;
 
-    if (!isVisible) {
-        const cardTop = cardRect.top - paneRect.top + scrollPane.scrollTop;
-        const center = cardTop - (scrollPane.clientHeight - cardRect.height) / 2;
-        const max = Math.max(0, scrollPane.scrollHeight - scrollPane.clientHeight);
-        scrollPane.scrollTo({ top: Math.min(Math.max(0, center), max), behavior: 'smooth' });
-    }
+    if (!isVisible) scrollIntoContainer(latestCard, scrollPane);
 
     latestCard.classList.remove('blai-highlight-flash');
     void latestCard.offsetWidth;
