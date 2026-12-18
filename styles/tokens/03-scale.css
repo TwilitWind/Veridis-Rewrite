@@ -429,6 +429,7 @@
 .blai-clean-switch[aria-pressed="true"] .blai-clean-switch-track,
 .blai-clean-tag-switch input:checked + .blai-clean-switch-track,
 .blai-clean-checkbox-switch input:checked + .blai-clean-switch-track,
+.blai-enable-switch input:checked + .blai-clean-switch-track,
 .blai-tools-switch[aria-pressed="true"] .blai-tools-switch-track {
   --blai-switch-offset: calc(var(--blai-switch-track-width) - var(--blai-switch-knob-size) - 2 * var(--blai-space-2));
 }

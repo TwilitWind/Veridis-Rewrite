@@ -288,16 +288,16 @@ export function renderTags() {
                     <div class="blai-home-card-actions">
                         ${riskIndicatorHtml}
                         <button class="blai-rule-edit blai-home-card-pencil" type="button" data-index="${i}" title="编辑分组" aria-label="编辑分组"><i class="blai-ico blai-ico-pencil" aria-hidden="true"></i></button>
-                        <label class="blai-home-enabled-control" title="启用或停用此规则分组">
-                            <input type="checkbox" class="blai-rule-toggle" data-index="${i}" ${checkedAttr}>
-                            <span class="blai-home-enabled-indicator" aria-hidden="true"></span>
-                            <span class="blai-visually-hidden">启用或停用 ${name}</span>
-                        </label>
                         <div class="blai-home-card-menu-wrap">
                             <button class="blai-home-card-menu-toggle" type="button" data-index="${i}" title="更多操作" aria-label="更多操作" aria-haspopup="true" aria-expanded="false"><i class="blai-ico blai-ico-ellipsis-vertical" aria-hidden="true"></i></button>
                             <div class="blai-home-card-menu" hidden>${menuItems}
                             </div>
                         </div>
+                        <label class="blai-enable-switch" title="${isEnabled ? '停用此规则分组' : '启用此规则分组'}">
+                            <input type="checkbox" class="blai-rule-toggle" data-index="${i}" ${checkedAttr}>
+                            <span class="blai-clean-switch-track" aria-hidden="true"></span>
+                            <span class="blai-visually-hidden">${isEnabled ? '已启用' : '已停用'}</span>
+                        </label>
                     </div>
                 </header>
                 ${bodyHtml}

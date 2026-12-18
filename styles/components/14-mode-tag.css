@@ -1,21 +1,16 @@
-/* 语法模式标签三色：文本=石板灰 / 简易=青绿 / 正则=钢蓝。
-   四处共用一套 data-blai-mode 上色：首页规则卡标签、编辑分组规则行标签、
-   编辑弹窗顶栏胶囊、下拉面板选中项。色相身份见 tokens/01-palette.css，
-   AI 改写 badge 不带 data-blai-mode，保持原强调色不受影响。
-   标签一律纯文字、无背景无胶囊，颜色本身就是语法身份。 */
+/* 语法模式标签（文本/简易/正则）统一用当前主题强调色的实色纯文字。
+   data-blai-mode 仍作为「这是语法标签」的语义标记，便于和 AI 改写 badge 区分，
+   但不再按模式分色——三个标签同色，靠「文本/简易/正则」文字本身区分。
+   四处共用：首页规则卡标签、编辑分组规则行标签、编辑弹窗顶栏胶囊、下拉面板选中项。 */
 
-/* 每处局部变量：把模式映射到该模式的 ink；bg 已随纯文字标签移除。 */
-[data-blai-mode="text"] { --blai-mode-ink: var(--blai-mode-text-ink); }
-[data-blai-mode="simple"] { --blai-mode-ink: var(--blai-mode-simple-ink); }
-[data-blai-mode="regex"] { --blai-mode-ink: var(--blai-mode-regex-ink); }
-
-/* 首页规则卡标签：透明底纯文字，只换文字色，不加胶囊内边距 / 背景 / 圆角。 */
-:is(#blai-purifier-popup, #blai-rule-edit-modal) .blai-home-rule-badge[data-blai-mode] {
-    color: var(--blai-mode-ink);
+:is(#blai-purifier-popup, #blai-rule-edit-modal) .blai-home-rule-badge[data-blai-mode],
+#blai-edit-subrules-container .blai-mapping-badge[data-blai-mode],
+#blai-modal-sub-mode-pill[data-blai-mode],
+.blai-mode-sheet-option[data-blai-mode].is-active .blai-mode-sheet-option-title {
+    color: var(--accent-color);
 }
 
-/* 编辑分组规则行标签：去掉原来的强调色实心胶囊，
-   让语法标记回归纯文字，和首页标签同一口径（只留彩色文字）。 */
+/* 编辑分组规则行标签：去掉原强调色实心胶囊的形态残留，保持纯文字。 */
 #blai-edit-subrules-container .blai-mapping-badge[data-blai-mode] {
     display: inline-flex;
     align-items: center;
@@ -27,15 +22,4 @@
     padding: 0;
     border-radius: 0;
     background: transparent;
-    color: var(--blai-mode-ink);
-}
-
-/* 编辑弹窗顶栏胶囊：原本纯文字，只换文字色，保留无底无框的轻量形态。 */
-#blai-modal-sub-mode-pill[data-blai-mode] {
-    color: var(--blai-mode-ink);
-}
-
-/* 下拉面板选中项：标题文字跟随模式色，desc 仍走选中态次级色。 */
-.blai-mode-sheet-option[data-blai-mode].is-active .blai-mode-sheet-option-title {
-    color: var(--blai-mode-ink);
 }
