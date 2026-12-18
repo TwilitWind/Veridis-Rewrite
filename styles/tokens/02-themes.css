@@ -48,13 +48,10 @@
     --re-error: #E196B9;
     --re-pair-underline: #B9CFF5;
     /* 语法模式标签深底档：与浅底同一色相身份（文本石板灰 / 简易青绿 / 正则钢蓝），
-       只提亮到深底可读；淡底用低透明度同色，不铺实心块。 */
+       只提亮到深底可读；纯文字上色、无背景。 */
     --blai-mode-text-ink: #A9B4C2;
-    --blai-mode-text-bg: rgba(169, 180, 194, 0.14);
     --blai-mode-simple-ink: #5FC9B5;
-    --blai-mode-simple-bg: rgba(95, 201, 181, 0.14);
     --blai-mode-regex-ink: #8FB8F0;
-    --blai-mode-regex-bg: rgba(143, 184, 240, 0.14);
 }
 
 .blai-scope:is([data-theme="light"], [data-theme="warm"]) {
@@ -129,13 +126,10 @@
     --re-error: #E196B9;
     --re-pair-underline: #B9CFF5;
     /* 语法模式标签深底档：与浅底同一色相身份（文本石板灰 / 简易青绿 / 正则钢蓝），
-       只提亮到深底可读；淡底用低透明度同色，不铺实心块。 */
+       只提亮到深底可读；纯文字上色、无背景。 */
     --blai-mode-text-ink: #A9B4C2;
-    --blai-mode-text-bg: rgba(169, 180, 194, 0.14);
     --blai-mode-simple-ink: #5FC9B5;
-    --blai-mode-simple-bg: rgba(95, 201, 181, 0.14);
     --blai-mode-regex-ink: #8FB8F0;
-    --blai-mode-regex-bg: rgba(143, 184, 240, 0.14);
     /* 深底上适当提高浓度，柔和不刺眼 */
     --blai-test-match-bg: rgba(230, 170, 60, 0.38);
 }
