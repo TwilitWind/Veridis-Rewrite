@@ -25,7 +25,8 @@ export function setupSubruleModeSheet(modeHints = {}) {
         const icon = String(option.getAttribute('data-blai-icon') || '');
         const iconHtml = /^blai-ico-[\w-]+$/.test(icon) ? `<i class="blai-ico ${icon}" aria-hidden="true"></i>` : '';
         const hint = escapeText(modeHints[value]?.hint || '');
-        return `<button type="button" class="blai-mode-sheet-option" role="option" data-mode="${escapeText(value)}" aria-pressed="false">
+        const tagMode = value === 'regex' ? 'regex' : value === 'simple' ? 'simple' : 'text';
+        return `<button type="button" class="blai-mode-sheet-option" role="option" data-mode="${escapeText(value)}" data-blai-mode="${tagMode}" aria-pressed="false">
             <span class="blai-mode-sheet-option-title">${iconHtml}<span>${escapeText(option.textContent)}</span></span>
             <span class="blai-mode-sheet-option-desc">${hint}</span>
         </button>`;
@@ -63,6 +64,9 @@ export function syncSubruleModeSheetUi() {
     const selected = [...select.options].find((option) => option.value === current);
     const label = document.getElementById('blai-modal-sub-mode-label');
     if (label) label.textContent = String(selected?.textContent || '').trim();
+    const tagMode = current === 'regex' ? 'regex' : current === 'simple' ? 'simple' : 'text';
+    const pill = document.getElementById('blai-modal-sub-mode-pill');
+    if (pill) pill.setAttribute('data-blai-mode', tagMode);
     options.querySelectorAll('.blai-mode-sheet-option').forEach((button) => {
         const active = button.getAttribute('data-mode') === current;
         button.classList.toggle('is-active', active);

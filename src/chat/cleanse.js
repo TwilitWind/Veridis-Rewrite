@@ -83,9 +83,12 @@ export function cleanseMessageDataAtIndex(index, options = {}) {
         ? options.streamingFrame
         : null;
     // 最终的流式 Program 已是完成阶段，即使结果没有变化。
+    // 正文替换这一次顺便收集命中：弹窗痕迹直接复用，保证显示的替换词就是
+    // 这次真正写进正文的词（随机替换只抽一次，不再单独重算一遍）。
+    const programHits = [];
     const cleanedText = streamingFrame
         ? streamingFrame.programText
-        : applyScopedReplacements(sourceMes);
+        : applyScopedReplacements(sourceMes, { onRuleHit: (hit) => programHits.push(hit) });
 
     if (typeof msg.mes === 'string') {
         const currentSwipeIndex = Array.isArray(msg.swipes) ? Number(msg.swipe_id) : -1;
@@ -121,7 +124,8 @@ export function cleanseMessageDataAtIndex(index, options = {}) {
             ? (setMessageDiffProgramMes(msg, msg.mes, getMessageDiffBranchKey(msg), { clearAiStage: options.clearAiStage === true })
                 || syncMessageDiffMetadata(msg, sourceMes, msg.mes).metadataChanged)
             : syncMessageDiffMetadata(msg, sourceMes, msg.mes).metadataChanged;
-    const traceChanged = recordRuleHitTrace(msg, sourceMes);
+    // 流式帧路径没有本地命中（替换发生在流式模块里），传 null 让痕迹层回退重算。
+    const traceChanged = recordRuleHitTrace(msg, sourceMes, streamingFrame ? null : programHits);
     maintainDiffRetention();
     if (metadataChanged || traceChanged) changed = true;
     refreshDiffViewer(index);

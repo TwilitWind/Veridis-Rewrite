@@ -60,7 +60,8 @@ export function renderSubrulesToModal() {
         const moveMenuHidden = !moveCollapsed || !moveVisible ? ' hidden' : '';
 
         const badgeText = mode === 'regex' ? '正则' : mode === 'simple' ? '简易' : '文本';
-        const badgeHTML = `<span class="blai-mapping-badge">${badgeText}</span>`;
+        const badgeMode = mode === 'regex' ? 'regex' : mode === 'simple' ? 'simple' : 'text';
+        const badgeHTML = `<span class="blai-mapping-badge" data-blai-mode="${badgeMode}">${badgeText}</span>`;
 
         const tPreview = getRuleSourcePreviewText(sub);
         const rPreview = formatReplacementPreview(sub.replacements || [], mode);
@@ -81,10 +82,6 @@ export function renderSubrulesToModal() {
             <div class="blai-subrule-card ${subEnabled ? '' : 'blai-is-disabled'}">
                 <div class="blai-subrule-header">
                     <div class="blai-subrule-badges">
-                        <label class="blai-checkbox-label blai-subrule-enable-label" title="${subEnabled ? '停用这条规则' : '启用这条规则'}">
-                            <input type="checkbox" class="blai-subrule-toggle" data-index="${i}" ${checkedAttr}>
-                            <span class="blai-custom-checkbox"></span>
-                        </label>
                         ${badgeHTML}
                         ${rewriteBadge}
                     </div>
@@ -92,6 +89,10 @@ export function renderSubrulesToModal() {
                         <button class="blai-subrule-move-btn blai-subrule-action-btn" type="button" data-subrule-action="up" data-index="${i}" title="上移" aria-label="上移" ${moveUpDisabled}${moveInlineHidden}><i class="blai-ico blai-ico-arrow-up" aria-hidden="true"></i></button>
                         <button class="blai-subrule-move-btn blai-subrule-action-btn" type="button" data-subrule-action="down" data-index="${i}" title="下移" aria-label="下移" ${moveDownDisabled}${moveInlineHidden}><i class="blai-ico blai-ico-arrow-down" aria-hidden="true"></i></button>
                         <button class="blai-edit-subrule-btn blai-subrule-action-btn" type="button" data-index="${i}" title="编辑规则" aria-label="编辑规则"><i class="blai-ico blai-ico-pencil" aria-hidden="true"></i></button>
+                        <label class="blai-checkbox-label blai-subrule-enable-label" title="${subEnabled ? '停用这条规则' : '启用这条规则'}">
+                            <input type="checkbox" class="blai-subrule-toggle" data-index="${i}" ${checkedAttr}>
+                            <span class="blai-custom-checkbox"></span>
+                        </label>
                         <div class="blai-subrule-menu-wrap">
                             <button class="blai-subrule-menu-toggle blai-subrule-action-btn" type="button" data-index="${i}" title="更多操作" aria-label="更多操作" aria-haspopup="true" aria-expanded="false"><i class="blai-ico blai-ico-ellipsis-vertical" aria-hidden="true"></i></button>
                             <div class="blai-subrule-menu" data-index="${i}" hidden>

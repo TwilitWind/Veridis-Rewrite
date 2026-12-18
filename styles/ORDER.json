@@ -22,6 +22,8 @@
   "components/11-feedback-states.css",
   "components/12-diff-change.css",
   "components/13-icon-optics.css",
+  "components/14-mode-tag.css",
+  "components/15-control-placement.css",
   "layouts/00-shell.css",
   "layouts/01-responsive.css",
   "pages/tour/00-tour.css",

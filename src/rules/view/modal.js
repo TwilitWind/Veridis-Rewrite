@@ -224,6 +224,7 @@ export function renderTags() {
         const subRulesHtml = subRules.slice(0, maxPreview).map((sub) => {
             const mode = sub.mode || 'text';
             const tagText = getRulePreviewTagText(mode);
+            const tagMode = mode === 'regex' ? 'regex' : mode === 'simple' ? 'simple' : 'text';
             const tPreview = getRuleSourcePreviewText(sub);
             const rPreview = getRewriteMode(sub) === 'ai'
                 ? 'AI 运行时生成'
@@ -236,7 +237,7 @@ export function renderTags() {
                 <div class="blai-home-rule-item ${subEnabled ? '' : 'blai-is-disabled'}">
                     <div class="blai-home-rule-source">
                         <div class="blai-home-rule-labels">
-                            <span class="blai-home-rule-badge">${tagText}</span>
+                            <span class="blai-home-rule-badge" data-blai-mode="${tagMode}">${tagText}</span>
                             ${rewriteBadge}
                         </div>
                         <span class="blai-home-source-text">${tPreview}</span>
@@ -281,15 +282,16 @@ export function renderTags() {
                             <span class="blai-home-selection-indicator" aria-hidden="true"></span>
                             <span class="blai-visually-hidden">选择 ${name}</span>
                         </label>
-                        <label class="blai-home-enabled-control" title="启用或停用此规则分组">
-                            <input type="checkbox" class="blai-rule-toggle" data-index="${i}" ${checkedAttr}>
-                            <span class="blai-home-enabled-indicator" aria-hidden="true"></span>
-                            <span class="blai-home-card-title">${name}</span>
-                            <span class="blai-home-card-count">${subRules.length} 条</span>
-                        </label>
+                        <span class="blai-home-card-title">${name}</span>
+                        <span class="blai-home-card-count">${subRules.length} 条</span>
                     </div>
                     <div class="blai-home-card-actions">
                         ${riskIndicatorHtml}
+                        <label class="blai-home-enabled-control" title="启用或停用此规则分组">
+                            <input type="checkbox" class="blai-rule-toggle" data-index="${i}" ${checkedAttr}>
+                            <span class="blai-home-enabled-indicator" aria-hidden="true"></span>
+                            <span class="blai-visually-hidden">启用或停用 ${name}</span>
+                        </label>
                         <button class="blai-rule-edit blai-home-card-pencil" type="button" data-index="${i}" title="编辑分组" aria-label="编辑分组"><i class="blai-ico blai-ico-pencil" aria-hidden="true"></i></button>
                         <div class="blai-home-card-menu-wrap">
                             <button class="blai-home-card-menu-toggle" type="button" data-index="${i}" title="更多操作" aria-label="更多操作" aria-haspopup="true" aria-expanded="false"><i class="blai-ico blai-ico-ellipsis-vertical" aria-hidden="true"></i></button>

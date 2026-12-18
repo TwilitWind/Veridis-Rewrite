@@ -27,12 +27,29 @@ function normalizeHit(hit = {}) {
     };
 }
 
-/** 计算并存下这条消息当前分支的规则命中痕迹。 */
-export function recordRuleHitTrace(msg, sourceText) {
+/** 按规则身份+原文位置去重：同一处命中会被后续替换反复挪动坐标。 */
+function dedupeHitsByRule(hits = []) {
+    const seen = new Set();
+    return hits.filter((hit) => {
+        const key = `${hit.fingerprint}|${hit.scopeStart}|${hit.originalStart ?? hit.start}|${hit.matchedText}`;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+    });
+}
+
+/**
+ * 计算并存下这条消息当前分支的规则命中痕迹。
+ * externalHits 为正文替换那一次真实收集到的命中：传入时直接复用，保证弹窗
+ * 显示的替换词 = 正文实际写入的词（随机替换只抽一次）。流式帧路径拿不到
+ * 那次的命中，传 null 回退到 collectRuleHits 重算。
+ */
+export function recordRuleHitTrace(msg, sourceText, externalHits = null) {
     if (!isObject(msg)) return false;
     const branchKey = getMessageDiffBranchKey(msg);
     if (!branchKey) return false;
-    const hits = collectRuleHits(sourceText).slice(0, maxTracePerBranch).map(normalizeHit).filter(Boolean);
+    const collected = Array.isArray(externalHits) ? externalHits : collectRuleHits(sourceText);
+    const hits = dedupeHitsByRule(collected).slice(0, maxTracePerBranch).map(normalizeHit).filter(Boolean);
     if (!isObject(msg[traceKey])) msg[traceKey] = {};
     const previous = msg[traceKey][branchKey];
     if (JSON.stringify(previous) === JSON.stringify(hits)) return false;
