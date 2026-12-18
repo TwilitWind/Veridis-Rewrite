@@ -158,12 +158,19 @@ export function focusLatestRuleCard() {
     const latestCard = cards[cards.length - 1];
     if (!latestCard) return;
 
-    const containerRect = container.getBoundingClientRect();
+    // 只滚规则列表所在的 .page-panel，不用 scrollIntoView：
+    // 后者会连带滚动祖先与手机 visualViewport，弹窗高度被 viewportLock 锁死后，
+    // 外层偏移无处消化，底部就露出宿主黑底且上滑不消失（与净化对比页同一类问题）。
+    const scrollPane = container.closest('.page-panel') || container.parentElement;
+    const paneRect = scrollPane.getBoundingClientRect();
     const cardRect = latestCard.getBoundingClientRect();
-    const isVisible = cardRect.top >= containerRect.top && cardRect.bottom <= containerRect.bottom;
+    const isVisible = cardRect.top >= paneRect.top && cardRect.bottom <= paneRect.bottom;
 
     if (!isVisible) {
-        latestCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const cardTop = cardRect.top - paneRect.top + scrollPane.scrollTop;
+        const center = cardTop - (scrollPane.clientHeight - cardRect.height) / 2;
+        const max = Math.max(0, scrollPane.scrollHeight - scrollPane.clientHeight);
+        scrollPane.scrollTo({ top: Math.min(Math.max(0, center), max), behavior: 'smooth' });
     }
 
     latestCard.classList.remove('blai-highlight-flash');
