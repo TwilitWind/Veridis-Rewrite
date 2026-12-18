@@ -89,6 +89,10 @@ export function renderSubrulesToModal() {
                         <button class="blai-subrule-move-btn blai-subrule-action-btn" type="button" data-subrule-action="up" data-index="${i}" title="上移" aria-label="上移" ${moveUpDisabled}${moveInlineHidden}><i class="blai-ico blai-ico-arrow-up" aria-hidden="true"></i></button>
                         <button class="blai-subrule-move-btn blai-subrule-action-btn" type="button" data-subrule-action="down" data-index="${i}" title="下移" aria-label="下移" ${moveDownDisabled}${moveInlineHidden}><i class="blai-ico blai-ico-arrow-down" aria-hidden="true"></i></button>
                         <button class="blai-edit-subrule-btn blai-subrule-action-btn" type="button" data-index="${i}" title="编辑规则" aria-label="编辑规则"><i class="blai-ico blai-ico-pencil" aria-hidden="true"></i></button>
+                        <label class="blai-checkbox-label blai-subrule-enable-label" title="${subEnabled ? '停用这条规则' : '启用这条规则'}">
+                            <input type="checkbox" class="blai-subrule-toggle" data-index="${i}" ${checkedAttr}>
+                            <span class="blai-custom-checkbox"></span>
+                        </label>
                         <div class="blai-subrule-menu-wrap">
                             <button class="blai-subrule-menu-toggle blai-subrule-action-btn" type="button" data-index="${i}" title="更多操作" aria-label="更多操作" aria-haspopup="true" aria-expanded="false"><i class="blai-ico blai-ico-ellipsis-vertical" aria-hidden="true"></i></button>
                             <div class="blai-subrule-menu" data-index="${i}" hidden>
@@ -100,11 +104,6 @@ export function renderSubrulesToModal() {
                                 <button type="button" class="blai-subrule-menu-item blai-subrule-menu-item--danger" data-subrule-action="delete" data-index="${i}"><i class="blai-ico blai-ico-trash-2" aria-hidden="true"></i>删除</button>
                             </div>
                         </div>
-                        <label class="blai-enable-switch" title="${subEnabled ? '停用这条规则' : '启用这条规则'}">
-                            <input type="checkbox" class="blai-subrule-toggle" data-index="${i}" ${checkedAttr}>
-                            <span class="blai-clean-switch-track" aria-hidden="true"></span>
-                            <span class="blai-visually-hidden">${subEnabled ? '已启用' : '已停用'}</span>
-                        </label>
                     </div>
                 </div>
                 <div class="blai-subrule-preview">

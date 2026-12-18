@@ -282,8 +282,12 @@ export function renderTags() {
                             <span class="blai-home-selection-indicator" aria-hidden="true"></span>
                             <span class="blai-visually-hidden">选择 ${name}</span>
                         </label>
-                        <span class="blai-home-card-title">${name}</span>
-                        <span class="blai-home-card-count">${subRules.length} 条</span>
+                        <label class="blai-home-enabled-control" title="${isEnabled ? '停用此规则分组' : '启用此规则分组'}">
+                            <input type="checkbox" class="blai-rule-toggle" data-index="${i}" ${checkedAttr}>
+                            <span class="blai-home-enabled-indicator" aria-hidden="true"></span>
+                            <span class="blai-home-card-title">${name}</span>
+                            <span class="blai-home-card-count">${subRules.length} 条</span>
+                        </label>
                     </div>
                     <div class="blai-home-card-actions">
                         ${riskIndicatorHtml}
@@ -293,11 +297,6 @@ export function renderTags() {
                             <div class="blai-home-card-menu" hidden>${menuItems}
                             </div>
                         </div>
-                        <label class="blai-enable-switch" title="${isEnabled ? '停用此规则分组' : '启用此规则分组'}">
-                            <input type="checkbox" class="blai-rule-toggle" data-index="${i}" ${checkedAttr}>
-                            <span class="blai-clean-switch-track" aria-hidden="true"></span>
-                            <span class="blai-visually-hidden">${isEnabled ? '已启用' : '已停用'}</span>
-                        </label>
                     </div>
                 </header>
                 ${bodyHtml}
