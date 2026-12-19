@@ -3,7 +3,7 @@ import { getAppContext } from '../host/appContext.js';
 import { logger } from '../log.js';
 import { showConfirmModal, showToast } from '../ui/notifications.js';
 
-const remoteManifestRepository = 'TwilitWind/Veridis-Rewrite-Local';
+const remoteManifestRepository = 'TwilitWind/Veridis-Rewrite';
 
 let updateState = null;
 let localVersion = '';
