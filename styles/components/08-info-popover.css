@@ -14,7 +14,8 @@
     border: 0;
     border-radius: var(--blai-radius-full);
     background: transparent;
-    color: var(--text-secondary);
+    /* 注释类问号走正文色，与正文同权；不占用次要色的弱提示层级。 */
+    color: var(--text-main);
     box-shadow: none;
     font: inherit;
     font-size: var(--blai-fs-note);

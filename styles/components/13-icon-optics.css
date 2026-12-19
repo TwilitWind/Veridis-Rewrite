@@ -13,6 +13,7 @@ button > .blai-ico:only-child {
    统一走「跟随文字」档（1em），不做墨迹面积补偿，也不做 em 基线光学补偿。 */
 #blai-purifier-popup :is(button > .blai-ico-circle-help, .blai-ico-circle-help),
 .blai-modal-shell :is(button > .blai-ico-circle-help, .blai-ico-circle-help),
+#blai-diff-modal :is(button > .blai-ico-circle-help, .blai-ico-circle-help),
 .blai-info-trigger > .blai-ico-circle-help {
     width: var(--blai-icon-fs-follow);
     height: var(--blai-icon-fs-follow);

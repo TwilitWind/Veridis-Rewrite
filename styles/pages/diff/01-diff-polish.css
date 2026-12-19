@@ -354,7 +354,7 @@
 #blai-diff-modal .blai-diff-toolbar {
     gap: var(--blai-modal-head-control-gap);
 }
-/* 手机端三行左缘统一走 sticky-head 的 padding，标题图标隐藏、无补偿可归零。 */
+/* 手机端三行左缘统一走 sticky-head 的 padding，无图标槽、无补偿可归零。 */
 /* 手机端把「撤回所选」「撤回」放出来，不再全部收进 ⋮。 */
 #blai-diff-modal .blai-diff-header-primary {
     display: flex;
@@ -374,13 +374,10 @@
     height: var(--blai-diff-head-control);
     min-height: var(--blai-diff-head-control);
 }
-/* 手机端两个主操作都保留完整四字文案；收窄按钮内边距、隐去标题图标给文字让位。 */
+/* 手机端两个主操作都保留完整四字文案；收窄按钮内边距给文字让位。 */
 #blai-diff-modal #blai-diff-pick-text,
 #blai-diff-modal #blai-diff-revert-text {
     display: inline;
-}
-#blai-diff-modal .blai-diff-modal-title > i {
-    display: none;
 }
 /* 手机端纵向留白由顶栏组的 pad-y 统一给，标题行不再自带上下 padding。 */
 
@@ -391,27 +388,5 @@
    撤回项的菜单镜像显隐由 openDiffActionsMenu 按顶栏实际可见性处理。 */
 }
 
-/* 桌面端：眼睛图标绝对定位到标题行左侧，不占文字流宽度。
-   对齐基准是「图标左缘」那条竖线：第二行「原文」、第三行「点击改写项」都从
-   这条线起排，标题文字紧跟图标右侧。容器 padding 不加槽，避免整行右移产生缩进。 */
-@media screen and (min-width: 601px) {
-#blai-diff-modal {
-    --blai-diff-head-icon-slot: var(--blai-size-16);
-}
-#blai-diff-modal .blai-diff-modal-title {
-    position: relative;
-    gap: var(--blai-modal-head-control-gap);
-}
-#blai-diff-modal .blai-diff-modal-title > i {
-    position: absolute;
-    left: 0;
-    width: var(--blai-diff-head-icon-slot);
-    display: inline-flex;
-    align-items: center;
-    justify-content: flex-start;
-}
-/* 标题文字让开图标槽，从图标右侧起；第二三行仍从图标左缘那条线起。 */
-#blai-diff-modal .blai-diff-title-text {
-    margin-left: calc(var(--blai-diff-head-icon-slot) + var(--blai-modal-head-control-gap));
-}
-}
+/* 标题不再带眼睛图标：标题文字、第二行「原文」、第三行「点击改写项」都从
+   sticky-head 的统一 padding 左缘起排，三行左缘自然对齐，无需图标槽补偿。 */
