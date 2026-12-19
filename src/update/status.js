@@ -127,17 +127,27 @@ export async function initializeUpdateStatus({ versionInfo, isGlobal } = {}) {
     updateInFlight = false;
     statusMessage = '';
     updateError = '';
+    localVersion = '';
+
+    // 先无条件投影：检查更新按钮不依赖清单读取或任何网络请求。
+    // 即使本地清单读取失败/挂起，版本区也能立刻用，不会停在模板占位文字。
+    projectUpdateSurfaces();
 
     const appContext = getAppContext();
     try {
         const manifest = await appContext.readExtensionManifest(appContext.veridisExternalId);
         localVersion = String(manifest?.version || '').trim();
     } catch (error) {
-        localVersion = '';
         statusMessage = '无法读取本地版本信息。';
         logger.error('[Veridis Update] Failed to read the local manifest.', error);
     }
     projectUpdateSurfaces();
+}
+
+// commit 信息只用于反馈上报与同版本精细比对，属于后置增强。
+// 抓取完成后喂入即可，渲染不依赖它，因此不重新投影版本区。
+export function setVersionInfo(versionInfo) {
+    updateContext.versionInfo = versionInfo;
 }
 
 async function checkForUpdates() {

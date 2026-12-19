@@ -24,7 +24,7 @@ import { syncComposerButtonScript } from './src/aiRewrite/composerButton.js';
 import { readExtensionManifest } from './src/host/extensionManifest.js';
 import { resolveExtensionIdentity } from './src/host/extensionIdentity.js';
 import { collectInstalledEnabledExtensions, getEnabledExtensionExternalIds } from './src/feedback/payload.js';
-import { bindUpdateStatusEvents, initializeUpdateStatus } from './src/update/status.js';
+import { bindUpdateStatusEvents, initializeUpdateStatus, setVersionInfo } from './src/update/status.js';
 
 const { extension_settings, getContext: getSillyTavernContext } = extensionsModule;
 const { externalId: veridisExternalId, folderName: veridisExtensionFolderName, templateDirectory } = resolveExtensionIdentity(import.meta.url);
@@ -46,6 +46,8 @@ async function captureVeridisCommit() {
     const getRequestHeaders = context?.getRequestHeaders;
     if (typeof getRequestHeaders !== 'function') return null;
 
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
     try {
         const response = await fetch('/api/extensions/version', {
             method: 'POST',
@@ -54,6 +56,7 @@ async function captureVeridisCommit() {
                 extensionName: veridisExtensionFolderName,
                 global: extensionsModule.extensionTypes[veridisExternalId] === 'global',
             }),
+            signal: controller.signal,
         });
         if (!response.ok) return null;
 
@@ -64,6 +67,8 @@ async function captureVeridisCommit() {
     } catch {
         // 反馈上报在提交不可用时不会影响正在运行的扩展。
         return null;
+    } finally {
+        clearTimeout(timeout);
     }
 }
 
@@ -158,13 +163,12 @@ jQuery(() => {
         applyCharacterPresetBinding(true);
         performGlobalChatMaintenance();
         logger.info('[词汇映射] 启动初始化完成');
-        void (async () => {
-            const versionInfo = await captureVeridisCommit();
-            await initializeUpdateStatus({
-                versionInfo,
-                isGlobal: extensionsModule.extensionTypes[veridisExternalId] === 'global',
-            });
-        })();
+        // 版本区先无条件渲染出"检查更新"按钮，不依赖 commit 抓取。
+        void initializeUpdateStatus({
+            isGlobal: extensionsModule.extensionTypes[veridisExternalId] === 'global',
+        });
+        // commit 信息后置喂入：抓取失败或超时都不影响版本区可用。
+        void captureVeridisCommit().then(setVersionInfo);
     };
 
     if (typeof eventSource !== 'undefined' && event_types.APP_READY) {
