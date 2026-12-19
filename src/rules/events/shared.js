@@ -7,6 +7,7 @@ import { compileRegexTarget, validateRegexTargetInput } from '.././regex.js';
 import { findBracketPairAt, renderRegexHighlightHtml, renderSimpleHighlightHtml } from '.././regexHighlight.js';
 import { buildSimpleTargetPattern, buildTargetLiteralPattern } from '../engine/patterns.js';
 import { parseInputToWords } from '.././model.js';
+import { getZhVariantCompatOptions, isZhDictionaryReady } from '../../zh/dictionary.js';
 import { showConfirmModal, showToast } from '../../ui/notifications.js';
 import { clearRuleSearchEditFlow, pushRuleSearchHistory, focusLatestRuleCard, openEditModal, openSingleRuleModal, renderRuleSearchModal, renderTags } from '.././view.js';
 import { updateTestReplacement, resetTestReplacement } from './testPreview.js';
@@ -285,13 +286,13 @@ function applyRegexTargetValidationError(error) {
 export const subruleModeUIMap = {
     simple: {
         hint: '适合批量替换相近表达，支持 {} 组合和 * 通配。',
-        targetPlaceholder: "简易组合（每行一条）\n例如：{宛若,如同}{神明,恶魔}?",
-        replacementPlaceholder: "替换内容（每行一条；可写多项，随机使用）\n留空时，命中内容会被删除",
+        targetPlaceholder: "简易组合（只用换行分隔，每行一条）\n例如：{宛若,如同}{神明,恶魔}?",
+        replacementPlaceholder: "替换内容（只用换行分隔，每行一条；多项随机使用）\n留空时，命中内容会被删除",
     },
     text: {
         hint: '适合替换固定短语；长词会优先匹配。',
-        targetPlaceholder: "普通文本（用逗号或空格分隔）\n例如：嘴角勾起, 并不存在",
-        replacementPlaceholder: "替换内容（用逗号或空格分隔；可写多项，随机使用）\n留空时，命中内容会被删除",
+        targetPlaceholder: "普通文本（只用半角逗号+空格分隔，如「嘴角勾起, 并不存在」）\n中文逗号或缺空格，保存时自动修正",
+        replacementPlaceholder: "替换内容（只用半角逗号+空格分隔；多项随机使用）\n中文逗号或缺空格自动修正，留空则删除命中内容",
     },
     regex: {
         hint: '适合复杂匹配和捕获组替换；每次命中随机使用一个替换项。',
@@ -426,10 +427,16 @@ function renderRegexTestOverlay(sample, matches) {
  */
 function buildTestMatchers(mode, lines) {
     const matchers = [];
+    // 与实际净化同一套简繁兼容开关：否则开着「简繁兼容」时，测试会按字面匹配，
+    // 真正净化却按变体展开，出现「测试命中、实际没命中」的反直觉结果。
+    const { extension_settings } = getAppContext();
+    const settings = extension_settings[extensionName] || {};
+    const useZhVariantCompat = settings.zhVariantCompatEnabled === true && isZhDictionaryReady(settings);
+    const zhVariantOptions = getZhVariantCompatOptions(settings);
     if (mode === 'text') {
-        const words = parseInputToWords(lines.join(' '), 'text').slice(0, REGEX_TEST_MAX_LINES);
+        const words = parseInputToWords(lines.join(', '), 'text').slice(0, REGEX_TEST_MAX_LINES);
         for (const word of words) {
-            const pattern = buildTargetLiteralPattern(word);
+            const pattern = buildTargetLiteralPattern(word, useZhVariantCompat, zhVariantOptions);
             try {
                 matchers.push(new RegExp(pattern, 'gmu'));
             } catch (e) {
@@ -441,13 +448,13 @@ function buildTestMatchers(mode, lines) {
     for (const line of lines) {
         if (mode === 'simple') {
             try {
-                matchers.push(new RegExp(buildSimpleTargetPattern(line), 'gmu'));
+                matchers.push(new RegExp(buildSimpleTargetPattern(line, useZhVariantCompat, zhVariantOptions), 'gmu'));
             } catch (e) {
                 // 简易模式由安全转义拼装，异常概率极低
             }
             continue;
         }
-        const compiled = compileRegexTarget(line);
+        const compiled = compileRegexTarget(line, { useZhVariantCompat, zhVariantOptions });
         if (!compiled.ok) continue;
         matchers.push(compiled.value.regex);
     }
@@ -459,13 +466,14 @@ export function runRegexTestPreview() {
     if (!$panel.length || $panel.prop('hidden')) return;
 
     const sample = String($('#blai-regex-test-text').val() ?? '');
+    const mode = String($('#blai-modal-sub-mode').val() || 'simple');
     if (!sample.trim()) {
         renderRegexTestOverlay(sample, []);
+        updateTestReplacement(sample, [], mode);
         setRegexTestStat('待输入样本', '', '粘贴样本后实时显示命中');
         return;
     }
 
-    const mode = String($('#blai-modal-sub-mode').val() || 'simple');
     const lines = String($('#blai-modal-sub-target').val() ?? '')
         .split(/\r?\n/)
         .map((line) => line.trim())
@@ -474,6 +482,7 @@ export function runRegexTestPreview() {
 
     if (!lines.length) {
         renderRegexTestOverlay(sample, []);
+        updateTestReplacement(sample, [], mode);
         setRegexTestStat('待填写查找', '', '先填写查找内容再测试');
         return;
     }
@@ -508,9 +517,12 @@ export function runRegexTestPreview() {
 }
 
 export function clearRegexTestArea() {
-    $('#blai-regex-test-text').val('');
+    $('#blai-regex-test-text').val('').prop('readOnly', false).removeAttr('aria-hidden');
+    $('#blai-regex-test-result').empty().prop('hidden', true);
     renderRegexTestOverlay('', []);
     setRegexTestStat('', '', '');
+    // 视图标签跟测试面板走：收起时隐藏，展开时始终显示，不依赖是否命中。
+    $('#blai-regex-test-tabs').prop('hidden', $('#blai-regex-test-panel').prop('hidden'));
     resetTestReplacement();
 }
 

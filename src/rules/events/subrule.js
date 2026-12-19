@@ -215,8 +215,11 @@ export function bindRuleSubruleEditorEvents() {
         const $panel = $('#blai-regex-test-panel');
         const nextOpen = $panel.prop('hidden');
         $panel.prop('hidden', !nextOpen);
-        // 计数跟着测试框走：收起时一并隐藏，展开时由 runRegexTestPreview 重新显示。
-        if (!nextOpen) $('#blai-regex-test-stat').prop('hidden', true);
+        // 计数与视图标签都跟着测试框走：收起时一并隐藏，展开时由 runRegexTestPreview 恢复显示。
+        if (!nextOpen) {
+            $('#blai-regex-test-stat').prop('hidden', true);
+            $('#blai-regex-test-tabs').prop('hidden', true);
+        }
         $(this).attr('aria-expanded', nextOpen ? 'true' : 'false');
         $(this).toggleClass('is-open', nextOpen);
         // 记忆文本测试开关状态。

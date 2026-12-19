@@ -62,6 +62,8 @@ export function bindRuleCardEvents() {
         closeRuleCardMenu();
         if (!Number.isInteger(index) || index < 0 || index >= rules.length) return;
 
+        // 首页分组菜单的 up/down 是阅读顺序语义（从左到右、从上到下提前 / 延后一位），
+        // 不是视觉左右移动；双列下文案换成「前移 / 后移」但语义 ID 不变。
         if (action === 'up' || action === 'down') {
             const ctx = getBatchOperationContext(index, rules);
             if (ctx.shouldBatch) {

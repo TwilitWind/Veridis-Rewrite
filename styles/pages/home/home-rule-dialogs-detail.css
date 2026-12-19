@@ -94,13 +94,15 @@
     box-shadow: none;
 }
 
-/* 两个编辑弹窗的输入控件不留常驻边框：底色已把字段和卡片面分开，边框只是多余的线。
-   03-toasts.css 的 `.blai-modal-shell .blai-input/textarea/select` 带 !important 画边框，
-   这里用同等 !important + 更具体的 ID 选择器盖回 0；保留底色和焦点环反馈。 */
+/* 两个编辑弹窗的输入控件视觉上不留线：底色已把字段和卡片面分开。
+   但焦点反馈改为「常驻边框换色」，所以要用透明边框占位（而非 0），
+   否则 focus 时换色无效、或临时长出边框造成位移。
+   这里只重定向 03-toasts.css 强声明读取的两个变量：边框色置透明、字段底色回到容器面，
+   不再重复写 border / background-color 的 !important；末尾焦点规则改同一个边框色变量即可。 */
 :is(#blai-rule-edit-modal, #blai-subrule-edit-modal)
     :is(.blai-input, .blai-textarea, .blai-select-box) {
-    border: 0 !important;
-    background-color: var(--bg-surface) !important;
+    --blai-field-border-color: transparent;
+    --blai-field-bg: var(--bg-surface);
 }
 
 /* 处理方式的分段「滑动选择器」同样去边框：滑块底色已表达选中态，外框不再叠加。 */

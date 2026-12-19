@@ -152,10 +152,11 @@
   --blai-icon-fs-action: var(--blai-fs-control-icon);
   --blai-icon-fs-emphasis: var(--blai-fs-hero);
   --blai-ring-inset: inset 0 0 0 var(--blai-border-1); /* 1px 内描边环，颜色由使用处叠加 */
-  --blai-ring-focus: 0 0 0 var(--blai-border-1); /* 焦点环统一 1px、画在边框外侧不占内容区；避免 inset 时多出的宽度压进文字 */
-  /* 焦点环缓冲：--blai-ring-focus 画在框外 1px，承载输入控件的滚动容器若与控件四边贴合，
-     外环会被 overflow 裁掉一段。凡 overflow:auto 且直接包输入框/文本域的容器，
-     统一加这一圈内边距让外环完整落在容器内；2px > 1px 环宽，多 1px 作圆角余量。 */
+  /* 输入框焦点约定：字段常驻 1px 边框（--blai-field-border），focus 只换边框颜色。
+     焦点色 --blai-field-focus-border 定义在 02-themes.css 的 .blai-scope：
+     它是主题强调色，挂在 :root 上会读不到继承的主题变量。几何仍由本表边框宽度保证零位移。 */
+  /* 焦点缓冲留白：早年是给外扩环避开 overflow 裁切，现在焦点改画在边框内，
+     这几处 padding 只承担容器内的呼吸空间，不再有环被裁的问题；值不动以免改变布局。 */
   --blai-focus-ring-gutter: var(--blai-space-2);
   /* 说明按钮与说明气泡：工具页与 API 页共用同一套几何。 */
   --blai-info-trigger-size: var(--blai-size-18);
@@ -174,6 +175,13 @@
   --blai-checkbox-size: var(--blai-size-16);
   --blai-checkbox-radius: var(--blai-radius-4);
   --blai-checkbox-border-width: var(--blai-border-1);
+  /* 勾号字形尺寸全插件唯一来源：以首页分组启用框（红框基准）里的对勾为准，
+     取 note 字号档（桌面 11px / 手机 12px），不是把 16px 方框撑满。
+     所有圆形 / 圆角复选框的对勾都取它，避免同一套方框里的勾忽大忽小。 */
+  --blai-checkbox-ink-size: var(--blai-fs-note);
+  /* 仅用于净化对比 / 深度清理的改写项复选框：框左右各留同一档文字间距。
+     规则列表、分组列表等其它复选框不使用这个 token，避免无谓改动。 */
+  --blai-rewrite-check-gap: var(--blai-space-4);
 
   /* 圆角；--blai-radius-full 只用于本就为圆形的元素（色点、开关轨道、进度条、滚动条、圆形图标）。 */
   /* 语义档位：大组件（Modal 等承载内容的卡片）用 lg，输入类小控件（Button/Input）用 sm，全端同一档。 */

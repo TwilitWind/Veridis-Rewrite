@@ -71,24 +71,26 @@
                             <div id="blai-regex-target-highlight" class="blai-regex-highlight" aria-hidden="true" hidden></div>
                         </div>
                         <div id="blai-regex-test-block" class="blai-regex-test-block" hidden>
-                            <div id="blai-regex-test-head" class="blai-regex-test-head">
-                                <button id="blai-regex-test-toggle" type="button" class="blai-subrule-mini-btn blai-regex-test-toggle" aria-expanded="false">
-                                    <i class="blai-ico blai-ico-test-tube"></i>
-                                    <span>匹配测试</span>
-                                </button>
-                                <span id="blai-regex-test-stat" class="blai-regex-test-stat" hidden></span>
+                        <div id="blai-regex-test-head" class="blai-regex-test-head">
+                            <button id="blai-regex-test-toggle" type="button" class="blai-subrule-mini-btn blai-regex-test-toggle" aria-expanded="false">
+                                <i class="blai-ico blai-ico-search-check"></i>
+                                <span>匹配测试</span>
+                            </button>
+                            <div id="blai-regex-test-tabs" class="blai-regex-test-tabs" role="group" aria-label="测试视图" hidden>
+                                <button type="button" class="blai-regex-test-tab is-active" data-test-view="match" aria-pressed="true">命中</button>
+                                <button type="button" class="blai-regex-test-tab" data-test-view="replace" aria-pressed="false">替换后</button>
+                                <button type="button" id="blai-regex-test-reroll" class="blai-regex-test-reroll" title="重新随机替换项" aria-label="重新随机替换项" hidden><i class="blai-ico blai-ico-rotate-cw" aria-hidden="true"></i></button>
                             </div>
-                            <div id="blai-regex-test-panel" class="blai-regex-test-panel" hidden>
-                                <div id="blai-regex-test-tabs" class="blai-regex-test-tabs" role="group" aria-label="测试视图" hidden>
-                                    <button type="button" class="blai-regex-test-tab is-active" data-test-view="match" aria-pressed="true">命中</button>
-                                    <button type="button" class="blai-regex-test-tab" data-test-view="replace" aria-pressed="false">替换后</button>
-                                    <button type="button" id="blai-regex-test-reroll" class="blai-regex-test-reroll" title="重新随机替换项" aria-label="重新随机替换项" hidden><i class="blai-ico blai-ico-rotate-cw" aria-hidden="true"></i></button>
-                                </div>
-                                <div id="blai-regex-test-input-wrap" class="blai-regex-test-input-wrap">
-                                    <textarea id="blai-regex-test-text" class="blai-textarea blai-regex-test-input" rows="4" placeholder="粘贴样本文本，命中内容会高亮显示。"></textarea>
-                                    <div id="blai-regex-test-highlight" class="blai-regex-test-highlight" aria-hidden="true" hidden></div>
-                                </div>
+                            <span id="blai-regex-test-stat" class="blai-regex-test-stat" hidden></span>
+                        </div>
+                        <div id="blai-regex-test-panel" class="blai-regex-test-panel" hidden>
+                            <!-- 命中与替换后共用一个多行文本框：两个视图只是同一容器内的叠层，
+                                 不再各自起一个高度不同的输入框，切换时容器尺寸恒定。 -->
+                            <div id="blai-regex-test-input-wrap" class="blai-regex-test-input-wrap">
+                                <textarea id="blai-regex-test-text" class="blai-textarea blai-regex-test-input" rows="4" placeholder="粘贴样本文本，命中内容会高亮显示。"></textarea>
+                                <div id="blai-regex-test-highlight" class="blai-regex-test-highlight" aria-hidden="true" hidden></div>
                                 <div id="blai-regex-test-result" class="blai-regex-test-result" hidden></div>
+                                <div id="blai-regex-test-resize-handle" class="blai-regex-test-resize-handle" role="separator" aria-label="调整匹配测试文本框高度" aria-orientation="horizontal" tabindex="0" title="拖动调整高度"></div>
                             </div>
                         </div>
                     </div>

@@ -267,8 +267,12 @@ export function renderTags() {
                   tabindex="0"></i>`
             : '';
         const checkedAttr = isEnabled ? 'checked' : '';
-        const menuItems = `<button type="button" class="blai-rule-menu-item" data-rule-action="up" data-index="${i}" ${i === 0 ? 'hidden' : ''}><i class="blai-ico blai-ico-arrow-up" aria-hidden="true"></i>上移</button>
-                                <button type="button" class="blai-rule-menu-item" data-rule-action="down" data-index="${i}" ${i === rules.length - 1 ? 'hidden' : ''}><i class="blai-ico blai-ico-arrow-down" aria-hidden="true"></i>下移</button>
+        // 首页分组更多菜单专用：单列「上移/下移」、双列「前移/后移」只切文案。
+        // 语义 ID 固定为 up/down，两端都按数组（从左到右、从上到下）提前/延后一位。
+        const moveUpDisabled = i === 0 ? 'disabled' : '';
+        const moveDownDisabled = i === rules.length - 1 ? 'disabled' : '';
+        const menuItems = `<button type="button" class="blai-rule-menu-item blai-rule-move-item" data-rule-action="up" data-index="${i}" ${moveUpDisabled}><i class="blai-ico blai-ico-arrow-up" aria-hidden="true"></i><span class="blai-rule-move-label blai-rule-move-label--single">上移</span><span class="blai-rule-move-label blai-rule-move-label--double">前移</span></button>
+                                <button type="button" class="blai-rule-menu-item blai-rule-move-item" data-rule-action="down" data-index="${i}" ${moveDownDisabled}><i class="blai-ico blai-ico-arrow-down" aria-hidden="true"></i><span class="blai-rule-move-label blai-rule-move-label--single">下移</span><span class="blai-rule-move-label blai-rule-move-label--double">后移</span></button>
                                 <button type="button" class="blai-rule-menu-item" data-rule-action="transfer" data-transfer-mode="copy" data-index="${i}"><i class="blai-ico blai-ico-copy" aria-hidden="true"></i>复制</button>
                                 <button type="button" class="blai-rule-menu-item" data-rule-action="transfer" data-transfer-mode="move" data-index="${i}"><i class="blai-ico blai-ico-corner-up-right" aria-hidden="true"></i>移动</button>
                                 <button type="button" class="blai-rule-menu-item blai-rule-menu-item--danger" data-rule-action="delete" data-index="${i}"><i class="blai-ico blai-ico-trash-2" aria-hidden="true"></i>删除</button>`;

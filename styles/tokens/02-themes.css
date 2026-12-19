@@ -286,7 +286,15 @@
        只有 AI 页与 AI 弹窗在下面把 --blai-input-bg 接到这里。 */
     --blai-field-bg: var(--bg-surface);
     --blai-field-bg-hover: var(--blai-field-bg);
-    --blai-field-border: var(--blai-border-1) solid var(--border-color);
+    /* 字段边框常驻 1px：focus 只换 --blai-field-border-color，不动宽度。
+       边框宽度恒定 + 字段都是 border-box，高亮前后尺寸完全一致，不会出现「聚焦时长高 2px」的偏移感。
+       颜色单独拆成变量，是为了让页面级 `border: var(--blai-field-border) !important`
+       也能响应焦点：焦点只覆盖变量，不必再加新的 !important。 */
+    --blai-field-border-color: var(--border-color);
+    --blai-field-border: var(--blai-border-1) solid var(--blai-field-border-color);
+    /* 焦点只换这 1px 边框的颜色，取当前主题强调色。必须定义在 .blai-scope：
+       早先挂在 :root 上读到的是尚未继承的主题变量，得到空值，AI / 规则弹窗聚焦时没有颜色。 */
+    --blai-field-focus-border: var(--accent-color);
     /* 「无表面」显式令牌：复合字段内层输入/下拉、顶栏文字入口都用它。
        取值仍是 transparent，但只在 tokens 定义一次，页面声明不再写裸 transparent。 */
     --blai-surface-none: transparent;
@@ -305,7 +313,11 @@
 ) {
     --blai-field-bg: var(--blai-input-bg);
     --blai-field-bg-hover: var(--blai-control-bg-hover);
-    --blai-field-border: 0;
+    /* 控件底色已能圈定字段，常态用透明边框占位（不显示但占 1px），
+       focus 时换成高亮色即可，和其余页面一样零位移。这里同时重算合成 token，
+       避免继承到父级已算好的边框色；否则 AI 页字段仍是 0px 或灰边。 */
+    --blai-field-border-color: transparent;
+    --blai-field-border: var(--blai-border-1) solid var(--blai-field-border-color);
 }
 
 /* 酒馆主题注入的是裸标签强声明：select/input/textarea 的 background 被标成主题的 --ui-color-sec 且带强制优先级，

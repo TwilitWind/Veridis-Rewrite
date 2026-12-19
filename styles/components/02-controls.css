@@ -1,7 +1,19 @@
 /* css-frame-guard: allow .blai-input */
 /* css-frame-guard: allow .blai-danger-btn */
 /* css-frame-guard: allow .blai-custom-checkbox */
+/* css-frame-guard: allow .blai-modal-shell */
 /* 通用控件：按钮、输入框、下拉框、开关、复选框、标签徽章。 */
+
+/* 所有输入框/文本域/下拉常驻 1px 边框，供 focus 换色用；裸标签（无 .blai-input 类）一并统一。
+   边框宽度恒定 + border-box，高亮前后尺寸完全一致，不会因聚焦而位移。 */
+#blai-purifier-popup :is(input:not([type=checkbox]):not([type=radio]):not(.blai-ai-embedded-field), textarea, select:not(.blai-ai-embedded-field)),
+.blai-modal-shell :is(input:not([type=checkbox]):not([type=radio]):not(.blai-ai-embedded-field), textarea, select:not(.blai-ai-embedded-field)) {
+    /* 在字段自身合成边框 token，末尾焦点规则只改 --blai-field-border-color 即可生效。
+       若只在 .blai-scope 上合成，后代字段会继承已算好的颜色，焦点改变量不会回流到这里。 */
+    --blai-field-border: var(--blai-border-1) solid var(--blai-field-border-color);
+    border: var(--blai-field-border);
+    box-sizing: border-box;
+}
 
 #blai-purifier-popup :is(.field, .clean-row) {
     min-height: var(--blai-size-38);
@@ -100,9 +112,9 @@
 }
 
 /*
- * 输入框 / 下拉框 / 文本域只保留单层高亮：焦点态统一用内阴影描边，
- * 不再靠 border-color 变色（输入框本身已经没有边框了）。
- * 之前 outline(2px) + border-color 同时生效会看起来像双层描边，还被外层容器裁掉一圈。
+ * 输入框 / 下拉框 / 文本域的焦点反馈：常驻 1px 边框 + focus 只换边框颜色。
+ * 不再用外扩 box-shadow 焦点环：外环画在框外，上下各 1px，视觉上让字段"长高"2px、
+ * 与相邻元素产生偏移感。边框宽度恒定 + 字段 border-box = 高亮前后零位移。
  */
 #blai-purifier-popup select:focus-visible, #blai-purifier-popup input:focus-visible,
 #blai-purifier-popup textarea:focus-visible, .blai-modal-shell input:focus-visible,
@@ -110,17 +122,17 @@
     outline: none !important;
 }
 
-/* 焦点态统一到当前主题高亮色：border 与内描边同源。
+/* 焦点态把常驻的 1px 边框换成主题高亮色，尺寸不动。
    宿主酒馆对裸 input/textarea:focus 下了 `border-color:主题色 !important`（实测反馈页
    #blai-feedback-details 聚焦后边框变紫 rgb(157,137,255)），这里用容器 id + !important
-   覆盖成 --blai-border-highlight，避免出现"强调色内环 + 宿主紫外框"两种颜色叠加。
+   覆盖成 --blai-field-focus-border，避免出现"强调色 + 宿主紫外框"两种颜色叠加。
    选择器覆盖插件内所有输入框/下拉/文本域（含无 .blai-input 类的表单字段）。 */
-/* 复合字段的内层输入/下拉不画自己的内环：焦点环由外层字段 :focus-within 统一画。 */
+/* 复合字段的内层输入/下拉不画自己的焦点色：焦点由外层字段 :focus-within 统一表达。 */
 #blai-purifier-popup :is(input:not([type=checkbox]):not([type=radio]):not(.blai-ai-embedded-field), textarea, select:not(.blai-ai-embedded-field)):focus,
 .blai-modal-shell :is(input:not([type=checkbox]):not([type=radio]):not(.blai-ai-embedded-field), textarea, select:not(.blai-ai-embedded-field)):focus {
     outline: none !important;
-    border-color: transparent !important;
-    box-shadow: var(--blai-ring-focus) var(--blai-border-highlight) !important;
+    border-color: var(--blai-field-focus-border) !important;
+    box-shadow: none !important;
 }
 
 #blai-purifier-popup button:disabled, #blai-purifier-popup .field.blai-proxy-field.is-disabled, .blai-modal-shell button:disabled {
@@ -285,15 +297,12 @@
     margin: 0;
 }
 
-.blai-input:focus, .blai-textarea:focus,
-:is(#blai-purifier-popup, .blai-modal-shell) :is(.blai-input, .blai-textarea):focus {
-    /* 焦点环画在框外；宿主 textarea:focus 会临时长出 1px 边框并挤压文字，
-       这里把边框宽度锁回字段自己的边界宽度（非 AI 有边框，AI 为 0）。 */
-    border: var(--blai-field-border) !important;
-}
+/* 边框宽度由上面的常驻声明锁定，focus 只换颜色（见主焦点规则），
+   不再需要单独把 border 锁回字段边界——那条会连颜色一起覆盖掉高亮色。
+   宿主 textarea:focus 临时长出边框的问题由主规则的 border-color !important 压制。 */
 
 .blai-input.blai-invalid, .blai-textarea.blai-invalid {
-    box-shadow: var(--blai-ring-focus) var(--status-danger);
+    border-color: var(--status-danger) !important;
 }
 
 .blai-field-error {
@@ -390,7 +399,7 @@
     flex: 0 0 var(--blai-size-16);
     flex-shrink: 0;
     aspect-ratio: 1 / 1;
-    border: var(--blai-border-1) solid var(--border-color);
+    border: var(--blai-checkbox-border-width) solid var(--blai-checkbox-border);
     border-radius: 50%;
     display: inline-flex;
     align-items: center;
@@ -413,7 +422,7 @@
 
 .blai-checkbox-label input:checked + .blai-custom-checkbox {
     background-color: var(--accent-color);
-    border-color: var(--blai-border-highlight);
+    border-color: var(--blai-checkbox-checked-border);
 }
 
 .blai-checkbox-label input:checked + .blai-custom-checkbox.blai-square {
@@ -428,8 +437,8 @@
     -webkit-mask: var(--blai-ico-check) center / contain no-repeat;
     mask: var(--blai-ico-check) center / contain no-repeat;
     color: var(--accent-contrast);
-    width: var(--blai-fs-note);
-    height: var(--blai-fs-note);
+    width: var(--blai-checkbox-ink-size);
+    height: var(--blai-checkbox-ink-size);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -644,11 +653,11 @@
     font-size: var(--blai-fs-sub);
 }
 
-/* 焦点只画一层内描边：不要再叠 border-color，否则手机端会看到外框 + 内框两条线。 */
+/* 焦点只换常驻边框的颜色：不再叠内描边，否则手机端会看到外框 + 内框两条线。 */
 .blai-plugin-dialog-input:focus {
     outline: none !important;
-    border-color: transparent !important;
-    box-shadow: var(--blai-ring-inset) var(--blai-border-highlight) !important;
+    border-color: var(--blai-field-focus-border) !important;
+    box-shadow: none !important;
 }
 
 .blai-plugin-dialog .blai-modal-actions {

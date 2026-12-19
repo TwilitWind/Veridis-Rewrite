@@ -10,8 +10,8 @@ import { streamingRuntimeState } from '../../host/streamingState.js';
 import { aiRewriteState } from '../state.js';
 import { getMessageDiffBranchKey } from '../../chat/messageBranch.js';
 import { generationLifecycle } from '../../host/generationLifecycle.js';
-import { notifyAiRewriteProgress, getAiRetryCount, notifyAiRewriteStatus, notifyStaleFailure, hasFinalCleanseAfterTaskStart, isNonRetryableAiRewriteError, applyAiProgramFallback, cancelAiRewriteTask } from './ui.js';
-import { deferAiRewriteFallbackUntilFinalCleanse, finishOrDeferAiRewriteApply, finishAutomaticTaskBeforeRun, buildAiRewriteTaskCheck, notifyAiRewriteNotSent } from './apply.js';
+import { notifyAiRewriteProgress, getAiRetryCount, notifyAiRewriteStatus, notifyStaleFailure, isNonRetryableAiRewriteError, cancelAiRewriteTask } from './ui.js';
+import { finishOrDeferAiRewriteApply, finishAutomaticTaskBeforeRun, buildAiRewriteTaskCheck, notifyAiRewriteNotSent } from './apply.js';
 
 export async function requestAcceptedRewritesOnce(task, rewriteState, attempt, maxAttempts, accepted, completedGroupKeys) {
     const timeoutMs = normalizeAiNumericSetting('timeoutMs', task.aiSettings.timeoutMs);
@@ -240,15 +240,10 @@ export async function runAiRewriteForMessage(payload, options = {}) {
             const result = finishOrDeferAiRewriteApply(task, accepted, { partial });
             return { ...result, partial };
         }
-        if (isTaskStillFresh(task)) {
-            if (!hasFinalCleanseAfterTaskStart(task)) {
-                deferAiRewriteFallbackUntilFinalCleanse(task, 'ai-failed');
-                return;
-            }
-            const fallbackResult = applyAiProgramFallback(task, 'ai-failed');
-            if (fallbackResult.applied) return { status: 'fallback-applied', fallbackResult };
-        }
-        notifyAiRewriteStatus('error', 'AI 改写失败', `${err?.message || '请求未完成'}（已跳过程序改写）`, { timeOut: 8000, extendedTimeOut: 16000 });
+        // AI 改写开启时失败一律直接报错，不静默 defer 到最终清理，也不降级跑程序改写。
+        // 旧逻辑在流式场景把失败 defer 后直接 return，网络失败时用户看不到任何提示；
+        // 等 flush 时 fallback 又会被「AI 已开启」守卫拦下，等于白等一场。
+        notifyAiRewriteStatus('error', 'AI 改写失败', `${err?.message || '请求未完成'}（未执行程序改写）`, { timeOut: 8000, extendedTimeOut: 16000 });
     } finally {
         if (rewriteState.runningTask === task) rewriteState.runningTask = null;
         if (isSameAiRewriteTask(rewriteState.statusDismissedTask, task)) {

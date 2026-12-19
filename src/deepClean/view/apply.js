@@ -157,8 +157,8 @@ export function renderDeepCleanInitialSelection(selection, presets = {}) {
                                     </div>
                                 </fieldset>
                                 <label class="blai-deep-clean-option blai-deep-clean-hidden-toggle">
-                                    <span>清理被 /hide 隐藏的楼层</span>
                                     <input type="checkbox" data-deep-clean-option="includeHidden" ${selection.includeHidden === true ? 'checked' : ''} aria-label="清理被 /hide 隐藏的楼层">
+                                    <span>清理被 /hide 隐藏的楼层</span>
                                 </label>
                             </div>
                         </section>

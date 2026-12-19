@@ -500,24 +500,6 @@
     -webkit-overflow-scrolling: touch;
 }}
 
-#blai-edit-subrules-container .blai-mapping-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 auto;
-    box-sizing: border-box;
-    min-width: var(--blai-size-45);
-    height: var(--blai-size-21);
-    margin: 0;
-    padding: var(--blai-space-4) var(--blai-space-10);
-    border-radius: var(--blai-radius-full);
-    background: var(--accent-color);
-    color: var(--accent-contrast);
-    font-size: var(--blai-fs-body);
-    font-weight: var(--blai-weight-bold);
-    line-height: 1;
-}
-
 @media screen and (max-width: 600px) {
 #blai-preset-import-choice-modal, #blai-rule-search-modal {
     position: fixed;

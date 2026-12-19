@@ -150,15 +150,17 @@ export function createDiffInteractions({
         diffRuntimeState.diffNavIndex = next;
         clearNavHighlight();
         const target = items[next];
-        target.nodes.forEach(node => node.classList.add('blai-diff-nav-current'));
+        // 一处改写（del + ins）是一个整体：只给外层 group 加背景块，不分别标记 del / ins。
+        const group = target.nodes[0]?.closest?.('.blai-diff-change-group') || target.nodes[0];
+        group?.classList.add('blai-diff-nav-current');
         // 只滚正文容器；scrollIntoContainer 不会连带滚动祖先与手机 visualViewport。
         scrollIntoContainer(target.nodes[0], document.getElementById('blai-diff-modal-content'));
         syncDiffNavState();
     };
 
 
-    // 第二行三态互斥：搜索态优先（正在找内容），其次撤回态，最后常态。
-    // 撤回条已并入工具行的状态槽，不再是一个独立行，顶栏高度恒定。
+    // 第二行两态互斥：搜索态优先（正在找内容），其次常态/撤回态。
+    // 撤回所选独立成第三行（工具行的兄弟节点），第二行计数/导航箭头始终保留。
     const syncDiffToolbarMode = () => {
         const search = diffRuntimeState.diffSearchMode === true;
         const pick = !search && diffRuntimeState.diffPickMode === true;

@@ -18,6 +18,7 @@
 }
 
 .blai-diff-change[data-blai-diff-type="insert"] {
-    background: var(--blai-diff-stage-background, transparent);
+    /* 改写文本自身不铺底色，只靠来源色区分；定位高亮由外层 group 单独承担。 */
+    background: transparent;
     text-decoration: none;
 }

@@ -504,12 +504,12 @@
     background: var(--bg-surface);
 }
 
-/* 底栏：只有关闭按钮，画布色，无上沿分隔线。 */
+/* 底栏：只有关闭按钮，右对齐与其它弹窗底部主按钮一致，画布色，无上沿分隔线。 */
 #blai-deep-clean-workspace .blai-deep-clean-complete-bottombar {
     min-width: 0;
     padding: var(--blai-space-8) var(--blai-space-18) var(--blai-space-16);
     display: flex;
-    justify-content: flex-start;
+    justify-content: flex-end;
     background: var(--bg-base);
 }
 

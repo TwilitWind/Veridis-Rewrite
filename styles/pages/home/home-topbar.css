@@ -285,7 +285,7 @@
     border: 0;
     border-radius: var(--blai-dropdown-item-radius);
     background: transparent;
-    color: var(--blai-dropdown-ink);
+    color: var(--blai-menu-item-ink, var(--blai-dropdown-ink));
     font-size: var(--blai-fs-body);
     font-weight: var(--blai-dropdown-item-weight);
     text-align: left;
@@ -299,11 +299,29 @@
     display: none !important;
 }
 
+/* 首页分组更多菜单的排序项：单列「上移 / 下移」，双列「前移 / 后移」。
+   只切文案；data-rule-action 固定 up/down，排序始终按阅读顺序提前 / 延后一位。 */
+.blai-rule-move-label--double { display: none; }
+@media (min-width: 601px) {
+    .blai-rule-move-label--single { display: none; }
+    .blai-rule-move-label--double { display: inline; }
+}
+
 .blai-rule-menu-item i,
 :is(.blai-subrule-menu-item, .blai-subrule-pref-item) i {
     width: var(--blai-size-14);
+    height: var(--blai-size-14);
     font-size: var(--blai-fs-body);
-    color: var(--text-secondary);
+    color: var(--blai-menu-item-ink, var(--text-secondary));
+}
+
+/* 首页分组更多菜单：图标统一 14×14、文字统一起点。
+   带文字的菜单项里 <i> 是唯一元素子节点（文字是裸文本），会被 13-icon-optics.css
+   的 button > .blai-ico:only-child 放大到动作档 16px；排序项用 span 包了文案没被放大，
+   于是前两项与后面各项图标不同宽、文字起点错位。这里钉死同一档，消除缩进差。 */
+.blai-rule-menu-item > .blai-ico:only-child {
+    width: var(--blai-size-14);
+    height: var(--blai-size-14);
 }
 
 .blai-subrule-pref-item .blai-subrule-pref-check {
@@ -320,7 +338,7 @@
 .blai-rule-menu-item:hover:not(:disabled),
 :is(.blai-subrule-menu-item, .blai-subrule-pref-item):hover:not(:disabled) {
     background: var(--blai-state-hover-bg) !important;
-    color: var(--blai-state-hover-ink) !important;
+    color: var(--blai-menu-item-ink, var(--blai-state-hover-ink)) !important;
 }
 }@media (hover: hover) {
 
@@ -339,18 +357,8 @@
     cursor: default;
 }
 
-/* 规则 / 子规则菜单里的删除项：红字红图标，底仍透明，和其它菜单项同高。
-   红色实心底只给底部按钮那种独立删除按钮，菜单项不做实心块。 */
-:is(.blai-rule-menu-item--danger, .blai-subrule-menu-item--danger),
-:is(.blai-rule-menu-item--danger, .blai-subrule-menu-item--danger) i {
-    color: var(--status-danger);
-}@media (hover: hover) {
-
-
-:is(.blai-rule-menu-item--danger, .blai-subrule-menu-item--danger):hover:not(:disabled) {
-    color: var(--status-danger) !important;
-}
-}
+/* 规则 / 子规则菜单的删除项走 components/16-menu-danger-map.css 的 --blai-menu-item-ink 映射：
+   文字与图标同色、底仍透明，和其它菜单项同高；悬停 / 焦点不再单独补红字规则。 */
 
 /* 编辑规则分组弹窗：筛选收进顶栏，做成下拉，省掉一整行高度。
    与首页卡片、规则行、标签列表统一：控件之间 20px，筛选内部仍是 4px。 */

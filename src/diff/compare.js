@@ -1,5 +1,4 @@
 /** 按需的差异文档呈现与共享的深度净化文本原语；不涉及消息状态。 */
-import { splitTextRangeIntoSentences } from '../text/sentences.js';
 import { collectNonBodyRanges } from '../text/nonBody.js';
 import { collectAiScopeSegments } from '../aiRewrite/matching.js';
 import { refineProgramOperationsWithHits } from './wholeWord.js';
@@ -445,32 +444,26 @@ export function renderDiffDocument(pairs, mode, { visibleSections = null } = {})
                 || finalRanges.some(range => range.start < end && range.end > start);
         })
         .map(operation => ({ ...operation }));
-    // 句子边界只提供局部上下文；被省略的换行间隔
-    // 会作为整体还原，因此纯空白变更绝不会被丢弃。
+    // 按段落切块：一个段落里只要有可见改写就整段显示，不再做句内分句。
+    // 旧的分句把中文右引号 ” 之类切成孤立片段，片段无改写项就被丢掉，
+    // 表现为带对话引号的改写项显示不全。换行本身保留为独立块，空白变更不丢。
     const displayText = runs.map(run => run.text).join('');
-    let units = [];
-    let cursor = 0;
-    for (const range of splitTextRangeIntoSentences(displayText, { start: 0, end: displayText.length })) {
-        if (cursor < range.start) units.push({ start: cursor, end: range.start });
-        units.push(range);
-        cursor = range.end;
-    }
-    if (cursor < displayText.length) units.push({ start: cursor, end: displayText.length });
-    // 段末残句（如 "。*极其" 的星号闭合后追加的文本）不能单独成一条：
-    // 它没有句末标点，且与上一句同属一个段落，合回去才不会把手改项挤成独立行。
-    const mergedUnits = [];
-    for (const unit of units) {
-        const previous = mergedUnits[mergedUnits.length - 1];
-        const text = displayText.slice(unit.start, unit.end).trimEnd();
-        const gap = previous ? displayText.slice(previous.end, unit.start) : '';
-        if (previous && text && !/[。！？!?…]$/u.test(text)
-            && !/[\r\n]/.test(text) && !/[\r\n]/.test(gap)) {
-            previous.end = unit.end;
-        } else {
-            mergedUnits.push({ start: unit.start, end: unit.end });
+    const units = [];
+    let unitStart = 0;
+    let unitCursor = 0;
+    while (unitCursor < displayText.length) {
+        const char = displayText[unitCursor];
+        if (char === '\r' || char === '\n') {
+            if (unitStart < unitCursor) units.push({ start: unitStart, end: unitCursor });
+            const width = char === '\r' && displayText[unitCursor + 1] === '\n' ? 2 : 1;
+            units.push({ start: unitCursor, end: unitCursor + width });
+            unitCursor += width;
+            unitStart = unitCursor;
+            continue;
         }
+        unitCursor += 1;
     }
-    units = mergedUnits;
+    if (unitStart < displayText.length) units.push({ start: unitStart, end: displayText.length });
     let runIndex = 0;
     let runStart = 0;
     for (const unit of units) {

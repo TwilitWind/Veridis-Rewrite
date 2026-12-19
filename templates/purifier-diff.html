@@ -65,7 +65,7 @@
                         </div>
                     </div>
                 </div>
-                <!-- 第二行是互斥状态槽：常态 / 搜索态 / 撤回态只显示一个，顶栏恒定两行。 -->
+                <!-- 第二行仍是常态 / 搜索互斥槽；撤回所选另起第三行，整组一起吸顶。 -->
                 <div id="blai-diff-toolbar" class="blai-diff-toolbar" data-blai-diff-mode="normal" aria-label="改写来源、逐条定位、搜索与筛选">
                     <div class="blai-diff-toolbar-slot blai-diff-toolbar-normal">
                         <div id="blai-diff-sources" class="blai-diff-sources" role="group" aria-label="改写来源颜色与数量"></div>
@@ -89,13 +89,14 @@
                             <button type="button" id="blai-diff-search-next" class="blai-diff-nav-btn" title="下一个命中" aria-label="下一个命中"><i class="blai-ico blai-ico-chevron-down" aria-hidden="true"></i></button>
                         </div>
                     </div>
-                    <div class="blai-diff-toolbar-slot blai-diff-toolbar-pick" id="blai-diff-pick-bar">
-                        <span id="blai-diff-pick-hint" class="blai-diff-pick-hint">点击改写项勾选要撤回的内容</span>
-                        <button id="blai-diff-pick-confirm" type="button" class="blai-icon-btn blai-diff-pick-confirm" disabled>
-                            <i class="blai-ico blai-ico-rotate-ccw"></i> <span>确认撤回</span>
-                        </button>
-                        <button id="blai-diff-pick-cancel" type="button" class="blai-icon-btn">取消</button>
-                    </div>
+                </div>
+                <!-- 撤回所选独占第三行：第二行的计数/导航箭头始终保留，不被覆盖；整组仍吸顶。 -->
+                <div id="blai-diff-pick-bar" class="blai-diff-toolbar-slot blai-diff-toolbar-pick" aria-label="撤回所选">
+                    <span id="blai-diff-pick-hint" class="blai-diff-pick-hint">点击改写项勾选要撤回的内容</span>
+                    <button id="blai-diff-pick-confirm" type="button" class="blai-icon-btn blai-diff-pick-confirm" disabled>
+                        <i class="blai-ico blai-ico-rotate-ccw"></i> <span>确认撤回</span>
+                    </button>
+                    <button id="blai-diff-pick-cancel" type="button" class="blai-icon-btn">取消</button>
                 </div>
                 <div id="blai-diff-filter-panel" class="blai-diff-filter-panel" role="group" aria-label="按改写来源筛选，可多选" hidden>
                     <button type="button" class="blai-diff-filter-chip" data-blai-diff-filter-source="program" aria-pressed="false" title="只看程序改写">程序</button>

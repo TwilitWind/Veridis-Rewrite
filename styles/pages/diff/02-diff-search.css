@@ -1,6 +1,7 @@
 /* css-frame-guard: allow .blai-diff-search-hit */
 /* css-frame-guard: allow .blai-diff-filter-panel */
-/* 净化对比第二行状态槽：常态 / 搜索 / 撤回三态互斥，顶栏高度恒定。
+/* 净化对比顶栏：第二行（常态 / 搜索）仍互斥；撤回所选独立成第三行，
+   常驻吸顶组里、只在撤回态放出，第二行的计数与导航箭头始终可见不被覆盖。
    槽本身只负责显示切换，几何与控件尺寸沿用 00-diff / 01-diff-polish 的令牌。 */
 #blai-diff-modal .blai-diff-toolbar-slot {
     display: flex;
@@ -15,8 +16,7 @@
     display: none;
 }
 
-#blai-diff-modal .blai-diff-toolbar[data-blai-diff-mode='search'] .blai-diff-toolbar-normal,
-#blai-diff-modal .blai-diff-toolbar[data-blai-diff-mode='pick'] .blai-diff-toolbar-normal {
+#blai-diff-modal .blai-diff-toolbar[data-blai-diff-mode='search'] .blai-diff-toolbar-normal {
     display: none;
 }
 
@@ -24,7 +24,8 @@
     display: flex;
 }
 
-#blai-diff-modal .blai-diff-toolbar[data-blai-diff-mode='pick'] .blai-diff-toolbar-pick {
+/* 撤回条是工具行的兄弟节点，不再挤占第二行；模式属性挂在工具行上，用相邻兄弟选择器放出。 */
+#blai-diff-modal .blai-diff-toolbar[data-blai-diff-mode='pick'] + .blai-diff-toolbar-pick {
     display: flex;
 }
 

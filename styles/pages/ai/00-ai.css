@@ -430,7 +430,8 @@
     margin: 0 !important;
     padding: var(--blai-input-pad-inline) !important;
     box-sizing: border-box !important;
-    border: 0 !important;
+    /* AI 字段同样常驻 1px 透明边框，focus 只换颜色；0px 边框会让焦点色无处可画。 */
+    border: var(--blai-field-border) !important;
     color: var(--text-main) !important;
     font-family: inherit !important;
     font-size: var(--blai-fs-body) !important;
@@ -473,8 +474,8 @@
 ):focus {
     outline: none !important;
     outline-offset: 0 !important;
-    border-color: transparent !important;
-    box-shadow: var(--blai-ring-focus) var(--blai-border-highlight) !important;
+    border-color: var(--blai-field-focus-border) !important;
+    box-shadow: none !important;
 }
 
 /* 连接配置里的复合字段只负责排列：下拉框与右侧图标各自成块，外层不再铺同一张底。 */
@@ -500,7 +501,7 @@
     width: 100%;
     min-height: var(--blai-size-44);
     padding: 0 var(--blai-space-12);
-    border: 0;
+    border: var(--blai-field-border);
     border-radius: var(--blai-control-radius);
     background: var(--blai-field-bg);
     color: var(--text-main);
@@ -544,13 +545,6 @@
 .blai-ai-preset-actions-menu .blai-preset-menu-item[aria-disabled="true"] {
     opacity: .45;
     cursor: default;
-}
-
-/* API 预设菜单里的删除项：红字红图标，底仍透明，和同菜单其它动作同高。
-   顶栏那个删除图标按钮不是菜单项，仍走独立按钮的红色实心底。 */
-.blai-ai-preset-actions-menu .blai-preset-action-danger,
-.blai-ai-preset-actions-menu .blai-preset-action-danger i {
-    color: var(--status-danger);
 }
 
 /* 自绘下拉触发器与字段统一 44px 高。 */

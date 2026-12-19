@@ -22,7 +22,7 @@
 
 ## 深度清理范围
 
-只允许两类资源：当前角色卡的世界书、当前角色卡的聊天记录；`contentItems.js` 里 `includeCharacterText` 与 `includeShujuku` 显式传 `false`。`is_system === true` **不是**跳过条件——`/hide` 隐藏的楼层正是这种消息，要参与处理并标 `isHidden` 供复核界面显示「已隐藏」；`apply/chat.js` 与 `contentItems.js` 两处判断必须同步。运行设置的「规则预设」取自 `settings.presets`，经 `frozenRunInput` 冻结到本次运行，结束不写回全局当前预设。
+只允许两类资源：当前角色卡的世界书、当前角色卡的聊天记录；`contentItems.js` 里 `includeCharacterText` 与 `includeShujuku` 显式传 `false`。`is_system === true` 标记 `/hide` 隐藏楼层，是否纳入由 `includeHidden` 开关决定：勾选时参与处理并标 `isHidden` 供复核界面显示「已隐藏」，不勾选时 `contentItems.js` 会直接排除；`apply/chat.js` 与 `contentItems.js` 两处判断必须同步。界面按首行文字中线对齐复选框，换行时锚定首行不向下偏移。运行设置的「规则预设」取自 `settings.presets`，经 `frozenRunInput` 冻结到本次运行，结束不写回全局当前预设。
 
 **世界书不受标签作用域约束**：`cleanse-inside`（只处理 `<content>`/`<game>` 内文本）只对聊天消息有意义；世界书条目是配置数据、没有这类包裹标签，`scan.js` 的 `scopeSettingsForDeepCleanItem` 会把它的 `scopeTags` 清空并切回 `protect`。扫描（`scan.js`）、程序改写（`programProcessing.js` 的 `getProgramScopeSettings` 与 AI 改写项）三处都要调用该辅助函数，漏一处就会出现「勾选世界书却 0 命中、完成页照样报成功」的假成功。标签边界只由 `aiRewrite/planning.js` 的 `collectScopeRanges` 扫描，规则引擎与 AI 匹配器都消费它的结果；未闭合标签统一按「从起始标签到文末都受保护」处理。
 

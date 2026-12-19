@@ -225,7 +225,7 @@
     border: 0;
     border-radius: var(--blai-dropdown-item-radius);
     background: transparent;
-    color: var(--blai-dropdown-ink);
+    color: var(--blai-menu-item-ink, var(--blai-dropdown-ink));
     font: inherit;
     font-size: var(--blai-fs-body);
     font-weight: var(--blai-dropdown-item-weight);
@@ -237,13 +237,13 @@
 .blai-clean-group-menu-item i {
     width: var(--blai-size-14);
     font-size: var(--blai-fs-body);
-    color: var(--text-secondary);
+    color: var(--blai-menu-item-ink, var(--text-secondary));
 }@media (hover: hover) {
 
 
 .blai-clean-group-menu-item:hover:not(:disabled) {
     background: var(--blai-state-hover-bg) !important;
-    color: var(--blai-state-hover-ink) !important;
+    color: var(--blai-menu-item-ink, var(--blai-state-hover-ink)) !important;
 }
 }
 
@@ -259,18 +259,8 @@
 }
 }
 
-/* 标签 / 分组菜单里的删除项：红字红图标，底仍透明，和其它菜单项同高。
-   红色实心底只给底部按钮那种独立删除按钮，菜单项不做实心块。 */
-.blai-clean-group-menu-item--danger,
-.blai-clean-group-menu-item--danger i {
-    color: var(--status-danger) !important;
-}@media (hover: hover) {
-
-
-.blai-clean-group-menu-item--danger:hover:not(:disabled) {
-    color: var(--status-danger) !important;
-}
-}
+/* 标签 / 分组菜单的删除项走 components/16-menu-danger-map.css 的 --blai-menu-item-ink 映射：
+   文字与图标同色、底仍透明；红色实心底只给底部那种独立删除按钮。 */
 
 #blai-purifier-popup .blai-clean-group-empty {
     padding: var(--blai-space-14) var(--blai-space-12);

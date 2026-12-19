@@ -9,6 +9,7 @@ shots/
 _archive/
 
 # 协作过程文件（本地待办与开发文档，不进版本库）
+qa/
 todo.md
 AGENTS.md
 DESIGN.md

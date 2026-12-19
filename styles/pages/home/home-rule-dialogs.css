@@ -1,5 +1,6 @@
 /* css-frame-guard: allow .blai-regex-flags-chip */
 /* css-frame-guard: allow .blai-edit-filter-item */
+/* css-frame-guard: allow .blai-subrule-header */
 /* 编辑器设置齿轮：顶栏只留一个入口，两项偏好收进勾选菜单。 */
 #blai-subrule-edit-modal .blai-subrule-pref-wrap {
     position: relative;
@@ -49,7 +50,6 @@
 /* 卡片内一律不画边框线 */
 :is(#blai-rule-edit-modal, #blai-subrule-edit-modal, #blai-scope-tag-editor-modal) :is(
     .blai-subrule-modal-header,
-    .blai-subrule-header,
     .blai-subrule-footer,
     .blai-scope-tag-editor-actions,
     .blai-modal-actions,
@@ -129,11 +129,18 @@
     border-top: 0;
 }
 
-/* 规则块内的徽标行与预览行贴紧，不留内部分隔线 */
+/* 规则卡片顶栏照抄首页分组卡片顶栏：内容距卡片顶 16px、垂直居中、分隔线通栏。
+   卡片有 14px 内边距，顶栏四边用同等负 margin 贴到卡片边缘，再用 padding 把内容拉回，
+   这样上下左右都不被卡片内边距顶开，与首页 padding:0 的顶栏完全对齐。 */
 #blai-rule-edit-modal #blai-edit-subrules-container .blai-subrule-header {
-    padding-bottom: 0;
-    margin-bottom: var(--blai-space-6);
+    min-height: var(--blai-size-50);
+    margin: calc(-1 * var(--blai-space-14)) calc(-1 * var(--blai-space-14)) var(--blai-space-14);
+    padding: 0 var(--blai-space-14);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     border: 0;
+    border-bottom: var(--blai-border-1) solid var(--border-color);
 }
 
 /* 编辑规则集：分组名不单独成块，标签直接压在输入框上方 */

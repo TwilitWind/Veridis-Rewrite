@@ -24,6 +24,7 @@
   "components/13-icon-optics.css",
   "components/14-mode-tag.css",
   "components/15-control-placement.css",
+  "components/16-menu-danger-map.css",
   "layouts/00-shell.css",
   "layouts/01-responsive.css",
   "pages/tour/00-tour.css",
@@ -63,6 +64,7 @@
   "pages/ai/02-prompt-guide.css",
   "pages/99-mobile.css",
   "pages/99-mobile-split.css",
-  "pages/99-keyboard.css"
+  "pages/99-keyboard.css",
+  "pages/99-field-focus.css"
  ]
 }

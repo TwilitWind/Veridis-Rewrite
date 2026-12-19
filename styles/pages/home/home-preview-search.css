@@ -9,22 +9,6 @@
     overflow: hidden;
 }
 
-:is(#blai-purifier-popup, #blai-rule-edit-modal) .blai-home-rule-badge {
-    flex: 0 0 auto;
-    min-height: var(--blai-size-18);
-    padding: 0;
-    border-radius: 0;
-    display: inline-flex;
-    align-items: center;
-    background: transparent;
-    color: var(--accent-ink);
-    /* 与编辑弹窗的标记保持同一字号和字重，形成层级（两端均为 13px / 600）。 */
-    font-size: var(--blai-fs-body);
-    /* 类型标记加粗，和后面的规则正文拉开层级。 */
-    font-weight: var(--blai-weight-bold);
-    line-height: 1.2;
-}
-
 :is(#blai-purifier-popup, #blai-rule-edit-modal) :is(.blai-home-source-text, .blai-home-target-text) {
     min-width: 0;
     overflow: hidden;
@@ -232,9 +216,7 @@
     font-weight: var(--blai-weight-bold);
 }
 
-#blai-edit-subrules-container .blai-mapping-badge {
-    font-weight: var(--blai-weight-bold);
-}}
+}
 
 @media (min-width: 601px) {#blai-rule-transfer-modal > .blai-transfer-content {
     width: min(var(--blai-transfer-dialog-w), 100%);

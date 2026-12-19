@@ -12,16 +12,11 @@
     gap: var(--blai-space-4);
     min-height: var(--blai-size-28);
     padding: 0 0 0 var(--blai-space-8);
-    /* 语法模式只是文字+箭头按钮，不需要选中底色或描边框：
-       当前模式由标签文字本身表达，颜色保留强调色区分于普通文本。 */
+    /* 只管布局；颜色 / 背景 / 字重统一由 components/14-mode-tag.css 集中定义。 */
     border: 0;
     border-radius: var(--blai-radius-sm);
-    background: transparent;
-    color: var(--accent-ink);
     font-family: inherit;
     font-size: var(--blai-fs-control);
-    /* 顶栏右侧文案不抢标题层级：常规字重，靠强调色区分当前语法模式。 */
-    font-weight: var(--blai-weight-normal);
     line-height: var(--blai-icon-row-line-height);
     white-space: nowrap;
     cursor: pointer;

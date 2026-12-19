@@ -24,11 +24,11 @@
     --blai-diff-ai: #7A4FA8;
     --blai-diff-manual: #B0742A;
     /* 来源色公式只在 tokens 定义一次：净化对比与深度清理顶栏共用同一组圆点色。 */
-    --blai-diff-source-program-color: color-mix(in srgb, var(--text-main) 42%, var(--blai-diff-program));
+    --blai-diff-source-program-color: color-mix(in srgb, var(--text-main) 12%, var(--blai-diff-program));
     --blai-diff-source-program-background: color-mix(in srgb, var(--blai-diff-source-program-color) 16%, transparent);
-    --blai-diff-source-ai-color: color-mix(in srgb, var(--text-main) 42%, var(--blai-diff-ai));
+    --blai-diff-source-ai-color: color-mix(in srgb, var(--text-main) 12%, var(--blai-diff-ai));
     --blai-diff-source-ai-background: color-mix(in srgb, var(--blai-diff-source-ai-color) 16%, transparent);
-    --blai-diff-source-manual-color: color-mix(in srgb, var(--text-main) 42%, var(--blai-diff-manual));
+    --blai-diff-source-manual-color: color-mix(in srgb, var(--text-main) 12%, var(--blai-diff-manual));
     --blai-diff-source-manual-background: color-mix(in srgb, var(--blai-diff-source-manual-color) 16%, transparent);
     /* 遮罩与投影统一走中性黑，按主题在 02-themes.css 调整浓度。 */
     --blai-scrim: rgba(0, 0, 0, 0.52);
@@ -66,12 +66,12 @@
     --blai-scrollbar-thumb: var(--blai-scrollbar-thumb-color);
     --blai-scrollbar-thumb-hover: var(--blai-scrollbar-thumb-hover-color);
     --blai-scrollbar-track: transparent;
-    /* 自绘复选框：描边随正文色走但要足够深，勾选态用强调色底 + 对比色对勾；
-       所有复选框共用这一组，不跟随酒馆原生控件。 */
-    --blai-checkbox-border: color-mix(in srgb, var(--text-main) 62%, var(--border-color));
+    /* 自绘复选框：未选中描边直接用正文色保证看清；勾选后描边透明、只剩强调色底 + 对比色对勾。
+       圆形启用框与圆角批量框共用这一组，不跟随酒馆原生控件。 */
+    --blai-checkbox-border: var(--text-main);
     --blai-checkbox-bg: var(--bg-surface);
     --blai-checkbox-checked-bg: var(--accent-color);
-    --blai-checkbox-checked-border: var(--blai-border-highlight);
+    --blai-checkbox-checked-border: transparent;
     --blai-checkbox-ink: var(--accent-contrast);
     /* 占位提示字：跟随次级文字而非浏览器默认中性灰。深色冷灰字段上的中性灰
        只有 2.3~2.7:1 对比，且会因同时对比显得发黄；次级色自带本主题的冷灰相。 */
@@ -97,6 +97,9 @@
     --blai-state-danger-hover-bg: color-mix(in srgb, var(--status-danger) 10%, transparent);
     --blai-state-danger-hover-solid-bg: color-mix(in srgb, var(--status-danger) 16%, var(--bg-surface));
     --blai-state-danger-active-bg: color-mix(in srgb, var(--status-danger) 18%, transparent);
+    /* 省略号 / 下拉菜单里破坏性操作项（删除 / 移除 / 清空）的文字与图标统一取这个语义色。
+       破坏性类只负责把 --blai-menu-item-ink 映射到它，菜单基础规则读变量，避免逐处写 color 被层叠盖回正文色。 */
+    --blai-menu-danger-ink: var(--status-danger);
     /* 删除/确认这类危险主按钮的实心底：掺固定中性灰压低饱和，红得稳重不刺眼。
        不掺 --bg-surface——浅色主题它是白色，会把红冲成浅粉、白字读不清；固定灰让双端配色一致。 */
     --blai-state-danger-solid-bg: color-mix(in srgb, var(--status-danger) 78%, #555555);

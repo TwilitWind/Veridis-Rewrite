@@ -60,6 +60,12 @@
 
 /* 两行顶栏控件几何的桌面默认值在 tokens/03-scale.css；手机端只覆盖同名令牌。 */
 
+/* 三行左缘统一走 sticky-head 的 padding：首个来源按钮贴左缘，它自带的左右
+   内边距只用于胶囊呼吸，不该把「原文」推离对齐线。 */
+#blai-diff-modal .blai-diff-source:first-child {
+    padding-left: 0;
+}
+
 /* 顶栏两行：标题独占一行；第二行四个功能按钮贴左，⋮ 与 × 贴右。 */
 #blai-diff-modal .blai-diff-modal-header {
     justify-content: flex-start;
@@ -187,7 +193,8 @@
    顶栏与工具行是一组，不再画分隔线；与正文的分离交给吸顶组的固定 margin。 */
 #blai-diff-modal .blai-diff-toolbar {
     gap: var(--blai-modal-head-control-gap);
-    /* 顶栏组统一给留白，工具行不再自带上下 padding。 */
+    /* 顶栏组统一给留白，工具行不再自带上下 padding；三行左缘由 sticky-head
+       的 padding 统一决定，工具行不再自己补缩进。 */
     padding: 0;
     border-bottom: 0;
 }
@@ -347,6 +354,7 @@
 #blai-diff-modal .blai-diff-toolbar {
     gap: var(--blai-modal-head-control-gap);
 }
+/* 手机端三行左缘统一走 sticky-head 的 padding，标题图标隐藏、无补偿可归零。 */
 /* 手机端把「撤回所选」「撤回」放出来，不再全部收进 ⋮。 */
 #blai-diff-modal .blai-diff-header-primary {
     display: flex;
@@ -383,20 +391,27 @@
    撤回项的菜单镜像显隐由 openDiffActionsMenu 按顶栏实际可见性处理。 */
 }
 
-/* 桌面端：标题眼睛图标占一条左侧槽位，标题文字从同一竖线起。
-   来源图例已去掉实心圆点，只保留带色文字与计数。 */
+/* 桌面端：眼睛图标绝对定位到标题行左侧，不占文字流宽度。
+   对齐基准是「图标左缘」那条竖线：第二行「原文」、第三行「点击改写项」都从
+   这条线起排，标题文字紧跟图标右侧。容器 padding 不加槽，避免整行右移产生缩进。 */
 @media screen and (min-width: 601px) {
 #blai-diff-modal {
     --blai-diff-head-icon-slot: var(--blai-size-16);
 }
 #blai-diff-modal .blai-diff-modal-title {
+    position: relative;
     gap: var(--blai-modal-head-control-gap);
 }
 #blai-diff-modal .blai-diff-modal-title > i {
-    flex: 0 0 var(--blai-diff-head-icon-slot);
+    position: absolute;
+    left: 0;
     width: var(--blai-diff-head-icon-slot);
     display: inline-flex;
     align-items: center;
     justify-content: flex-start;
+}
+/* 标题文字让开图标槽，从图标右侧起；第二三行仍从图标左缘那条线起。 */
+#blai-diff-modal .blai-diff-title-text {
+    margin-left: calc(var(--blai-diff-head-icon-slot) + var(--blai-modal-head-control-gap));
 }
 }

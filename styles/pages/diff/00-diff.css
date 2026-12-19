@@ -291,13 +291,13 @@
     white-space: nowrap;
 }
 
-/* 逐条定位的当前项：只用与删除线同粗（2px）的单层描边 + 极淡底纹。
-   不叠 outline-offset 的第二层、不加 box-shadow，避免与勾选态/规则定位态的边框叠成厚框。 */
-.blai-diff-change.blai-diff-nav-current {
-    background-color: color-mix(in srgb, var(--blai-border-highlight) 12%, transparent);
-    outline: var(--blai-border-1) solid var(--blai-border-highlight);
-    outline-offset: 0;
+/* 一处改写 = del + ins 同一个 group。计数定位只给外层 group 铺一个背景块，
+   不再分别给 del / ins 各铺一块底色或各画边框；换行时每行各自收口。 */
+.blai-diff-change-group.blai-diff-nav-current {
+    background-color: color-mix(in srgb, var(--blai-border-highlight) 18%, transparent);
     border-radius: var(--blai-radius-4);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
 }
 
 /* 撤回所选操作槽：并入第二行，与常态/搜索态互斥；不再自带通栏背景与分隔线。 */
@@ -324,28 +324,28 @@
    全局 token，与深度清理预览的原生 .blai-check-native 完全同源——改主题色只改一处。 */
 .blai-diff-pick-mode .blai-diff-change {
     cursor: pointer;
-    /* 勾号 ::after 相对片段定位，叠在 ::before 方框中心。 */
     position: relative;
 }
 
-/* 未勾选与已勾选两态的 ::before 必须同 display、同行高，否则空框按 inherited
-   line-height 排、字形按 line-height:1 排，基线不同会让勾选后复选框往下跳。 */
+/* 改写项复选框：框左右各留同一档 4px，左右对称，不再只把文字往右推。
+   垂直中心锚定「首行」行盒中线：改写片段常在句中换行，若用 top:50%，
+   绝对定位的百分比取整个多行盒中点，换两行后复选框就掉到中间行、看着向下偏移。
+   改成固定首行行高的一半（行高倍数 × 正文字号 em），换几行都贴住第一行。 */
+.blai-diff-pick-mode .blai-diff-change:not(.blai-diff-change-paired) {
+    padding-left: calc(var(--blai-rewrite-check-gap) * 2 + var(--blai-checkbox-size));
+}
+
 .blai-diff-pick-mode .blai-diff-change::before {
     content: '';
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    position: absolute;
+    left: var(--blai-rewrite-check-gap);
+    top: calc(var(--blai-diff-body-line-height) / 2 * 1em);
     width: var(--blai-checkbox-size);
     height: var(--blai-checkbox-size);
-    margin-right: var(--blai-space-6);
     border: var(--blai-checkbox-border-width) solid var(--blai-checkbox-border);
     border-radius: var(--blai-checkbox-radius);
     background: var(--blai-checkbox-bg);
-    /* 与所在行文本垂直居中：inline 流无法拆 flex，统一读唯一的基线补偿 token，
-       与深度清理预览同款校正，避免复选框看起来偏下。 */
-    vertical-align: middle;
-    transform: translateY(var(--blai-icon-inline-shift));
-    line-height: var(--blai-checkbox-size);
+    transform: translateY(-50%);
     text-decoration: none;
     box-sizing: border-box;
 }
@@ -358,17 +358,21 @@
     background-color: var(--blai-checkbox-checked-bg);
 }
 
-/* 勾号绝对定位叠到 ::before 方框中心（::after 在 DOM 中位于文本之后，用负 margin
-   会叠到行尾，故用 absolute）。垂直算法与 ::before 的「居中 + 同一基线补偿 token」
-   保持一致；mask 只裁本伪元素，不再吃掉 ::before 的边框。勾号色走 checkbox ink。 */
+/* 勾号尺寸比方框小（ink 11px / box 16px），不能和 ::before 共用同一个 left：
+   那样勾号会贴左，只在右侧留下空白。水平偏移必须由同一组 token 推导，
+   等于「框左边缘 + (框宽 - 勾宽) / 2」，与深度清理原生复选框的 margin:auto 居中同源。
+   垂直方向两者仍是同一个 top:50% + translateY(-50%)，共用行盒中线。 */
 .blai-diff-pick-mode .blai-diff-change-picked::after {
     content: '';
     position: absolute;
-    left: 0;
-    top: 50%;
-    width: var(--blai-checkbox-size);
-    height: var(--blai-checkbox-size);
-    transform: translateY(calc(-50% + var(--blai-icon-inline-shift)));
+    left: calc(
+        var(--blai-rewrite-check-gap)
+        + (var(--blai-checkbox-size) - var(--blai-checkbox-ink-size)) / 2
+    );
+    top: calc(var(--blai-diff-body-line-height) / 2 * 1em);
+    width: var(--blai-checkbox-ink-size);
+    height: var(--blai-checkbox-ink-size);
+    transform: translateY(-50%);
     color: var(--blai-checkbox-ink);
     background-color: currentColor;
     -webkit-mask: var(--blai-ico-check) center / contain no-repeat;
@@ -386,16 +390,19 @@
 }
 
 /* 勾选态用下划线标记，不用 outline 包裹：差异片段常在句中换行，
-   outline 按盒模型逐行断开会割裂；下划线随文字逐行连续。del 保留删除线。 */
+   outline 按盒模型逐行断开会割裂；下划线随文字逐行连续。
+   这里只用长写法，不用 text-decoration 简写——简写会把下面三行重置掉，
+   导致 del 的下划线退回 1px / 默认色，与 ins 的 2px 强调色不一致。 */
 .blai-diff-pick-mode .blai-diff-change-picked {
-    text-decoration: underline;
-    text-decoration-color: var(--accent-color);
+    text-decoration-line: underline;
+    text-decoration-color: var(--blai-diff-stage-color, var(--accent-color));
     text-decoration-thickness: var(--blai-border-2);
     text-underline-offset: var(--blai-space-2);
 }
 
+/* del 只追加一条删除线；颜色与粗细沿用上一条，保证 del / ins 下划线统一。 */
 .blai-diff-pick-mode del.blai-diff-change-picked {
-    text-decoration: line-through underline;
+    text-decoration-line: line-through underline;
 }
 
 .blai-diff-header-actions {

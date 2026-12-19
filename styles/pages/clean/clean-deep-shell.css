@@ -409,8 +409,8 @@
     background-color: var(--blai-checkbox-ink);
     -webkit-mask: var(--blai-ico-check) center / contain no-repeat;
     mask: var(--blai-ico-check) center / contain no-repeat;
-    width: var(--blai-fs-note);
-    height: var(--blai-fs-note);
+    width: var(--blai-checkbox-ink-size);
+    height: var(--blai-checkbox-ink-size);
     line-height: 1;
     display: flex;
     align-items: center;

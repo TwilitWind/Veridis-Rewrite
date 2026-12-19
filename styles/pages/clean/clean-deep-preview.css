@@ -475,21 +475,26 @@
     border-radius: var(--blai-radius-8);
 }
 
-/* 改写项：左侧复选框默认勾选；撤销后只显示原文、加来源色点，不铺底。
-   复选框与正文同处 inline 流，不能拆成 flex 行；基线补偿只用全局唯一 token，
-   不在页面里散写 em 数值。 */
+/* 改写项：左侧圆角复选框默认勾选；撤销后只显示原文、加来源色点，不铺底。
+   复选框锚定「首行」行盒中线：正文常在句中换行，若让复选框跟着 inline 流走，
+   换行后会掉到第二行、看着向下偏移。改成绝对定位到首行，正文用 padding-left 让位，
+   与净化对比撤回所选的复选框同一套锚定逻辑。 */
 #blai-deep-clean-workspace .blai-deep-clean-preview-change {
     display: inline;
+    position: relative;
 }
 #blai-deep-clean-workspace .blai-deep-clean-preview-change-check {
+    position: absolute;
+    left: var(--blai-rewrite-check-gap);
+    top: calc(var(--blai-deep-clean-preview-line-height) / 2 * 1em);
+    transform: translateY(-50%);
     display: inline-flex;
     align-items: center;
-    vertical-align: middle;
-    height: 1em;
-    transform: translateY(var(--blai-icon-inline-shift));
+    height: var(--blai-checkbox-size);
 }
 #blai-deep-clean-workspace .blai-deep-clean-preview-change-body {
     display: inline;
+    padding-left: calc(var(--blai-rewrite-check-gap) * 2 + var(--blai-checkbox-size));
 }
 /* 复选框几何与配色走全局 --blai-checkbox-* token 与 .blai-check-native，不在这里写字面量。 */
 #blai-deep-clean-workspace .blai-deep-clean-preview-change.is-reverted .blai-deep-clean-preview-change-body {

@@ -6,6 +6,7 @@
 /* css-frame-guard: allow .blai-preset-select-trigger */
 /* css-frame-guard: allow .blai-home-more-item */
 /* css-frame-guard: allow .blai-home-card-pencil */
+/* css-frame-guard: allow .blai-home-enabled-indicator */
 
 
 #blai-purifier-popup .blai-home-page {
@@ -55,8 +56,11 @@
     display: inline-flex;
     align-items: center;
     gap: var(--blai-space-6);
-    /* 顶栏预设是文字型切换入口，不是表单字段：静态无边框、无背景。 */
-    border: 0 !important;
+    /* 顶栏预设是文字型切换入口：常态用透明边框占位，focus 时只换颜色，
+       保持视觉无边框的同时零位移（border-box + 固定高度，不占额外空间）。
+       颜色走变量，末尾 99-field-focus.css 的按钮分支在 focus 时换色。 */
+    --blai-field-border-color: transparent;
+    border: var(--blai-border-1) solid var(--blai-field-border-color) !important;
     border-radius: var(--blai-radius-sm);
     appearance: none;
     -webkit-appearance: none;
@@ -108,12 +112,8 @@
     display: none;
 }
 
-/* 菜单里的删除项只把文字 / 图标染成危险红，底仍透明，和同组其它动作同一行高。
-   红色实心底只留给底部按钮那种独立删除按钮，菜单项不做实心块。 */
-:is(.blai-home-more-item, .blai-preset-menu-item).blai-preset-action-danger,
-:is(.blai-home-more-item, .blai-preset-menu-item).blai-preset-action-danger i {
-    color: var(--status-danger);
-}
+/* 菜单里的删除项走 components/16-menu-danger-map.css 的 --blai-menu-item-ink 映射：
+   文字与图标同色、底仍透明；红色实心底只留给底部那种独立删除按钮。 */
 
 /* 自绘规则集下拉菜单：与卡片菜单同一套弹层风格（白底/圆角/边框/阴影）。
    宽度按最长选项自适应，最多占满视口减去两侧留白；手机上长预设名不再折成多行。 */
@@ -148,7 +148,7 @@
     border: 0;
     border-radius: var(--blai-dropdown-item-radius);
     background: transparent;
-    color: var(--blai-dropdown-ink);
+    color: var(--blai-menu-item-ink, var(--blai-dropdown-ink));
     font: inherit;
     font-size: var(--blai-fs-body);
     font-weight: var(--blai-dropdown-item-weight);
@@ -164,25 +164,16 @@
 .blai-preset-menu .blai-preset-menu-item:hover {
     outline: none;
     background: var(--blai-state-hover-bg);
-    color: var(--blai-state-hover-ink);
+    color: var(--blai-menu-item-ink, var(--blai-state-hover-ink));
     font-weight: var(--blai-dropdown-item-weight);
-}
-.blai-preset-menu .blai-preset-menu-item.blai-preset-action-danger:hover,
-.blai-preset-menu .blai-preset-menu-item.blai-preset-action-danger:hover i {
-    color: var(--status-danger);
 }
 }
 .blai-preset-menu .blai-preset-menu-item[aria-selected="true"],
 .blai-preset-menu .blai-preset-menu-item:focus-visible {
     outline: none;
     background: var(--blai-state-selected-bg);
-    color: var(--blai-state-selected-ink);
+    color: var(--blai-menu-item-ink, var(--blai-state-selected-ink));
     font-weight: var(--blai-dropdown-item-weight);
-}
-.blai-preset-menu .blai-preset-menu-item.blai-preset-action-danger[aria-selected="true"],
-.blai-preset-menu .blai-preset-menu-item.blai-preset-action-danger:focus-visible,
-.blai-preset-menu .blai-preset-menu-item.blai-preset-action-danger:focus-visible i {
-    color: var(--status-danger);
 }
 @media (hover: hover) {
 
@@ -195,7 +186,7 @@
 
 #blai-purifier-popup .blai-home-preset-select:focus-visible {
     outline: none;
-    box-shadow: var(--blai-ring-focus) var(--blai-border-highlight);
+    --blai-field-border-color: var(--blai-field-focus-border);
 }
 
 /* 顶栏只留上下文与动作；组数 / AI 数 / AI 状态徽章已彻底删除，正文分组本身已表达数量。 */
@@ -451,7 +442,7 @@
     display: inline-flex;
     align-items: var(--blai-icon-row-align);
     justify-content: var(--blai-icon-row-align);
-    border: var(--blai-border-1) solid var(--border-color);
+    border: var(--blai-checkbox-border-width) solid var(--blai-checkbox-border);
     border-radius: 50%;
     background: var(--bg-surface);
 }
@@ -470,7 +461,7 @@
 }
 
 #blai-purifier-popup .blai-home-enabled-control input:checked + .blai-home-enabled-indicator {
-    border-color: var(--blai-border-highlight);
+    border-color: var(--blai-checkbox-checked-border);
     background: var(--accent-color);
 }
 
@@ -487,8 +478,8 @@
     -webkit-mask: var(--blai-ico-check) center / contain no-repeat;
     mask: var(--blai-ico-check) center / contain no-repeat;
     flex: 0 0 auto;
-    width: var(--blai-fs-note);
-    height: var(--blai-fs-note);
+    width: var(--blai-checkbox-ink-size);
+    height: var(--blai-checkbox-ink-size);
     line-height: var(--blai-icon-row-line-height);
     color: var(--bg-base);
 }
@@ -616,7 +607,7 @@
     border: 0;
     border-radius: var(--blai-dropdown-item-radius);
     background: transparent;
-    color: var(--blai-dropdown-ink);
+    color: var(--blai-menu-item-ink, var(--blai-dropdown-ink));
     font: inherit;
     font-size: var(--blai-fs-body);
     font-weight: var(--blai-dropdown-item-weight);
@@ -630,7 +621,7 @@
 .blai-home-more-item i {
     width: var(--blai-size-14);
     font-size: var(--blai-fs-body);
-    color: var(--text-secondary);
+    color: var(--blai-menu-item-ink, var(--text-secondary));
 }
 
 @media (hover: hover) {
@@ -638,21 +629,13 @@
     .blai-home-more-item:hover {
         outline: none;
         background: var(--blai-state-hover-bg);
-        color: var(--blai-state-hover-ink);
-    }
-    .blai-home-more-item.blai-preset-action-danger:hover,
-    .blai-home-more-item.blai-preset-action-danger:hover i {
-        color: var(--status-danger);
+        color: var(--blai-menu-item-ink, var(--blai-state-hover-ink));
     }
 }
 .blai-home-sort-menu-item:focus-visible,
 .blai-home-more-item:focus-visible {
     outline: none;
     background: var(--blai-state-selected-bg);
-    color: var(--blai-state-selected-ink);
-}
-.blai-home-more-item.blai-preset-action-danger:focus-visible,
-.blai-home-more-item.blai-preset-action-danger:focus-visible i {
-    color: var(--status-danger);
+    color: var(--blai-menu-item-ink, var(--blai-state-selected-ink));
 }
 

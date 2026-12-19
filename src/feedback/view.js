@@ -239,7 +239,7 @@ export function renderRuntimeLog() {
             <header class="blai-feedback-local-heading">
                 <div>
                     <h2>运行日志<span class="blai-feedback-log-badge"><b id="blai-feedback-log-count">${getAiRewriteDebugEventCount()}</b> 条</span></h2>
-                    <p>${descending ? '按发生时间倒序' : '按发生顺序'}记录最近 100 条运行事件，时间取设备当前时区。同一秒内连续重复的空转事件会合并成一行。</p>
+                    <p>最近 100 条运行事件，按时间${descending ? '倒序' : '正序'}显示。</p>
                 </div>
                 ${logActionGroup([
                     logActionButton('blai-feedback-log-order', descending ? 'blai-ico blai-ico-arrow-down-wide-narrow' : 'blai-ico blai-ico-arrow-up-wide-narrow', descending ? '日期倒序' : '日期正序', {
@@ -279,7 +279,7 @@ export function renderAiContext() {
     content.innerHTML = `
         <section class="blai-feedback-local-view">
             <header class="blai-feedback-local-heading">
-                <div><h2>模型返回</h2><p>查看词汇映射实际发送的请求及返回结果。其中可能包含提示词、上下文和模型回复，仅在本地显示。</p></div>
+                <div><h2>模型返回</h2><p>仅本地保存的请求与返回结果，可能含提示词和模型回复。</p></div>
                 ${logActionGroup([
                     logActionButton('blai-ai-monitor-copy', 'blai-ico blai-ico-copy', '复制模型返回', {
                         iconOnly: true,
@@ -342,7 +342,7 @@ export function renderDeepCleanDiagnostics(slots = {}) {
             <header class="blai-feedback-diagnostics-intro">
                 <div>
                     <h2>清理诊断</h2>
-                    <p>仅显示本地保存的安全执行信息。</p>
+                    <p>仅本地保存的深度清理安全记录。</p>
                 </div>
                 ${logActionGroup([
                     logActionButton('blai-feedback-diagnostics-copy', 'blai-ico blai-ico-copy', '复制清理诊断', {

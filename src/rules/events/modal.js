@@ -3,7 +3,7 @@ import { isSearchGroupEditFlow, isSearchDirectSubruleFlow, isRelatedDirectSubrul
 import { runRuleTransfer } from './ui.js';
 import { refreshDiffViewer } from '../../diff/state.js';
 import { rulesUiState, hasUnsavedEditGroupChanges, clearEditGroupBaseline, hasUnsavedSubruleChanges, clearSubruleFormBaseline } from '.././state.js';
-import { parseInputToWords } from '.././model.js';
+import { parseInputToWords, normalizeTextSeparatorText } from '.././model.js';
 import { showToast, showUnsavedChangesModal } from '../../ui/notifications.js';
 import { getFadeDuration } from '../../ui/motion.js';
 import { clearRuleSearchEditFlow, closeTransferModal, getSingleRuleReplacementValues, hasPendingRegexReplacementInput, openRuleSearchModal, renderSubrulesToModal, closeSubruleModeSheet } from '.././view.js';
@@ -31,6 +31,15 @@ function collectSubruleFromForm() {
         showToast('请先识别替换内容', undefined, 'error');
         $('#blai-modal-sub-rep').trigger('focus');
         return null;
+    }
+
+    // 普通文本只认半角逗号+空格；保存时静默把输入框也回写成规范形式，不弹提示。
+    if (mode === 'text') {
+        const normalizedTarget = normalizeTextSeparatorText(tStr);
+        const rawRep = String($('#blai-modal-sub-rep').val() ?? '');
+        const normalizedRep = normalizeTextSeparatorText(rawRep);
+        if (normalizedTarget !== tStr) $('#blai-modal-sub-target').val(normalizedTarget);
+        if (normalizedRep !== rawRep) $('#blai-modal-sub-rep').val(normalizedRep);
     }
 
     const targets = parseInputToWords(tStr, mode, { isTarget: true });

@@ -1,5 +1,9 @@
 /* css-frame-guard: allow .blai-regex-replacement-chip */
 /* css-frame-guard: allow .blai-regex-input-wrap */
+/* css-frame-guard: allow .blai-regex-highlight */
+/* css-frame-guard: allow .blai-regex-test-tab */
+/* css-frame-guard: allow .blai-regex-test-result */
+/* css-frame-guard: allow .blai-regex-test-resize-handle */
 /* 正则语法高亮 / 标志提示 / 测试区（子规则弹窗）：高亮层叠在查找输入框之上，
    输入框文字转透明、光标保留，不再另起一个高亮框。 */
 .blai-regex-input-wrap {
@@ -7,7 +11,7 @@
     display: block;
     /* 无常驻边框：与其他编辑弹窗输入框一致，只有底色 + 聚焦焦点环表达字段。
        textarea 与高亮层都无边框、padding 相同（见下方规则），彩色字与光标逐像素对齐；
-       焦点反馈由 textarea 的 --blai-ring-focus 焦点环承担，不依赖这里的描边。
+       焦点反馈由 textarea 的常驻边框换色承担，不依赖这里的描边。
        css-frame-guard: allow —— 与 home-rule-dialogs-detail.css 的弹窗输入框去边框同源。 */
     border: 0;
     border-radius: var(--blai-control-radius);
@@ -18,11 +22,14 @@
     position: relative;
     z-index: var(--blai-z-inner);
     margin: 0;
-    /* 与高亮层同为无边框 + --blai-input-pad-area，文字起点天然重合。
+    /* 与高亮层同为 1px 透明边框 + --blai-input-pad-area，文字起点天然重合。
+       边框宽度必须两层一致：focus 时 textarea 只换边框颜色、宽度不变，高亮层仍对齐。
        !important 必须带：03-toasts.css 给 .blai-modal-shell .blai-textarea 设了带
-       !important 的 1px 边框，同特异性下靠本文件加载更晚压过；不带就会被它会写成
-       缩放后的 0.51px，与高亮层的 0px 差出 0.51px 偏移。 */
-    border: 0 !important;
+       !important 的边框，同特异性下靠本文件加载更晚压过。
+       颜色走 --blai-field-border-color 变量，末尾 99-field-focus.css 在 focus 时
+       只换这个变量，不必再加新的 !important。 */
+    --blai-field-border-color: transparent;
+    border: var(--blai-field-border) !important;
     line-height: 1.55;
 }
 
@@ -39,11 +46,12 @@
     position: absolute;
     inset: 0;
     z-index: var(--blai-z-inner-raised);
-    /* 与输入框逐像素对齐：两层都无边框、padding 同为 --blai-input-pad-area，
-       文字起点自然重合。旧写法 textarea 留 1px 边框、这里补 1px padding，
-       宿主 DPR≠1 时边框缩成 0.51px，补偿多出约 0.49px，高亮字相对光标右下错位。 */
+    /* 与输入框逐像素对齐：两层都是 1px 透明边框、padding 同为 --blai-input-pad-area，
+       文字起点自然重合。输入框 focus 只换这 1px 的颜色、宽度不变，高亮层无需跟着变。
+       旧写法两层边框宽度不一致（textarea 1px、这里 0），宿主 DPR≠1 时边框缩成 0.51px，
+       高亮字相对光标错位；现统一为同宽边框，规避该问题。 */
     padding: var(--blai-input-pad-area);
-    border: 0;
+    border: var(--blai-border-1) solid transparent;
     border-radius: var(--blai-radius-8);
     background: transparent;
     box-sizing: border-box;
@@ -174,11 +182,11 @@
     border-color: var(--blai-border-highlight);
 }
 
-/* 展开按钮与命中计数同一行：计数在测试框外的右上角，不压在样本输入框上。 */
+/* 展开按钮、视图切换、命中计数同处一行：按钮与切换靠左成组，计数由自身 margin-left 推到最右。 */
 .blai-regex-test-head {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    flex-wrap: wrap;
     gap: var(--blai-space-8);
 }
 
@@ -196,8 +204,8 @@
     display: none;
 }
 
-/* 匹配 / 替换后双视图切换：与命中计数同一行之下，只在有命中时出现。
-   两个 tab + 换一组按钮共用一条分段控件，选中态用强调色填充。 */
+/* 匹配 / 替换后双视图切换：并入匹配测试按钮右侧，不再单独占一行。
+   两个 tab + 换一组按钮共用一条分段控件，选中态用淡底 chip，不靠下划线。 */
 .blai-regex-test-tabs {
     display: flex;
     align-items: center;
@@ -219,14 +227,11 @@
     cursor: pointer;
 }
 
-/* 选中态只用强调文字色 + 下划线表达，不铺背景/边框/阴影：
-   避免给这个轻量分段控件加背景框（边框闸门也据此约束）。 */
+/* 选中态用淡底 chip + 强调文字色，不用下划线，也不加边框：
+   与同排的匹配测试按钮、计数保持同一视觉重量。 */
 .blai-regex-test-tab.is-active {
+    background: var(--bg-surface);
     color: var(--accent-ink);
-    text-decoration: underline;
-    text-decoration-color: var(--blai-border-highlight);
-    text-decoration-thickness: var(--blai-border-1);
-    text-underline-offset: var(--blai-space-3);
 }
 
 .blai-regex-test-reroll {
@@ -235,7 +240,7 @@
     justify-content: center;
     min-width: var(--blai-size-24);
     min-height: var(--blai-size-24);
-    margin-left: auto;
+    margin-left: var(--blai-space-2);
     padding: 0;
     border: 0;
     border-radius: var(--blai-radius-sm);
@@ -252,21 +257,29 @@
     font-size: var(--blai-fs-body);
 }
 
-/* 替换后结果层：与样本输入框同底色/同内边距/同字号，切换时视觉连续。
-   只读，不叠层——命中视图走输入框 + 高亮层，替换视图整块换成这里。 */
+/* 替换后与命中共用同一个多行文本框：结果层是同一容器内的覆盖层，不再另起一个区域。
+   容器高度始终由 textarea 决定（textarea 固定 rows=4），预览文本再长也只在层内滚动，
+   两个视图切换不会出现「两种输入框反复变高度」。底色取字段容器色，与查找框、命中视图同一张底；
+   padding / 边框宽度 / 圆角 / 字号 / 行高与上面的测试 textarea 逐项一致，切换时视觉连续。 */
 .blai-regex-test-result {
-    min-height: var(--blai-size-88);
+    position: absolute;
+    inset: 0;
+    z-index: var(--blai-z-inner-raised);
     padding: var(--blai-space-10) var(--blai-space-12);
+    border: var(--blai-border-1) solid transparent;
     border-radius: var(--blai-radius-12);
-    background: var(--blai-input-bg);
+    background: var(--blai-field-bg);
     color: var(--text-main);
     font-family: inherit;
+    /* 弹窗内的 textarea 被页面级规则压到 body 档（13px），这里必须同档，
+       否则同一只输入框切视图时文字会突然变大一号。 */
     font-size: var(--blai-fs-body);
     line-height: 1.55;
     letter-spacing: normal;
     white-space: pre-wrap;
     overflow-wrap: break-word;
     word-break: normal;
+    overflow: auto;
     box-sizing: border-box;
 }
 
@@ -305,15 +318,43 @@
     padding: var(--blai-space-10) var(--blai-space-12);
     min-height: var(--blai-size-88);
     line-height: 1.55;
+    /* 原生手柄只在命中视图可见，替换后会被结果层盖住；两个视图统一用
+       .blai-regex-test-resize-handle 这一只手柄，容器高度由 textarea 决定。 */
+    resize: none;
 }
 
-/* 命中时只把字段表面让给下层高亮块（这是叠层显示必需，不是字段默认底色）；
-   文字仍由输入框自己渲染，光标、选区、字形位置天然一致。
-   注意 .blai-modal-shell .blai-textarea 上有 color:var(--text-main) 的强声明，
-   输入框文字保持原色即可，不需要再重定向 --text-main。 */
-.blai-regex-test-input-wrap.has-matches .blai-textarea {
-    --blai-field-bg: var(--blai-surface-none);
+/* 命中 / 替换后共用的右下角 resize 手柄：盖在结果层之上，两视图都可拖拽。
+   拖动只改 textarea 高度，结果层 inset:0 自然跟随，切视图不跳高。 */
+.blai-regex-test-resize-handle {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: calc(var(--blai-z-inner-raised) + 1);
+    width: var(--blai-size-16);
+    height: var(--blai-size-16);
+    cursor: ns-resize;
+    touch-action: none;
+    box-sizing: border-box;
 }
+
+.blai-regex-test-resize-handle::after {
+    content: '';
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    width: 8px;
+    height: 8px;
+    border-right: var(--blai-border-2) solid var(--text-secondary);
+    border-bottom: var(--blai-border-2) solid var(--text-secondary);
+    opacity: .72;
+}
+
+.blai-regex-test-resize-handle.is-resizing::after {
+    border-color: var(--accent-color);
+}
+
+/* 命中时字段底色仍与查找框一致，不切成透明：高亮层在 DOM 中排在输入框之后，
+   底色不会遮住命中底纹。文字与光标仍由输入框自己渲染，位置天然一致。 */
 
 .blai-regex-test-input-wrap.has-matches .blai-textarea::selection {
     background: color-mix(in srgb, var(--accent-color) 32%, transparent);
@@ -363,6 +404,7 @@
 
 .blai-regex-test-stat {
     flex: 0 1 auto;
+    margin-left: auto;
     max-width: 60%;
     padding: var(--blai-space-2) var(--blai-space-8);
     border-radius: var(--blai-radius-full);

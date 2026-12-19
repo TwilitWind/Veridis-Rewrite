@@ -116,7 +116,7 @@ const ICON_MAP = {
 // 没有对应旧 FA 类名、但插件确实在用的图标补在这里：
 // chevron-up-circle 给酒馆抽屉展开态；link-2 给「词汇映射」入口（避免与已占用的 book-open / languages 重复）；
 // folder-plus-corner 给首页「新建分组」。
-const EXTRA_ICONS = ['chevron-up-circle', 'link-2', 'folder-plus-corner'];
+const EXTRA_ICONS = ['chevron-up-circle', 'link-2', 'folder-plus-corner', 'search-check'];
 const names = [...new Set([...Object.values(ICON_MAP), ...EXTRA_ICONS])].sort();
 const missing = names.filter((name) => !fs.existsSync(path.join(SRC, `${name}.svg`)));
 if (missing.length) {

@@ -10,7 +10,6 @@ import {
 } from '../preview.js';
 import { deepCleanSafeHtml, setDeepCleanWorkspaceHeader, deepCleanHeaderBackAction, deepCleanHeaderCloseAction } from './selection.js';
 import { renderDiffChangeTag } from '../../diff/compare.js';
-import { splitTextRangeIntoSentences } from '../../text/sentences.js';
 import { deepCleanRuntimeState } from '../state.js';
 import { resolveReviewRunsText } from '../review.js';
 import { syncDeepCleanPreviewTypography } from '../previewTypography.js';
@@ -73,12 +72,13 @@ function renderPreviewList(preview, items) {
 
 /** 预览差异与透视净化共用 del/ins 标记契约：删除线 + 来源色底纹，不复用审核态的选中样式。
     每个改写项左侧的复选框默认勾选；取消勾选 = 该项撤销改写、保留原文。 */
-/** 片段模式只取改写项前后各一句作为局部上下文，与净化对比的片段口径一致。 */
-function localContextSentences(text, { last = false } = {}) {
+/** 片段模式取改写项前后各一个自然段作为局部上下文，与净化对比同口径。
+    按换行切段、不做句内分句：分句会把中文右引号 ” 切到孤立句，
+    取「前一句」时只剩一个 ”、取「后一句」时丢掉右引号。 */
+function localContextParagraph(text, { last = false } = {}) {
     const source = String(text || '');
-    const sentences = splitTextRangeIntoSentences(source, { start: 0, end: source.length })
-        .map((range) => source.slice(range.start, range.end));
-    return last ? sentences.slice(-1)[0] || '' : sentences[0] || '';
+    const paragraphs = source.split(/\r?\n/).map(part => part.trim()).filter(Boolean);
+    return last ? paragraphs.slice(-1)[0] || '' : paragraphs[0] || '';
 }
 
 function renderPreviewDiffDocument(preview, reviewItem) {
@@ -146,9 +146,9 @@ function renderPreviewDiffDocument(preview, reviewItem) {
         const beforeBlock = blocks[index - 1];
         const afterBlock = blocks[index + 1];
         const before = beforeBlock?.type === 'equal'
-            ? localContextSentences(resolveReviewRunsText(beforeBlock.runs), { last: true }) : '';
+            ? localContextParagraph(resolveReviewRunsText(beforeBlock.runs), { last: true }) : '';
         const after = afterBlock?.type === 'equal'
-            ? localContextSentences(resolveReviewRunsText(afterBlock.runs)) : '';
+            ? localContextParagraph(resolveReviewRunsText(afterBlock.runs)) : '';
         const beforeHtml = before ? `<span class="blai-deep-clean-preview-equal">${deepCleanSafeHtml(before)}</span>` : '';
         const afterHtml = after ? `<span class="blai-deep-clean-preview-equal">${deepCleanSafeHtml(after)}</span>` : '';
         snippets.push(`<div class="blai-deep-clean-preview-snippet is-changed">${beforeHtml}${renderChangeBlock(block, index)}${afterHtml}</div>`);

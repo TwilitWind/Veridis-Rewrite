@@ -27,6 +27,7 @@ const currentPreviewSession = () => deepCleanRuntimeState.deepCleanSelection?.pr
 
 const loadPreviewEntry = (preview, { retry = false } = {}) => {
     if (!preview || preview.currentItemIndex === null) return;
+    clearLocatedDiffNodes();
     const key = `${preview.mode}:${preview.currentItemIndex}`;
     if (!retry && preview.diffCache.has(key)) {
         preview.loadingKey = null;
@@ -142,6 +143,7 @@ $(document).off('click', '[data-deep-clean-preview-pref]').on('click', '[data-de
         preview.displayMode = value;
         // 只换正文：顶栏、筛选状态与滚动位置都不动，不重新计算 diff。
         refreshDeepCleanPreviewDocument(preview);
+        relocateLocatedDiffNodes();
     } else {
         syncDeepCleanPreviewTypography();
     }
@@ -165,6 +167,7 @@ $(document).off('click', '[data-deep-clean-preview-list-toggle]').on('click', '[
     preview.listOpen = preview.listOpen !== true;
     preview.revealActiveRow = preview.listOpen;
     renderDeepCleanPreview(preview);
+    relocateLocatedDiffNodes();
 });
 
 $(document).off('click', '[data-deep-clean-preview-item]').on('click', '[data-deep-clean-preview-item]', function() {
@@ -198,6 +201,7 @@ $(document).off('click', '[data-deep-clean-preview-view]').on('click', '[data-de
     if (!preview) return;
     preview.view = String($(this).attr('data-deep-clean-preview-view') || 'diff');
     renderDeepCleanPreview(preview);
+    relocateLocatedDiffNodes();
 });
 
 $(document).off('change', '[data-deep-clean-preview-include]').on('change', '[data-deep-clean-preview-include]', function() {
@@ -225,7 +229,10 @@ $(document).off('change', '[data-deep-clean-preview-include]').on('change', '[da
     };
     setFilterCount('included', preview.included.size);
     setFilterCount('excluded', preview.skipped.size);
-    if (preview.filter === 'included' || preview.filter === 'excluded') renderDeepCleanPreview(preview);
+    if (preview.filter === 'included' || preview.filter === 'excluded') {
+        renderDeepCleanPreview(preview);
+        relocateLocatedDiffNodes();
+    }
 });
 
 $(document).off('click', '[data-deep-clean-preview-generate-ai]').on('click', '[data-deep-clean-preview-generate-ai]', () => {
@@ -236,11 +243,28 @@ $(document).off('click', '[data-deep-clean-preview-generate-ai]').on('click', '[
 });
 
 let locatedDiffNodes = [];
-let locateHighlightTimer = 0;
+let locatedDiffBlockIndex = null;
 
 const clearLocatedDiffNodes = () => {
     locatedDiffNodes.forEach(node => node.classList.remove('blai-diff-nav-current'));
     locatedDiffNodes = [];
+    locatedDiffBlockIndex = null;
+};
+
+const paintLocatedDiffNodes = (blockIndex) => {
+    if (blockIndex === null || blockIndex === undefined) return false;
+    const target = document.querySelector(`[data-blai-preview-change-block="${blockIndex}"]`);
+    if (!(target instanceof HTMLElement)) return false;
+    locatedDiffNodes = Array.from(target.querySelectorAll('.blai-diff-change'));
+    locatedDiffNodes.forEach(node => node.classList.add('blai-diff-nav-current'));
+    locatedDiffBlockIndex = blockIndex;
+    return true;
+};
+
+// 重渲染正文时把当前定位重新画回去：高亮只在下一次定位 / 换条目 / 换筛选时消失。
+const relocateLocatedDiffNodes = () => {
+    if (locatedDiffBlockIndex === null) return;
+    if (!paintLocatedDiffNodes(locatedDiffBlockIndex)) clearLocatedDiffNodes();
 };
 
 const locateDeepCleanPreviewChange = (preview, blockIndex) => {
@@ -253,13 +277,11 @@ const locateDeepCleanPreviewChange = (preview, blockIndex) => {
         preview.documentScrollTop = documentPane.scrollTop;
     }
     // 与净化对比逐条定位同款：高亮只落在 del/ins 节点上，不描整段容器、不碰复选框。
+    // 不做定时清除：导航定位是持续状态，直到下一次定位或正文来源变化。
     const active = document.activeElement;
     if (active instanceof HTMLElement && target.contains(active)) active.blur();
     clearLocatedDiffNodes();
-    locatedDiffNodes = Array.from(target.querySelectorAll('.blai-diff-change'));
-    locatedDiffNodes.forEach(node => node.classList.add('blai-diff-nav-current'));
-    window.clearTimeout(locateHighlightTimer);
-    locateHighlightTimer = window.setTimeout(clearLocatedDiffNodes, 1200);
+    paintLocatedDiffNodes(blockIndex);
 };
 
 $(document).off('click', '[data-deep-clean-preview-change]').on('click', '[data-deep-clean-preview-change]', function() {
@@ -282,6 +304,7 @@ $(document).off('change', '[data-deep-clean-preview-change-check]').on('change',
     const blockIndex = Number($(this).attr('data-deep-clean-preview-change-check'));
     toggleDeepCleanPreviewBlock(preview, preview.currentItemIndex, blockIndex);
     renderDeepCleanPreview(preview);
+    relocateLocatedDiffNodes();
 });
 
 $(document).off('click', '[data-deep-clean-preview-reverted-open]').on('click', '[data-deep-clean-preview-reverted-open]', () => {

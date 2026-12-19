@@ -347,6 +347,10 @@
 
 #blai-subrule-edit-modal .blai-textarea {
     min-height: var(--blai-size-92) !important;
+}
+
+/* 匹配测试框由 .blai-regex-test-resize-handle 统一提供手柄，排除掉原生 resize，避免双手柄。 */
+#blai-subrule-edit-modal .blai-textarea:not(.blai-regex-test-input) {
     resize: vertical !important;
 }
 

@@ -14,14 +14,53 @@ export function buildTargetLiteralPattern(value = '', useZhVariantCompat = false
     return useZhVariantCompat ? buildChineseVariantPattern(value, zhVariantOptions) : escapeRegExpLiteral(value);
 }
 
+/**
+ * 未开简繁兼容时的简易模式：与开兼容时同一套语法口径。
+ * 只有 `*` 通配、`?` 可选、`{}` 组合是语法，其余字符一律按字面处理，
+ * 不再让 `|`、`+`、`.` 等正则符号从组合项里漏出去；组合项同时认半角 / 全角逗号。
+ */
 function buildLegacySimpleTargetPattern(target = '') {
-    return String(target ?? '')
-        .replace(/[.+^$()[\]\\]/g, '\\$&')
-        .replace(/\{([^}]+)\}/g, (match, group) => {
-            const alternatives = group.split(',').map((item) => item.trim()).filter(Boolean);
-            return alternatives.length > 0 ? `(?:${alternatives.join('|')})` : match;
-        })
-        .replace(/\*/g, buildSimpleWildcardPattern());
+    const source = String(target ?? '');
+    let pattern = '';
+    let previousWasQuantifier = true;
+    for (let index = 0; index < source.length;) {
+        const char = source[index];
+        if (char === '*') {
+            pattern += buildSimpleWildcardPattern();
+            // 通配本身已经是 {0,15}?，后面再跟 ? 会变成非法重叠量词。
+            previousWasQuantifier = true;
+            index++;
+            continue;
+        }
+        if (char === '?') {
+            // ? 只给前一个可量化原子做「可选」；紧跟在 * / ? 后面时按字面问号处理。
+            pattern += previousWasQuantifier ? '\\?' : '?';
+            previousWasQuantifier = false;
+            index++;
+            continue;
+        }
+        if (char === '{') {
+            const closeIndex = source.indexOf('}', index + 1);
+            if (closeIndex > index) {
+                const alternatives = source
+                    .slice(index + 1, closeIndex)
+                    .split(/[,，]/)
+                    .map((item) => item.trim())
+                    .filter(Boolean)
+                    .map((item) => escapeRegExpLiteral(item));
+                if (alternatives.length > 0) {
+                    pattern += `(?:${alternatives.join('|')})`;
+                    previousWasQuantifier = false;
+                    index = closeIndex + 1;
+                    continue;
+                }
+            }
+        }
+        pattern += escapeRegExpLiteral(char);
+        previousWasQuantifier = false;
+        index++;
+    }
+    return pattern;
 }
 
 export function buildSimpleTargetPattern(target = '', useZhVariantCompat = false, zhVariantOptions = {}) {
@@ -29,16 +68,20 @@ export function buildSimpleTargetPattern(target = '', useZhVariantCompat = false
 
     const source = String(target ?? '');
     let pattern = '';
+    let previousWasQuantifier = true;
 
     for (let index = 0; index < source.length; index++) {
         const char = source[index];
         if (char === '*') {
             pattern += buildSimpleWildcardPattern();
+            // 通配自带量词，紧随其后的 ? 不能再当量词，否则整条正则非法。
+            previousWasQuantifier = true;
             continue;
         }
 
         if (char === '?') {
-            pattern += '?';
+            pattern += previousWasQuantifier ? '\\?' : '?';
+            previousWasQuantifier = false;
             continue;
         }
 
@@ -53,6 +96,7 @@ export function buildSimpleTargetPattern(target = '', useZhVariantCompat = false
                     .map((item) => buildTargetLiteralPattern(item, useZhVariantCompat, zhVariantOptions));
                 if (alternatives.length > 0) {
                     pattern += `(?:${alternatives.join('|')})`;
+                    previousWasQuantifier = false;
                     index = closeIndex;
                     continue;
                 }
@@ -60,6 +104,7 @@ export function buildSimpleTargetPattern(target = '', useZhVariantCompat = false
         }
 
         pattern += buildTargetLiteralPattern(char, useZhVariantCompat, zhVariantOptions);
+        previousWasQuantifier = false;
     }
 
     return pattern;

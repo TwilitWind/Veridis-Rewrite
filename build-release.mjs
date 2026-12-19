@@ -23,7 +23,7 @@ const INSTALL_ROOT_FILES = [
 const REQUIRED_TREE_DIRS = ['src', 'templates', 'vendor', 'images', 'docs/architecture'];
 const DENY_NAME = /^(?:AGENTS\.md|MODULES\.md|DESIGN\.md|DEVELOPMENT\.md|todo\.md|pre-commit-size\.mjs|build-.*\.mjs)$/i;
 const DENY_FILE = /\.(?:map|bak|orig|tmp|log|zip)$/i;
-const DENY_DIR = new Set(['.git', '.workbuddy-ai', 'node_modules', 'temp', 'tmp', '_tmp', '_archive', 'shots', 'screenshots', 'dev', 'test', 'dist']);
+const DENY_DIR = new Set(['.git', '.workbuddy-ai', 'node_modules', 'temp', 'tmp', '_tmp', '_archive', 'qa', 'shots', 'screenshots', 'dev', 'test', 'dist']);
 
 function assertRootStyleIsBuilt() {
     const full = path.join(root, 'style.css');
