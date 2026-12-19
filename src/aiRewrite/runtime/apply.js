@@ -2,7 +2,7 @@
 import { aiRewriteState } from '../state.js';
 import { generationLifecycle } from '../../host/generationLifecycle.js';
 import { recordAiRewriteDebug } from '../debug.js';
-import { isSameAiRewriteTask, getTaskFreshnessIssue, isTaskStillFresh, getAiSettings, getAiRewriteMessageId, getSettings, snapshotAiRewriteTaskSettings, getAiConfigIssue } from '../task.js';
+import { isSameAiRewriteTask, getTaskFreshnessIssue, isTaskStillFresh, getAiSettings, getAiRewriteMessageId, getSettings, snapshotAiRewriteTaskSettings, getAiConfigIssue, hasConfiguredAiRewriteRules } from '../task.js';
 import { applyAcceptedRewrites } from '../apply.js';
 import { getAppContext } from '../../host/appContext.js';
 import { streamingRuntimeState } from '../../host/streamingState.js';
@@ -323,6 +323,26 @@ export function finishAutomaticTaskBeforeRun(payload, reason, state = 'stale') {
     }, 'warn');
 }
 
+/** 把「未发送」分小类：预设没有 AI 规则是配置说明，不是错误。 */
+export function classifyAiRewriteNotSent(taskCheckOrReason) {
+    const taskCheck = taskCheckOrReason && typeof taskCheckOrReason === 'object'
+        ? taskCheckOrReason
+        : null;
+    const reason = String(taskCheck?.reason || taskCheckOrReason || '未满足发送条件');
+    const noAiRule = reason === '整条消息内未命中 AI 改写规则'
+        && getAiSettings().enabled === true
+        && !hasConfiguredAiRewriteRules();
+    if (noAiRule) {
+        return {
+            level: 'info',
+            title: '当前预设没有 AI 改写规则',
+            message: '已开启 AI 改写，但预设里没有启用任何 AI 模式子规则，本次未改写。',
+            reason,
+        };
+    }
+    return { level: 'error', title: 'AI 改写未发送', message: reason, reason };
+}
+
 export function notifyAiRewriteNotSent(taskCheckOrReason) {
     const taskCheck = taskCheckOrReason && typeof taskCheckOrReason === 'object'
         ? taskCheckOrReason
@@ -332,14 +352,14 @@ export function notifyAiRewriteNotSent(taskCheckOrReason) {
         if (fallbackResult.applied) return;
     }
 
-    const message = String(taskCheck?.reason || taskCheckOrReason || '未满足发送条件');
-    notifyAiRewriteStatus('error', 'AI 改写未发送', message, { timeOut: 8000, extendedTimeOut: 16000 });
-    recordAiRewriteDebug('not-sent', { reason: message }, aiRewriteState.statusToast ? 'warn' : 'info');
-    if (!aiRewriteState.statusToast) {
-        logger.info(`AI 改写未发送：${message}`);
+    const notice = classifyAiRewriteNotSent(taskCheckOrReason);
+    notifyAiRewriteStatus(notice.level, notice.title, notice.message, { timeOut: 8000, extendedTimeOut: 16000 });
+    recordAiRewriteDebug('not-sent', { reason: notice.reason }, notice.level === 'error' ? 'warn' : 'info');
+    if (notice.level !== 'error') {
+        logger.info(`AI 改写未发送：${notice.reason}`);
         return;
     }
-    logger.warn(`AI 改写未发送：${message}`);
+    logger.warn(`AI 改写未发送：${notice.reason}`);
     clearAiRewriteStatusToast();
 }
 

@@ -7,6 +7,7 @@ import { applyScopedCompiledReplacements } from '../rules/engine.js';
 import { refreshDiffViewer } from '../diff/state.js';
 import { maintainDiffRetention } from '../diff/retention.js';
 import { getMessageDiffMeta, writeMessageDiffAiStage, writeMessageDiffProgram } from '../diff/messageMeta.js';
+import { recordRuleHitTrace } from '../diff/ruleHitTrace.js';
 import { markHostChatDirtyFromIndex } from '../integrations/tauriTavern.js';
 import { collectXmlCommentRanges } from './commentProtection.js';
 import { getOccurrenceProgramFallbackText, resolveRewriteTrackedRanges } from './matching.js';
@@ -57,6 +58,10 @@ function commitRewriteText(taskLike, prepared, mode) {
     const programText = String(prepared.programText ?? '');
     const finalText = String(prepared.finalText ?? '');
     const aiText = mode === 'ai' ? String(prepared.aiText ?? '') : null;
+    // 程序段命中痕迹：透视弹窗据此把字符级 diff 折叠成整词改写（删「身躯」写「身体」，
+    // 不共享公共字）。必须在刷新差异视图之前落盘，否则弹窗读到旧痕迹退回字符级显示。
+    const programHits = prepared.programHits ?? [];
+    const programSourceText = mode === 'ai' ? aiText : originalText;
     const branchKey = String(taskLike.branchKey || getMessageDiffBranchKey(msg));
     if (msg.mes !== currentText) return { committed: false, reason: 'message-text-changed' };
     if (getMessageDiffBranchKey(msg) !== branchKey) return { committed: false, reason: 'message-branch-changed' };
@@ -77,10 +82,13 @@ function commitRewriteText(taskLike, prepared, mode) {
     const metadataChanged = mode === 'ai'
         ? writeMessageDiffAiStage(msg, branchKey, originalText, aiText, programText)
         : writeMessageDiffProgram(msg, branchKey, originalText, programText);
+    // 坐标锚在程序段的输入文本（AI 模式为 aiText，程序模式为 originalText），
+    // 与 getDiffComparisonForMessage 的 program.oldText 保持一致。
+    const traceChanged = recordRuleHitTrace(msg, programSourceText, programHits);
     maintainDiffRetention();
     refreshDiffViewer(index);
 
-    if (textChanged || metadataChanged) {
+    if (textChanged || metadataChanged || traceChanged) {
         markHostChatDirtyFromIndex(index);
         queueIncrementalChatSave();
     }
@@ -161,6 +169,8 @@ function applyRewritePlan(task, selectedReplacements, mode) {
         }));
     const composition = applyResolvedReplacements(originalText, replacements);
     // 组合上只运行普通 Program 规则，绝不使用临时流式替换。
+    // 同时收集真实命中痕迹：透视弹窗据此折叠整词，显示口径与不开 AI 的净化路径一致。
+    const programHits = [];
     const programText = applyScopedCompiledReplacements(
         composition.text,
         task.programProcessors,
@@ -169,6 +179,7 @@ function applyRewritePlan(task, selectedReplacements, mode) {
             protectedRanges: task.aiSettings?.protectXmlComments === true
                 ? collectXmlCommentRanges(composition.text)
                 : [],
+            onRuleHit: (hit) => programHits.push(hit),
         },
     );
     const desiredStage = {
@@ -191,6 +202,7 @@ function applyRewritePlan(task, selectedReplacements, mode) {
         programText,
         finalText,
         previousMeta: previous,
+        programHits,
     }, mode);
     if (!commitResult.committed) {
         recordAiRewriteDebug('apply-skip', { reason: commitResult.reason, generationId: task.generationId || '' }, 'warn');

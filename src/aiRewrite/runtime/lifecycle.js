@@ -8,7 +8,7 @@ import { getAiRewriteMessageId, validateAiRewriteFinalization, validateAutomatic
 import { generationLifecycle } from '../../host/generationLifecycle.js';
 import { groupRewriteItemsByPrompt } from '../planning.js';
 import { clearAiRewriteStatusToast, getAiRewriteMessageKey, applyAiProgramFallback, cancelAiRewriteTask, notifyAiRewriteStatus, notifyAiRewriteProgress } from './ui.js';
-import { getPendingApplyCount, flushPendingApply, buildAiRewriteTaskCheck } from './apply.js';
+import { getPendingApplyCount, flushPendingApply, buildAiRewriteTaskCheck, classifyAiRewriteNotSent } from './apply.js';
 import { scheduleAiRewriteForMessage, runAiRewriteForMessage } from './task.js';
 
 export function markAiRewriteFinalCleanseReady(payload) {
@@ -161,8 +161,9 @@ export function requestManualAiRewriteForMessage(payload, options = {}) {
     });
     const task = taskCheck.task;
     if (!task) {
-        recordAiRewriteDebug('not-sent', { reason: taskCheck.reason || '未满足发送条件', manual: true }, 'warn');
-        notifyAiRewriteStatus('error', 'AI 改写未发送', taskCheck.reason || '未满足发送条件');
+        const notice = classifyAiRewriteNotSent(taskCheck);
+        recordAiRewriteDebug('not-sent', { reason: notice.reason, manual: true }, notice.level === 'error' ? 'warn' : 'info');
+        notifyAiRewriteStatus(notice.level, notice.title, notice.message);
         clearAiRewriteStatusToast();
         return false;
     }

@@ -23,6 +23,13 @@ export function getAiSettings() {
     return getSettings().aiRewrite || {};
 }
 
+/** 当前预设是否配置了至少一条启用的 AI 模式子规则。 */
+export function hasConfiguredAiRewriteRules(settings = getSettings()) {
+    const rules = Array.isArray(settings?.rules) ? settings.rules : [];
+    return rules.some((rule) => Array.isArray(rule?.subRules)
+        && rule.subRules.some((sub) => sub && sub.enabled !== false && sub.rewriteMode === 'ai'));
+}
+
 export function snapshotAiRewriteTaskSettings(settings, aiSettings) {
     const frozenSettings = {
         scopeTagMode: normalizeScopeTagMode(settings?.scopeTagMode),
