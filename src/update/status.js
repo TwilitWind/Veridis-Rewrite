@@ -12,6 +12,28 @@ let checkInFlight = false;
 let updateInFlight = false;
 let statusMessage = '';
 let updateError = '';
+// 自动检查本次页面会话只做一次：成功、失败、手动检查过都算做过，不重复、不重试。
+let autoCheckDone = false;
+
+// 语义化版本比较：a>b 返回 1，a<b 返回 -1，相等返回 0。
+// 避免字符串直比把 3.10 误判成比 3.9 小。
+function compareVersions(left, right) {
+    const parse = (value) => String(value || '').trim().split(/[.\-]/).map((part) => {
+        const num = Number(part);
+        return Number.isFinite(num) ? num : part;
+    });
+    const a = parse(left);
+    const b = parse(right);
+    const length = Math.max(a.length, b.length);
+    for (let i = 0; i < length; i += 1) {
+        const x = a[i] ?? 0;
+        const y = b[i] ?? 0;
+        if (x === y) continue;
+        if (typeof x === 'number' && typeof y === 'number') return x > y ? 1 : -1;
+        return String(x) > String(y) ? 1 : -1;
+    }
+    return 0;
+}
 
 function makeElement(tagName, className, text = '') {
     const element = document.createElement(tagName);
@@ -97,9 +119,32 @@ export function projectFeedbackUpdateWarning() {
     content.insertBefore(warning, form);
 }
 
+function projectNewBadge() {
+    const hasUpdate = Boolean(updateState && updateState.kind !== 'latest');
+    const title = document.getElementById('blai-tools-version-title');
+    if (title) {
+        let badge = title.querySelector('.blai-tools-version-new');
+        if (!badge) {
+            badge = makeElement('span', 'blai-tools-version-new', 'New!');
+            title.append(badge);
+        }
+        badge.hidden = !hasUpdate;
+    }
+    document.querySelectorAll('#blai-purifier-popup [data-page-target="tools"]').forEach((button) => {
+        let dot = button.querySelector('.blai-tools-update-dot');
+        if (!dot) {
+            dot = makeElement('span', 'blai-tools-update-dot');
+            dot.setAttribute('aria-hidden', 'true');
+            button.append(dot);
+        }
+        dot.hidden = !hasUpdate;
+    });
+}
+
 function projectUpdateSurfaces() {
     projectToolsVersion();
     projectFeedbackUpdateWarning();
+    projectNewBadge();
 }
 
 async function readRemoteManifest() {
@@ -150,61 +195,88 @@ export function setVersionInfo(versionInfo) {
     updateContext.versionInfo = versionInfo;
 }
 
+// 取本地版本 + 远端版本并判定状态。纯计算、不投影、不弹窗，手动与自动检查共用。
+// 任何一步失败都向上抛，由调用方决定如何呈现（手动提示、自动静默）。
+async function fetchUpdateState() {
+    const appContext = getAppContext();
+    const manifest = await appContext.readExtensionManifest(appContext.veridisExternalId);
+    const local = String(manifest?.version || '').trim();
+    if (!local) throw new Error('Local version is missing.');
+
+    const remoteManifest = await readRemoteManifest();
+    const remote = String(remoteManifest?.version || '').trim();
+    if (!remote) throw new Error('Remote version is missing.');
+
+    let kind;
+    let note;
+    if (compareVersions(remote, local) > 0) {
+        kind = 'formal';
+        note = String(remoteManifest?.update_note || '').trim();
+    } else {
+        // 版本号相同或更低即视为最新。仅当额外的 GitHub ref 请求成功、且两端
+        // commit sha 都是完整 40 位且不同时，才降级判为 minor（同版本补提交）。
+        // 该请求是非必需的增强比对：限流 / 断网 / 证书失败都不能让"已是最新版本"
+        // 变成"检查更新失败"——这正是用户看到的现象。
+        let isLatest = true;
+        try {
+            const localSha = String(updateContext.versionInfo?.currentCommitHash || '').trim();
+            const remoteSha = await readRemoteMainCommitSha();
+            const comparable = /^[0-9a-f]{40}$/.test(localSha) && /^[0-9a-f]{40}$/.test(remoteSha);
+            if (comparable) isLatest = localSha === remoteSha;
+        } catch (error) {
+            logger.warn('[Veridis Update] Commit sha comparison skipped.', error);
+        }
+        kind = isLatest ? 'latest' : 'minor';
+        note = String((isLatest ? manifest : remoteManifest)?.update_note || '').trim();
+    }
+    return { kind, localVersion: local, remoteVersion: remote, updateNote: note, isGlobal: updateContext.isGlobal };
+}
+
+// 打开工具页时自动检查一次：失败静默（不改状态、不弹提示、不重试）。
+// 成功时把结果落到 updateState 并投影，让角标与版本区反映最新判定。
+export async function autoCheckForUpdates() {
+    if (autoCheckDone || checkInFlight || updateInFlight) return;
+    autoCheckDone = true;
+    try {
+        const result = await fetchUpdateState();
+        localVersion = result.localVersion;
+        statusMessage = '';
+        updateError = '';
+        updateState = result;
+        projectUpdateSurfaces();
+    } catch (error) {
+        // 检测不到（无网络 / 无代理 / 限流）是预期情况：不打扰用户，
+        // 也不把 statusMessage 写成"连接失败"，让版本区保持"点击检查更新获取版本信息"。
+        logger.warn('[Veridis Update] Silent auto-check skipped.', error);
+    }
+}
+
 async function checkForUpdates() {
     if (checkInFlight || updateInFlight) return;
+    autoCheckDone = true;
     checkInFlight = true;
     statusMessage = '';
     updateError = '';
     projectToolsVersion();
 
     try {
-        const appContext = getAppContext();
-        const manifest = await appContext.readExtensionManifest(appContext.veridisExternalId);
-        localVersion = String(manifest?.version || '').trim();
-        if (!localVersion) throw new Error('Local version is missing.');
-
-        const remoteManifest = await readRemoteManifest();
-        const remoteVersion = String(remoteManifest?.version || '').trim();
-        if (!remoteVersion) throw new Error('Remote version is missing.');
-
-        let kind;
-        let note;
-        if (remoteVersion !== localVersion) {
-            kind = 'formal';
-            note = String(remoteManifest?.update_note || '').trim();
-        } else {
-            // 版本号一致即视为最新。仅当额外的 GitHub ref 请求成功、且两端
-            // commit sha 都是完整 40 位且不同时，才降级判为 minor（同版本补提交）。
-            // 该请求是非必需的增强比对：限流 / 断网 / 证书失败都不能让"已是最新版本"
-            // 变成"检查更新失败"——这正是用户看到的现象。
-            let isLatest = true;
-            try {
-                const localSha = String(updateContext.versionInfo?.currentCommitHash || '').trim();
-                const remoteSha = await readRemoteMainCommitSha();
-                const comparable = /^[0-9a-f]{40}$/.test(localSha) && /^[0-9a-f]{40}$/.test(remoteSha);
-                if (comparable) isLatest = localSha === remoteSha;
-            } catch (error) {
-                logger.warn('[Veridis Update] Commit sha comparison skipped.', error);
-            }
-            kind = isLatest ? 'latest' : 'minor';
-            note = String((isLatest ? manifest : remoteManifest)?.update_note || '').trim();
-        }
-
-        updateState = { kind, localVersion, remoteVersion, updateNote: note, isGlobal: updateContext.isGlobal };
+        const result = await fetchUpdateState();
+        localVersion = result.localVersion;
+        updateState = result;
         projectUpdateSurfaces();
-
-        if (kind === 'latest') {
+        if (result.kind === 'latest') {
             showToast('已是最新版本', undefined, 'success');
             return;
         }
 
+        const note = result.updateNote;
         const lines = [
-            `当前版本 v${localVersion}`,
-            kind === 'formal' ? `最新版本 v${remoteVersion}` : '远端有新的修复提交',
+            `当前版本 v${result.localVersion}`,
+            result.kind === 'formal' ? `最新版本 v${result.remoteVersion}` : '远端有新的修复提交',
         ];
         if (note) lines.push('', '更新说明', note);
         const confirmed = await showConfirmModal(lines.join('\n'), {
-            title: kind === 'formal' ? `发现新版本 v${remoteVersion}` : '发现修复更新',
+            title: result.kind === 'formal' ? `发现新版本 v${result.remoteVersion}` : '发现修复更新',
             okText: '更新并刷新',
             cancelText: '稍后',
         });

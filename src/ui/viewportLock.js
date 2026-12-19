@@ -48,3 +48,24 @@ export function initViewportHeightLock() {
     sync();
     window.addEventListener('resize', sync);
 }
+
+/**
+ * 面板打开那一刻重测一次视口高度。
+ *
+ * 手机浏览器（尤其 Edge）常见：页面加载时地址栏展开，viewportLock 锁到偏小高度；
+ * 用户滚动后地址栏收起、可视区域变大，但宽度没变，resize 里的 sync() 按设计不重测，
+ * 面板就卡在旧高度、只占半屏，底部导航下面露出宿主内容。
+ *
+ * 打开面板是明确的用户动作，此刻键盘必然收起，拿到的就是干净可视高度，零风险：
+ * 只在手机断点生效、键盘活动时跳过，不碰 sync()/resize 与 keyboardAvoidance 的任何逻辑。
+ */
+export function remeasureViewportHeight() {
+    if (typeof window.matchMedia !== 'function') return;
+    if (!window.matchMedia(MOBILE_QUERY).matches) return;
+    // 键盘还在时不重测：否则会把键盘压缩后的高度锁死，正是要避免的情况。
+    const keyboardHeight = Math.round(navigator.virtualKeyboard?.boundingRect?.height || 0);
+    if (keyboardHeight > 0) return;
+    locked = true;
+    lastWidth = window.innerWidth;
+    measureAndLock();
+}

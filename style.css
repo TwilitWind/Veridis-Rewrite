@@ -1934,6 +1934,10 @@ button>.blai-ico:only-child{width: var(--blai-icon-fs-action);height: var(--blai
 #blai-purifier-popup .blai-tools-slider-header{min-width: 0;display: flex;align-items: start;justify-content: space-between;gap: var(--blai-space-12)}
 #blai-purifier-popup .blai-tools-number-setting{display: grid;gap: var(--blai-space-8)}
 #blai-purifier-popup .blai-tools-number-field{flex: none;display: inline-flex;align-items: center;gap: var(--blai-space-6);padding: 0;border: 0;background: transparent}
+#blai-purifier-popup .blai-tools-version-new{display: inline-block;margin-left: var(--blai-space-6);color: var(--status-danger);font-size: var(--blai-fs-note);font-weight: var(--blai-weight-bold);vertical-align: middle}
+#blai-purifier-popup [data-page-target="tools"]{position: relative}
+#blai-purifier-popup .blai-tools-update-dot{position: absolute;top: -2px;right: calc(50% - var(--blai-nav-icon-size) / 2 - 2px);width: 6px;height: 6px;border-radius: 50%;background: var(--status-danger)}
+#blai-purifier-popup .blai-tools-version-new[hidden],#blai-purifier-popup .blai-tools-update-dot[hidden]{display: none}
 #blai-purifier-popup #blai-diff-limit-input{width: var(--blai-size-46) !important;height: var(--blai-size-30) !important;box-sizing: border-box;margin: 0 !important;padding: 0 var(--blai-space-2) !important;border: var(--blai-field-border) !important;border-radius: var(--blai-control-radius) !important;background: var(--blai-field-bg) !important;box-shadow: none !important;color: var(--text-main);font-size: var(--blai-fs-body);font-weight: var(--blai-weight-bold);text-align: center;font-variant-numeric: tabular-nums;appearance: textfield;-moz-appearance: textfield;outline: none !important}
 #blai-purifier-popup #blai-diff-limit-input:focus{box-shadow: var(--blai-ring-inset) var(--blai-border-highlight) !important;outline: none !important}
 #blai-purifier-popup #blai-diff-limit-input::-webkit-outer-spin-button,#blai-purifier-popup #blai-diff-limit-input::-webkit-inner-spin-button{-webkit-appearance: none;appearance: none;margin: 0}
