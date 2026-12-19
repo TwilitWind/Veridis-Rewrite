@@ -33,13 +33,12 @@ export function createDiffInteractions({
 }) {
     const { extension_settings, saveSettingsDebounced } = getAppContext();
 
-    // 工具行数字走统一口径：程序/AI 看当前差异项，手改看当前正文相对插件产出的连续改动段。
-    // 口径实现在 diff/diffStats.js，这里只回显。
+    // 工具行只回显程序/AI 两个数字：其和等于逐条定位的改写项总数。
+    // 原文与手改不计数，作为文字图例展示；口径实现在 diff/diffStats.js。
     const syncDiffStats = (msg) => {
         const stats = collectDiffStats(msg, document.getElementById('blai-diff-modal-content'));
         $('#blai-diff-stat-program').text(String(stats.program));
         $('#blai-diff-stat-ai').text(String(stats.ai));
-        $('#blai-diff-stat-manual').text(String(stats.manual));
     };
 
 

@@ -17,11 +17,12 @@ export function renderSourceLegend(items) {
     }).join('');
 }
 
+// 原文与手改都不计数，放一起；程序/AI 各自带计数，其和等于逐条定位的改写项总数。
 const DIFF_SOURCE_LEGEND_ITEMS = [
     { key: 'original', label: '原文', title: '原文' },
+    { key: 'manual', label: '手改', title: '插件改写后你在正文里的改动' },
     { key: 'program', label: '程序', title: '程序改写', countId: 'blai-diff-stat-program' },
     { key: 'ai', label: 'AI', title: 'AI 改写', countId: 'blai-diff-stat-ai' },
-    { key: 'manual', label: '手改', title: '插件改写后你在正文里的改动', countId: 'blai-diff-stat-manual' },
 ];
 
 export function mountDiffSourceLegend() {

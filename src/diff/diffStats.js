@@ -1,6 +1,7 @@
 /**
- * 透视弹窗工具行的计数口径：当前差异里的改写项数 + 手改数。
- * 不写 DOM，不持久化；由 core.js 负责回显。
+ * 改写项计数口径：程序/AI 按逐条定位的改写项去重，其和等于顶栏数字与箭头总数；
+ * 手改按连续改动段统计，仅作数据层保留，当前顶栏不回显手改数字。
+ * 不写 DOM，不持久化；由 interactions.js 回显程序/AI 数字。
  */
 import { getMessageDiffMeta, isMessageDiffReverted } from './messageMeta.js';
 import { getManualEditSessionCount } from './manualEditSessions.js';
