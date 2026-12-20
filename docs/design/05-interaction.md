@@ -13,8 +13,8 @@
 ## 交互态分层
 
 - 状态令牌入口是 `styles/tokens/01-palette.css` 的 `--blai-state-*`：组件层只引用语义令牌，不在组件里写 `color-mix()`。
-- 悬停（仅桌面 `@media (hover: hover)`）：轻按钮统一 `--blai-state-hover-bg` + `--blai-state-hover-ink`（中性微底 / 正文色）；不缩放、不换强调色。危险项用 `--blai-state-danger-hover-bg` 保留危险色文字。
-- 按下（双端）：轻按钮统一 `--blai-state-active-bg`（比悬停再深一档）；选中项用 `--blai-state-selected-active-bg`；主按钮用 `--blai-state-primary-active-bg`，危险按钮用 `--blai-state-danger-active-bg` / `--blai-state-danger-solid-active-bg`，全部同色加深，不缩放。active 规则不放在 hover 查询里。
+- 悬停（仅桌面 `@media (hover: hover)`）：轻按钮统一 `--blai-state-hover-bg` + `--blai-state-hover-ink`（中性微底 / 正文色）；不缩放、不换强调色。同排危险项也走中性 hover，只保留红字红图标、不铺红底（形态三分法见插件 `AGENTS.md`）。
+- 按下（双端）：轻按钮统一 `--blai-state-active-bg`（比悬停再深一档）；选中项用 `--blai-state-selected-active-bg`；主按钮用 `--blai-state-primary-active-bg`，确认框危险主按钮用 `--blai-state-danger-solid-active-bg`，同排危险按钮 active 也走中性反馈，全部不缩放。active 规则不放在 hover 查询里。
 - 选中 / 展开（持续态）：用 `--blai-state-selected-bg` / `--blai-state-selected-ink`（底层仍读 `--blai-focus-fill` / `--blai-focus-ink`）。选中规则写在 hover 之后，鼠标停在激活项上也不会被中性 hover 抹掉。
 - 键盘焦点：独立按钮用 `--blai-ring-focus` 外描边，不放在 hover 查询里；连接配置右侧外置图标按钮改用 `--blai-state-selected-bg`，但 hover 不得再借这个强调色块。
 - 禁用：降透明度 + `pointer-events:none` + `aria-disabled`；手机端没有 hover，只保留按下 / 选中 / 焦点 / 禁用。

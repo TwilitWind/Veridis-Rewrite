@@ -45,3 +45,14 @@ export function isLatestPendingOrFailedDiffIndex(index) {
     const text = typeof message?.mes === 'string' ? message.mes.trim() : '';
     return text === '' || text === '...';
 }
+
+/**
+ * 净化对比入口是否投影的唯一判定：总开关、跟踪窗口、最新楼层等待/失败态都收在这里。
+ * 视图只负责把结果投影成顶部按钮 / 尾部原位 / 独立行，不再重复拼条件。
+ */
+export function shouldShowDiffEntry(index) {
+    const { extension_settings } = getAppContext();
+    if (extension_settings?.[extensionName]?.enableVisualDiff === false) return false;
+    if (!getLatestTrackableDiffIndices().includes(index)) return false;
+    return !isLatestPendingOrFailedDiffIndex(index);
+}

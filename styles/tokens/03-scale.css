@@ -219,7 +219,6 @@
   --blai-border-1: 1px;
   --blai-border-2: 2px;
   --blai-border-3: 3px;
-  --blai-border-4: 4px;
 
   /* 控件与容器尺寸：按钮、输入框、栅格列宽、面板宽度。 */
   --blai-size-1: var(--blai-space-1);
@@ -228,7 +227,6 @@
   --blai-size-5: var(--blai-space-5);
   --blai-size-6: var(--blai-space-6);
   --blai-size-7: var(--blai-space-7);
-  --blai-size-9: var(--blai-space-9);
   --blai-size-10: var(--blai-space-10);
   --blai-size-12: var(--blai-space-12);
   --blai-size-14: var(--blai-space-14);
