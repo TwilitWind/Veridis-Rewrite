@@ -1,4 +1,5 @@
 /* 规则导入选择与转移弹窗。 */
+/* css-frame-guard: allow .blai-rule-search-scope-item */
 
 .blai-import-choice-card {
     width: min(var(--blai-size-460), 94vw);
@@ -171,7 +172,7 @@
 }
 
 .blai-rule-search-scope-item.is-active {
-    background: color-mix(in srgb, var(--accent-color) 14%, var(--bg-surface));
+    background: var(--blai-state-selected-bg);
     border-color: var(--blai-border-highlight);
     color: var(--text-main);
 }

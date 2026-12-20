@@ -10,7 +10,6 @@ import { extensionName } from '../settings/defaults.js';
 import { getAppContext } from '../host/appContext.js';
 import { getFadeDuration } from './motion.js';
 import { closeAllMenuPopovers } from './popover.js';
-import { remeasureViewportHeight } from './viewportLock.js';
 
 const BALL_ID = 'blai-mini-ball';
 const MIRROR_KEY = 'veridis-rewrite:mini-state';
@@ -105,8 +104,6 @@ function expand() {
     $(`#${BALL_ID}`).removeClass('is-visible').attr('aria-hidden', 'true');
     // 球态下刷新不会走工具栏的 openPurifier，展开时补一次首屏渲染。
     expandRefreshHandler();
-    // 展开前重测一次视口高度：地址栏收起后可视区变大时，面板能铺满而非卡在旧高度。
-    remeasureViewportHeight();
     $('#blai-purifier-popup').css('display', 'grid').hide().fadeIn(getFadeDuration('in'));
 }
 

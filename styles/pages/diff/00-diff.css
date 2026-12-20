@@ -1,4 +1,6 @@
 /* 差异弹窗：对比行、片段、相关规则、消息差异按钮。 */
+/* css-frame-guard: allow .blai-diff-filter-toggle */
+/* css-frame-guard: allow .blai-diff-filter-chip */
 /* 选择模式的 ::before 是复选框视觉，按自定义复选框口径登记。 */
 /* css-frame-guard: allow .blai-diff-change */
 
@@ -90,7 +92,7 @@
 .blai-diff-modal-close {
     border: 0;
     background: transparent;
-    color: var(--text-secondary);
+    color: var(--text-main);
     font-size: var(--blai-fs-title);
     cursor: pointer;
     line-height: 1;
@@ -109,7 +111,7 @@
 }
 
 /* 来源图例、逐条定位与筛选开关合并为单行工具行：图例贴左、筛选贴右。
-   控件默认无边框，启用态只靠背景胶囊区分；原文圆点与文字都用正文色。
+   控件默认无边框，启用态只靠背景胶囊区分；图例只列手改/程序/AI，原文不列。
    筛选展开行紧贴其下、右对齐、不画分隔线；点图例只作颜色示意，不筛选。 */
 .blai-diff-toolbar {
     display: flex;
@@ -154,10 +156,6 @@
     color: inherit;
     font-weight: var(--blai-weight-normal);
     font-variant-numeric: tabular-nums;
-}
-
-.blai-diff-source-original {
-    color: var(--text-main);
 }
 
 .blai-diff-source[data-blai-diff-source="program"] {
@@ -211,7 +209,7 @@
 
 .blai-diff-filter-toggle.is-active,
 .blai-diff-filter-chip.is-active {
-    background-color: color-mix(in srgb, var(--accent-color) 18%, var(--bg-surface));
+    background-color: var(--blai-state-selected-bg);
     color: var(--accent-ink);
 }
 
@@ -245,6 +243,26 @@
     line-height: 1;
     white-space: nowrap;
     cursor: pointer;
+}
+
+/* 清空筛选：与 chip 同档的弱化入口，无选中时禁用，不抢分类的视觉权重。 */
+.blai-diff-filter-clear {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--blai-space-4) var(--blai-space-10);
+    border: 0;
+    border-radius: var(--blai-radius-sm);
+    background-color: transparent;
+    color: var(--text-secondary);
+    font-size: var(--blai-fs-body);
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.blai-diff-filter-clear:disabled {
+    opacity: .55;
+    cursor: not-allowed;
 }
 
 .blai-diff-nav {
@@ -300,14 +318,8 @@
     box-decoration-break: clone;
 }
 
-/* 撤回所选操作槽：并入第二行，与常态/搜索态互斥；不再自带通栏背景与分隔线。 */
-.blai-diff-pick-bar {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--blai-space-8);
-}
-
+/* 撤回所选固定条在 02-diff-search.css 中定义为弹窗底部的常规 flex 项；
+   这里的提示文字只保留基础排版，不参与顶栏行数计算。 */
 .blai-diff-pick-hint {
     flex: 1 1 var(--blai-size-160);
     min-width: 0;

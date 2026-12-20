@@ -292,8 +292,8 @@
        也能响应焦点：焦点只覆盖变量，不必再加新的 !important。 */
     --blai-field-border-color: var(--border-color);
     --blai-field-border: var(--blai-border-1) solid var(--blai-field-border-color);
-    /* 焦点只换这 1px 边框的颜色，取当前主题强调色。必须定义在 .blai-scope：
-       早先挂在 :root 上读到的是尚未继承的主题变量，得到空值，AI / 规则弹窗聚焦时没有颜色。 */
+    /* 焦点边框色：必须定义在 .blai-scope（挂 :root 会读到尚未继承的主题变量，得到空值）。
+       焦点高亮由 pages/99-field-focus.css 给常驻 1px 边框换色，兼供首页预设触发器复用。 */
     --blai-field-focus-border: var(--accent-color);
     /* 「无表面」显式令牌：复合字段内层输入/下拉、顶栏文字入口都用它。
        取值仍是 transparent，但只在 tokens 定义一次，页面声明不再写裸 transparent。 */

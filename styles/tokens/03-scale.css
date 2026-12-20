@@ -4,11 +4,19 @@
 
 :root {
   /* 挂在 :root 上：弹层、toast、巡览层都不在插件容器内，仍要能取到刻度。 */
-  /* 视口高度：桌面用 small viewport 自适应；手机端由 ui/viewportLock.js 在加载时
-     锁定为固定像素值，只在宽度变化（旋转）时重测。宿主 interactive-widget=resizes-content
-     会在软键盘弹出时压缩所有 vh/svh/lvh/dvh，若弹窗跟着缩，flex 贴底的底栏会被顶到键盘上沿。 */
+  /* ===== 手机端视口高度 / 软键盘避让（全插件唯一口径，集中说明）=====
+     本插件在手机端不锁高度、不注入任何 JS 补丁，沿用浏览器原生的 dvh 行为：
+       · 高度单位用 100dvh（dynamic viewport height），随地址栏收放、软键盘弹出实时变化；
+       · 宿主 viewport 用 interactive-widget=resizes-content：键盘弹出会压缩可视区，
+         dvh 跟着缩，弹窗缩到键盘上方；键盘收起 dvh 自动回弹、弹窗重新铺满，不会卡半屏；
+       · 输入框避让交给浏览器原生：聚焦的输入框会被自动滚进可视区，无需手动补 padding；
+       · 底栏贴在键盘上沿是正常且正确的表现（可见、可点），不是 bug。
+     历史教训：曾用 JS 把高度锁成固定像素（viewportLock）+ 打开时重测（remeasure）
+       + 补滚动行程（keyboardAvoidance）来「防底栏上浮」，结果补丁互相打架：
+       键盘收起不回弹、地址栏收起卡半屏、键盘开着打开面板锁死压缩高度。
+       已于 3.6 回退，全部删除；请勿再加回同类锁高度补丁。 */
   --blai-viewport-h: 100vh;
-  --blai-viewport-h: 100svh;
+  --blai-viewport-h: 100dvh;
   /* 间距：padding / margin / gap / inset 共用一套刻度。 */
   --blai-space-neg-2: -2px;
   --blai-space-neg-1: -1px;
@@ -102,11 +110,10 @@
  --blai-duration-switch-track: 120ms;
  /* 切页用独立短时长：全屏页面淡入淡出的等待最容易被感知，缩短后仍保留 fade through。 */
   --blai-ease-out: cubic-bezier(.22, .61, .36, 1); /* 平滑减速，不过冲回弹 */
-  /* 行入口 / 整行按钮的点击高亮：进场略快、退场稍慢，松手后底色自然淡掉，
-     不再瞬间抽走（用户明确要求"高亮态消失舒服"，不追求极短时长）。
-     只用于这类局部底色，不改变页面 / 弹窗切换的即时性。 */
-  --blai-duration-press-in: 140ms;
-  --blai-duration-press-out: 300ms;
+  /* 行入口 / 整行按钮的点击高亮：进场即时跟手、退场短促淡掉，
+     避免松手后底色残留被误读成卡顿；只用于这类局部底色，不改变页面 / 弹窗切换的即时性。 */
+  --blai-duration-press-in: 100ms;
+  --blai-duration-press-out: 160ms;
   /* 可点控件高亮底的统一几何：顶栏文字按钮、底栏导航项、整行入口共用同一组留白，
      底色上下左右都不贴文案。改一处全局生效，不再逐控件写 padding 补丁。 */
   --blai-highlight-radius: var(--blai-radius-8);
@@ -155,7 +162,7 @@
   /* 输入框焦点约定：字段常驻 1px 边框（--blai-field-border），focus 只换边框颜色。
      焦点色 --blai-field-focus-border 定义在 02-themes.css 的 .blai-scope：
      它是主题强调色，挂在 :root 上会读不到继承的主题变量。几何仍由本表边框宽度保证零位移。 */
-  /* 焦点缓冲留白：早年是给外扩环避开 overflow 裁切，现在焦点改画在边框内，
+  /* 焦点缓冲留白：早年是给外扩环避开 overflow 裁切，现在焦点靠常驻 1px 边框换色表达，
      这几处 padding 只承担容器内的呼吸空间，不再有环被裁的问题；值不动以免改变布局。 */
   --blai-focus-ring-gutter: var(--blai-space-2);
   /* 说明按钮与说明气泡：工具页与 API 页共用同一套几何。 */

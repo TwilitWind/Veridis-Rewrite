@@ -232,7 +232,8 @@ export function createDiffEventsCore() {
         syncDiffNavState,
         syncDiffPickModeState,
         syncDiffFilterControls,
-        setDiffFilterEnabled,
+        setDiffFilterPanelOpen,
+        clearDiffSourceFilters,
         toggleDiffSourceFilter,
         navigateDiffItems,
         toggleCurrentDiffRevert,
@@ -261,7 +262,6 @@ export function createDiffEventsCore() {
         const meta = getMessageDiffMeta(msg);
         const revertTitle = isReverted ? '重新净化文本' : '撤回净化并保护原文';
         $('#blai-diff-revert-icon').attr('class', isReverted ? 'blai-ico blai-ico-wand-sparkles' : 'blai-ico blai-ico-rotate-ccw');
-        $('#blai-diff-revert-text').text(isReverted ? '重新净化' : '撤回净化');
         // 被手动编辑过的消息仍可撤回：未改动的区间回退到
         // 记录的 Original，用户自己的措辞则保留。
         $('#blai-diff-revert-toggle').attr('title', revertTitle).prop('disabled', !isReverted && !meta);
@@ -283,6 +283,7 @@ export function createDiffEventsCore() {
         resetDiffSearchBase();
         syncDiffToolbarMode();
         diffRuntimeState.diffFilterEnabled = false;
+        diffRuntimeState.diffFilterPanelOpen = false;
         diffRuntimeState.diffSelectedSources = [];
         syncDiffFilterControls();
         const $diffModal = $('#blai-diff-modal');
@@ -380,7 +381,8 @@ export function createDiffEventsCore() {
         showRelatedRulesForDiffElement,
         syncDiffPreferenceMenuState,
         syncDiffFilterControls,
-        setDiffFilterEnabled,
+        setDiffFilterPanelOpen,
+        clearDiffSourceFilters,
         toggleDiffSourceFilter,
         navigateDiffItems,
         toggleCurrentDiffRevert,

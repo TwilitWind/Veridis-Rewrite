@@ -1,4 +1,5 @@
 /* 外壳响应式：窄屏导航下移、平板断点、正文留白。 */
+/* css-frame-guard: allow .blai-clean-tag-item */
 
 @media (min-width: 601px) and (max-width: 1024px) {
 #blai-purifier-popup.blai-app-shell {
@@ -123,7 +124,7 @@
 /* 净化模式卡片的底色与边框由选中态自己控制（见 pages/clean/00-clean.css），这里不再压平 */
 
 #blai-purifier-popup .blai-clean-tag-item.is-active {
-    background: color-mix(in srgb, var(--accent-color) 8%, var(--bg-surface));
+    background: var(--blai-state-selected-bg);
 }
 
 #blai-purifier-popup .blai-clean-mode-cards {

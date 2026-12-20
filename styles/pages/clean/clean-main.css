@@ -173,10 +173,10 @@
 }
 }
 
-/* 选中态：边框与文字用主题关键色，底色是同一关键色的半透明浅层 */
+/* 选中态：边框与文字用主题关键色，底色统一走持续态令牌。 */
 #blai-purifier-popup .blai-clean-mode-card.is-active {
     border-color: var(--blai-border-highlight);
-    background: color-mix(in srgb, var(--accent-color) 12%, transparent);
+    background: var(--blai-state-selected-bg);
     color: var(--accent-ink);
 }
 

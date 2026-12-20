@@ -102,7 +102,7 @@
 
 #blai-tour-layer .blai-tour-review-tabs span:first-child { border-left: 0; }
 
-#blai-tour-layer .blai-tour-review-tabs .is-active { background: color-mix(in srgb, var(--accent-color) 12%, var(--bg-surface)); color: var(--accent-ink); }
+#blai-tour-layer .blai-tour-review-tabs .is-active { background: var(--blai-state-selected-bg); color: var(--accent-ink); }
 
 #blai-tour-layer .blai-tour-review-document { padding: var(--blai-space-17) var(--blai-space-10); color: var(--text-main); font-size: var(--blai-fs-body); line-height: 1.7; }
 

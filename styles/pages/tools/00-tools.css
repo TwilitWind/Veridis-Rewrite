@@ -261,6 +261,10 @@
     min-width: 0;
     border-bottom: var(--blai-border-1) solid color-mix(in srgb, var(--border-color) 72%, transparent);
 }
+/* 最后一项「补全预设」下方不再留分隔线；前两项之间的线保留。 */
+#blai-purifier-popup .blai-tools-binding-item:last-child {
+    border-bottom: 0;
+}
 
 /* 滑动开关不画 focus 描边：状态由轨道底色 + 滑块位移表达。 */
 #blai-purifier-popup .blai-tools-primary-button:focus-visible, #blai-purifier-popup #blai-diff-limit-input:focus-visible {
@@ -272,7 +276,7 @@
    02-controls.css 的全局 outline 已排除本按钮，这里不需要 !important。 */
 #blai-purifier-popup .blai-tools-binding-main-action:focus-visible {
     outline: none;
-    background: color-mix(in srgb, var(--accent-color) 14%, var(--bg-surface));
+    background: var(--blai-state-selected-bg);
 }
 
 #blai-purifier-popup .blai-tools-binding-row {

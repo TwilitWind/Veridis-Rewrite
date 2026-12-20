@@ -1,3 +1,4 @@
+/* css-frame-guard: allow .blai-persona-description-protect-toggle */
 /* css-frame-guard: allow .blai-input */
 /* css-frame-guard: allow .blai-danger-btn */
 /* css-frame-guard: allow .blai-custom-checkbox */
@@ -112,27 +113,14 @@
 }
 
 /*
- * 输入框 / 下拉框 / 文本域的焦点反馈：常驻 1px 边框 + focus 只换边框颜色。
- * 不再用外扩 box-shadow 焦点环：外环画在框外，上下各 1px，视觉上让字段"长高"2px、
- * 与相邻元素产生偏移感。边框宽度恒定 + 字段 border-box = 高亮前后零位移。
+ * 输入框 / 下拉框 / 文本域的焦点反馈最终统一在 pages/99-field-focus.css 收口。
+ * 这里只压掉宿主在 focus/focus-visible 上补的 outline；
+ * 高亮是给常驻 1px 边框换色，宽度与位置都不变，高亮前后零位移。
  */
 #blai-purifier-popup select:focus-visible, #blai-purifier-popup input:focus-visible,
 #blai-purifier-popup textarea:focus-visible, .blai-modal-shell input:focus-visible,
 .blai-modal-shell textarea:focus-visible, .blai-modal-shell select:focus-visible {
     outline: none !important;
-}
-
-/* 焦点态把常驻的 1px 边框换成主题高亮色，尺寸不动。
-   宿主酒馆对裸 input/textarea:focus 下了 `border-color:主题色 !important`（实测反馈页
-   #blai-feedback-details 聚焦后边框变紫 rgb(157,137,255)），这里用容器 id + !important
-   覆盖成 --blai-field-focus-border，避免出现"强调色 + 宿主紫外框"两种颜色叠加。
-   选择器覆盖插件内所有输入框/下拉/文本域（含无 .blai-input 类的表单字段）。 */
-/* 复合字段的内层输入/下拉不画自己的焦点色：焦点由外层字段 :focus-within 统一表达。 */
-#blai-purifier-popup :is(input:not([type=checkbox]):not([type=radio]):not(.blai-ai-embedded-field), textarea, select:not(.blai-ai-embedded-field)):focus,
-.blai-modal-shell :is(input:not([type=checkbox]):not([type=radio]):not(.blai-ai-embedded-field), textarea, select:not(.blai-ai-embedded-field)):focus {
-    outline: none !important;
-    border-color: var(--blai-field-focus-border) !important;
-    box-shadow: none !important;
 }
 
 #blai-purifier-popup button:disabled, #blai-purifier-popup .field.blai-proxy-field.is-disabled, .blai-modal-shell button:disabled {
@@ -143,7 +131,7 @@
 
 #blai-purifier-popup .field.blai-proxy-field.is-active {
     border-color: color-mix(in srgb, var(--blai-border-highlight) 42%, var(--border-color) 58%);
-    background: color-mix(in srgb, var(--accent-color) 14%, var(--bg-surface) 86%);
+    background: var(--blai-state-selected-bg);
 }
 
 #blai-purifier-popup .row-main {
@@ -653,11 +641,9 @@
     font-size: var(--blai-fs-sub);
 }
 
-/* 焦点只换常驻边框的颜色：不再叠内描边，否则手机端会看到外框 + 内框两条线。 */
+/* 焦点高亮统一交给 pages/99-field-focus.css 的 inset 阴影，这里只压掉宿主 outline。 */
 .blai-plugin-dialog-input:focus {
     outline: none !important;
-    border-color: var(--blai-field-focus-border) !important;
-    box-shadow: none !important;
 }
 
 .blai-plugin-dialog .blai-modal-actions {
@@ -718,7 +704,7 @@
 .blai-persona-description-protect-toggle:not(.blai-clean-switch).is-active {
     border-color: var(--blai-border-highlight);
     color: var(--accent-ink);
-    background: color-mix(in srgb, var(--accent-color) 14%, transparent);
+    background: var(--blai-state-selected-bg);
 }@media (hover: hover) {
 
 

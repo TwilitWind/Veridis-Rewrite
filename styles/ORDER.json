@@ -64,7 +64,6 @@
   "pages/ai/02-prompt-guide.css",
   "pages/99-mobile.css",
   "pages/99-mobile-split.css",
-  "pages/99-keyboard.css",
   "pages/99-field-focus.css"
  ]
 }

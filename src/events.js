@@ -3,7 +3,6 @@ import { extensionName } from './settings/defaults.js';
 import { getAppContext } from './host/appContext.js';
 import { clearPendingShujukuRewrite } from './storage/realtime.js';
 import { showResponsivePage, updateLegacyPurifierWarning, getResponsivePageSession, restoreResponsivePageSession } from './ui/shell.js';
-import { remeasureViewportHeight } from './ui/viewportLock.js';
 import { refreshCharacterBindingUI, updateToolbarUI } from './presets/view.js';
 import { bindPresetEvents } from './presets/events.js';
 import { bindRuleEvents } from './rules/events.js';
@@ -58,8 +57,6 @@ export function bindEvents() {
             exitMiniMode();
         } else {
             refreshPurifierUi();
-            // 打开前重测一次视口高度：地址栏收起后可视区变大时，面板能铺满而非卡在旧高度。
-            remeasureViewportHeight();
             // 进场用 base 节奏（与 --blai-duration-base 一致），退场用 fast，避免整块慢淡出。
             $('#blai-purifier-popup').css('display', 'grid').hide().fadeIn(getFadeDuration('in'));
         }

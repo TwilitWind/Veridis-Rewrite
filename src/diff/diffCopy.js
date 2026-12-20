@@ -4,11 +4,11 @@
  */
 import { escapeHtml } from './compare.js';
 
-/** 来源图例的唯一模板：净化对比（含计数）与深度清理顶栏（不含计数）共用。 */
+/** 净化对比来源图例模板：手改/程序/AI，程序与 AI 带计数。 */
 export function renderSourceLegend(items) {
     return items.map((item) => {
         const key = String(item.key || '');
-        const className = ['blai-diff-source', item.key === 'original' ? 'blai-diff-source-original' : '', item.key === 'manual' ? 'blai-diff-source-manual' : ''].filter(Boolean).join(' ');
+        const className = ['blai-diff-source', item.key === 'manual' ? 'blai-diff-source-manual' : ''].filter(Boolean).join(' ');
         const data = key ? ` data-blai-diff-source="${escapeHtml(key)}"` : '';
         const title = escapeHtml(item.title || item.label || '');
         const count = item.countId ? ` <span class="blai-diff-stat" id="${escapeHtml(item.countId)}">0</span>` : '';
@@ -17,9 +17,8 @@ export function renderSourceLegend(items) {
     }).join('');
 }
 
-// 原文与手改都不计数，放一起；程序/AI 各自带计数，其和等于逐条定位的改写项总数。
+// 手改不计数；程序/AI 各自带计数，其和等于逐条定位的改写项总数。原文不列图例，正文一眼可辨。
 const DIFF_SOURCE_LEGEND_ITEMS = [
-    { key: 'original', label: '原文', title: '原文' },
     { key: 'manual', label: '手改', title: '插件改写后你在正文里的改动' },
     { key: 'program', label: '程序', title: '程序改写', countId: 'blai-diff-stat-program' },
     { key: 'ai', label: 'AI', title: 'AI 改写', countId: 'blai-diff-stat-ai' },

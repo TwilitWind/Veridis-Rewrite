@@ -294,33 +294,21 @@
     gap: var(--blai-space-12);
 }
 
+/* 绑定记录是纯文字入口：无边框、无背景、不加粗；按钮范围就是「绑定记录>」五个字符。 */
 #blai-purifier-popup .blai-tools-header-action {
     flex: 0 0 auto;
-    min-height: var(--blai-size-28);
-    padding: var(--blai-space-4) var(--blai-space-10);
+    min-height: 0;
+    padding: 0;
     display: inline-flex;
     align-items: center;
-    gap: var(--blai-space-6);
-    border: var(--blai-border-1) solid var(--border-color);
-    border-radius: var(--blai-radius-sm);
-    background-color: var(--bg-surface);
+    border: 0;
+    background: transparent;
     color: var(--text-secondary);
     font-size: var(--blai-fs-note);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-normal);
     line-height: 1;
     white-space: nowrap;
     cursor: pointer;
-}@media (hover: hover) {
-
-
-#blai-purifier-popup .blai-tools-header-action:hover {
-    border-color: var(--blai-state-hover-border);
-    color: var(--blai-state-hover-ink);
-}
-}
-
-#blai-purifier-popup .blai-tools-header-action i {
-    font-size: var(--blai-fs-note);
 }
 
 /* ---- 绑定记录弹窗 ---- */
