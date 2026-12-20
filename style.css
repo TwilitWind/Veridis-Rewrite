@@ -1304,6 +1304,7 @@ button>.blai-ico:only-child{width: var(--blai-icon-fs-action);height: var(--blai
 #blai-diff-modal .blai-diff-search-nav{display: inline-flex;align-items: center;flex: 0 0 auto}
 #blai-diff-modal .blai-diff-search-nav .blai-diff-nav-btn{width: var(--blai-diff-head-control);height: var(--blai-diff-head-control)}
 #blai-diff-modal .blai-diff-only-matches{display: inline-flex;align-items: center;gap: var(--blai-space-4);flex: 0 0 auto;white-space: nowrap;color: var(--text-main);font-size: var(--blai-fs-note);cursor: pointer}
+#blai-diff-modal #blai-diff-modal-content [hidden]{display: none}
 #blai-diff-modal .blai-diff-search-hit{background-color: color-mix(in srgb,var(--accent-color) 18%,transparent);color: inherit;border-radius: var(--blai-radius-4)}
 #blai-diff-modal .blai-diff-toolbar[data-blai-diff-mode='search'] .blai-diff-toolbar-normal .blai-diff-nav{display: none}
 #blai-diff-modal .blai-diff-search-hit.blai-diff-search-current{outline: var(--blai-border-1) solid var(--blai-border-highlight);outline-offset: 0}

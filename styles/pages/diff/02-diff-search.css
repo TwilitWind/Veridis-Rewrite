@@ -173,6 +173,12 @@
     cursor: pointer;
 }
 
+/* 「仅匹配」用 hidden 属性翻块可见性；作者样式的 display:block/flex 会盖过 UA 的
+   [hidden]{display:none}，片段/全文/兜底子节点都可能带 display，这里用双 ID 特异性压回。 */
+#blai-diff-modal #blai-diff-modal-content [hidden] {
+    display: none;
+}
+
 /* 搜索命中：字符级 <mark> 淡底，正文任意文字都能命中，不再只描整个改写项。 */
 #blai-diff-modal .blai-diff-search-hit {
     background-color: color-mix(in srgb, var(--accent-color) 18%, transparent);
