@@ -5,7 +5,7 @@
     "css": "style.css",
     "author": "Veridis",
     "homePage": "https://github.com/TwilitWind/Veridis-Rewrite",
-    "version": "3.6.1",
+    "version": "3.6.2",
     "description": "在关键词净化基础上增加可选 OpenAI 兼容局部改写。",
-    "update_note": "3.6.1：修复深度清理撤销后再次勾选、工具页绑定记录与分隔线；四处下拉选择器去掉悬停/点击高亮，按压反馈改为快速进场短促退场；焦点边框圆角发暗、连接配置图标反馈、批量编辑高亮与搜索「全部清除」样式统一。"
+    "update_note": "3.6.2：最新楼层等待/失败时隐藏净化对比入口，历史入口保持独占一行；修复搜索「仅匹配」在片段模式下无效。"
 }
