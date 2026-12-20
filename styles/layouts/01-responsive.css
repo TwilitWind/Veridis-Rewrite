@@ -107,11 +107,6 @@
     align-content: stretch;
 }
 
-/* 窄栏模块（工具页右栏「附加功能」）用紧凑内边距，避免内容被推到卡片右侧只占一半宽度 */
-#blai-purifier-popup .blai-tools-secondary-column > .blai-tools-section {
-    padding: var(--blai-panel-pad-tight);
-}
-
 #blai-purifier-popup :is(.blai-ai-section-header, .blai-clean-section-header, .blai-tools-section-header) {
     border-bottom: 0 !important;
 }

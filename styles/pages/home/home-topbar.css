@@ -90,7 +90,7 @@
     color: var(--text-main);
     font-size: var(--blai-fs-body);
     /* 作为分区标题加粗，与右侧普通动作文字区分层级。 */
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
     letter-spacing: .01em;
 }
 
@@ -438,7 +438,7 @@
     justify-content: space-between;
     gap: var(--blai-space-10);
     font-size: var(--blai-fs-body);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
     color: var(--text-secondary);
 }
 
@@ -451,7 +451,7 @@
     background: transparent;
     color: var(--status-danger);
     font-size: var(--blai-fs-body);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
     cursor: pointer;
 }@media (hover: hover) {
 
@@ -490,7 +490,7 @@
     background: transparent;
     color: var(--text-main);
     font-size: var(--blai-fs-body);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;

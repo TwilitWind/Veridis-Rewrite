@@ -24,7 +24,7 @@
 #blai-deep-clean-workspace .blai-deep-clean-processing-intro h3 {
     color: var(--text-main);
     font-size: var(--blai-fs-hero);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
     letter-spacing: -.02em;
 }
 
@@ -97,7 +97,7 @@
 #blai-deep-clean-workspace .blai-deep-clean-pipeline strong {
     color: inherit;
     font-size: var(--blai-fs-body);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-pipeline li.is-active strong {
@@ -166,7 +166,7 @@
 #blai-deep-clean-workspace .blai-deep-clean-batch-head h3 {
     color: var(--text-secondary);
     font-size: var(--blai-fs-note);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
     letter-spacing: .1em;
     text-transform: uppercase;
 }
@@ -184,7 +184,7 @@
     gap: var(--blai-space-6);
     color: var(--text-secondary);
     font-size: var(--blai-fs-body);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
     line-height: 1.2;
 }
 
@@ -197,7 +197,7 @@
 #blai-deep-clean-workspace .blai-deep-clean-batch-metrics strong {
     color: var(--text-main);
     font-size: var(--blai-fs-title);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
     line-height: 1;
     font-variant-numeric: tabular-nums;
 }
@@ -216,7 +216,7 @@
     border-block: var(--blai-border-1) solid var(--border-color);
     color: var(--text-main);
     font-size: var(--blai-fs-note);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
     line-height: 1.45;
 }
 
@@ -237,7 +237,7 @@
     margin-bottom: var(--blai-space-8);
     color: var(--text-main);
     font-size: var(--blai-fs-note);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
     letter-spacing: .08em;
     text-transform: uppercase;
 }
@@ -290,7 +290,7 @@
 
 #blai-deep-clean-workspace .blai-deep-clean-result > header h3 {
     font-size: var(--blai-fs-hero);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-result > header p {
@@ -326,7 +326,7 @@
     flex: 0 0 100%;
     margin: 0;
     font-size: var(--blai-fs-note);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
     color: var(--text-secondary);
 }
 
@@ -414,7 +414,7 @@
 
 #blai-deep-clean-workspace .blai-deep-clean-state h3 {
     font-size: var(--blai-fs-title);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-state p {
@@ -461,7 +461,7 @@
 #blai-deep-clean-workspace .blai-deep-clean-state.blai-deep-clean-complete-state .blai-deep-clean-complete-topbar h3 {
     color: var(--text-main);
     font-size: var(--blai-fs-title);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-complete-heading {

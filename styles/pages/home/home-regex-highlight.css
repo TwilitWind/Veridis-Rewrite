@@ -160,7 +160,7 @@
     color: var(--text-main);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: var(--blai-fs-note);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
     letter-spacing: 0.04em;
 }
 
@@ -295,7 +295,7 @@
 
 .blai-regex-replace-ins {
     color: var(--status-success);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
 }
 
 .blai-regex-replace-hint {
@@ -549,7 +549,7 @@
     background: var(--accent-color) !important;
     color: var(--accent-contrast) !important;
     font-size: var(--blai-fs-body) !important;
-    font-weight: var(--blai-weight-bold) !important;
+    font-weight: var(--blai-weight-medium) !important;
     letter-spacing: 0 !important;
     box-shadow: none !important;
 }@media (hover: hover) {

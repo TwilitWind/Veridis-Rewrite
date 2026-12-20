@@ -96,7 +96,9 @@
   --blai-nav-label-size: var(--blai-fs-nav-label);
 
 
-  /* 字重：正文正常 400、按钮等控件中等 500、小标题加粗 600。 */
+  /* 字重：正文/说明正常 400、标题与控件中等 500、600 仅顶栏页面标题。
+     600 只给 .blai-global-heading（首页/AI/净化/工具/日志 5 页顶栏），其余一律 500；
+     全站字重靠 token 表达，不写裸数字。 */
   --blai-weight-normal: 400;
   --blai-weight-medium: 500;
   --blai-weight-bold: 600;
@@ -351,10 +353,8 @@
 .blai-scope {
   /* 内容区四周留白：模块卡片内边距、模块之间、模块到边。统一加大一档，避免次级容器贴边。 */
   --blai-canvas-pad: var(--blai-space-14);
-  /* 模块卡片内边距 */
+  /* 模块卡片内边距：AI / 净化 / 工具三页所有模块统一同值，无紧凑例外。 */
   --blai-panel-pad: var(--blai-canvas-pad);
-  /* 紧凑模块（工具页右栏窄卡）内边距 */
-  --blai-panel-pad-tight: var(--blai-space-10);
   /* 模块与模块之间、上下堆叠卡片之间 */
   --blai-panel-gap: var(--blai-canvas-pad);
   /* 反馈页版本提示与表单之间的唯一间距：桌面/手机同值 */
@@ -525,7 +525,6 @@
 #blai-purifier-popup.blai-app-shell {
   --blai-canvas-pad: var(--blai-space-12);
   --blai-panel-pad: var(--blai-space-14);
-  --blai-panel-pad-tight: var(--blai-space-12);
   --blai-panel-gap: var(--blai-space-12);
   --blai-column-gap: var(--blai-space-12);
   /* 页面卡片外边距默认档：具体页面在 99-mobile.css 里只覆盖自己的档位。 */

@@ -1,4 +1,5 @@
 import { getAppContext } from '../host/appContext.js';
+import { streamingRuntimeState } from '../host/streamingState.js';
 import { extensionName, normalizeDiffTrackedMessageLimit } from '../settings/defaults.js';
 
 function getDiffTrackedMessageLimit() {
@@ -27,4 +28,20 @@ export function getLatestAssistantMessageIndices(chat, limit = getDiffTrackedMes
 export function getLatestTrackableDiffIndices(limit = getDiffTrackedMessageLimit()) {
     const { chat } = getAppContext();
     return getLatestAssistantMessageIndices(chat, limit);
+}
+
+/**
+ * 最新楼层是否处于「等待模型回复 / 生成失败」：此时不投影净化对比入口。
+ * 只作用于最新一条可追踪消息；历史楼层维持独立行布局，不被这里影响。
+ * 判定分两路：生成期间用宿主生命周期闸门；失败残留用宿主的空 / 占位文本口径。
+ */
+export function isLatestPendingOrFailedDiffIndex(index) {
+    if (!Number.isInteger(index)) return false;
+    const { chat } = getAppContext();
+    const latest = getLatestAssistantMessageIndices(chat, 1);
+    if (latest.length === 0 || latest[0] !== index) return false;
+    if (streamingRuntimeState.isStreamingGeneration === true) return true;
+    const message = Array.isArray(chat) ? chat[index] : null;
+    const text = typeof message?.mes === 'string' ? message.mes.trim() : '';
+    return text === '' || text === '...';
 }

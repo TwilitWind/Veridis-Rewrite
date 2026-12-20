@@ -57,7 +57,7 @@
 
 /* 双行吐司才拉开主次：标题加粗、副标题保持常规；单行提示一律 400。 */
 .blai-toast.blai-toast-has-description .blai-toast-title {
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
 }
 
 .blai-toast-description {
@@ -297,7 +297,7 @@
     gap: var(--blai-space-8);
     font-size: var(--blai-fs-title) !important;
     line-height: 1.2 !important;
-    font-weight: var(--blai-weight-bold) !important;
+    font-weight: var(--blai-weight-medium) !important;
 }
 
 .blai-plugin-dialog-card h3,

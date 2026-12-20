@@ -40,7 +40,7 @@
     min-width: 0;
     color: var(--text-main);
     font-size: var(--blai-fs-body);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -50,7 +50,7 @@
     min-width: 0;
     color: var(--text-secondary);
     font-size: var(--blai-fs-note);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -66,7 +66,7 @@
     background: transparent;
     border: var(--blai-border-1) solid var(--border-color);
     font-size: var(--blai-fs-note);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
     white-space: nowrap;
     box-shadow: none;
     transition:
@@ -147,7 +147,7 @@
     color: var(--text-secondary);
     font-size: var(--blai-fs-note);
     line-height: 1.45;
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
 }
 
 @media (max-width: 600px) {#blai-purifier-popup .text-btn {
@@ -184,7 +184,7 @@
 
 .blai-legacy-warning-title {
     font-size: var(--blai-fs-body);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
     line-height: 1.25;
 }
 
@@ -204,7 +204,7 @@
     background: var(--bg-surface);
     color: var(--text-main);
     font-size: var(--blai-fs-body);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
     cursor: pointer;
     white-space: nowrap;
 }@media (hover: hover) {
@@ -335,7 +335,7 @@
     border-radius: var(--blai-radius-4);
     font-size: var(--blai-fs-sub);
     margin-right: var(--blai-space-12);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
     color: var(--accent-contrast);
     min-width: var(--blai-size-50);
     line-height: 1;

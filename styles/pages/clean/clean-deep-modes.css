@@ -54,7 +54,7 @@
 
 #blai-deep-clean-workspace .blai-deep-clean-mode-copy strong {
     font-size: var(--blai-fs-note);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-mode-option input:checked + .blai-deep-clean-mode-copy strong {
@@ -93,7 +93,7 @@
 #blai-deep-clean-workspace .blai-deep-clean-resource-header h3 {
     margin: 0;
     font-size: var(--blai-fs-body);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
     letter-spacing: 0;
 }
 
@@ -145,7 +145,7 @@
     margin: 0;
     color: var(--text-main);
     font-size: var(--blai-fs-body);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-resource-panel > .blai-deep-clean-search-field {
@@ -303,7 +303,7 @@
 #blai-deep-clean-workspace .blai-deep-clean-choice-title {
     color: var(--text-main);
     font-size: var(--blai-fs-note);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-choice-meta {

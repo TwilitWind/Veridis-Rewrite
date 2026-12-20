@@ -106,7 +106,7 @@
 
 /* 双行吐司才拉开主次：标题加粗、消息保持常规；单行提示一律 400。 */
 #blai-ai-toast-container > .blai-ai-rewrite-toast.blai-ai-toast-has-message > .toast-title {
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
 }
 
 #blai-ai-toast-container > .blai-ai-rewrite-toast.blai-ai-rewrite-progress-toast > .toast-title {
@@ -210,7 +210,7 @@
     margin: 0 !important;
     color: var(--text-main) !important;
     font-size: var(--blai-fs-title) !important;
-    font-weight: var(--blai-weight-bold) !important;
+    font-weight: var(--blai-weight-medium) !important;
     line-height: 1.2 !important;
     display: inline-flex !important;
     align-items: center !important;
@@ -354,7 +354,7 @@
     margin: 0;
     color: var(--text-main);
     font-size: var(--blai-fs-title);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
     line-height: 1.3;
 }
 
@@ -368,7 +368,7 @@
     margin: 0 0 var(--blai-space-8);
     color: var(--text-main);
     font-size: var(--blai-fs-sub);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
     line-height: 1.3;
 }
 
@@ -763,7 +763,7 @@
     gap: var(--blai-switch-gap);
     color: var(--text-main);
     font-size: var(--blai-fs-note);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-medium);
     line-height: 1;
     cursor: pointer;
 }
