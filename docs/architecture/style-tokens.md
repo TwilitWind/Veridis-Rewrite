@@ -1,6 +1,6 @@
 # 样式体系
 
-令牌分区、界面令牌落点、反馈页高亮约束。`!important` 台账见 [important-exceptions.md](important-exceptions.md)，样式文件职责见 [change-map.md](change-map.md)「样式文件职责速查」。
+令牌分区、界面令牌落点、反馈页高亮约束。`!important` 台账见 [important-exceptions.md](important-exceptions.md)，样式文件职责见 [style-map.md](style-map.md)。
 
 ## 样式体系
 

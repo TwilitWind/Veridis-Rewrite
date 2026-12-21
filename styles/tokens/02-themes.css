@@ -126,13 +126,14 @@
     --blai-test-match-bg: rgba(230, 170, 60, 0.38);
 }
 
-/* 暖米：画布取 Everforest light 背景面 #EFEBD4（L*92.8 / h102° / C*11.9 暖米），
-   与暖白容器 #FEFDF9 拉开 ΔL*≈6.5，分区不变；此前 #EDEBE4 彩度仅 3.7、半暖不暖发灰，
-   换到 C*11.9 的明确暖米后米味到位，明度基本不动。
+/* 暖米：画布取低彩米灰 #EDEBE4（L*93.0 / C*3.7），与暖白容器 #FEFDF9 拉开 ΔL*≈6.3。
+   曾试 Everforest 高彩米黄 #EFEBD4（C*11.9），但容器是近白（C*2.1），
+   彩度差 9.8 导致卡片像贴在旧纸板上、观感诡异；Everforest 原本是内容面与画布同彩度
+   才协调，只搬画布半套不成立，故回退。米味保留在容器与强调色上。
    深灰字；强调色取 Solarized 橙的柔化版（赤陶），与米色同源不抢眼。
    控件底色参照容器，阶梯保持不动。 */
 .blai-scope[data-theme="warm"] {
-    --bg-base: #EFEBD4;
+    --bg-base: #EDEBE4;
     --bg-surface: #FEFDF9;
     --accent-color: #A85832;
     --accent-ink: #854426;

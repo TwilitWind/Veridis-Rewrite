@@ -1,6 +1,6 @@
 # 改动落点速查
 
-「想改什么 → 改哪里」速查表与样式文件职责速查。模块职责见 [modules.md](modules.md)，机制约束见 [mechanics.md](mechanics.md)。
+「想改什么 → 改哪里」速查表。样式文件职责见 [style-map.md](style-map.md)，模块职责见 [modules.md](modules.md)，机制约束见 [mechanics.md](mechanics.md)。
 
 ## 改动的典型落点
 
@@ -22,7 +22,7 @@
 | 改改写项计数 / 来源图例 / 说明文字 | 计数 `diff/diffStats.js` 的 `collectDiffStats`（`interactions.js` 只回显）、投影 `diff/compare.js` 的 `projectDifferenceText`、非正文剔除 `text/nonBody.js` 的 `stripNonBody`、文案 / 图例 `diff/diffCopy.js` 的 `renderSourceLegend`（到 `#blai-diff-sources`，深度清理复用）；来源色 `--blai-diff-source-*`。口径见 [mechanics.md](mechanics.md) |
 | 改零命中空态文案 | `diff/emptyHint.js`（按 AI 开关与 AI 模式规则数给原因），由 `diff/events/core.js` 渲染；不要把长段说明塞回事件核心文件 |
 | 改「更多操作」菜单偏好 | `diff/preferences.js` 的 `SPECS` 加一项（取值 + read/write）→ 模板按钮加 `data-blai-pref="<键>"`；键名必须与 SPECS 一致，否则点击无效 |
-| 改显示范围档位 / 文案 | 净化对比：模板 `purifier-diff.html` 的菜单首项 `#blai-diff-mode-toggle`（不放顶栏）+ `diff/events/core.js` 的 `syncDiffModeToggleState` + `bindings.js` 的点击绑定；档位序列与文案的单一真源在 `diff/typography.js` 的 `DIFF_VIEW_MODES` / `DIFF_VIEW_LABELS` / `nextDiffViewLabel`，`diff/preferences.js` 的 `diffViewMode` 规格与 `settings/migration.js` 守卫同步引用；逐句切块原语在 `diff/sentenceBlocks.js`（按句边界 + 引号深度保护），由 `diff/compare.js` 按 mode 取用。深度清理：`deepClean/previewTypography.js` + `diff/preferences.js` 的 `deepCleanPreviewViewMode` 规格 + `settings/migration.js` 守卫 + `view/preview.js` 菜单首项，与净化对比同为三档、共用真源与图标；逐句渲染在 `deepClean/view/previewSentence.js`（展平 blocks 坐标→复用 `diff/sentenceBlocks.js` 切句→equal 切片、diff 块按起点整块取回）。双端文案统一「显示范围」，title 写下一档「切换为…」 |
+| 改显示范围档位 / 文案 | 真源 `diff/typography.js` 的 `DIFF_VIEW_MODES` / `LABELS` / `ICONS` / `nextDiffViewLabel`，三档逐句→片段→全文；双端共用。净化对比：`purifier-diff.html` 菜单首项 `#blai-diff-mode-toggle` + `diff/events/core.js` + `bindings.js`；切句原语 `diff/sentenceBlocks.js`（句边界 + 引号保护），`diff/compare.js` 按 mode 取用。深度清理：`deepClean/previewTypography.js` + `diff/preferences.js` 的 `deepCleanPreviewViewMode` + `migration.js` 守卫 + `view/preview.js` 菜单首项，同为三档；逐句渲染 `deepClean/view/previewSentence.js`（展平 blocks 坐标→复用切句原语→equal 切片、diff 块按起点整块取回）。title 写下一档「切换为…」 |
 | 改移动规则弹窗步骤 | `rules/view/subrule-transfer.js`（步骤切换）+ `templates/purifier-modals.html` 的 `#blai-subrule-transfer-*` + `styles/pages/home/home-overview.css`（`.blai-transfer-step`） |
 | 改分组排序弹窗 | 模板 `purifier-modals.html` 的 `#blai-group-sort-modal`；行渲染 / 开合 `rules/view/groupSortModal.js`，草稿 / 保存 `rules/events/sort.js`（`groupSortDraft` / `groupSortBaseline` 在 `rules/state.js`）；样式 `pages/home/home-group-sort-modal.css` 登记 ORDER.json。页内排序勿挂回卡片 |
 | 换图标 / 加图标 | 改 `build-icons.mjs` 的 `ICON_MAP` / `EXTRA_ICONS` → `npm install && node build-icons.mjs`；产物 `tokens/04-icons-*.css` + `components/00-icons.css`（已登记 ORDER.json）。用 `blai-ico blai-ico-<名>`，动态拼类带基础类；生成文件勿手改。抽屉展开态在 `components/01-entry.css` 按宿主 `.up`/`.down` 换 mask |
@@ -65,7 +65,7 @@
 | 改对话框外观 | `ui/notifications.js` + `components/02-controls.css` 的 `.blai-plugin-dialog-card`。`openPluginDialog` 按钮绑 `click touchend` 双通道（部分 WebView 合成 click 丢失），**touchend 必须 `event.preventDefault()`**：close() 经 `motion.js` 的 `fadeOutThen` 同步移除 modal，不掐断合成 click 会落到下方按钮误开别的编辑框。全项目仅此一处双绑定 |
 | 改菜单定位 | `ui/popover.js` + 对应 `*-menu` 的 CSS |
 | 改说明气泡 | 模板按钮加 `data-blai-info-trigger="<面板 id>"`、面板用 `.blai-info-popover`；交互 `ui/infoPopover.js`、样式 `components/08-info-popover.css`、几何 `tokens/03-scale.css`。文案真源 `diff/diffCopy.js` 的 `REWRITE_HELP_ROWS`；限高 `--blai-info-popover-max-height`（桌 360 / 手 300），超出滚动 |
-| 改主题配色 | `styles/tokens/02-themes.css` 对应主题的令牌段 + 该主题的特殊分区规则；新主题还要扩展 `select option` 与 `data-theme` 容器列表。浅色画布 light `#EBEEF0` / warm `#EFEBD4`（参考 `qa/light-theme-palette-reference.md`），只换 `--bg-base` 色相 / 彩度，明度、容器、控件、边框不动；改完跑 `build-css.mjs` |
+| 改主题配色 | `styles/tokens/02-themes.css` 令牌段 + 该主题分区规则；新主题还要扩展 `select option` 与 `data-theme` 容器列表。浅色画布 light `#EBEEF0` / warm `#EDEBE4`（暖米不可单独换高彩，近白容器下会彩度断层；详见 `qa/light-theme-palette-reference.md`），只换 `--bg-base` 色相 / 彩度，明度、容器、控件、边框不动；改完跑 `build-css.mjs` |
 | 改弹窗尺寸 | `styles/pages/home/home-breakpoints.css` 的 `@media (min-width: 601px)` 段（四处同一把尺子） |
 | 改容器内字号层级 | `tokens/03-scale.css` 的 `--blai-fs-*` 五档（title/sub/note）；说明文 `--text-secondary`，字号随标题层级：大标题下 body、二级下 note。落点 `pages/ai/00-ai.css`、`01-ai.css`、`clean/clean-main.css`、`tools/00-tools.css`、`feedback/feedback-*.css`；手机标签 `--blai-fs-body` + `--blai-weight-normal`，差异在 `99-mobile-split.css` |
 | 改 AI 连接标题行 | `styles/pages/ai/01-ai.css` 的 `@media (max-width: 600px)` 段：开关绝对定位到最右，标题在整条栏里居中 |
@@ -79,31 +79,3 @@
 | 改软键盘避让 | `ui/keyboardAvoidance.js`（唯一判定 / 滚动逻辑，`ui/shell.js` 初始化）+ `styles/pages/99-keyboard.css`：只给两个编辑弹窗正文补滚动行程，卡片总高与贴底底栏不动，沿用 `viewportLock.js` 锁定的 `--blai-viewport-h`；不改成缩弹窗或顶底栏 |
 | 改日志显示 / 操作 | `aiRewrite/debugView.js` 管中文文案映射，`feedback/diagnosticsFormat.js` 是诊断时间 / 标题 / 摘要表 / 可复制文本的唯一真源；页签断言写 `button[data-feedback-view]`，复制 / 导出 / 清空统一纯图标。前三个标签副标题在 `feedback/view.js`（按「正序 / 倒序」偏好显示，别写死「倒序」），诊断用 `processingModeLabels` / `terminalStageLabels` / `failureCodeLabels` 全中文映射，界面不出现英文状态词 |
 | 改语法标签 / 启用复选框外观 | `components/14-mode-tag.css` 是分组列表（首页 `.blai-home-rule-badge[data-blai-mode]`：纯文字、强调色、无底、正文号加粗）与规则列表（编辑分组 `.blai-mapping-badge[data-blai-mode]`：强调色圆角实底 + 对比字）标签外观的**唯一来源**，含顶栏档位按钮 `#blai-modal-sub-mode-pill[data-blai-mode]` 与下拉当前项；别的文件不要再重复定义，加载顺序会让覆盖反噬。`.blai-home-rule-badge` / `.blai-mapping-badge` 的基础布局也在此文件。启用复选框圆形 / 方形共用 `tokens/01-palette.css` 的 `--blai-checkbox-*`，双端定位在 `components/15-control-placement.css`。分隔线边界：编辑分组**每条规则卡片**顶栏下方在 `pages/home/home-rule-dialogs.css` 的 `.blai-subrule-header`，**弹窗总顶栏不加** |
-
-## 样式文件职责速查
-
-目录名只分层，不表职责；`pages/` 下用职责名，改样式前按此表定位。下表按 `styles/ORDER.json` 的加载顺序列出。
-
-| 文件 | 管什么 |
-|---|---|
-| `components/16-menu-danger-map.css` | 菜单危险项语义映射：规则 / 子规则 / 标签 / 预设的删除类菜单项统一取 `--blai-menu-danger-ink`，各页不再散写 danger 覆写 |
-| `pages/home/home-overview.css` | 首页规则卡、分组卡、批量操作、子规则字段（含 `[hidden]` 先例） |
-| `pages/home/home-regex-highlight.css` | 正则语法高亮、标志提示、匹配测试区 |
-| `pages/home/home-import-transfer.css` | 规则导入选择与转移弹窗 |
-| `pages/home/home-rule-edit-modal.css` | 规则编辑弹窗：头部、字段、语法模式、测试区 |
-| `pages/home/home-toolbar.css` | 首页页头、预设下拉、工具栏、批量面板 |
-| `pages/home/home-preview-search.css` | 规则预览文本、分组详情、搜索框与最近搜索 |
-| `pages/home/home-topbar.css` | 首页顶栏、卡片菜单、编辑弹窗筛选、手机窄屏 |
-| `pages/home/home-breakpoints.css` | 首页宽屏断点；四个大弹窗尺寸统一在此 |
-| `pages/clean/clean-main.css` | 净化页主列、模式卡、标签分组列表与分组开关 |
-| `pages/clean/clean-scope-tags.css` | 标签（分组详情）编辑器弹窗 |
-| `pages/clean/clean-tag-list.css` | 净化页标签列表、分组开关、下拉菜单 |
-| `pages/clean/clean-deep-shell.css` | 深度清理外壳：遮罩、头部、内容区、选择与配置 |
-| `pages/clean/clean-deep-modes.css` | 深度清理：规则预设、处理模式、执行面板、处理范围信息行 |
-| `pages/clean/clean-deep-processing.css` | 深度清理：批处理进度、扫描与完成态 |
-| `pages/clean/clean-deep-results.css` | 深度清理：进度、结果、完成态 |
-| `pages/clean/clean-deep-responsive.css` | 深度清理响应式：900 / 600 / 920 / 700 四档媒体查询 |
-| `pages/feedback/feedback-workspace.css` | 反馈页工作区、视图标签、提交表单 |
-| `pages/feedback/feedback-form.css` | 反馈页表单控件：勾选框、按钮、状态与提示 |
-| `pages/feedback/feedback-diagnostics.css` | 反馈页本地诊断与预览、手机窄屏顶栏 |
-| `pages/99-field-focus.css` | 输入框 / 文本域 / 下拉焦点色收口；必须最后加载，用 `--blai-field-border-color` 覆盖页面级透明边框强声明 |
