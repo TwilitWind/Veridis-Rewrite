@@ -24,6 +24,18 @@ function getQuoteDepthAt(text) {
     return depth;
 }
 
+/**
+ * 剥掉 unit 首尾的换行：分句工具把换行当边界，句子单元本身不含换行，
+ * 但 displayText 上相邻单元之间、以及首个/末个单元外侧的换行会被并进块，
+ * 渲染成句子前后的空行。这里只动边界，不动块内正文。
+ */
+function trimUnitNewlines(text, unit) {
+    let { start, end } = unit;
+    while (start < end && (text[start] === '\r' || text[start] === '\n')) start += 1;
+    while (end > start && (text[end - 1] === '\r' || text[end - 1] === '\n')) end -= 1;
+    return { start, end };
+}
+
 /** 逐句档：按句子边界切块，引号内的边界合并到闭合后；纯标点碎片并回前一块。 */
 export function splitDisplayIntoSentenceUnits(text) {
     const sentences = splitTextRangeIntoSentences(text, { start: 0, end: text.length });
@@ -40,7 +52,10 @@ export function splitDisplayIntoSentenceUnits(text) {
         start = sentence.end;
     }
     if (start < text.length) units.push({ start, end: text.length });
-    return units.reduce((acc, unit) => {
+    const trimmed = units
+        .map(unit => trimUnitNewlines(text, unit))
+        .filter(unit => unit.start < unit.end);
+    return trimmed.reduce((acc, unit) => {
         const prev = acc[acc.length - 1];
         const slice = text.slice(unit.start, unit.end);
         if (prev && slice.length <= 3 && punctuationOnly(slice)) prev.end = unit.end;

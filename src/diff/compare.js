@@ -468,8 +468,9 @@ export function renderDiffDocument(pairs, mode, { visibleSections = null } = {})
         }
         // 一个片段里可能同时有多个来源：只留下可见来源的 del/ins，
         // 上下文（equal）照常保留；没有任何可见改写时整段不输出。
+        // 换行本身的 del/ins 渲染出来是空白卡片，不算可见改写，不能单独成块。
         const visibleParts = sections ? parts.filter(isVisible) : parts;
-        if (visibleParts.some(part => part.type !== 'equal')) {
+        if (visibleParts.some(part => part.type !== 'equal' && part.text.trim())) {
             blocks.push(`<div class="blai-diff-snippet">${renderDiffOperations(visibleParts)}</div>`);
         }
     }
