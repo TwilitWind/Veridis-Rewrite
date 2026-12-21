@@ -23,6 +23,13 @@ export const DIFF_VIEW_LABELS = {
     full: '显示范围: 全文',
 };
 
+/** 三档图标：净化对比与深度清理预览共用，避免同一档位在两处显示不同图标。 */
+export const DIFF_VIEW_ICONS = {
+    sentence: 'blai-ico-list-check',
+    snippet: 'blai-ico-list',
+    full: 'blai-ico-file-text',
+};
+
 /** 归一化到合法档位；非法值回落到片段（默认）。 */
 export function normalizeDiffViewMode(value) {
     return DIFF_VIEW_MODES.includes(value) ? value : 'snippet';

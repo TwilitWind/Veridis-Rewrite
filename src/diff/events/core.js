@@ -21,7 +21,7 @@ import { getRuleHitTrace } from '../ruleHitTrace.js';
 import { prepareRuleLocationAnchors, showRelatedRulesForDiffElement } from './diffRelatedRules.js';
 import { establishDiffBaselineAtIndex } from '../baseline.js';
 import { syncRelatedRuleRuntime } from '../preferences.js';
-import { syncDiffTypographyState, DIFF_VIEW_LABELS, nextDiffViewLabel, normalizeDiffViewMode } from '../typography.js';
+import { syncDiffTypographyState, DIFF_VIEW_LABELS, DIFF_VIEW_ICONS, nextDiffViewLabel, normalizeDiffViewMode } from '../typography.js';
 import { assignDiffRevertItemIds } from '../pickRevert.js';
 import { requestManualAiRewriteForMessage } from '../../aiRewrite/index.js';
 import { closeMenuPopover, openMenuPopover } from '../../ui/popover.js';
@@ -185,10 +185,10 @@ export function createDiffEventsCore() {
 
     const syncDiffModeToggleState = (mode) => {
         // 显示范围固定在 ⋮ 菜单第一项：菜单写当前状态，title 写点击后的目标档位。
-        // 三档循环 逐句→片段→全文；图标跟随当前档位（全文=文件，其余=列表）。
+        // 三档循环 逐句→片段→全文；图标跟随当前档位，与深度清理共用真源映射。
         const current = normalizeDiffViewMode(mode);
         $('#blai-diff-mode-text').text(DIFF_VIEW_LABELS[current]);
-        $('#blai-diff-mode-icon').attr('class', current === 'full' ? 'blai-ico blai-ico-file-text' : 'blai-ico blai-ico-list');
+        $('#blai-diff-mode-icon').attr('class', `blai-ico ${DIFF_VIEW_ICONS[current]}`);
         const nextTitle = nextDiffViewLabel(current);
         $('#blai-diff-mode-toggle').attr('title', nextTitle).attr('aria-label', nextTitle);
     };

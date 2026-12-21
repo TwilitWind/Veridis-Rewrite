@@ -39,8 +39,8 @@ const SPECS = {
     },
     // 深度清理预览的四项偏好与净化对比同款档位，但键名独立、记忆互不干扰。
     deepCleanPreviewViewMode: {
-        values: ['snippet', 'full'],
-        read: (s) => (s.deepCleanPreviewViewMode === 'full' ? 'full' : 'snippet'),
+        values: DIFF_VIEW_MODES,
+        read: (s) => normalizeDiffViewMode(s.deepCleanPreviewViewMode),
         write: (s, v) => { s.deepCleanPreviewViewMode = v; },
     },
     deepCleanPreviewFontSize: {

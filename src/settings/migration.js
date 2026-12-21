@@ -197,7 +197,8 @@ export function ensureSettingsShape() {
     settings.diffParagraphGap = normalizeDiffParagraphGap(settings.diffParagraphGap);
     settings.diffFontSize = normalizeDiffFontSize(settings.diffFontSize);
     // 深度清理预览偏好：新键缺失时按默认值归一，不继承净化对比的选择。
-    if (!['snippet', 'full'].includes(settings.deepCleanPreviewViewMode)) settings.deepCleanPreviewViewMode = 'snippet';
+    // 与净化对比同款三档，缺「逐句」档的旧设置值由默认片段档兜底。
+    if (!['sentence', 'snippet', 'full'].includes(settings.deepCleanPreviewViewMode)) settings.deepCleanPreviewViewMode = 'snippet';
     settings.deepCleanPreviewFontSize = normalizeDiffFontSize(settings.deepCleanPreviewFontSize);
     settings.deepCleanPreviewLineHeight = settings.deepCleanPreviewLineHeight === undefined
         ? defaultSettings.deepCleanPreviewLineHeight

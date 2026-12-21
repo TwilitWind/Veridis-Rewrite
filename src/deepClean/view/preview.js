@@ -10,6 +10,7 @@ import {
 } from '../preview.js';
 import { deepCleanSafeHtml, setDeepCleanWorkspaceHeader, deepCleanHeaderBackAction, deepCleanHeaderCloseAction } from './selection.js';
 import { renderDiffChangeTag } from '../../diff/compare.js';
+import { renderSentenceDiffDocument } from './previewSentence.js';
 import { deepCleanRuntimeState } from '../state.js';
 import { resolveReviewRunsText } from '../review.js';
 import { syncDeepCleanPreviewTypography } from '../previewTypography.js';
@@ -139,6 +140,7 @@ function renderPreviewDiffDocument(preview, reviewItem) {
         ).join('');
         return `<div class="blai-diff-full-text blai-deep-clean-preview-diff is-paragraphed">${paragraphHtml}</div>`;
     }
+    if (preview.displayMode === 'sentence') return renderSentenceDiffDocument(blocks, renderChangeBlock);
     // 片段模式：每条改写单独成块，只带前后各一句上下文，复选框仍按原 blockIndex 工作。
     const snippets = [];
     blocks.forEach((block, index) => {
@@ -323,7 +325,7 @@ export function renderDeepCleanPreview(preview) {
     syncDeepCleanPreviewTypography();
 }
 
-/** 只重绘正文：片段/全文切换不碰顶栏与菜单，滚动位置原地保留。 */
+/** 只重绘正文：显示范围三档切换不碰顶栏与菜单，滚动位置原地保留。 */
 export function refreshDeepCleanPreviewDocument(preview) {
     if (!preview) return;
     const pane = document.querySelector('#blai-deep-clean-content .blai-deep-clean-preview-document');

@@ -4,14 +4,14 @@
  * CSS 变量只挂在 workspace 容器上：排版切换只重排正文，不重建 DOM。
  */
 import { defaultSettings, extensionName, diffFontSizeLabels, diffParagraphGapOptions, normalizeDiffFontSize, normalizeDiffLineHeight, normalizeDiffParagraphGap } from '../settings/defaults.js';
-import { DIFF_GAP_LABELS, DIFF_VIEW_LABELS } from '../diff/typography.js';
+import { DIFF_GAP_LABELS, DIFF_VIEW_ICONS, DIFF_VIEW_LABELS, nextDiffViewLabel, normalizeDiffViewMode } from '../diff/typography.js';
 import { getAppContext } from '../host/appContext.js';
 
 /** 从设置读回四项归一化值；缺键时按深度清理自己的默认值补齐并写回内存。 */
 export function readDeepCleanPreviewPreferences() {
     const settings = getAppContext().extension_settings?.[extensionName];
     if (!settings) return { ...defaultSettings };
-    const viewMode = settings.deepCleanPreviewViewMode === 'full' ? 'full' : 'snippet';
+    const viewMode = normalizeDiffViewMode(settings.deepCleanPreviewViewMode);
     const fontSize = normalizeDiffFontSize(settings.deepCleanPreviewFontSize);
     const lineHeight = settings.deepCleanPreviewLineHeight === undefined
         ? defaultSettings.deepCleanPreviewLineHeight
@@ -41,13 +41,13 @@ export function syncDeepCleanPreviewTypography() {
         });
     };
     setText('viewMode', DIFF_VIEW_LABELS[prefs.viewMode]);
-    // 深度清理预览只有片段/全文两档：title 写点击后的目标，图标跟随当前档位。
-    const nextViewTitle = prefs.viewMode === 'full' ? '切换为片段' : '切换为全文';
+    // 与净化对比同款三档循环：title 写点击后的目标，图标跟随当前档位，文案与图标都取自真源。
+    const nextViewTitle = nextDiffViewLabel(prefs.viewMode);
     document.querySelectorAll('[data-deep-clean-preview-pref="deepCleanPreviewViewMode"]').forEach((node) => {
         node.setAttribute('title', nextViewTitle);
     });
     document.querySelectorAll('[data-deep-clean-preview-pref-icon="viewMode"]').forEach((node) => {
-        node.setAttribute('class', `blai-ico ${prefs.viewMode === 'full' ? 'blai-ico-file-text' : 'blai-ico-list'}`);
+        node.setAttribute('class', `blai-ico ${DIFF_VIEW_ICONS[prefs.viewMode]}`);
     });
     setText('fontSize', `字号大小: ${diffFontSizeLabels[prefs.fontSize]}`);
     setText('lineHeight', `行高距离: ${prefs.lineHeight}`);
