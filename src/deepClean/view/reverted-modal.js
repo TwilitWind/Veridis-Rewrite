@@ -64,14 +64,16 @@ export function openDeepCleanRevertedModal(entries, onUnrevert, onCloseAll) {
         groupEntries.forEach((entry) => {
             const index = itemIndex++;
             const $item = $(`<div class="blai-deep-clean-reverted-item"></div>`).appendTo($body);
-            // 两行：首行序号 + 操作按钮，次行只显示保留原文；不再显示「原改写」删除线行。
+            // 两行：首行序号独留左侧，查看片段与取消撤回成组靠右；次行显示改写样式（删除线原文 + 替换文本）。
             $item.append(`<div class="blai-deep-clean-reverted-item-head">
                 <span class="blai-deep-clean-reverted-index">${index + 1}</span>
-                <button type="button" class="blai-deep-clean-reverted-view" aria-expanded="false" aria-label="查看原文片段" title="查看该条所在的原文片段"><i class="blai-ico blai-ico-eye" aria-hidden="true"></i>查看片段</button>
-                <button type="button" class="blai-deep-clean-reverted-unrevert" aria-label="取消撤回，恢复该条改写" title="取消撤回，恢复该条改写"><i class="blai-ico blai-ico-rotate-ccw" aria-hidden="true"></i>取消撤回</button>
+                <span class="blai-deep-clean-reverted-actions">
+                    <button type="button" class="blai-deep-clean-reverted-view" aria-expanded="false" aria-label="查看原文片段" title="查看该条所在的原文片段"><i class="blai-ico blai-ico-eye" aria-hidden="true"></i>查看片段</button>
+                    <button type="button" class="blai-deep-clean-reverted-unrevert" aria-label="取消撤回，恢复该条改写" title="取消撤回，恢复该条改写"><i class="blai-ico blai-ico-rotate-ccw" aria-hidden="true"></i>取消撤回</button>
+                </span>
             </div>`);
-            $item.append(`<div class="blai-deep-clean-reverted-original">${escapeHtml(entry.original || '（空）')}</div>`);
-            $item.append(`<div class="blai-deep-clean-reverted-snippet" hidden>${escapeHtml(entry.snippet || '（无上下文）')}</div>`);
+            $item.append(`<div class="blai-deep-clean-reverted-original">${entry.rewriteHtml || '（空）'}</div>`);
+            $item.append(`<div class="blai-deep-clean-reverted-snippet" hidden>${entry.snippetHtml || '（无上下文）'}</div>`);
             $item.data('entry', entry);
         });
     });

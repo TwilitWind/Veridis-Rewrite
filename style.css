@@ -1756,12 +1756,13 @@ button>.blai-ico:only-child{width: var(--blai-icon-fs-action);height: var(--blai
 .blai-deep-clean-reverted-card-body{margin-top: var(--blai-space-6);display: flex;flex-direction: column;gap: var(--blai-space-6)}
 .blai-deep-clean-reverted-item{min-width: 0;padding: var(--blai-space-8) var(--blai-space-10);border-radius: var(--blai-radius-sm);background: var(--bg-base)}
 .blai-deep-clean-reverted-item-head{display: flex;align-items: center;gap: var(--blai-space-6)}
+.blai-deep-clean-reverted-actions{display: inline-flex;align-items: center;gap: var(--blai-space-2);margin-left: auto}
 .blai-deep-clean-reverted-index{flex: 0 0 auto;width: var(--blai-size-20);height: var(--blai-size-20);display: inline-flex;align-items: center;justify-content: center;border-radius: var(--blai-radius-full);background: color-mix(in srgb,var(--blai-diff-source-manual-color) 16%,transparent);color: var(--blai-diff-source-manual-color);font-size: var(--blai-fs-note);font-variant-numeric: tabular-nums}
 .blai-deep-clean-reverted-view,.blai-deep-clean-reverted-unrevert{flex: 0 0 auto;display: inline-flex;align-items: center;gap: var(--blai-space-2);min-height: var(--blai-size-28);padding: 0 var(--blai-space-6);border: 0;border-radius: var(--blai-radius-sm);background: transparent;color: var(--text-secondary);font-size: var(--blai-fs-note);cursor: pointer}
-.blai-deep-clean-reverted-unrevert{margin-left: auto}
 @media (hover: hover){.blai-deep-clean-reverted-view:hover,.blai-deep-clean-reverted-unrevert:hover{background: var(--blai-state-hover-bg);color: var(--blai-state-hover-ink)}}
 .blai-deep-clean-reverted-original{min-width: 0;margin-top: var(--blai-space-4);color: var(--text-main);font-size: var(--blai-fs-deep-preview-body);line-height: 1.6;overflow-wrap: anywhere;white-space: pre-wrap}
-.blai-deep-clean-reverted-snippet{min-width: 0;margin-top: var(--blai-space-6);padding: var(--blai-space-8) var(--blai-space-10);border-radius: var(--blai-radius-sm);background: var(--bg-surface);color: var(--text-secondary);font-size: var(--blai-fs-deep-preview-body);line-height: 1.6;overflow-wrap: anywhere;white-space: pre-wrap}
+.blai-deep-clean-reverted-snippet{min-width: 0;margin-top: var(--blai-space-6);padding: var(--blai-space-8) var(--blai-space-10);border-radius: var(--blai-radius-sm);background: var(--bg-surface);color: var(--text-main);font-size: var(--blai-fs-deep-preview-body);line-height: 1.6;overflow-wrap: anywhere;white-space: pre-wrap}
+.blai-deep-clean-reverted-ctx{color: var(--text-secondary)}
 .blai-deep-clean-reverted-snippet[hidden]{display: none}
 @media (max-width: 900px){#blai-deep-clean-workspace .blai-deep-clean-header{min-height: var(--blai-size-44);padding-inline: var(--blai-modal-head-pad-x)}
 #blai-deep-clean-workspace .blai-deep-clean-two-column{grid-template-columns: minmax(0,1fr);gap: var(--blai-space-12)}

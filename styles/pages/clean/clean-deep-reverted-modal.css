@@ -223,12 +223,17 @@
     border-radius: var(--blai-radius-sm);
     background: var(--bg-base);
 }
-/* 两行卡片：首行序号 + 操作（查看片段 / 取消撤回），次行只显示保留原文。
-   原本的「原改写删除线 + 保留原文」对比式表述反直觉，已改为直接显示最终保留的原文。 */
+/* 两行卡片：首行序号独留左侧，查看片段 / 取消撤回成组靠右；次行显示改写样式。 */
 .blai-deep-clean-reverted-item-head {
     display: flex;
     align-items: center;
     gap: var(--blai-space-6);
+}
+.blai-deep-clean-reverted-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--blai-space-2);
+    margin-left: auto;
 }
 .blai-deep-clean-reverted-index {
     flex: 0 0 auto;
@@ -258,9 +263,7 @@
     font-size: var(--blai-fs-note);
     cursor: pointer;
 }
-.blai-deep-clean-reverted-unrevert {
-    margin-left: auto;
-}@media (hover: hover) {
+@media (hover: hover) {
 
 .blai-deep-clean-reverted-view:hover,
 .blai-deep-clean-reverted-unrevert:hover {
@@ -268,7 +271,7 @@
     color: var(--blai-state-hover-ink);
 }
 }
-/* 次行原文：单行显示，过长才换行并左对齐；不加删除线、不加标签前缀。 */
+/* 次行改写样式：删除线原文 + 替换文本，del/ins 走 12-diff-change.css 同源样式。 */
 .blai-deep-clean-reverted-original {
     min-width: 0;
     margin-top: var(--blai-space-4);
@@ -278,18 +281,21 @@
     overflow-wrap: anywhere;
     white-space: pre-wrap;
 }
-/* 阅读模式：片段——就地展开的完成态原文带上下文，视觉上与卡片正文分层。 */
+/* 展开片段：逐句口径，改写处带样式，前后各一句上下文用次要色，整句内联不单独成段。 */
 .blai-deep-clean-reverted-snippet {
     min-width: 0;
     margin-top: var(--blai-space-6);
     padding: var(--blai-space-8) var(--blai-space-10);
     border-radius: var(--blai-radius-sm);
     background: var(--bg-surface);
-    color: var(--text-secondary);
+    color: var(--text-main);
     font-size: var(--blai-fs-deep-preview-body);
     line-height: 1.6;
     overflow-wrap: anywhere;
     white-space: pre-wrap;
+}
+.blai-deep-clean-reverted-ctx {
+    color: var(--text-secondary);
 }
 .blai-deep-clean-reverted-snippet[hidden] {
     display: none;

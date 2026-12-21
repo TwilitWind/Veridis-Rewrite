@@ -4,6 +4,8 @@ import { processDeepCleanProgramCandidates } from './programProcessing.js';
 import { planDeepCleanAiRequests } from './aiPlanning.js';
 import { executeDeepCleanAiRequests, resolveFinalProposedText } from './aiProcessing.js';
 import { createDeepCleanReviewSession, resolveReviewRunsText } from './review.js';
+import { renderDiffChangeTag } from '../diff/compare.js';
+import { splitTextRangeIntoSentences } from '../text/sentences.js';
 
 export function createDeepCleanPreviewSession(lifecycle) {
     const run = lifecycle?.run;
@@ -63,16 +65,37 @@ export function revertedBlockCount(preview) {
     return total;
 }
 
-/** 片段模式取改写项前后各一个自然段作为局部上下文，与预览片段模式同口径。 */
-function revertedSnippetContext(text, { last = false } = {}) {
-    const parts = String(text || '').split(/\r?\n/).map((part) => part.trim()).filter(Boolean);
-    return last ? (parts.slice(-1)[0] || '') : (parts[0] || '');
+/** 逐句上下文：取改写项前/后的相邻一句，避免整段铺开。 */
+function revertedSentenceContext(text, { last = false } = {}) {
+    const clean = String(text || '').trim();
+    if (!clean) return '';
+    const sentences = splitTextRangeIntoSentences(clean, { start: 0, end: clean.length });
+    if (sentences.length === 0) return clean;
+    const target = last ? sentences[sentences.length - 1] : sentences[0];
+    return clean.slice(target.start, target.end).trim();
 }
 
-/** 列出全部撤销项，带上来源与原文片段，供左下角面板与已撤回弹窗展示。 */
+function escapeHtml(value = '') {
+    return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+/** 把改写块渲染成与预览页未撤回态同一套 del/ins 样式：删除线原文 + 替换文本。 */
+function rewriteHtml(original, preview, section) {
+    const deleted = original ? renderDiffChangeTag('delete', escapeHtml(original), section) : '';
+    const inserted = preview ? renderDiffChangeTag('insert', escapeHtml(preview), section) : '';
+    return `${deleted}${inserted}`;
+}
+
+/** 列出全部撤销项，带上来源与带样式的改写片段，供左下角面板与已撤回弹窗展示。 */
 export function listRevertedBlocks(preview) {
     if (!preview?.revertedBlocks) return [];
     const result = [];
+    const section = preview.mode === 'ai' ? 'ai' : 'program';
     for (const [itemIndex, set] of preview.revertedBlocks.entries()) {
         if (!set || set.size === 0) continue;
         const item = preview.run?.contentItems?.[itemIndex];
@@ -84,18 +107,23 @@ export function listRevertedBlocks(preview) {
             const beforeBlock = blocks[blockIndex - 1];
             const afterBlock = blocks[blockIndex + 1];
             const before = beforeBlock?.type === 'equal'
-                ? revertedSnippetContext(resolveReviewRunsText(beforeBlock.runs), { last: true }) : '';
+                ? revertedSentenceContext(resolveReviewRunsText(beforeBlock.runs), { last: true }) : '';
             const after = afterBlock?.type === 'equal'
-                ? revertedSnippetContext(resolveReviewRunsText(afterBlock.runs)) : '';
+                ? revertedSentenceContext(resolveReviewRunsText(afterBlock.runs)) : '';
             const original = resolveReviewRunsText(block.oldRuns);
+            const proposed = resolveReviewRunsText(block.newRuns);
             result.push({
                 itemIndex,
                 blockIndex,
                 source: sourceLabelForItem(item),
-                preview: resolveReviewRunsText(block.newRuns),
+                preview: proposed,
                 original,
-                // 显示范围：片段——完成态原文带前后各一段上下文，就地展开用，不触发跳转。
-                snippet: [before, original, after].filter(Boolean).join('\n'),
+                // 撤回项本体：与预览未撤回态一致的删除线原文 + 替换文本。
+                rewriteHtml: rewriteHtml(original, proposed, section),
+                // 展开片段：逐句档口径——含改写的句子带前后各一句上下文，改写处带样式。
+                snippetHtml: `${before ? `<span class="blai-deep-clean-reverted-ctx">${escapeHtml(before)}</span>` : ''}`
+                    + rewriteHtml(original, proposed, section)
+                    + `${after ? `<span class="blai-deep-clean-reverted-ctx">${escapeHtml(after)}</span>` : ''}`,
             });
         }
     }
