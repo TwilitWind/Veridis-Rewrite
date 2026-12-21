@@ -50,11 +50,13 @@
 }
 
 .blai-scope:is([data-theme="light"], [data-theme="warm"]) {
-    /* 日间：画布取 ayu light 外壳色 #EBEEF0（L*93.9 / h244° 冷蓝灰），与纯白容器拉开 ΔL*≈6.1。
-       此前 #EBEBEE 色相落在 290° 紫区，大面积铺开发闷；换到冷蓝相后色相干净、分区依旧。
-       控件底色参照容器而非画布，故下方控件阶梯保持不动。 */
+    /* 日间：画布取 ayu light 外壳色 #EBEEF0（L*93.9 / h244° 冷蓝灰）。
+       容器用 Primer 冷白 #F6F8FA（L*97.5 / h256°），ΔL*≈3.6：此前纯白 #FFFFFF
+       把落差拉到 6.1，大面积暗画布衬纯白卡片触发同时对比、显脏；压半档容器后
+       回到 Primer/AntD 的主流落差，分区仍在而脏感消。容器与画布同为冷蓝相。
+       控件阶梯同步下移半档，仍夹在容器与画布之间。 */
     --bg-base: #EBEEF0;
-    --bg-surface: #FFFFFF;
+    --bg-surface: #F6F8FA;
     /* 日间强调蓝降饱和：原 #2F6FED 饱和度 84% 压在白色卡片上刺眼，
        改成 62% 的柔和蓝，与灰白画布的冷暖一致。 */
     --accent-color: #4D79CB;
@@ -65,11 +67,11 @@
     /* 描边同样取中性灰：原 #E3E7EF 蓝-红差 12，压在灰白画布上会透出一层冷调，
        和「灰白」这个基调打架。改后亮度几乎不变（vs 白卡 1.24 → 1.26），只去掉色偏。 */
     --border-color: #E5E5E8;
-    /* 浅色控件取近白冷灰，参照容器而非画布：比白卡暗半档、比画布亮一档。
-       不混正文色，避免灰扑扑。 */
-    --blai-control-bg: #F6F7F9;
-    --blai-control-bg-hover: #F1F3F6;
-    --blai-control-bg-pressed: #ECEFF3;
+    /* 浅色控件取 Primer 冷蓝灰，参照容器 #F6F8FA：默认/hover/pressed 依次降档，
+       色相锁 256° 与容器同源，不混正文色，避免灰扑扑。 */
+    --blai-control-bg: #F2F5F8;
+    --blai-control-bg-hover: #EDF1F5;
+    --blai-control-bg-pressed: #E8EDF2;
     --blai-input-bg: var(--blai-control-bg);
     --status-danger: #C0392B;
     --status-success: #4C8C2B;
@@ -126,15 +128,15 @@
     --blai-test-match-bg: rgba(230, 170, 60, 0.38);
 }
 
-/* 暖米：画布取低彩米灰 #EDEBE4（L*93.0 / C*3.7），与暖白容器 #FEFDF9 拉开 ΔL*≈6.3。
-   曾试 Everforest 高彩米黄 #EFEBD4（C*11.9），但容器是近白（C*2.1），
-   彩度差 9.8 导致卡片像贴在旧纸板上、观感诡异；Everforest 原本是内容面与画布同彩度
-   才协调，只搬画布半套不成立，故回退。米味保留在容器与强调色上。
-   深灰字；强调色取 Solarized 橙的柔化版（赤陶），与米色同源不抢眼。
-   控件底色参照容器，阶梯保持不动。 */
+/* 暖米：画布取低彩米灰 #EDEBE4（L*93.0 / C*3.7）。容器由近白 #FEFDF9 压到
+   奶油白 #F9F7F0（L*97.2 / C*3.6），ΔL* 从 6.3 收到 4.2：与画布同彩度（C*≈3.7），
+   消掉「白卡贴旧纸板」的同时对比脏感，米味更整。此前试过 Everforest 高彩 #EFEBD4
+   （C*11.9）配近白容器，彩度差 9.8 显诡异，已回退；高彩米黄需内容面同彩度整套才成立。
+   控件默认 94.2 本就在画布 93.0 之上、未贴平容器，阶梯保持不动。
+   深灰字；强调色取 Solarized 橙的柔化版（赤陶），与米色同源不抢眼。 */
 .blai-scope[data-theme="warm"] {
     --bg-base: #EDEBE4;
-    --bg-surface: #FEFDF9;
+    --bg-surface: #F9F7F0;
     --accent-color: #A85832;
     --accent-ink: #854426;
     --accent-contrast: #FEFDF9;

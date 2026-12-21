@@ -65,7 +65,7 @@
 | 改对话框外观 | `ui/notifications.js` + `components/02-controls.css` 的 `.blai-plugin-dialog-card`。`openPluginDialog` 按钮绑 `click touchend` 双通道（部分 WebView 合成 click 丢失），**touchend 必须 `event.preventDefault()`**：close() 经 `motion.js` 的 `fadeOutThen` 同步移除 modal，不掐断合成 click 会落到下方按钮误开别的编辑框。全项目仅此一处双绑定 |
 | 改菜单定位 | `ui/popover.js` + 对应 `*-menu` 的 CSS |
 | 改说明气泡 | 模板按钮加 `data-blai-info-trigger="<面板 id>"`、面板用 `.blai-info-popover`；交互 `ui/infoPopover.js`、样式 `components/08-info-popover.css`、几何 `tokens/03-scale.css`。文案真源 `diff/diffCopy.js` 的 `REWRITE_HELP_ROWS`；限高 `--blai-info-popover-max-height`（桌 360 / 手 300），超出滚动 |
-| 改主题配色 | `styles/tokens/02-themes.css` 令牌段 + 该主题分区规则；新主题还要扩展 `select option` 与 `data-theme` 容器列表。浅色画布 light `#EBEEF0` / warm `#EDEBE4`（暖米不可单独换高彩，近白容器下会彩度断层；详见 `qa/light-theme-palette-reference.md`），只换 `--bg-base` 色相 / 彩度，明度、容器、控件、边框不动；改完跑 `build-css.mjs` |
+| 改主题配色 | `styles/tokens/02-themes.css` 令牌段 + 该主题分区规则；新主题还要扩展 `select option` 与 `data-theme` 容器列表。浅色画布 light `#EBEEF0` / warm `#EDEBE4`，容器 light `#F6F8FA` / warm `#F9F7F0`（压半档消同时对比脏感，ΔL\* 收到 3.6 / 4.2），light 控件同步下移、warm 不动；暖米不可单独换高彩（近白容器下彩度断层），详见 `qa/light-theme-palette-reference.md`。改动只涉及 `--bg-*` 与控件阶梯，明度锚点与边框不动；改完跑 `build-css.mjs` |
 | 改弹窗尺寸 | `styles/pages/home/home-breakpoints.css` 的 `@media (min-width: 601px)` 段（四处同一把尺子） |
 | 改容器内字号层级 | `tokens/03-scale.css` 的 `--blai-fs-*` 五档（title/sub/note）；说明文 `--text-secondary`，字号随标题层级：大标题下 body、二级下 note。落点 `pages/ai/00-ai.css`、`01-ai.css`、`clean/clean-main.css`、`tools/00-tools.css`、`feedback/feedback-*.css`；手机标签 `--blai-fs-body` + `--blai-weight-normal`，差异在 `99-mobile-split.css` |
 | 改 AI 连接标题行 | `styles/pages/ai/01-ai.css` 的 `@media (max-width: 600px)` 段：开关绝对定位到最右，标题在整条栏里居中 |
