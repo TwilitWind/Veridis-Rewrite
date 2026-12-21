@@ -1,5 +1,6 @@
 /**
- * 提交前闸门：暂存的普通源码/文档超过 30KB（约 5000 token）就拒绝提交；
+ * 提交前闸门：暂存的普通源码/文档超过 30000 字节（30KB）就拒绝提交；
+ * 只按字节判定。
  * 同时拦截横向省略号图标引用，统一成竖向省略号 ⋮。
  * 跳过 lockfile、构建产物、vendor 与二进制资源；工作台模板已拆成 templates/purifier-*.html，
  * 每个片段都受同一红线约束，不再有基线豁免。
@@ -7,7 +8,7 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 
-const MAX_BYTES = 30 * 1024;
+const MAX_BYTES = 30000;
 const BASELINE_EXEMPT = new Set();
 const HORIZONTAL_ELLIPSIS_RE = /fa-ellipsis(?:-h|-horizontal)?(?![-\w])/g;
 const ICON_SOURCE_RE = /\.(?:js|mjs|html|css)$/i;
@@ -31,7 +32,7 @@ const iconViolations = [];
 for (const rel of staged) {
     if (isSkipped(rel) || !fs.existsSync(rel)) continue;
     const bytes = fs.statSync(rel).size;
-    if (bytes > MAX_BYTES) violations.push(`  ${rel}：${bytes} 字节（约 ${Math.ceil(bytes / 4)} token），超过 5000 token / 30KB 红线`);
+    if (bytes > MAX_BYTES) violations.push(`  ${rel}：${bytes} 字节，超过 30000 字节 / 30KB 红线`);
     // 钩子自身与文档会写出被拦的类名，不算 UI 引用。
     if (rel === 'pre-commit-size.mjs' || !ICON_SOURCE_RE.test(rel)) continue;
     const text = fs.readFileSync(rel, 'utf8');
