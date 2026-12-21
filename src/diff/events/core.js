@@ -11,6 +11,7 @@ import { injectDiffButtons } from '../view.js';
 import { maintainDiffRetention } from '../retention.js';
 import { escapeHtml } from '../compare.js';
 import { renderDiffDocumentInBackground } from '../background.js';
+import { getCachedDiffRender, setCachedDiffRender } from '../renderCache.js';
 import { fadeOutThen } from '../../ui/motion.js';
 import { markRegexDirty } from '../../rules/state.js';
 import { showRecleanseFeedback } from '../recleanseFeedback.js';
@@ -291,6 +292,38 @@ export function createDiffEventsCore() {
     };
 
 
+    const buildDiffRenderContext = (index, msg, mode, visibleSections) => {
+        // 程序阶段的规则命中痕迹随 pair 传给渲染 worker，用于把字符级 diff
+        // 折叠成整词改写（公共字不再留 equal）。AI / 手改段无痕迹，走字符级兜底。
+        const ruleHits = getRuleHitTrace(msg);
+        const pairs = ['ai', 'program', 'manual'].flatMap(section => {
+            const pair = getDiffComparisonForMessage(index, section);
+            if (!pair) return [];
+            return [{ ...pair, section, ...(section === 'program' ? { ruleHits } : {}), ...(mode === 'full' || section === 'manual' ? {} : {
+                oldRanges: collectAiScopeSegments(pair.oldText),
+                newRanges: collectAiScopeSegments(pair.newText),
+            }) }];
+        });
+        return { branchKey: getMessageDiffBranchKey(msg), mode, visibleSections, pairs };
+    };
+
+    const paintDiffRendered = (msg, rendered, mode, visibleSections) => {
+        const contentEl = $('#blai-diff-modal-content');
+        // 筛选后没有任何命中时说明筛选结果，不套用「本次净化没有改写」的规则诊断。
+        const empty = visibleSections === null ? buildEmptyRewriteHint() : buildFilterEmptyHtml();
+        contentEl.html(mode === 'full'
+            ? `<div class="blai-diff-full-text">${rendered.join('') || empty}</div>`
+            : rendered.join('<hr class="blai-diff-divider">') || empty);
+        prepareRuleLocationAnchors(contentEl.get(0), msg);
+        assignDiffRevertItemIds(contentEl.get(0));
+        reapplyDiffSearch();
+        syncDiffStats(msg);
+        // DOM 已按可见来源重建，定位索引随之复位，避免指向已不存在的节点。
+        diffRuntimeState.diffNavIndex = -1;
+        syncDiffNavState();
+        syncDiffPickModeState(msg);
+    };
+
     async function renderDiffModalContent(index) {
         cancelComparison();
         const msg = getDiffMessageByIndex(index);
@@ -324,24 +357,20 @@ export function createDiffEventsCore() {
             syncDiffPickModeState(msg);
             return;
         }
-        // 程序阶段的规则命中痕迹随 pair 传给渲染 worker，用于把字符级 diff
-        // 折叠成整词改写（公共字不再留 equal）。AI / 手改段无痕迹，走字符级兜底。
-        const ruleHits = getRuleHitTrace(msg);
-        const pairs = ['ai', 'program', 'manual'].flatMap(section => {
-            const pair = getDiffComparisonForMessage(index, section);
-            if (!pair) return [];
-            return [{ ...pair, section, ...(section === 'program' ? { ruleHits } : {}), ...(mode === 'full' || section === 'manual' ? {} : {
-                oldRanges: collectAiScopeSegments(pair.oldText),
-                newRanges: collectAiScopeSegments(pair.newText),
-            }) }];
-        });
+
+        const renderContext = buildDiffRenderContext(index, msg, mode, visibleSections);
+        const cachedRendered = getCachedDiffRender(msg, renderContext);
+        if (cachedRendered) {
+            paintDiffRendered(msg, cachedRendered, mode, visibleSections);
+            return;
+        }
+
         const controller = new AbortController();
         comparisonController = controller;
-        const branchKey = getMessageDiffBranchKey(msg);
         contentEl.html('<div class="blai-diff-empty"><i class="blai-ico blai-ico-loader-circle blai-ico-spin" aria-hidden="true"></i><span class="blai-diff-empty-text">正在比较文本…</span></div>');
         let rendered;
         try {
-            rendered = await renderDiffDocumentInBackground(pairs, mode, { signal: controller.signal, visibleSections });
+            rendered = await renderDiffDocumentInBackground(renderContext.pairs, mode, { signal: controller.signal, visibleSections });
         } catch (error) {
             if (controller.signal.aborted) return;
             contentEl.html(`<div class="blai-diff-empty"><i class="blai-ico blai-ico-triangle-alert" aria-hidden="true"></i><span class="blai-diff-empty-text">文本比较失败：${escapeHtml(error.message)}</span></div>`);
@@ -352,20 +381,12 @@ export function createDiffEventsCore() {
             if (comparisonController === controller) comparisonController = null;
         }
         if (controller.signal.aborted || diffRuntimeState.currentMessage !== msg
-            || getDiffMessageByIndex(index) !== msg || getMessageDiffBranchKey(msg) !== branchKey) return;
-        // 筛选后没有任何命中时说明筛选结果，不套用「本次净化没有改写」的规则诊断。
-        const empty = visibleSections === null ? buildEmptyRewriteHint() : buildFilterEmptyHtml();
-        contentEl.html(mode === 'full'
-            ? `<div class="blai-diff-full-text">${rendered.join('') || empty}</div>`
-            : rendered.join('<hr class="blai-diff-divider">') || empty);
-        prepareRuleLocationAnchors(contentEl.get(0), msg);
-        assignDiffRevertItemIds($('#blai-diff-modal-content').get(0));
-        reapplyDiffSearch();
-        syncDiffStats(msg);
-        // DOM 已按可见来源重建，定位索引随之复位，避免指向已不存在的节点。
-        diffRuntimeState.diffNavIndex = -1;
-        syncDiffNavState();
-        syncDiffPickModeState(msg);
+            || getDiffMessageByIndex(index) !== msg || getMessageDiffBranchKey(msg) !== renderContext.branchKey) return;
+        // 输入可能在 worker 期间被手动编辑或 AI 写回；此时只丢弃本次结果，不写缓存。
+        const latestContext = buildDiffRenderContext(index, msg, mode, visibleSections);
+        if (JSON.stringify(latestContext.pairs) !== JSON.stringify(renderContext.pairs)) return;
+        setCachedDiffRender(msg, renderContext, rendered);
+        paintDiffRendered(msg, rendered, mode, visibleSections);
     }
 
     return {
