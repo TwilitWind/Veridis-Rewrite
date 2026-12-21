@@ -21,7 +21,7 @@ import { getRuleHitTrace } from '../ruleHitTrace.js';
 import { prepareRuleLocationAnchors, showRelatedRulesForDiffElement } from './diffRelatedRules.js';
 import { establishDiffBaselineAtIndex } from '../baseline.js';
 import { syncRelatedRuleRuntime } from '../preferences.js';
-import { syncDiffTypographyState } from '../typography.js';
+import { syncDiffTypographyState, DIFF_VIEW_LABELS, nextDiffViewLabel, normalizeDiffViewMode } from '../typography.js';
 import { assignDiffRevertItemIds } from '../pickRevert.js';
 import { requestManualAiRewriteForMessage } from '../../aiRewrite/index.js';
 import { closeMenuPopover, openMenuPopover } from '../../ui/popover.js';
@@ -104,7 +104,7 @@ export function createDiffEventsCore() {
         const toggle = $('#blai-diff-menu-toggle').get(0);
         if (!menu || !toggle) return;
         // 顶栏常驻的撤回项不在 ⋮ 菜单里重复：镜像项按对应顶栏按钮的「真实可见性」决定显隐。
-        // 阅读模式已固定为菜单第一项，不参与镜像；菜单会被 popover.js portal 到 body，
+        // 显示范围已固定为菜单第一项，不参与镜像；菜单会被 popover.js portal 到 body，
         // CSS 祖先选择器失效，故顶栏镜像仍在此运行时同步。
         $('#blai-diff-actions-menu [data-blai-header-action]').each((_, item) => {
             const actionId = item.getAttribute('data-blai-header-action');
@@ -184,13 +184,12 @@ export function createDiffEventsCore() {
 
 
     const syncDiffModeToggleState = (mode) => {
-        // 阅读模式已统一收进 ⋮ 菜单第一项：菜单写当前状态，title 写点击后的动作。
-        // 图标也跟随当前模式（全文=文件，片段=列表），不要再拿它表示「下一个模式」。
-        const isFullMode = mode === 'full';
-        const currentText = isFullMode ? '阅读模式: 全文' : '阅读模式: 片段';
-        const nextTitle = isFullMode ? '点击切换为阅读模式: 片段' : '点击切换为阅读模式: 全文';
-        $('#blai-diff-mode-text').text(currentText);
-        $('#blai-diff-mode-icon').attr('class', isFullMode ? 'blai-ico blai-ico-file-text' : 'blai-ico blai-ico-list');
+        // 显示范围固定在 ⋮ 菜单第一项：菜单写当前状态，title 写点击后的目标档位。
+        // 三档循环 逐句→片段→全文；图标跟随当前档位（全文=文件，其余=列表）。
+        const current = normalizeDiffViewMode(mode);
+        $('#blai-diff-mode-text').text(DIFF_VIEW_LABELS[current]);
+        $('#blai-diff-mode-icon').attr('class', current === 'full' ? 'blai-ico blai-ico-file-text' : 'blai-ico blai-ico-list');
+        const nextTitle = nextDiffViewLabel(current);
         $('#blai-diff-mode-toggle').attr('title', nextTitle).attr('aria-label', nextTitle);
     };
 
@@ -218,7 +217,7 @@ export function createDiffEventsCore() {
         syncRelatedRuleRuntime();
         syncDiffLimitControlState();
         syncDiffRelatedModeState();
-        syncDiffModeToggleState(settings.diffViewMode === 'full' ? 'full' : 'snippet');
+        syncDiffModeToggleState(normalizeDiffViewMode(settings.diffViewMode));
         syncDiffPositionMenuState(settings);
         syncDiffBottomMenuState(settings);
         syncDiffTypographyState();
@@ -265,7 +264,7 @@ export function createDiffEventsCore() {
         // 被手动编辑过的消息仍可撤回：未改动的区间回退到
         // 记录的 Original，用户自己的措辞则保留。
         $('#blai-diff-revert-toggle').attr('title', revertTitle).prop('disabled', !isReverted && !meta);
-        // 阅读模式固定在 ⋮ 菜单首项：撤回态没有差异可切换，置灰表示不可用，但菜单项不消失。
+        // 显示范围固定在 ⋮ 菜单首项：撤回态没有差异可切换，置灰表示不可用，但菜单项不消失。
         $('#blai-diff-mode-toggle').prop('disabled', isReverted);
     };
 
@@ -297,7 +296,7 @@ export function createDiffEventsCore() {
         const msg = getDiffMessageByIndex(index);
         if (!msg) { closeDiffModal(); return; }
         const meta = getMessageDiffMeta(msg);
-        const mode = extension_settings[extensionName].diffViewMode === 'full' ? 'full' : 'snippet';
+        const mode = normalizeDiffViewMode(extension_settings[extensionName].diffViewMode);
         // 本轮渲染的可见来源：null 表示全部；筛选变化时由交互层触发本函数重跑。
         const visibleSections = getVisibleDiffSections();
         closeDiffRelatedModal();

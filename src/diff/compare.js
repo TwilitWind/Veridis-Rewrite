@@ -1,6 +1,7 @@
 /** 按需的差异文档呈现与共享的深度净化文本原语；不涉及消息状态。 */
 import { collectNonBodyRanges } from '../text/nonBody.js';
 import { collectAiScopeSegments } from '../aiRewrite/matching.js';
+import { splitDisplayIntoSentenceUnits, splitDisplayIntoParagraphUnits } from './sentenceBlocks.js';
 import { refineProgramOperationsWithHits } from './wholeWord.js';
 
 export function escapeHtml(value = '') {
@@ -444,26 +445,13 @@ export function renderDiffDocument(pairs, mode, { visibleSections = null } = {})
                 || finalRanges.some(range => range.start < end && range.end > start);
         })
         .map(operation => ({ ...operation }));
-    // 按段落切块：一个段落里只要有可见改写就整段显示，不再做句内分句。
-    // 旧的分句把中文右引号 ” 之类切成孤立片段，片段无改写项就被丢掉，
-    // 表现为带对话引号的改写项显示不全。换行本身保留为独立块，空白变更不丢。
+    // 片段档按段落切块（整段显示，换行保留为独立块）；
+    // 逐句档按句子边界切块，引号内的边界推迟到引号闭合，避免对话引号被切碎。
+    // 两档都只输出含可见改写的块，纯上下文不输出。
     const displayText = runs.map(run => run.text).join('');
-    const units = [];
-    let unitStart = 0;
-    let unitCursor = 0;
-    while (unitCursor < displayText.length) {
-        const char = displayText[unitCursor];
-        if (char === '\r' || char === '\n') {
-            if (unitStart < unitCursor) units.push({ start: unitStart, end: unitCursor });
-            const width = char === '\r' && displayText[unitCursor + 1] === '\n' ? 2 : 1;
-            units.push({ start: unitCursor, end: unitCursor + width });
-            unitCursor += width;
-            unitStart = unitCursor;
-            continue;
-        }
-        unitCursor += 1;
-    }
-    if (unitStart < displayText.length) units.push({ start: unitStart, end: displayText.length });
+    const units = mode === 'sentence'
+        ? splitDisplayIntoSentenceUnits(displayText)
+        : splitDisplayIntoParagraphUnits(displayText);
     let runIndex = 0;
     let runStart = 0;
     for (const unit of units) {

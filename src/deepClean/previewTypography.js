@@ -4,10 +4,8 @@
  * CSS 变量只挂在 workspace 容器上：排版切换只重排正文，不重建 DOM。
  */
 import { defaultSettings, extensionName, diffFontSizeLabels, diffParagraphGapOptions, normalizeDiffFontSize, normalizeDiffLineHeight, normalizeDiffParagraphGap } from '../settings/defaults.js';
-import { DIFF_GAP_LABELS } from '../diff/typography.js';
+import { DIFF_GAP_LABELS, DIFF_VIEW_LABELS } from '../diff/typography.js';
 import { getAppContext } from '../host/appContext.js';
-
-const VIEW_MODE_LABELS = { snippet: '阅读模式: 片段', full: '阅读模式: 全文' };
 
 /** 从设置读回四项归一化值；缺键时按深度清理自己的默认值补齐并写回内存。 */
 export function readDeepCleanPreviewPreferences() {
@@ -42,7 +40,15 @@ export function syncDeepCleanPreviewTypography() {
             node.textContent = text;
         });
     };
-    setText('viewMode', VIEW_MODE_LABELS[prefs.viewMode]);
+    setText('viewMode', DIFF_VIEW_LABELS[prefs.viewMode]);
+    // 深度清理预览只有片段/全文两档：title 写点击后的目标，图标跟随当前档位。
+    const nextViewTitle = prefs.viewMode === 'full' ? '切换为片段' : '切换为全文';
+    document.querySelectorAll('[data-deep-clean-preview-pref="deepCleanPreviewViewMode"]').forEach((node) => {
+        node.setAttribute('title', nextViewTitle);
+    });
+    document.querySelectorAll('[data-deep-clean-preview-pref-icon="viewMode"]').forEach((node) => {
+        node.setAttribute('class', `blai-ico ${prefs.viewMode === 'full' ? 'blai-ico-file-text' : 'blai-ico-list'}`);
+    });
     setText('fontSize', `字号大小: ${diffFontSizeLabels[prefs.fontSize]}`);
     setText('lineHeight', `行高距离: ${prefs.lineHeight}`);
     setText('paragraphGap', `段落间距: ${DIFF_GAP_LABELS[Math.max(0, diffParagraphGapOptions.indexOf(prefs.paragraphGap))]}`);

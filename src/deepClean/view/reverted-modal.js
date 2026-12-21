@@ -84,7 +84,7 @@ export function openDeepCleanRevertedModal(entries, onUnrevert, onCloseAll) {
     });
     $backdrop.on('click', closeDeepCleanRevertedModal);
 
-    // 阅读模式：片段——就地展开/收起，不关弹窗、不切条目、不动正文滚动。
+    // 显示范围：片段——就地展开/收起，不关弹窗、不切条目、不动正文滚动。
     $list.on('click', '.blai-deep-clean-reverted-view', function () {
         const $item = $(this).closest('.blai-deep-clean-reverted-item');
         const $snippet = $item.find('.blai-deep-clean-reverted-snippet');

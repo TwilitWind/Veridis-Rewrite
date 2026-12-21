@@ -191,7 +191,7 @@ export function ensureSettingsShape() {
     settings.scopeTags = mergeScopeTagsWithBuiltins(settings.scopeTags, settings.scopeTagBuiltinDismissed);
     settings.scopeTagMode = normalizeScopeTagMode(settings.scopeTagMode);
     settings.enableVisualDiff = true;
-    if (!['snippet', 'full'].includes(settings.diffViewMode)) settings.diffViewMode = 'snippet';
+    if (!['sentence', 'snippet', 'full'].includes(settings.diffViewMode)) settings.diffViewMode = 'snippet';
     if (settings.diffRelatedRuleEnabled === undefined) settings.diffRelatedRuleEnabled = false;
     settings.diffLineHeight = normalizeDiffLineHeight(settings.diffLineHeight);
     settings.diffParagraphGap = normalizeDiffParagraphGap(settings.diffParagraphGap);

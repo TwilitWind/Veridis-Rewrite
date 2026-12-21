@@ -94,7 +94,7 @@ export function listRevertedBlocks(preview) {
                 source: sourceLabelForItem(item),
                 preview: resolveReviewRunsText(block.newRuns),
                 original,
-                // 阅读模式：片段——完成态原文带前后各一段上下文，就地展开用，不触发跳转。
+                // 显示范围：片段——完成态原文带前后各一段上下文，就地展开用，不触发跳转。
                 snippet: [before, original, after].filter(Boolean).join('\n'),
             });
         }
