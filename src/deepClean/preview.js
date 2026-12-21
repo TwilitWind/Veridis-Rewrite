@@ -63,7 +63,13 @@ export function revertedBlockCount(preview) {
     return total;
 }
 
-/** 列出全部撤销项，带上来源，供左下角面板展示。 */
+/** 片段模式取改写项前后各一个自然段作为局部上下文，与预览片段模式同口径。 */
+function revertedSnippetContext(text, { last = false } = {}) {
+    const parts = String(text || '').split(/\r?\n/).map((part) => part.trim()).filter(Boolean);
+    return last ? (parts.slice(-1)[0] || '') : (parts[0] || '');
+}
+
+/** 列出全部撤销项，带上来源与原文片段，供左下角面板与已撤回弹窗展示。 */
 export function listRevertedBlocks(preview) {
     if (!preview?.revertedBlocks) return [];
     const result = [];
@@ -75,12 +81,21 @@ export function listRevertedBlocks(preview) {
         for (const blockIndex of set) {
             const block = blocks[blockIndex];
             if (!block || block.type !== 'diff') continue;
+            const beforeBlock = blocks[blockIndex - 1];
+            const afterBlock = blocks[blockIndex + 1];
+            const before = beforeBlock?.type === 'equal'
+                ? revertedSnippetContext(resolveReviewRunsText(beforeBlock.runs), { last: true }) : '';
+            const after = afterBlock?.type === 'equal'
+                ? revertedSnippetContext(resolveReviewRunsText(afterBlock.runs)) : '';
+            const original = resolveReviewRunsText(block.oldRuns);
             result.push({
                 itemIndex,
                 blockIndex,
                 source: sourceLabelForItem(item),
                 preview: resolveReviewRunsText(block.newRuns),
-                original: resolveReviewRunsText(block.oldRuns),
+                original,
+                // 阅读模式：片段——完成态原文带前后各一段上下文，就地展开用，不触发跳转。
+                snippet: [before, original, after].filter(Boolean).join('\n'),
             });
         }
     }

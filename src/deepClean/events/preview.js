@@ -311,23 +311,16 @@ $(document).off('click', '[data-deep-clean-preview-reverted-open]').on('click', 
     const preview = currentPreviewSession();
     if (!preview) return;
     const entries = listRevertedBlocks(preview);
+    // 取消撤回：就地翻回该块的改写态并重绘预览，不切条目、不滚动定位。
+    // renderDeepCleanPreview 内部会保留 list/document 的 scrollTop，12/123 进度不被打乱。
     openDeepCleanRevertedModal(entries, (entry) => {
         const active = currentPreviewSession();
-        if (!active) return;
+        if (!active) return false;
         const itemIndex = Number(entry.itemIndex);
         const blockIndex = Number(entry.blockIndex);
-        if (active.currentItemIndex !== itemIndex) {
-            active.currentItemIndex = itemIndex;
-            active.changeIndex = 0;
-            loadPreviewEntry(active);
-        }
-        const session = active.diffCache.get(`${active.mode}:${itemIndex}`);
-        const blockIndexes = (session?.session?.reviewItems?.[0]?.blocks || [])
-            .map((block, index) => (block.type === 'diff' ? index : -1))
-            .filter(index => index >= 0);
-        active.changeIndex = Math.max(0, blockIndexes.indexOf(blockIndex));
+        toggleDeepCleanPreviewBlock(active, itemIndex, blockIndex);
         renderDeepCleanPreview(active);
-        requestAnimationFrame(() => locateDeepCleanPreviewChange(active, blockIndex));
+        return true;
     }, async () => {
         // 叉号：关整个深度清理工作区；文案与顶栏叉号的丢弃确认保持一致。
         const phase = deepCleanRuntimeState.deepCleanPhase;

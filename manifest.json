@@ -5,7 +5,7 @@
     "css": "style.css",
     "author": "Veridis",
     "homePage": "https://github.com/TwilitWind/Veridis-Rewrite",
-    "version": "3.6.2",
+    "version": "2.6.3",
     "description": "在关键词净化基础上增加可选 OpenAI 兼容局部改写。",
-    "update_note": "3.6.2：最新楼层等待/失败时隐藏净化对比入口，历史入口保持独占一行；修复搜索「仅匹配」在片段模式下无效。"
+    "update_note": "2.6.3：已撤回改写弹窗改为两行卡片直接显示原文，查看片段就地展开不跳转，新增取消撤回；修复净化对比入口与搜索仅匹配问题。"
 }

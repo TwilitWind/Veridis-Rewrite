@@ -1,5 +1,6 @@
 /* css-frame-guard: allow .blai-deep-clean-reverted-card-head */
 /* css-frame-guard: allow .blai-deep-clean-reverted-item */
+/* css-frame-guard: allow .blai-deep-clean-reverted-snippet */
 /* 「已撤销改写」独立弹窗：挂在 body 上，与深度清理工作区同一套居中大卡片规格
    （宽 560 / 高 viewport-28 / 手机全屏）。列表区吃掉剩余高度并自行滚动。
    层级必须压过深度清理工作区(--blai-z-modal=10000005)：它本身也是 .blai-modal-shell，
@@ -191,8 +192,6 @@
     display: flex;
     align-items: center;
     gap: var(--blai-space-6);
-    padding-bottom: var(--blai-space-8);
-    border-bottom: var(--blai-border-1) solid var(--blai-border-soft);
     color: var(--accent-ink);
     font-size: var(--blai-fs-control-icon);
 }
@@ -213,10 +212,10 @@
     font-size: var(--blai-fs-note);
 }
 .blai-deep-clean-reverted-card-body {
-    margin-top: var(--blai-space-8);
+    margin-top: var(--blai-space-6);
     display: flex;
     flex-direction: column;
-    gap: var(--blai-space-8);
+    gap: var(--blai-space-6);
 }
 .blai-deep-clean-reverted-item {
     min-width: 0;
@@ -224,10 +223,11 @@
     border-radius: var(--blai-radius-sm);
     background: var(--bg-base);
 }
+/* 两行卡片：首行序号 + 操作（查看片段 / 取消撤回），次行只显示保留原文。
+   原本的「原改写删除线 + 保留原文」对比式表述反直觉，已改为直接显示最终保留的原文。 */
 .blai-deep-clean-reverted-item-head {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: var(--blai-space-6);
 }
 .blai-deep-clean-reverted-index {
@@ -243,7 +243,8 @@
     font-size: var(--blai-fs-note);
     font-variant-numeric: tabular-nums;
 }
-.blai-deep-clean-reverted-locate {
+.blai-deep-clean-reverted-view,
+.blai-deep-clean-reverted-unrevert {
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
@@ -256,40 +257,40 @@
     color: var(--text-secondary);
     font-size: var(--blai-fs-note);
     cursor: pointer;
+}
+.blai-deep-clean-reverted-unrevert {
+    margin-left: auto;
 }@media (hover: hover) {
 
-.blai-deep-clean-reverted-locate:hover {
+.blai-deep-clean-reverted-view:hover,
+.blai-deep-clean-reverted-unrevert:hover {
     background: var(--blai-state-hover-bg);
     color: var(--blai-state-hover-ink);
 }
 }
-.blai-deep-clean-reverted-texts {
-    margin-top: var(--blai-space-6);
-    display: flex;
-    flex-direction: column;
-    gap: var(--blai-space-4);
-}
-.blai-deep-clean-reverted-text {
-    display: flex;
-    align-items: baseline;
-    gap: var(--blai-space-6);
+/* 次行原文：单行显示，过长才换行并左对齐；不加删除线、不加标签前缀。 */
+.blai-deep-clean-reverted-original {
+    min-width: 0;
+    margin-top: var(--blai-space-4);
+    color: var(--text-main);
     font-size: var(--blai-fs-deep-preview-body);
     line-height: 1.6;
-}
-.blai-deep-clean-reverted-label {
-    flex: 0 0 auto;
-    color: var(--text-secondary);
-    font-size: var(--blai-fs-note);
-}
-.blai-deep-clean-reverted-value {
-    min-width: 0;
     overflow-wrap: anywhere;
     white-space: pre-wrap;
 }
-.blai-deep-clean-reverted-value.is-new {
-    color: var(--blai-diff-source-ai-color);
-    text-decoration: line-through;
+/* 阅读模式：片段——就地展开的完成态原文带上下文，视觉上与卡片正文分层。 */
+.blai-deep-clean-reverted-snippet {
+    min-width: 0;
+    margin-top: var(--blai-space-6);
+    padding: var(--blai-space-8) var(--blai-space-10);
+    border-radius: var(--blai-radius-sm);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    font-size: var(--blai-fs-deep-preview-body);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
 }
-.blai-deep-clean-reverted-value.is-old {
-    color: var(--text-main);
+.blai-deep-clean-reverted-snippet[hidden] {
+    display: none;
 }

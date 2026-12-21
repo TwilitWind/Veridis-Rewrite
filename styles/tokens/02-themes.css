@@ -50,9 +50,9 @@
 }
 
 .blai-scope:is([data-theme="light"], [data-theme="warm"]) {
-    /* 日间：最外层接近白的灰白画布。取纯中性灰（三通道齐平、不做蓝偏移），
-       再往上就是纯白，会和卡片糊在一起；往下压会吃掉输入框与画布的层次。 */
-    --bg-base: #F7F7F8;
+    /* 日间：画布压到 L*93 的冷灰（中性偏微蓝），与纯白容器拉开 ΔL*≈6.9，
+       追平深色的分区强度。控件底色参照容器而非画布，故下方控件阶梯保持不动。 */
+    --bg-base: #EBEBEE;
     --bg-surface: #FFFFFF;
     /* 日间强调蓝降饱和：原 #2F6FED 饱和度 84% 压在白色卡片上刺眼，
        改成 62% 的柔和蓝，与灰白画布的冷暖一致。 */
@@ -64,7 +64,8 @@
     /* 描边同样取中性灰：原 #E3E7EF 蓝-红差 12，压在灰白画布上会透出一层冷调，
        和「灰白」这个基调打架。改后亮度几乎不变（vs 白卡 1.24 → 1.26），只去掉色偏。 */
     --border-color: #E5E5E8;
-    /* 浅色控件只比画布暗半档：近白冷灰，不混正文色，避免灰扑扑。 */
+    /* 浅色控件取近白冷灰，参照容器而非画布：比白卡暗半档、比画布亮一档。
+       不混正文色，避免灰扑扑。 */
     --blai-control-bg: #F6F7F9;
     --blai-control-bg-hover: #F1F3F6;
     --blai-control-bg-pressed: #ECEFF3;
@@ -124,18 +125,21 @@
     --blai-test-match-bg: rgba(230, 170, 60, 0.38);
 }
 
-/* 暖米：参考 Solarized Light 的米白画布再提亮一档，深灰字；强调色取 Solarized
-   橙的柔化版（赤陶），与米色同源不抢眼，避免与前两套主题一样用蓝。 */
+/* 暖米：画布取低彩米灰（L*93 / C*3.7），不再压到中明度暖区，避免暖相被放大成土黄；
+   容器提到暖白 L*99.3，靠容器这一头补回分区差 ΔL*6.3，米色仍在、彩度反降。
+   深灰字；强调色取 Solarized 橙的柔化版（赤陶），与米色同源不抢眼。
+   控件底色参照容器，阶梯保持不动。 */
 .blai-scope[data-theme="warm"] {
-    --bg-base: #F4F1EA;
-    --bg-surface: #FBF9F3;
+    --bg-base: #EDEBE4;
+    --bg-surface: #FEFDF9;
     --accent-color: #A85832;
     --accent-ink: #854426;
-    --accent-contrast: #FBF9F3;
+    --accent-contrast: #FEFDF9;
     --text-main: #3B3831;
     --text-secondary: #6B655A;
     --border-color: #E3DDD0;
-    /* 暖米控件只比画布暗半档：近白米色，不混深灰正文，避免发脏。 */
+    /* 暖米控件取近白米色，参照容器：比暖白卡暗半档、比画布亮一档。
+       不混深灰正文，避免发脏。 */
     --blai-control-bg: #F2EEE5;
     --blai-control-bg-hover: #ECE7DC;
     --blai-control-bg-pressed: #E5DFD2;
