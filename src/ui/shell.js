@@ -207,6 +207,7 @@ export async function setupUI(renderTemplate, templateDirectory) {
         'purifier-page-clean',
         'purifier-page-tools',
         'purifier-modals',
+        'purifier-modals-additional',
         'purifier-prompt-guide',
         'purifier-diff',
         'purifier-forms',

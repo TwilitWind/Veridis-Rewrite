@@ -1,4 +1,5 @@
 /* css-frame-guard: allow .blai-ai-prompt-input */
+/* css-frame-guard: allow .blai-ai-additional-resize-handle */
 /* AI 页：API 连接、生成参数、开关与两栏布局。 */
 
 /* 未启用 AI 改写时，自动触发开关必须是不可交互状态 —— 灰掉并禁用指针。 */
@@ -477,19 +478,55 @@
     gap: var(--blai-space-5);
 }
 
-#blai-ai-additional-modal .blai-ai-additional-field > span {
+#blai-ai-additional-modal .blai-ai-additional-field > span:first-child {
     color: var(--text-main);
     font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-medium);
 }
 
-#blai-ai-additional-modal .blai-ai-additional-field textarea {
+/* 附加参数三个多行框：原生 resize 手柄会被内容溢出的滚动条抢占右下角，
+   拖矮后手柄消失且不可再拖。统一关掉原生手柄，改用自绘手柄（与匹配测试框同款）。 */
+#blai-ai-additional-modal .blai-ai-additional-field-wrap {
+    position: relative;
+    min-width: 0;
+}
+
+#blai-ai-additional-modal .blai-ai-additional-textarea {
     width: 100%;
     box-sizing: border-box;
     font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
     font-size: var(--blai-fs-body);
     line-height: 1.5;
-    resize: vertical;
+    resize: none;
+}
+
+/* 自绘手柄盖在 textarea 滚动条之上，z-index 高于内层，滚动条出现也不影响拖拽。 */
+#blai-ai-additional-modal .blai-ai-additional-resize-handle {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: calc(var(--blai-z-inner-raised) + 1);
+    width: var(--blai-size-16);
+    height: var(--blai-size-16);
+    cursor: ns-resize;
+    touch-action: none;
+    box-sizing: border-box;
+}
+
+#blai-ai-additional-modal .blai-ai-additional-resize-handle::after {
+    content: '';
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    width: 8px;
+    height: 8px;
+    border-right: var(--blai-border-2) solid var(--text-secondary);
+    border-bottom: var(--blai-border-2) solid var(--text-secondary);
+    opacity: .72;
+}
+
+#blai-ai-additional-modal .blai-ai-additional-resize-handle.is-resizing::after {
+    border-color: var(--accent-color);
 }
 
 #blai-ai-additional-modal .blai-ai-additional-modal-actions {

@@ -2344,8 +2344,12 @@ button>.blai-ico:only-child{width: var(--blai-icon-fs-action);height: var(--blai
 #blai-ai-additional-modal .blai-ai-additional-modal-head p{margin-top: var(--blai-space-5);color: var(--text-secondary);font-size: var(--blai-fs-note)}
 #blai-ai-additional-modal .blai-ai-additional-modal-body{min-height: 0;display: grid;align-content: start;gap: var(--blai-space-12);overflow-y: auto;overscroll-behavior: contain;padding: var(--blai-focus-ring-gutter)}
 #blai-ai-additional-modal .blai-ai-additional-field{min-width: 0;display: grid;gap: var(--blai-space-5)}
-#blai-ai-additional-modal .blai-ai-additional-field>span{color: var(--text-main);font-size: var(--blai-fs-body);font-weight: var(--blai-weight-medium)}
-#blai-ai-additional-modal .blai-ai-additional-field textarea{width: 100%;box-sizing: border-box;font-family: ui-monospace,SFMono-Regular,Consolas,monospace;font-size: var(--blai-fs-body);line-height: 1.5;resize: vertical}
+#blai-ai-additional-modal .blai-ai-additional-field>span:first-child{color: var(--text-main);font-size: var(--blai-fs-body);font-weight: var(--blai-weight-medium)}
+#blai-ai-additional-modal .blai-ai-additional-field-wrap{position: relative;min-width: 0}
+#blai-ai-additional-modal .blai-ai-additional-textarea{width: 100%;box-sizing: border-box;font-family: ui-monospace,SFMono-Regular,Consolas,monospace;font-size: var(--blai-fs-body);line-height: 1.5;resize: none}
+#blai-ai-additional-modal .blai-ai-additional-resize-handle{position: absolute;right: 0;bottom: 0;z-index: calc(var(--blai-z-inner-raised) + 1);width: var(--blai-size-16);height: var(--blai-size-16);cursor: ns-resize;touch-action: none;box-sizing: border-box}
+#blai-ai-additional-modal .blai-ai-additional-resize-handle::after{content: '';position: absolute;right: 3px;bottom: 3px;width: 8px;height: 8px;border-right: var(--blai-border-2) solid var(--text-secondary);border-bottom: var(--blai-border-2) solid var(--text-secondary);opacity: .72}
+#blai-ai-additional-modal .blai-ai-additional-resize-handle.is-resizing::after{border-color: var(--accent-color)}
 #blai-ai-additional-modal .blai-ai-additional-modal-actions{margin: 0;justify-content: flex-end}
 #blai-ai-model-manage-modal{z-index: var(--blai-z-modal);padding: var(--blai-space-14);align-items: center;justify-content: center}
 #blai-ai-model-manage-modal .blai-ai-model-manage-card{width: min(var(--blai-size-420),100%);max-height: min(70vh,var(--blai-size-560));display: grid;grid-template-rows: auto minmax(0,1fr) auto;gap: var(--blai-space-12);padding: var(--blai-modal-pad-x);border-radius: var(--blai-radius-lg);overflow: hidden}
