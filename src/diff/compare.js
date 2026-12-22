@@ -2,7 +2,7 @@
 import { collectNonBodyRanges } from '../text/nonBody.js';
 import { collectAiScopeSegments } from '../aiRewrite/matching.js';
 import { splitDisplayIntoSentenceUnits, splitDisplayIntoParagraphUnits } from './sentenceBlocks.js';
-import { refineProgramOperationsWithHits } from './wholeWord.js';
+import { buildOperationsFromHits } from './hitOperations.js';
 
 export function escapeHtml(value = '') {
     return String(value)
@@ -402,16 +402,14 @@ export function renderDiffDocument(pairs, mode, { visibleSections = null } = {})
         || sections.has(operation.section);
     const hasVisibleChange = operations => operations.some(operation => operation.type !== 'equal' && isVisible(operation));
     const stageOperations = pairs.map(pair => {
-        const operations = getDifferencePairOperations(pair);
-        // 程序段有命中痕迹时折叠整词：整段查找词删除线 + 整段替换词，
-        // 公共字不再留 equal。坐标随文本同步，下游撤回无需改动。
-        // AI / 手改段无 ruleHits，保留字符级 diff。
-        return {
-            section: pair.section,
-            operations: pair.section === 'program' && Array.isArray(pair.ruleHits) && pair.ruleHits.length > 0
-                ? refineProgramOperationsWithHits(operations, pair.ruleHits)
-                : operations,
-        };
+        // 程序段按命中痕迹直接生成 del(整段查找) + ins(整段替换)：一处命中一个撤回项，
+        // 查找词整段删除线、替换词整段强调色，不存在字符级 diff 的公共字问题。
+        // 命中不全或链式偏移时自洽校验失败，回退字符级 diff；AI / 手改段无命中痕迹，同样走字符级。
+        const operations = pair.section === 'program' && Array.isArray(pair.ruleHits) && pair.ruleHits.length > 0
+            ? buildOperationsFromHits(pair.oldText, pair.newText, pair.ruleHits, pair.section)
+                ?? getDifferencePairOperations(pair)
+            : getDifferencePairOperations(pair);
+        return { section: pair.section, operations };
     });
 
     if (mode === 'full') {

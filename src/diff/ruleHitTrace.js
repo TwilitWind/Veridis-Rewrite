@@ -24,6 +24,7 @@ function normalizeHit(hit = {}) {
         scopeStart: Number(hit.scopeStart) || 0,
         // 统一存原文坐标：命中回查要对齐差异片段，不能用处理链里被前序替换挪动过的坐标。
         start: Number(hit.originalStart ?? hit.start) || 0,
+        originalEnd: Number(hit.originalEnd ?? hit.start + String(hit.matchedText || '').length) || 0,
     };
 }
 

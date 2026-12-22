@@ -1,5 +1,7 @@
 import { resolveFinalProposedText } from './aiProcessing.js';
+import { buildDeepCleanProgramText } from './programProcessing.js';
 import { compareTextPairsInBackground } from '../diff/background.js';
+import { buildOperationsFromHits } from '../diff/hitOperations.js';
 
 // 在跳转或应用之前会先等待用户待定的编辑；被取代的工作会被终止。
 const pendingEdits = new WeakMap();
@@ -165,12 +167,41 @@ function getReviewEqualBlock(session, itemIndex, blockIndex) {
     return block?.type === 'equal' ? block : null;
 }
 
+/**
+ * 程序改写段用启动时冻结的语义重放一次规则，拿真实命中直接生成整段 del + ins。
+ * 随机替换的候选值可能与正文写入不同，hitOperations 的两侧文本自洽校验会挡下，
+ * 返回 null 后由字符级 diff 兜底；AI 改写段没有规则命中，始终走字符级。
+ */
+function getProgramRewriteOperations(processedRun, itemIndex, oldText, newText) {
+    if (processedRun?.input?.processingMode !== 'program') return null;
+    const item = getContentItem(processedRun, itemIndex);
+    const semantics = processedRun?.scanResult?.compiledSemantics;
+    if (!item || !semantics?.programProcessors) return null;
+    const hits = [];
+    try {
+        buildDeepCleanProgramText(processedRun.input, item, semantics, oldText, {
+            onRuleHit: (hit) => hits.push(hit),
+        });
+    } catch {
+        return null;
+    }
+    return buildOperationsFromHits(oldText, newText, hits, 'program');
+}
+
 export async function createDeepCleanReviewSession(processedRun, itemIndexes = null, { signal } = {}) {
     const reviewItemIndexes = getDeepCleanReviewItemIndexes(processedRun, itemIndexes);
     const comparisons = await compareTextPairsInBackground(reviewItemIndexes.map(itemIndex => ({
         oldText: getContentItem(processedRun, itemIndex).originalText,
         newText: resolveFinalProposedText(processedRun, itemIndex),
     })), { signal });
+    // 程序段命中可自洽时用整段 del/ins 替换字符级结果：一处规则改写合成一个 diff 块，
+    // 复选框与撤回都按这一处走；AI 段与命中异常项保留字符级。
+    reviewItemIndexes.forEach((itemIndex, position) => {
+        const oldText = getContentItem(processedRun, itemIndex).originalText;
+        const newText = resolveFinalProposedText(processedRun, itemIndex);
+        const operations = getProgramRewriteOperations(processedRun, itemIndex, oldText, newText);
+        if (operations) comparisons[position] = operations;
+    });
     // 预览页撤销的改写项：对应块切回原文，正式写入时 resolveDeepCleanReviewedText 自然保留原文。
     const reverted = processedRun?.revertedBlocks instanceof Map ? processedRun.revertedBlocks : null;
     return {
