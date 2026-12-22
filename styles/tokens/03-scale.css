@@ -447,14 +447,14 @@
 }
 
 /* 只收窄这组对话框底栏：编辑规则弹窗、子规则编辑底栏与深度清理各阶段动作条
-   继续读 --blai-modal-btn-* 原值，不在此列。桌面 / 手机分别给内边距与侧留白，
-   手机再收一档；数值全部走既有整数刻度，不写小数 px。 */
+   继续读 --blai-modal-btn-* 原值，不在此列。按钮内边距全站统一读 --blai-modal-btn-pad，
+   这里只收窄高度 / 最小宽度 / 按钮间距；底栏左右留白由 --blai-dialog-actions-pad-x 管。
+   数值全部走既有整数刻度，不写小数 px。 */
 :is(
     #blai-ai-prompt-modal, #blai-ai-additional-modal, #blai-ai-generation-modal,
     #blai-ai-model-manage-modal, #blai-risk-confirm-modal, #blai-risk-info-modal,
     #blai-binding-history-modal, #blai-zh-dictionary-modal, #blai-rule-transfer-modal
 ) {
-    --blai-dialog-btn-pad: var(--blai-btn-pad);
     --blai-dialog-btn-height: var(--blai-size-32);
     --blai-dialog-btn-min-width: var(--blai-size-104);
     --blai-dialog-actions-gap: var(--blai-space-8);
@@ -469,7 +469,6 @@
     #blai-ai-model-manage-modal, #blai-risk-confirm-modal, #blai-risk-info-modal,
     #blai-binding-history-modal, #blai-zh-dictionary-modal, #blai-rule-transfer-modal
 ) {
-    --blai-dialog-btn-pad: var(--blai-space-6) var(--blai-space-10);
     --blai-dialog-actions-pad-x: var(--blai-space-0);
 }
 }

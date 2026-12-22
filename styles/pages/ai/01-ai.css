@@ -513,17 +513,17 @@
     box-sizing: border-box;
 }
 
-/* 图形用 Lucide chevrons-up-down，走 CSS mask（与 .blai-ico 同源）；命中区仍是整个 16px 手柄。 */
+/* 图形用原生 textarea 同款右下角三道斜线（内联 SVG mask，不走图标 token）；命中区仍是整个 16px 手柄。 */
 #blai-ai-additional-modal .blai-ai-additional-resize-handle::after {
     content: '';
     position: absolute;
-    right: 1px;
-    bottom: 1px;
+    right: 0;
+    bottom: 0;
     width: 12px;
     height: 12px;
     background-color: var(--text-secondary);
-    -webkit-mask: var(--blai-ico-chevrons-up-down) center / contain no-repeat;
-    mask: var(--blai-ico-chevrons-up-down) center / contain no-repeat;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4 11 11 4M7 11 11 7M10 11 11 10' stroke='black' stroke-width='1.2' fill='none' stroke-linecap='square'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4 11 11 4M7 11 11 7M10 11 11 10' stroke='black' stroke-width='1.2' fill='none' stroke-linecap='square'/%3E%3C/svg%3E") center / contain no-repeat;
     opacity: .72;
 }
 

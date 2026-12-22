@@ -13,7 +13,7 @@
 | 改匹配测试输入框高度 / resize handle | 模板 `#blai-regex-test-resize-handle` 在 `purifier-forms.html`，样式 `pages/home/home-regex-highlight.css`，拖拽 / 键盘绑定 `rules/events/testPreview.js` 的 `bindTestResizeHandle()`；命中 / 替换后两视图共用这一块。所有带拖动手柄的多行文本框由 `components/02-controls.css` 的 `.blai-textarea { min-height: var(--blai-size-88) }` 统一保底，弹窗内再由 `components/03-toasts.css` 把通用单行档拉回多行档，拖到最小仍看得见手柄 |
 | 改正则报错文案 | `rules/regex.js` 的 `translateRegexError` |
 | 改 AI 改写调度 | `aiRewrite/runtime.js`；写回范围在 `matching.js`；终稿合并与 `chat/cleanse.js` 一起看 |
-| 改附加参数文本框拖拽 | 三个框关原生 resize，用 `.blai-ai-additional-field-wrap` + `.blai-ai-additional-resize-handle` 自绘手柄（模板 `purifier-modals-additional.html`、样式 `pages/ai/01-ai.css`、逻辑 `aiRewrite/settingsEvents/additionalFieldsResize.js`）；手柄盖在滚动条上，空框多行 placeholder 出滚动条也不挤掉，交互同匹配测试框 |
+| 改附加参数文本框拖拽 | 三个框关原生 resize，用 `.blai-ai-additional-field-wrap` + `.blai-ai-additional-resize-handle` 自绘手柄（模板 `purifier-modals-additional.html`、样式 `pages/ai/01-ai.css`、逻辑 `aiRewrite/settingsEvents/additionalFieldsResize.js`）；手柄盖在滚动条上，空框多行 placeholder 出滚动条也不挤掉，交互同匹配测试框。手柄图形是 `::after` 的内联 SVG 三道斜线（原生同款观感，不走图标 token），附加参数与匹配测试框两处同为一份；别换回 chevrons 双箭头。弹窗底栏按钮 padding 全站统一读 `--blai-modal-btn-pad`（桌面/手机同为 8px 12px），已删 `--blai-dialog-btn-pad`，收窄弹窗不再单给 6/10；实现在 `components/03-toasts.css`、`pages/tools/01-tools.css`、`tokens/03-scale.css` |
 | 改撤回算法 | 只改 `diff/revertMerge.js` |
 | 改撤回所选交互 / 性能 | `diff/pickRevert.js`（编号 + 采集索引）+ `diff/events/interactions.js`（计数缓存、apply 提交）+ `bindings.js`（勾选事件） |
 | 改净化对比撤回条 / 顶栏布局 | `templates/purifier-diff.html` 的 `#blai-diff-pick-bar` 是弹窗卡片内、正文之后的底部固定条；`styles/pages/diff/02-diff-search.css` 只在 `.blai-diff-pick-bar-open` 显示它。第三行只服务搜索，撤回与搜索、筛选三者共存；改动别把撤回条塞回吸顶行，否则会重新挤掉来源图例与定位箭头 |

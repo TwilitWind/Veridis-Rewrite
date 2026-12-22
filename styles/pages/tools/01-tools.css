@@ -515,7 +515,7 @@
 #blai-binding-history-modal .blai-binding-history-actions .blai-primary-btn {
     flex: 0 0 auto !important;
     min-width: var(--blai-size-96);
-    padding: var(--blai-dialog-btn-pad, var(--blai-modal-btn-pad)) !important;
+    padding: var(--blai-modal-btn-pad) !important;
     min-height: var(--blai-dialog-btn-height, var(--blai-modal-btn-height));
     font-size: var(--blai-fs-control) !important;
 }
