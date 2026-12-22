@@ -1,5 +1,4 @@
 /* 规则导入选择与转移弹窗。 */
-/* css-frame-guard: allow .blai-rule-search-scope-item */
 
 .blai-import-choice-card {
     width: min(var(--blai-size-460), 94vw);
@@ -64,7 +63,7 @@
     background-color: var(--bg-base) !important;
 }
 
-/* 搜索行与筛选行同属顶栏，中间不画分隔线；顶栏与命中卡片同用容器色。 */
+/* 顶栏只有搜索行；顶栏与命中卡片同用容器色。 */
 .blai-rule-search-header {
     display: flex;
     flex-direction: column;
@@ -152,43 +151,6 @@
 }
 }
 
-.blai-rule-search-scope {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--blai-space-6);
-    padding: 0;
-    flex-shrink: 0;
-}
-
-.blai-rule-search-scope-item {
-    min-height: var(--blai-size-28);
-    padding: 0 var(--blai-space-12);
-    display: inline-flex;
-    align-items: center;
-    border: var(--blai-border-1) solid var(--border-color);
-    border-radius: var(--blai-radius-sm);
-    background: var(--bg-surface);
-    color: var(--text-secondary);
-    font-size: var(--blai-fs-body);
-    font-weight: var(--blai-weight-medium);
-    cursor: pointer;
-    white-space: nowrap;
-}@media (hover: hover) {
-
-
-.blai-rule-search-scope-item:hover {
-    color: var(--blai-state-hover-ink) !important;
-    border-color: var(--blai-state-hover-border-strong) !important;
-}
-}
-
-.blai-rule-search-scope-item.is-active {
-    background: var(--blai-state-selected-bg);
-    border-color: var(--blai-border-highlight);
-    color: var(--text-main);
-}
-
 .blai-rule-search-body {
     flex: 1 1 auto;
     min-height: var(--blai-size-320);
@@ -261,6 +223,7 @@
     gap: var(--blai-space-10);
 }
 
+/* 第一行：文件夹图标 + 分组名（省略）+ 语法标签，标签跟在分组名后面。 */
 .blai-rule-search-result-group {
     display: inline-flex;
     align-items: center;
@@ -270,6 +233,13 @@
     font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-medium);
     line-height: 1.4;
+}
+
+.blai-rule-search-result-group-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .blai-rule-search-menu-wrap {
@@ -349,6 +319,7 @@
 .blai-rule-search-result-preview .blai-target {
     flex: 0 1 38%;
     min-width: 0;
+    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
@@ -428,40 +399,6 @@
 .blai-rule-search-result-card {
     padding: var(--blai-space-12);
     border-radius: var(--blai-radius-lg);
-}
-
-/* 手机端搜索详情改为两行网格：查找词与替换词各占一整列，长文本自动换行。
-   旧版把替换词压在 38% 窄列里，中文逐字折成竖排，读不出到底替换成了什么。 */
-.blai-rule-search-result-preview {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-    gap: var(--blai-space-4) var(--blai-space-8);
-    font-size: var(--blai-fs-body);
-}
-.blai-rule-search-result-preview .blai-tag {
-    grid-column: 1;
-    grid-row: 1;
-}
-.blai-rule-search-result-preview .blai-source {
-    grid-column: 2;
-    grid-row: 1;
-}
-.blai-rule-search-result-preview .blai-arrow {
-    grid-column: 1;
-    grid-row: 2;
-    justify-self: center;
-}
-.blai-rule-search-result-preview .blai-target {
-    grid-column: 2;
-    grid-row: 2;
-}
-.blai-rule-search-result-preview :is(.blai-source, .blai-target) {
-    white-space: normal;
-    overflow: visible;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-    text-overflow: clip;
 }
 
 .blai-rule-search-menu {
