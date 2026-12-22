@@ -1,9 +1,24 @@
 // 负责角色聊天分支持久化与当前打开分支的同步。Shujuku 协议转换仍委托给现有 Shujuku 模块。
 
 import { getSillyTavernContextSnapshot } from '../../host/context.js';
-import { applyCurrentShujukuV2CellChanges } from '../../storage/deepClean/replay.js';
-import { prepareLateShujukuV1Migration } from '../../storage/deepClean/v1.js';
 import { cloneJson, isRecord, postJson } from './io.js';
+
+// 数据库（Shujuku）写入链（replay/v1 → sqlText → pinyin-pro 539KB）改为按需加载：
+// 只有真正应用到 shujuku-cell 时才动态 import，未装数据库插件的启动不付这份体积。
+// 动态 import 走 ESM 模块缓存，多次调用只加载一次；与 contentItems 的读取链共享同一模块实例。
+let shujukuApplyLoader = null;
+function loadShujukuApply() {
+    if (!shujukuApplyLoader) {
+        shujukuApplyLoader = Promise.all([
+            import('../../storage/deepClean/replay.js'),
+            import('../../storage/deepClean/v1.js'),
+        ]).then(([replay, v1]) => ({
+            applyCurrentShujukuV2CellChanges: replay.applyCurrentShujukuV2CellChanges,
+            prepareLateShujukuV1Migration: v1.prepareLateShujukuV1Migration,
+        }));
+    }
+    return shujukuApplyLoader;
+}
 
 export function currentOpenCharacterBranch(context) {
     const groupId = context?.groupId;
@@ -175,6 +190,9 @@ export async function applyBranchUnit(fetchImpl, context, characterKey, chatId, 
     const ordinary = changes.filter((change) => change.kind !== 'shujuku-cell');
     const shujuku = changes.filter((change) => change.kind === 'shujuku-cell');
     const v1Shujuku = shujuku.filter((change) => change.storageProtocol === 'v1');
+    // 保持原有调用节奏：即便 shujuku 为空，下游 applyCurrentShujukuV2CellChanges 仍照常调用。
+    // 动态 import 走 ESM 缓存，这里只是把静态启动依赖挪到首次 apply 时按需取。
+    const { applyCurrentShujukuV2CellChanges, prepareLateShujukuV1Migration } = await loadShujukuApply();
     if (v1Shujuku.length > 0) {
         const validationBranch = cloneJson(branch);
         prepareOrdinaryChatChanges(validationBranch, ordinary);
