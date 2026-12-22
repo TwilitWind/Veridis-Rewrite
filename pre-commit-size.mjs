@@ -43,7 +43,7 @@ for (const rel of staged) {
 }
 if (violations.length > 0) {
     console.error('提交被体积闸门拦下：\n' + violations.join('\n')
-        + '\n请按功能拆成几个文件后重新提交（不要压缩空白或改扩展名绕过）。');
+        + '\n建议按照职责拆分文件（不要压缩空白或改扩展名绕过）。');
     process.exit(1);
 }
 if (iconViolations.length > 0) {
