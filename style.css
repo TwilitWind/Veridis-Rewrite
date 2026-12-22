@@ -1504,11 +1504,10 @@ button>.blai-ico:only-child{width: var(--blai-icon-fs-action);height: var(--blai
 #blai-deep-clean-workspace .blai-deep-clean-resource-toolbar{min-width: 0;padding: 0 0 var(--blai-space-6);display: flex;align-items: baseline;justify-content: space-between;gap: var(--blai-space-12)}
 #blai-deep-clean-workspace .blai-deep-clean-resource-title{margin: 0;color: var(--text-main);font-size: var(--blai-fs-body);font-weight: var(--blai-weight-medium)}
 #blai-deep-clean-workspace .blai-deep-clean-resource-panel>.blai-deep-clean-search-field{width: 100%;min-width: 0;margin-top: var(--blai-space-8)}
-#blai-deep-clean-workspace .blai-deep-clean-search-field{position: relative;height: var(--blai-size-34);display: flex;align-items: center;border: 0;border-radius: var(--blai-radius-10);background: var(--bg-surface)}
-#blai-deep-clean-workspace .blai-deep-clean-search-field:focus-within{box-shadow: var(--blai-ring-inset) var(--blai-border-highlight)}
+#blai-deep-clean-workspace .blai-deep-clean-search-field{position: relative;height: var(--blai-size-34);display: flex;align-items: center;border: 0;border-radius: var(--blai-radius-10);background: var(--blai-surface-none)}
 #blai-deep-clean-workspace .blai-deep-clean-search-field .blai-deep-clean-input:focus{box-shadow: none !important}
 #blai-deep-clean-workspace .blai-deep-clean-search-field>i{position: absolute;left: var(--blai-space-10);top: 50%;transform: translateY(-50%);color: var(--text-secondary);font-size: var(--blai-fs-note);pointer-events: none}
-#blai-deep-clean-workspace .blai-deep-clean-search-field .blai-deep-clean-input{width: 100%;height: 100%;min-width: 0;padding: 0 var(--blai-size-34) 0 var(--blai-size-34);border: 0;border-radius: var(--blai-radius-10);background: var(--bg-surface)}
+#blai-deep-clean-workspace .blai-deep-clean-search-field .blai-deep-clean-input{width: 100%;height: 100%;min-width: 0;padding: 0 var(--blai-size-34) 0 var(--blai-size-34);border: 0;appearance: none;-webkit-appearance: none;border-radius: var(--blai-radius-10);background: var(--blai-surface-none)}
 #blai-deep-clean-workspace .blai-deep-clean-input::-webkit-search-cancel-button{-webkit-appearance: none;appearance: none;display: none !important}
 #blai-deep-clean-workspace .blai-deep-clean-search-clear{position: absolute;top: 50%;right: var(--blai-space-6);display: none;align-items: center;justify-content: center;width: var(--blai-size-28);height: var(--blai-size-28);padding: 0;border: 0;background: transparent;color: var(--text-secondary);font-size: var(--blai-fs-control-icon);transform: translateY(-50%);cursor: pointer}
 #blai-deep-clean-workspace .blai-deep-clean-input:not(:placeholder-shown) + .blai-deep-clean-search-clear{display: inline-flex}
