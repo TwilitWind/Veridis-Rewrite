@@ -79,7 +79,7 @@ async function readCharacterItems(items, characterKey, fetchImpl, context, shoul
         context,
         '/api/characters/get',
         { avatar_url: characterKey },
-        `Deep Clean Character read failed for ${characterKey}`,
+        `深度清理 Character read failed for ${characterKey}`,
     );
     if (shouldStop?.()) return false;
     const data = character?.data;
@@ -186,7 +186,7 @@ async function readChatItems(items, chatSelection, fetchImpl, context, shouldSto
         context,
         '/api/chats/get',
         { avatar_url: chatSelection.characterKey, file_name: chatSelection.chatId },
-        `Deep Clean Chat read failed for ${chatSelection.chatId}`,
+        `深度清理 Chat read failed for ${chatSelection.chatId}`,
     );
     if (shouldStop?.()) return false;
     if (!Array.isArray(chat)) throw new Error(`对话数据无效：${chatSelection.chatId}`);

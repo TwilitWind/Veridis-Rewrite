@@ -45,7 +45,7 @@ import { cancelDeepCleanPreviewWarmup } from './preview.js';
 
 export function bindDeepCleanEvents() {
 const showReviewError = (error) => {
-    logger.error('[Deep Clean] Review comparison failed', error);
+    logger.error('[深度清理] Review comparison failed', error);
     if (getDeepCleanReviewSession()) requestDeepCleanStop();
     showInitialSelectionError(error);
 };
@@ -97,7 +97,7 @@ $(document).off('click', '#blai-deep-clean-btn').on('click', '#blai-deep-clean-b
     try {
         renderDeepCleanSelection(await startDeepCleanRun());
     } catch (error) {
-        logger.error('[Deep Clean] 读取 Initial Selection 资源失败', error);
+        logger.error('[深度清理] 读取 Initial Selection 资源失败', error);
         showInitialSelectionError(error);
     }
 });
@@ -138,7 +138,7 @@ $(document).off('click', '#blai-deep-clean-scan').on('click', '#blai-deep-clean-
         if (run?.scanResult) renderDeepCleanScanResult(run.scanResult);
         else if (deepCleanRuntimeState.deepCleanPhase === 'stopped') handleDeepCleanStopped();
     } catch (error) {
-        logger.error('[Deep Clean] scan failed', error);
+        logger.error('[深度清理] scan failed', error);
         showInitialSelectionError(error);
     }
 });
@@ -154,7 +154,7 @@ const startDeepCleanProcessing = async () => {
         else if (deepCleanRuntimeState.deepCleanPhase === 'stopped') handleDeepCleanStopped();
         else showToast('清理未能启动，请重试', undefined, 'warning');
     } catch (error) {
-        logger.error('[Deep Clean] Batch processing failed', error);
+        logger.error('[深度清理] Batch processing failed', error);
         showInitialSelectionError(error);
     }
 };
@@ -259,7 +259,7 @@ $(document).off('click', '#blai-deep-clean-apply').on('click', '#blai-deep-clean
         else if (result?.nextSession) renderDeepCleanReview(result.nextSession, getDeepCleanLookaheadProgress());
         else if (result?.complete) renderDeepCleanComplete(result.summary);
     } catch (error) {
-        logger.error('[Deep Clean] apply failed', error);
+        logger.error('[深度清理] apply failed', error);
         showInitialSelectionError(error);
     }
 });

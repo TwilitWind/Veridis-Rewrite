@@ -169,7 +169,7 @@ export async function applyBranchUnit(fetchImpl, context, characterKey, chatId, 
         context,
         '/api/chats/get',
         { avatar_url: characterKey, file_name: chatId },
-        `Deep Clean Chat Branch read failed for ${characterKey}/${chatId}`,
+        `深度清理 Chat Branch read failed for ${characterKey}/${chatId}`,
     );
     validateChatHeader(branch, characterKey, chatId);
     const ordinary = changes.filter((change) => change.kind !== 'shujuku-cell');
@@ -193,7 +193,7 @@ export async function applyBranchUnit(fetchImpl, context, characterKey, chatId, 
             context,
             '/api/chats/save',
             { avatar_url: characterKey, file_name: chatId, chat: migrationBranch, force: false },
-            `Deep Clean Shujuku V1 migration save failed for ${characterKey}/${chatId}`,
+            `深度清理 数据库 V1 migration save failed for ${characterKey}/${chatId}`,
         );
         if (migrationResult?.ok !== true) {
             throw new Error(`数据库 V1 迁移未确认保存：${characterKey}/${chatId}`);
@@ -213,7 +213,7 @@ export async function applyBranchUnit(fetchImpl, context, characterKey, chatId, 
             context,
             '/api/chats/get',
             { avatar_url: characterKey, file_name: chatId },
-            `Deep Clean migrated Chat Branch reload failed for ${characterKey}/${chatId}`,
+            `深度清理 migrated Chat Branch reload failed for ${characterKey}/${chatId}`,
         );
         validateChatHeader(migratedBranch, characterKey, chatId);
         prepareOrdinaryChatChanges(migratedBranch, ordinary);
@@ -223,7 +223,7 @@ export async function applyBranchUnit(fetchImpl, context, characterKey, chatId, 
             context,
             '/api/chats/save',
             { avatar_url: characterKey, file_name: chatId, chat: migratedBranch, force: false },
-            `Deep Clean Chat Branch save failed for ${characterKey}/${chatId}`,
+            `深度清理 Chat Branch save failed for ${characterKey}/${chatId}`,
         );
         if (mutationResult?.ok !== true) {
             throw new Error(`对话分支未确认保存：${characterKey}/${chatId}`);
@@ -238,7 +238,7 @@ export async function applyBranchUnit(fetchImpl, context, characterKey, chatId, 
         context,
         '/api/chats/save',
         { avatar_url: characterKey, file_name: chatId, chat: branch, force: false },
-        `Deep Clean Chat Branch save failed for ${characterKey}/${chatId}`,
+        `深度清理 Chat Branch save failed for ${characterKey}/${chatId}`,
     );
     if (result?.ok !== true) throw new Error(`对话分支未确认保存：${characterKey}/${chatId}`);
     if (liveBranch) syncCurrentBranchLiveChanges(characterKey, chatId, branch, ordinary, shujukuMessageIndexes);

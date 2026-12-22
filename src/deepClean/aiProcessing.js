@@ -9,7 +9,7 @@ const deepCleanAiRequestTimeoutMs = 300_000;
 async function callDeepCleanGenerateRaw(requestConfig) {
     let timeoutId;
     const timeoutPromise = new Promise((_, reject) => {
-        timeoutId = setTimeout(() => reject(new Error('Deep Clean AI request timed out')), deepCleanAiRequestTimeoutMs);
+        timeoutId = setTimeout(() => reject(new Error('深度清理 AI request timed out')), deepCleanAiRequestTimeoutMs);
     });
     try {
         return await Promise.race([

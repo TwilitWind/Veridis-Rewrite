@@ -69,7 +69,7 @@ const loadPreviewEntry = (preview, { retry = false } = {}) => {
         preview.loadingSnapshot = null;
         if (ownsController) preview.abortController = null;
         renderDeepCleanPreview(preview);
-        if (error) logger.error('[Deep Clean] preview failed', error);
+        if (error) logger.error('[深度清理] preview failed', error);
     };
     ensurePromise.then(() => settle(null)).catch(settle);
 };
@@ -94,7 +94,7 @@ const commitPreviewAndRun = async (preview, runAll) => {
         lifecycle.previewSession = null;
         startDeepCleanProcessing();
     } catch (error) {
-        logger.error('[Deep Clean] preview commit failed', error);
+        logger.error('[深度清理] preview commit failed', error);
         showToast('清理启动失败，请重试', String(error?.message || error || ''), 'error');
     }
 };
