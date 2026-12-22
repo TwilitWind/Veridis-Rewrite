@@ -706,7 +706,7 @@ button>.blai-ico:only-child{width: var(--blai-icon-fs-action);height: var(--blai
 .blai-rule-search-input{height: var(--blai-size-44);padding: 0 var(--blai-space-40) 0 var(--blai-space-40);border-radius: var(--blai-radius-10);font-size: var(--blai-fs-title);line-height: var(--blai-size-44);white-space: nowrap;overflow-x: auto;text-overflow: clip;scrollbar-width: none}
 .blai-rule-search-field.has-value .blai-rule-search-input{padding-left: var(--blai-space-14)}
 .blai-rule-search-input::-webkit-scrollbar{display: none}
-.blai-rule-search-clear{position: absolute;right: var(--blai-space-8);top: 50%;transform: translateY(-50%);min-width: var(--blai-size-28);width: var(--blai-size-28);min-height: var(--blai-size-28);height: var(--blai-size-28);padding: 0;color: var(--text-main);font-size: var(--blai-fs-control-icon)}
+.blai-rule-search-clear{position: absolute;right: var(--blai-space-8);top: 50%;transform: translateY(-50%);min-width: var(--blai-size-28);width: var(--blai-size-28);min-height: var(--blai-size-28);height: var(--blai-size-28);padding: 0;color: var(--text-secondary);font-size: var(--blai-fs-control-icon)}
 @media (hover: hover){#blai-rule-search-modal .blai-rule-search-clear:hover{color: var(--blai-state-hover-ink) !important;transform: translateY(-50%) !important}}
 .blai-rule-search-body{flex: 1 1 auto;min-height: var(--blai-size-320);padding: var(--blai-space-16);overflow-y: auto;background: transparent}
 .blai-rule-search-empty{min-height: var(--blai-size-280);display: flex;flex-direction: column;align-items: center;justify-content: center;gap: var(--blai-space-8);color: var(--text-secondary);text-align: center}
@@ -1285,7 +1285,7 @@ button>.blai-ico:only-child{width: var(--blai-icon-fs-action);height: var(--blai
 #blai-diff-modal .blai-diff-search-row input.blai-diff-search-input[type='search']:focus,#blai-diff-modal .blai-diff-search-row input.blai-diff-search-input[type='search']:focus-visible{border: 0;outline: none;box-shadow: none}
 #blai-diff-modal .blai-diff-search-input::placeholder{color: var(--text-secondary)}
 #blai-diff-modal .blai-diff-search-input::-webkit-search-cancel-button{-webkit-appearance: none;appearance: none;display: none !important}
-#blai-diff-modal .blai-diff-search-clear{position: absolute;top: 50%;right: var(--blai-space-6);display: none;align-items: center;justify-content: center;width: var(--blai-diff-head-control);height: var(--blai-diff-head-control);padding: 0;border: 0;background: transparent;color: var(--text-main);font-size: var(--blai-fs-control-icon);transform: translateY(-50%);cursor: pointer}
+#blai-diff-modal .blai-diff-search-clear{position: absolute;top: 50%;right: var(--blai-space-6);display: none;align-items: center;justify-content: center;width: var(--blai-diff-head-control);height: var(--blai-diff-head-control);padding: 0;border: 0;background: transparent;color: var(--text-secondary);font-size: var(--blai-fs-control-icon);transform: translateY(-50%);cursor: pointer}
 #blai-diff-modal .blai-diff-search-input:not(:placeholder-shown) + .blai-diff-search-clear{display: inline-flex}
 #blai-diff-modal .blai-diff-search-nav{display: inline-flex;align-items: center;flex: 0 0 auto}
 #blai-diff-modal .blai-diff-search-nav .blai-diff-nav-btn{width: var(--blai-diff-head-control);height: var(--blai-diff-head-control)}
@@ -1507,8 +1507,11 @@ button>.blai-ico:only-child{width: var(--blai-icon-fs-action);height: var(--blai
 #blai-deep-clean-workspace .blai-deep-clean-search-field{position: relative;height: var(--blai-size-34);display: flex;align-items: center;border: 0;border-radius: var(--blai-radius-10);background: var(--bg-surface)}
 #blai-deep-clean-workspace .blai-deep-clean-search-field:focus-within{box-shadow: var(--blai-ring-inset) var(--blai-border-highlight)}
 #blai-deep-clean-workspace .blai-deep-clean-search-field .blai-deep-clean-input:focus{box-shadow: none !important}
-#blai-deep-clean-workspace .blai-deep-clean-search-field i{position: absolute;left: var(--blai-space-10);top: 50%;transform: translateY(-50%);color: var(--text-secondary);font-size: var(--blai-fs-note);pointer-events: none}
-#blai-deep-clean-workspace .blai-deep-clean-search-field .blai-deep-clean-input{width: 100%;height: 100%;min-width: 0;padding: 0 var(--blai-space-10) 0 var(--blai-size-34);border: 0;border-radius: var(--blai-radius-10);background: var(--bg-surface)}
+#blai-deep-clean-workspace .blai-deep-clean-search-field>i{position: absolute;left: var(--blai-space-10);top: 50%;transform: translateY(-50%);color: var(--text-secondary);font-size: var(--blai-fs-note);pointer-events: none}
+#blai-deep-clean-workspace .blai-deep-clean-search-field .blai-deep-clean-input{width: 100%;height: 100%;min-width: 0;padding: 0 var(--blai-size-34) 0 var(--blai-size-34);border: 0;border-radius: var(--blai-radius-10);background: var(--bg-surface)}
+#blai-deep-clean-workspace .blai-deep-clean-input::-webkit-search-cancel-button{-webkit-appearance: none;appearance: none;display: none !important}
+#blai-deep-clean-workspace .blai-deep-clean-search-clear{position: absolute;top: 50%;right: var(--blai-space-6);display: none;align-items: center;justify-content: center;width: var(--blai-size-28);height: var(--blai-size-28);padding: 0;border: 0;background: transparent;color: var(--text-secondary);font-size: var(--blai-fs-control-icon);transform: translateY(-50%);cursor: pointer}
+#blai-deep-clean-workspace .blai-deep-clean-input:not(:placeholder-shown) + .blai-deep-clean-search-clear{display: inline-flex}
 #blai-deep-clean-workspace .blai-deep-clean-resource-summary{min-width: 0;color: var(--text-secondary);font-size: var(--blai-fs-note);white-space: nowrap}
 #blai-deep-clean-workspace .blai-deep-clean-resource-summary strong{color: var(--text-main);font-variant-numeric: tabular-nums}
 #blai-deep-clean-workspace .blai-deep-clean-resource-list{min-width: 0;max-height: var(--blai-size-240);margin-top: var(--blai-space-6);overflow-y: auto;padding: 0}

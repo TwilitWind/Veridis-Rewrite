@@ -140,7 +140,8 @@
     min-height: var(--blai-size-28);
     height: var(--blai-size-28);
     padding: 0;
-    color: var(--text-main);
+    /* 与框内搜索图标同色，输入后叉号才不显得比占位符重一档。 */
+    color: var(--text-secondary);
     font-size: var(--blai-fs-control-icon);
 }@media (hover: hover) {
 

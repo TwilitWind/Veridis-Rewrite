@@ -139,7 +139,8 @@
     padding: 0;
     border: 0;
     background: transparent;
-    color: var(--text-main);
+    /* 与框内占位符同色；搜索按钮在顶栏另有强调态，框内叉号保持安静。 */
+    color: var(--text-secondary);
     font-size: var(--blai-fs-control-icon);
     transform: translateY(-50%);
     cursor: pointer;

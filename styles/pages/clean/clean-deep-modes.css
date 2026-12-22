@@ -175,7 +175,8 @@
     box-shadow: none !important;
 }
 
-#blai-deep-clean-workspace .blai-deep-clean-search-field i {
+/* 只定位框内左侧搜索图标；清除按钮里的图标由按钮自身定位。 */
+#blai-deep-clean-workspace .blai-deep-clean-search-field > i {
     position: absolute;
     left: var(--blai-space-10);
     top: 50%;
@@ -189,11 +190,41 @@
     width: 100%;
     height: 100%;
     min-width: 0;
-    padding: 0 var(--blai-space-10) 0 var(--blai-size-34);
+    padding: 0 var(--blai-size-34) 0 var(--blai-size-34);
     border: 0;
     /* 与外框同圆角：焦点高亮画在外层 search-field 上，圆角保持一致。 */
     border-radius: var(--blai-radius-10);
     background: var(--bg-surface);
+}
+
+/* 隐藏 type=search 的原生灰底叉号，只保留下面与搜索图标同色的 Lucide 叉号。 */
+#blai-deep-clean-workspace .blai-deep-clean-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none !important;
+}
+
+/* 框内叉号：默认与搜索图标同为次级文字色，有内容才出现。 */
+#blai-deep-clean-workspace .blai-deep-clean-search-clear {
+    position: absolute;
+    top: 50%;
+    right: var(--blai-space-6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--blai-size-28);
+    height: var(--blai-size-28);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: var(--blai-fs-control-icon);
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+#blai-deep-clean-workspace .blai-deep-clean-input:not(:placeholder-shown) + .blai-deep-clean-search-clear {
+    display: inline-flex;
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-resource-summary {

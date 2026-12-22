@@ -38,6 +38,7 @@ import {
     renderDeepCleanPreview,
     renderDeepCleanScanResult,
     showInitialSelectionError,
+    refreshDeepCleanResourceLists,
 } from './view.js';
 import { bindDeepCleanPreviewEvents } from './events/preview.js';
 import { cancelDeepCleanPreviewWarmup } from './preview.js';
@@ -76,7 +77,7 @@ const updateDeepCleanFinalSelection = (kind, value, checked) => {
     const next = checked
         ? (current.includes(value) ? current : [...current, value])
         : current.filter((item) => item !== value);
-    renderDeepCleanSelection(setDeepCleanFinalSelection(kind, next));
+    refreshDeepCleanResourceLists(setDeepCleanFinalSelection(kind, next));
 };
 
 $(document).off('click', '#blai-deep-clean-btn').on('click', '#blai-deep-clean-btn', async () => {
@@ -285,7 +286,7 @@ $(document).off('click', '[data-deep-clean-search-selection]').on('click', '[dat
     const next = action === 'select'
         ? [...selection[property], ...currentSearchKeys.filter((key) => !selection[property].includes(key))]
         : selection[property].filter((key) => !currentSearchKeys.includes(key));
-    renderDeepCleanSelection(setDeepCleanFinalSelection(kind, next));
+    refreshDeepCleanResourceLists(setDeepCleanFinalSelection(kind, next));
 });
 
 $(document).off('change', '[data-deep-clean-option]').on('change', '[data-deep-clean-option]', function() {
@@ -306,14 +307,17 @@ $(document).off('click', '[data-deep-clean-option-choice]').on('click', '[data-d
 });
 
 $(document).off('input', '[data-deep-clean-search]').on('input', '[data-deep-clean-search]', function() {
-    const searchName = String($(this).attr('data-deep-clean-search') || '');
-    const value = String($(this).val() || '');
-    renderDeepCleanSelection();
+    // 只换列表，不换输入框节点：软键盘绑在聚焦元素上，重建输入框会把它收起。
+    refreshDeepCleanResourceLists(getDeepCleanInitialSelection());
+});
+
+$(document).off('click', '[data-deep-clean-search-clear]').on('click', '[data-deep-clean-search-clear]', function() {
+    const searchName = String($(this).attr('data-deep-clean-search-clear') || '');
     const input = document.querySelector(`[data-deep-clean-search="${searchName}"]`);
-    if (input instanceof HTMLInputElement) {
-        input.focus({ preventScroll: true });
-        input.setSelectionRange(value.length, value.length);
-    }
+    if (!(input instanceof HTMLInputElement)) return;
+    input.value = '';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.focus({ preventScroll: true });
 });
 
 }
