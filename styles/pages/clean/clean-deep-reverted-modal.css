@@ -180,18 +180,17 @@
 }
 }
 
-/* 同一标题只出一张卡片：标题在卡片头，全部改写项收在卡片体内。 */
+/* 同一标题只出一张卡片：标题在卡片头，全部改写项收在卡片体内。
+   整组压平为一层底：卡片与条目都不铺背景块，靠条目分隔线分区，避免框套框。 */
 .blai-deep-clean-reverted-card {
     min-width: 0;
-    padding: var(--blai-space-12);
-    border: var(--blai-border-1) solid var(--blai-border-soft);
-    border-radius: var(--blai-radius-sm);
-    background: var(--bg-surface);
+    padding: 0;
 }
 .blai-deep-clean-reverted-card-head {
     display: flex;
     align-items: center;
     gap: var(--blai-space-6);
+    padding: var(--blai-space-10) 0 var(--blai-space-6);
     color: var(--accent-ink);
     font-size: var(--blai-fs-control-icon);
 }
@@ -212,16 +211,14 @@
     font-size: var(--blai-fs-note);
 }
 .blai-deep-clean-reverted-card-body {
-    margin-top: var(--blai-space-6);
     display: flex;
     flex-direction: column;
-    gap: var(--blai-space-6);
+    gap: 0;
 }
 .blai-deep-clean-reverted-item {
     min-width: 0;
-    padding: var(--blai-space-8) var(--blai-space-10);
-    border-radius: var(--blai-radius-sm);
-    background: var(--bg-base);
+    padding: var(--blai-space-10) 0;
+    border-top: var(--blai-border-1) solid var(--blai-border-soft);
 }
 /* 两行卡片：首行序号独留左侧，查看片段 / 取消撤回成组靠右；次行显示改写样式。 */
 .blai-deep-clean-reverted-item-head {
@@ -248,19 +245,21 @@
     font-size: var(--blai-fs-note);
     font-variant-numeric: tabular-nums;
 }
+/* 纯图标操作：28px 方形命中区，图标居中，无文案无边框、不铺常驻底色。 */
 .blai-deep-clean-reverted-view,
 .blai-deep-clean-reverted-unrevert {
     flex: 0 0 auto;
+    width: var(--blai-size-28);
+    height: var(--blai-size-28);
+    padding: 0;
     display: inline-flex;
     align-items: center;
-    gap: var(--blai-space-2);
-    min-height: var(--blai-size-28);
-    padding: 0 var(--blai-space-6);
+    justify-content: center;
     border: 0;
     border-radius: var(--blai-radius-sm);
     background: transparent;
     color: var(--text-secondary);
-    font-size: var(--blai-fs-note);
+    font-size: var(--blai-fs-control-icon);
     cursor: pointer;
 }
 @media (hover: hover) {
@@ -281,14 +280,15 @@
     overflow-wrap: anywhere;
     white-space: pre-wrap;
 }
-/* 展开片段：逐句口径，改写处带样式，前后各一句上下文用次要色，整句内联不单独成段。 */
+/* 展开片段：逐句口径，改写处带样式，前后各一句上下文用次要色，整句内联不单独成段。
+   去掉背景块，改为缩进 + 左侧强调色竖线，靠位置而非色块表达「这是上下文」。 */
 .blai-deep-clean-reverted-snippet {
     min-width: 0;
     margin-top: var(--blai-space-6);
-    padding: var(--blai-space-8) var(--blai-space-10);
-    border-radius: var(--blai-radius-sm);
-    background: var(--bg-surface);
-    color: var(--text-main);
+    margin-left: var(--blai-space-10);
+    padding-left: var(--blai-space-10);
+    border-left: var(--blai-border-2) solid var(--blai-border-highlight);
+    color: var(--text-secondary);
     font-size: var(--blai-fs-deep-preview-body);
     line-height: 1.6;
     overflow-wrap: anywhere;
