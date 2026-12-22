@@ -158,11 +158,8 @@ function renderPreviewDiffDocument(preview, reviewItem) {
     return `<div class="blai-diff-full-text blai-deep-clean-preview-diff is-snippet">${snippets.join('')}</div>`;
 }
 
-function renderPreviewDocument(preview, itemIndex, entry) {
+function renderPreviewDocumentBody(preview, itemIndex, entry) {
     const item = preview.run.contentItems[itemIndex];
-    if (preview.loadingKey === previewKey(preview.mode, itemIndex)) {
-        return '<div class="blai-deep-clean-preview-loading"><i class="blai-ico blai-ico-loader-circle blai-ico-spin" aria-hidden="true"></i><p>正在生成预览…</p></div>';
-    }
     if (!entry) {
         return '<p class="blai-deep-clean-empty">切换到「AI 预览」并点击「生成 AI 预览」。</p>';
     }
@@ -181,6 +178,19 @@ function renderPreviewDocument(preview, itemIndex, entry) {
     const reviewItem = entry.session?.reviewItems?.[0];
     if (!reviewItem) return '<p class="blai-deep-clean-empty">暂时无法生成差异预览。</p>';
     return renderPreviewDiffDocument(preview, reviewItem);
+}
+
+function renderPreviewDocument(preview, itemIndex, entry) {
+    if (preview.loadingKey === previewKey(preview.mode, itemIndex)) {
+        // 同条目重新生成 / AI 重试：保留旧正文，只在上方加轻量提示，不整块擦掉。
+        if (preview.loadingKind === 'refresh' && preview.loadingSnapshot) {
+            return `<p class="blai-deep-clean-empty">正在重新生成…</p>`
+                + renderPreviewDocumentBody(preview, itemIndex, preview.loadingSnapshot);
+        }
+        // 首次进入确实没有正文：用轻量准备提示，不再声称「正在生成」。
+        return '<div class="blai-deep-clean-preview-loading"><i class="blai-ico blai-ico-loader-circle blai-ico-spin" aria-hidden="true"></i><p>正在准备预览…</p></div>';
+    }
+    return renderPreviewDocumentBody(preview, itemIndex, entry);
 }
 
 export function renderDeepCleanPreview(preview) {
@@ -202,7 +212,8 @@ export function renderDeepCleanPreview(preview) {
     const canProgram = isProgramPreviewRelevant(preview.run, preview.currentItemIndex);
     const entry = preview.currentItemIndex === null
         ? null
-        : preview.diffCache.get(previewKey(preview.mode, preview.currentItemIndex));
+        : preview.diffCache.get(previewKey(preview.mode, preview.currentItemIndex))
+            || (preview.loadingKind === 'refresh' ? preview.loadingSnapshot : null);
     const selectedCount = preview.included.size;
     const allBlocks = entry?.session?.reviewItems?.[0]?.blocks || [];
     const changeBlockIndexes = allBlocks
@@ -333,7 +344,8 @@ export function refreshDeepCleanPreviewDocument(preview) {
     const scrollTop = pane.scrollTop;
     const entry = preview.currentItemIndex === null
         ? null
-        : preview.diffCache.get(previewKey(preview.mode, preview.currentItemIndex));
+        : preview.diffCache.get(previewKey(preview.mode, preview.currentItemIndex))
+            || (preview.loadingKind === 'refresh' ? preview.loadingSnapshot : null);
     pane.innerHTML = renderPreviewDocument(preview, preview.currentItemIndex, entry);
     pane.scrollTop = scrollTop;
     syncDeepCleanPreviewTypography();

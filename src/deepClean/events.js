@@ -40,6 +40,7 @@ import {
     showInitialSelectionError,
 } from './view.js';
 import { bindDeepCleanPreviewEvents } from './events/preview.js';
+import { cancelDeepCleanPreviewWarmup } from './preview.js';
 
 export function bindDeepCleanEvents() {
 const showReviewError = (error) => {
@@ -119,6 +120,8 @@ const confirmDiscardDeepClean = (action = 'close') => {
 
 $(document).off('click', '#blai-deep-clean-close').on('click', '#blai-deep-clean-close', async function() {
     if ($(this).hasClass('blai-deep-clean-header-icon') && !await confirmDiscardDeepClean()) return;
+    const preview = deepCleanRuntimeState.deepCleanSelection?.previewSession;
+    if (preview) cancelDeepCleanPreviewWarmup(preview);
     closeDeepCleanInitialSelection();
 });
 

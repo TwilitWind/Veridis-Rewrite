@@ -6,6 +6,7 @@ import { logger } from '../../log.js';
 import { loadDeepCleanResourceInventory } from '../inventory.js';
 import { getZhVariantCompatOptions, isZhDictionaryRuntimeReady } from '../../zh/dictionary.js';
 import { cancelDeepCleanReviewComparisons } from '../review.js';
+import { cancelDeepCleanPreviewWarmup } from '../preview.js';
 import { createDeepCleanSafeDiagnostic, recordDeepCleanFailure } from '../diagnostics.js';
 import { getSillyTavernContextSnapshot } from '../../host/context.js';
 import { readDeepCleanContentItems } from '../contentItems.js';
@@ -99,6 +100,7 @@ export function returnToDeepCleanSelection() {
     if (!selection) return null;
     deepCleanRuntimeState.deepCleanPhase = 'initial-selection';
     selection.run = null;
+    if (selection.previewSession) cancelDeepCleanPreviewWarmup(selection.previewSession);
     selection.previewSession = null;
     selection.currentReviewSession = null;
     return selection;

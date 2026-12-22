@@ -24,7 +24,11 @@ export function createDeepCleanPreviewSession(lifecycle) {
         aiCache: new Map(),
         diffCache: new Map(),
         abortController: null,
+        prewarmController: null,
+        prewarmInflight: new Map(),
         loadingKey: null,
+        loadingKind: null,
+        loadingSnapshot: null,
         renderToken: 0,
         listOpen: false,
         revealActiveRow: false,
@@ -314,4 +318,51 @@ export function cancelDeepCleanPreviewRequest(preview) {
     if (!preview.abortController) return;
     preview.abortController.abort();
     preview.abortController = null;
+}
+
+/** 后台预热 program 预览：只填 diffCache，不触碰当前条目、loading 与渲染状态。 */
+export function warmProgramPreviewEntries(preview, { signal } = {}) {
+    if (!preview || preview.prewarmController) return Promise.resolve();
+    if (!Array.isArray(preview.itemIndexes)) return Promise.resolve();
+
+    const controller = new AbortController();
+    const onExternalAbort = () => controller.abort();
+    if (signal?.aborted) controller.abort();
+    else signal?.addEventListener('abort', onExternalAbort, { once: true });
+    preview.prewarmController = controller;
+
+    // 当前条目由 loadPreviewEntry 负责，避免同一条目重复开 worker。
+    const targets = preview.itemIndexes.filter((itemIndex) =>
+        itemIndex !== preview.currentItemIndex
+        && isProgramPreviewRelevant(preview.run, itemIndex)
+        && !preview.diffCache.has(`program:${itemIndex}`));
+
+    const run = async () => {
+        try {
+            for (const itemIndex of targets) {
+                if (controller.signal.aborted) break;
+                const key = `program:${itemIndex}`;
+                if (preview.diffCache.has(key) || preview.prewarmInflight.has(key)) continue;
+                const task = ensureDeepCleanPreviewEntry(preview, itemIndex, 'program', { signal: controller.signal })
+                    .catch(() => null)
+                    .finally(() => preview.prewarmInflight.delete(key));
+                preview.prewarmInflight.set(key, task);
+                await task;
+            }
+        } finally {
+            signal?.removeEventListener('abort', onExternalAbort);
+            if (preview.prewarmController === controller) preview.prewarmController = null;
+        }
+    };
+    return run();
+}
+
+/** 离开预览 / 提交 / 关闭工作区时取消后台预热；切条目不影响它。 */
+export function cancelDeepCleanPreviewWarmup(preview) {
+    if (!preview) return;
+    if (preview.prewarmController) {
+        preview.prewarmController.abort();
+        preview.prewarmController = null;
+    }
+    preview.prewarmInflight?.clear();
 }
