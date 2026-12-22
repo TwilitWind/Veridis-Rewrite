@@ -294,21 +294,23 @@
         <div id="blai-rule-search-modal" class="blai-modal-shell blai-scope">
             <div class="blai-modal-card blai-rule-search-card">
                 <div class="blai-rule-search-header">
-                    <button id="blai-rule-search-back" type="button" class="blai-icon-btn blai-rule-search-back" title="返回搜索页上一级">
-                        <i class="blai-ico blai-ico-chevron-left"></i>
-                    </button>
-                    <div class="blai-rule-search-field">
-                        <i class="blai-ico blai-ico-search blai-rule-search-field-icon"></i>
-                        <input type="text" id="blai-rule-search-input" class="blai-input blai-rule-search-input" placeholder="搜索内容">
-                        <button id="blai-rule-search-clear" type="button" class="blai-icon-btn blai-rule-search-clear" title="清空关键词" hidden>
-                            <i class="blai-ico blai-ico-circle-x"></i>
+                    <div class="blai-rule-search-head-row">
+                        <button id="blai-rule-search-back" type="button" class="blai-icon-btn blai-rule-search-back" title="返回搜索页上一级">
+                            <i class="blai-ico blai-ico-chevron-left"></i>
                         </button>
+                        <div class="blai-rule-search-field">
+                            <i class="blai-ico blai-ico-search blai-rule-search-field-icon"></i>
+                            <input type="text" id="blai-rule-search-input" class="blai-input blai-rule-search-input" placeholder="搜索内容">
+                            <button id="blai-rule-search-clear" type="button" class="blai-icon-btn blai-rule-search-clear" title="清空关键词" hidden>
+                                <i class="blai-ico blai-ico-circle-x"></i>
+                            </button>
+                        </div>
                     </div>
-                </div>
-                <div id="blai-rule-search-scope" class="blai-rule-search-scope" role="group" aria-label="搜索范围">
-                    <button type="button" class="blai-rule-search-scope-item is-active" data-scope="all">全部</button>
-                    <button type="button" class="blai-rule-search-scope-item" data-scope="rule">规则</button>
-                    <button type="button" class="blai-rule-search-scope-item" data-scope="group">分组</button>
+                    <div id="blai-rule-search-scope" class="blai-rule-search-scope" role="group" aria-label="搜索范围">
+                        <button type="button" class="blai-rule-search-scope-item is-active" data-scope="all">全部</button>
+                        <button type="button" class="blai-rule-search-scope-item" data-scope="rule">规则</button>
+                        <button type="button" class="blai-rule-search-scope-item" data-scope="group">分组</button>
+                    </div>
                 </div>
                 <div id="blai-rule-search-body" class="blai-rule-search-body"></div>
             </div>

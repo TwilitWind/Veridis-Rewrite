@@ -513,20 +513,22 @@
     box-sizing: border-box;
 }
 
+/* 图形用 Lucide chevrons-up-down，走 CSS mask（与 .blai-ico 同源）；命中区仍是整个 16px 手柄。 */
 #blai-ai-additional-modal .blai-ai-additional-resize-handle::after {
     content: '';
     position: absolute;
-    right: 3px;
-    bottom: 3px;
-    width: 8px;
-    height: 8px;
-    border-right: var(--blai-border-2) solid var(--text-secondary);
-    border-bottom: var(--blai-border-2) solid var(--text-secondary);
+    right: 1px;
+    bottom: 1px;
+    width: 12px;
+    height: 12px;
+    background-color: var(--text-secondary);
+    -webkit-mask: var(--blai-ico-chevrons-up-down) center / contain no-repeat;
+    mask: var(--blai-ico-chevrons-up-down) center / contain no-repeat;
     opacity: .72;
 }
 
 #blai-ai-additional-modal .blai-ai-additional-resize-handle.is-resizing::after {
-    border-color: var(--accent-color);
+    background-color: var(--accent-color);
 }
 
 #blai-ai-additional-modal .blai-ai-additional-modal-actions {

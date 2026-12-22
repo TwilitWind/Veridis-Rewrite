@@ -13,7 +13,8 @@ import {
 } from '../settings/defaults.js';
 import { getAppContext } from '../host/appContext.js';
 
-export const DIFF_GAP_LABELS = ['紧凑', '标准', '宽松'];
+/* 与 diffParagraphGapOptions 逐项对应；紧凑档已删除。 */
+export const DIFF_GAP_LABELS = ['标准', '宽松'];
 
 /** 显示范围档位：净化对比与深度清理预览共用同一套文案，顺序即循环顺序。 */
 export const DIFF_VIEW_MODES = ['sentence', 'snippet', 'full'];
