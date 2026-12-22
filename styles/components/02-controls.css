@@ -266,6 +266,9 @@
 
 .blai-textarea {
     padding: var(--blai-input-pad-area);
+    /* 带拖动手柄（原生或自绘）的多行文本框统一保底高度：
+       拖到最小仍留得下手柄，不会缩成一条看不见把手的细缝。 */
+    min-height: var(--blai-size-88);
     resize: vertical;
     font-size: var(--blai-fs-sub);
     line-height: 1.5;

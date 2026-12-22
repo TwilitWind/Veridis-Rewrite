@@ -194,7 +194,7 @@ input[type="checkbox"].blai-check-native:disabled{cursor: not-allowed;opacity: .
 .blai-input,.blai-textarea{width: 100%;padding: var(--blai-input-pad-inline);border-radius: var(--blai-control-radius);border: var(--blai-field-border);background: var(--blai-field-bg);color: var(--text-main);font-size: var(--blai-fs-hero);box-sizing: border-box;outline: none;font-family: inherit}
 .blai-scope :is(input,textarea){--SmartThemeEmColor: var(--blai-input-placeholder)}
 .blai-scope :is(input,textarea)::placeholder{color: var(--blai-input-placeholder);opacity: 1}
-.blai-textarea{padding: var(--blai-input-pad-area);resize: vertical;font-size: var(--blai-fs-sub);line-height: 1.5}
+.blai-textarea{padding: var(--blai-input-pad-area);min-height: var(--blai-size-88);resize: vertical;font-size: var(--blai-fs-sub);line-height: 1.5}
 .blai-input[type='number']{appearance: textfield;-moz-appearance: textfield}
 .blai-input[type='number']::-webkit-inner-spin-button,.blai-input[type='number']::-webkit-outer-spin-button{-webkit-appearance: none;appearance: none;margin: 0}
 .blai-input.blai-invalid,.blai-textarea.blai-invalid{border-color: var(--status-danger) !important}
@@ -282,7 +282,7 @@ input[type="checkbox"].blai-check-native:disabled{cursor: not-allowed;opacity: .
 @media (hover: hover){#blai-purifier-popup .blai-icon-btn:not(.blai-ai-model-manage-delete):not(.blai-binding-history-delete):hover,.blai-modal-shell:not(#blai-rule-search-modal) .blai-icon-btn:not(.blai-subrule-pref-toggle):not(.blai-ai-model-manage-delete):not(.blai-binding-history-delete):hover{background: var(--blai-state-hover-bg) !important;color: var(--blai-state-hover-ink) !important;transform: none !important}
 #blai-purifier-popup .blai-icon-btn.blai-ai-model-manage-delete:hover,.blai-modal-shell .blai-icon-btn.blai-binding-history-delete:hover{background: var(--blai-state-hover-bg);color: var(--status-danger)}}
 #blai-purifier-popup .blai-select-box:not(.blai-ai-embedded-field),#blai-purifier-popup .blai-input:not(.blai-ai-embedded-field),.blai-modal-shell .blai-input,.blai-modal-shell .blai-textarea,.blai-modal-shell .blai-select-box{min-height: var(--blai-size-38);font-size: var(--blai-fs-body) !important;border-radius: var(--blai-control-radius) !important;border: var(--blai-field-border) !important;padding: var(--blai-input-pad-inline);background: var(--blai-field-bg) !important;color: var(--text-main);box-shadow: none}
-.blai-modal-shell .blai-textarea{padding: var(--blai-input-pad-area)}
+.blai-modal-shell .blai-textarea{min-height: var(--blai-size-88);padding: var(--blai-input-pad-area)}
 :is(.blai-modal-shell,#blai-rule-transfer-modal) :is(.blai-secondary-btn,.blai-primary-btn){min-height: var(--blai-modal-btn-height);border-radius: var(--blai-radius-sm);border: var(--blai-border-1) solid var(--border-color);background: transparent;color: var(--text-main);font-size: var(--blai-fs-control);font-weight: var(--blai-modal-btn-font-weight);box-shadow: none}
 :is(.blai-modal-shell,#blai-rule-transfer-modal) .blai-primary-btn.blai-danger-btn{border: 0;background: var(--blai-state-danger-solid-bg);color: var(--danger-contrast)}
 :is(.blai-modal-shell,#blai-rule-transfer-modal) .blai-primary-btn:not(.blai-danger-btn){background: var(--accent-color) !important;border-color: var(--blai-border-highlight) !important;color: var(--accent-contrast) !important}

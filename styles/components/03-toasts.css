@@ -130,8 +130,10 @@
     box-shadow: none;
 }
 
-/* 多行域不跟单行一起收成 0 纵向留白：附加参数、子规则等弹窗统一 area 档。 */
+/* 多行域不跟单行一起收成 0 纵向留白：附加参数、子规则等弹窗统一 area 档。
+   上面的通用字段规则把 min-height 压到单行档，这里拉回多行保底，避免拖没了手柄。 */
 .blai-modal-shell .blai-textarea {
+    min-height: var(--blai-size-88);
     padding: var(--blai-input-pad-area);
 }
 

@@ -1,4 +1,4 @@
-// 负责 Veridis 版本检查、更新对话框与更新入口；检查由用户在工具页手动触发。
+// 负责 Veridis 版本检查、更新对话框与更新入口；启动即自动检查一次，用户也可在工具页手动检查。
 import { getAppContext } from '../host/appContext.js';
 import { logger } from '../log.js';
 import { showConfirmModal, showToast } from '../ui/notifications.js';
@@ -232,8 +232,9 @@ async function fetchUpdateState() {
     return { kind, localVersion: local, remoteVersion: remote, updateNote: note, isGlobal: updateContext.isGlobal };
 }
 
-// 打开工具页时自动检查一次：失败静默（不改状态、不弹提示、不重试）。
+// 启动时自动检查一次：失败静默（不改状态、不弹提示、不重试）。
 // 成功时把结果落到 updateState 并投影，让角标与版本区反映最新判定。
+// 工具页入口仍调用本函数作为兜底；autoCheckDone 保证同一页面会话只发一次。
 export async function autoCheckForUpdates() {
     if (autoCheckDone || checkInFlight || updateInFlight) return;
     autoCheckDone = true;

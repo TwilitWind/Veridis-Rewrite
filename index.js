@@ -24,7 +24,7 @@ import { syncComposerButtonScript } from './src/aiRewrite/composerButton.js';
 import { readExtensionManifest } from './src/host/extensionManifest.js';
 import { resolveExtensionIdentity } from './src/host/extensionIdentity.js';
 import { collectInstalledEnabledExtensions, getEnabledExtensionExternalIds } from './src/feedback/payload.js';
-import { bindUpdateStatusEvents, initializeUpdateStatus, setVersionInfo } from './src/update/status.js';
+import { autoCheckForUpdates, bindUpdateStatusEvents, initializeUpdateStatus, setVersionInfo } from './src/update/status.js';
 
 const { extension_settings, getContext: getSillyTavernContext } = extensionsModule;
 const { externalId: veridisExternalId, folderName: veridisExtensionFolderName, templateDirectory } = resolveExtensionIdentity(import.meta.url);
@@ -164,9 +164,11 @@ jQuery(() => {
         performGlobalChatMaintenance();
         logger.info('[词汇映射] 启动初始化完成');
         // 版本区先无条件渲染出"检查更新"按钮，不依赖 commit 抓取。
+        // 初始化完成后立刻做一次自动检查：酒馆启动即检查，不依赖打开工具页或刷新网页。
+        // 工具页入口仍保留调用，但 autoCheckForUpdates 按会话去重，不会重复请求。
         void initializeUpdateStatus({
             isGlobal: extensionsModule.extensionTypes[veridisExternalId] === 'global',
-        });
+        }).then(() => autoCheckForUpdates());
         // commit 信息后置喂入：抓取失败或超时都不影响版本区可用。
         void captureVeridisCommit().then(setVersionInfo);
     };

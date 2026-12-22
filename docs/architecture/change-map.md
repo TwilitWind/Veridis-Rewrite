@@ -9,7 +9,7 @@
 | 加一个页面 | 模板 `section.page-panel` → `.rail` 与 `.bottom-nav` 各加按钮 → `ui/shell.js` 元数据 → 新建 `src/<page>/` |
 | 加一条设置项 | `settings/defaults.js` + `migration.js` 的 `ensureSettingsShape` + 对应页 view/events |
 | 改匹配或替换行为 | `rules/regex.js`（编译）与 `rules/engine.js`（替换）；替换文本的 `{{random::}}` 宏在 `rules/engine/randomMacro.js` 展开、`patterns.js` 的 `resolveProcessorReplacement` 三模式统一套用并透传 `streamingChoices`，匹配测试的确定性随机在 `rules/events/testPreview.js` 注入 |
-| 改匹配测试输入框高度 / resize handle | 模板 `#blai-regex-test-resize-handle` 在 `purifier-forms.html`，样式 `pages/home/home-regex-highlight.css`，拖拽 / 键盘绑定 `rules/events/testPreview.js` 的 `bindTestResizeHandle()`；命中 / 替换后两视图共用这一块 |
+| 改匹配测试输入框高度 / resize handle | 模板 `#blai-regex-test-resize-handle` 在 `purifier-forms.html`，样式 `pages/home/home-regex-highlight.css`，拖拽 / 键盘绑定 `rules/events/testPreview.js` 的 `bindTestResizeHandle()`；命中 / 替换后两视图共用这一块。所有带拖动手柄的多行文本框由 `components/02-controls.css` 的 `.blai-textarea { min-height: var(--blai-size-88) }` 统一保底，弹窗内再由 `components/03-toasts.css` 把通用单行档拉回多行档，拖到最小仍看得见手柄 |
 | 改正则报错文案 | `rules/regex.js` 的 `translateRegexError` |
 | 改 AI 改写调度 | `aiRewrite/runtime.js`；写回范围在 `matching.js`；终稿合并与 `chat/cleanse.js` 一起看 |
 | 改撤回算法 | 只改 `diff/revertMerge.js` |
@@ -20,6 +20,7 @@
 | 改改写显示粒度（整词 / 字符级） | `diff/wholeWord.js` 的 `refineProgramOperationsWithHits`（纯函数：用命中痕迹把字符级 del/ins 折叠成整词，文本与坐标同步扩展）；接入点 `diff/compare.js` 的 `renderDiffDocument`（compose 前只对 program 段折叠），命中痕迹由 `diff/events/core.js` 随 pair 传入 worker。痕迹必须在净化提交时落盘，两条入口都要记：不开 AI 走 `chat/cleanse.js`（正文替换时 `onRuleHit` 收集），开 AI 走 `aiRewrite/apply.js` 的 `applyRewritePlan`（`applyScopedCompiledReplacements` 传 `onRuleHit`，`commitRewriteText` 在刷新弹窗前 `recordRuleHitTrace`，坐标锚在 aiText / originalText）。漏记任一入口，该路径就退回字符级 diff 共享公共字（如「身躯→身体」只划「躯」写「体」）。无痕迹的 AI / 手改段保留字符级；撤回算法 `revertMerge.js` 不动——折叠后的坐标本就指向整词。一处一框在 `pickRevert.js` 的配对循环里给组内后续节点打 `blai-diff-change-paired`（`00-diff.css` 隐藏其复选框），计数按 revert-item id 去重 |
 | 改来源筛选 / 逐条定位 | `diff/state.js`（开关 / 多选 / 导航索引，会话内不持久化）+ `diff/events/interactions.js`（`syncDiffFilterState` 隐藏未选块、`navigateDiffItems` 跳转）+ `bindings.js`；块标记 `data-diff-section` 在 `compare.js`、DOM 在 `purifier-diff.html`。机制见 [mechanics.md](mechanics.md) |
 | 改净化对比渲染缓存 | `diff/renderCache.js`：按消息对象弱引用缓存 worker 的 HTML 片段，变体键是分支 + 显示档位 + 来源筛选，输入签名覆盖全部 pair；`diff/events/core.js` 唯一查缓存 / 写缓存入口，命中不进 worker、不显示「正在比较文本…」；`diff/messageMeta.js` 在清理阶段文本、清除分支记录或删除 swipe 时同步释放。缓存只存派生 HTML，不写聊天数据 |
+| 改版本检查时机 | `index.js` 在 `initializeUpdateStatus()` 完成后调用 `update/status.js` 的 `autoCheckForUpdates()`，启动即检查一次；`events.js` 的工具页入口仅兜底，`autoCheckDone` 按会话去重，失败静默且不写设置 |
 | 改改写项计数 / 来源图例 / 说明文字 | 计数 `diff/diffStats.js` 的 `collectDiffStats`（`interactions.js` 只回显）、投影 `diff/compare.js` 的 `projectDifferenceText`、非正文剔除 `text/nonBody.js` 的 `stripNonBody`、文案 / 图例 `diff/diffCopy.js` 的 `renderSourceLegend`（到 `#blai-diff-sources`，深度清理复用）；来源色 `--blai-diff-source-*`。口径见 [mechanics.md](mechanics.md) |
 | 改零命中空态文案 | `diff/emptyHint.js`（按 AI 开关与 AI 模式规则数给原因），由 `diff/events/core.js` 渲染；不要把长段说明塞回事件核心文件 |
 | 改「更多操作」菜单偏好 | `diff/preferences.js` 的 `SPECS` 加一项（取值 + read/write）→ 模板按钮加 `data-blai-pref="<键>"`；键名必须与 SPECS 一致，否则点击无效 |
