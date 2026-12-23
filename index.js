@@ -74,6 +74,26 @@ async function captureVeridisCommit() {
 
 const readHostExtensionManifest = (externalId) => readExtensionManifest(externalId, extensionsModule.getExtensionManifest);
 
+/**
+ * 深度清理写回世界书后，酒馆世界书编辑器仍持有应用前的旧对象。
+ * 仅替换 worldInfoCache 的引用会让「编辑器画面」与「缓存/扫描」分家，
+ * 导致用户基于旧画面修改时深度清理扫不到最新内容。
+ * 这里就地同步旧对象与已渲染的文本框，保持引用不变，三方内容一致。
+ */
+function setWorldInfoCacheAndSyncEditor(name, data) {
+    const previous = Map.prototype.get.call(worldInfoCache, name);
+    worldInfoCache.set(name, data);
+    if (!previous || previous === data || !previous.entries || !data?.entries) return;
+    for (const [entryKey, entry] of Object.entries(data.entries)) {
+        const live = previous.entries[entryKey];
+        if (!live || live.content === entry?.content) continue;
+        const before = live.content;
+        live.content = entry.content;
+        const textarea = document.querySelector(`#world_entry_content_${entryKey}`);
+        if (textarea && textarea.value === before) textarea.value = entry.content;
+    }
+}
+
 initAppContext({
     extension_settings,
     saveSettingsDebounced,
@@ -87,7 +107,7 @@ initAppContext({
     markWindowedChatDirtyFromIndex: scriptModule.markWindowedChatDirtyFromIndex,
     getWorldInfoState: () => world_info,
     getWorldInfoNames: () => (Array.isArray(world_names) ? [...world_names] : []),
-    setWorldInfoCache: (name, data) => worldInfoCache.set(name, data),
+    setWorldInfoCache: setWorldInfoCacheAndSyncEditor,
     getCurrentPersonaIdentity: () => user_avatar,
     veridisExternalId,
     veridisExtensionFolderName,
