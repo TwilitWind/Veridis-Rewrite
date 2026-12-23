@@ -50,11 +50,10 @@
 }
 
 .blai-scope[data-theme="light"] {
-    /* 素白：画布 #E9ECF0（L*93.3）→ 容器 #F5F6F8（L*96.9，Δ3.6）→ 输入框纯白 #FFFFFF（L*100）。
-       容器内输入框不落在画布上，若比画布还暗会被浅容器衬脏，
-       故浅色一律让输入框不比画布深；这里输入框取纯白最亮，灰留给容器与画布。 */
-    --bg-base: #E9ECF0;
-    --bg-surface: #F5F6F8;
+    /* 素白：画布 #F2F3F7（L*95.9）→ 输入框 #F8FAFC（L*98.2）→ 容器纯白 #FFFFFF（L*100），
+       与暖米同构：容器内输入框略深于容器、浅于画布，夹在两层中间，不比画布深。 */
+    --bg-base: #F2F3F7;
+    --bg-surface: #FFFFFF;
     /* 日间强调蓝降饱和：原 #2F6FED 饱和度 84% 压在白色卡片上刺眼，
        改成 62% 的柔和蓝，与灰白画布的冷暖一致。 */
     --accent-color: #4D79CB;
@@ -65,11 +64,11 @@
     /* 描边同样取中性灰：原 #E3E7EF 蓝-红差 12，压在灰白画布上会透出一层冷调，
        和「灰白」这个基调打架。改后亮度几乎不变（vs 白卡 1.24 → 1.26），只去掉色偏。 */
     --border-color: #E5E5E8;
-    /* 控件默认纯白，hover / pressed 依次降档但仍不低于画布 L*93.3，
-       任意状态都不比画布深，不混正文色，避免输入框发灰发脏。 */
-    --blai-control-bg: #FFFFFF;
-    --blai-control-bg-hover: #F1F3F5;
-    --blai-control-bg-pressed: #E9EDF1;
+    /* 控件默认 / hover / pressed 依次降档，但三档都夹在容器纯白与画布 #F2F3F7
+       之间（L*98.2 / 97.5 / 96.8 > 画布 95.9），任意状态都不比画布深。 */
+    --blai-control-bg: #F8FAFC;
+    --blai-control-bg-hover: #F6F8FA;
+    --blai-control-bg-pressed: #F4F6F9;
     --blai-input-bg: var(--blai-control-bg);
     --status-danger: #C0392B;
     --status-success: #4C8C2B;
