@@ -9,7 +9,9 @@ import { escapeHtml } from './compare.js';
 import { isRecord as isObject } from '../utils/lite.js';
 
 const traceKey = '__blai_diff_rule_trace';
-const maxTracePerBranch = 200;
+// 命中痕迹是整词显示的唯一依据；截断会让后半段消息退回字符级 diff 的「共用字」显示。
+// 1000 条覆盖超长回复，同时避免聊天持久化体积失控。
+const maxTracePerBranch = 1000;
 
 function normalizeHit(hit = {}) {
     const fingerprint = String(hit.fingerprint || '');

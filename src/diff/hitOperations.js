@@ -7,10 +7,10 @@
  *   - 公共字不再留在 equal 里，「胯骨→胯部」整段删除线 + 整段强调色替换；
  *   - 替换文本取自字符级 diff 的原文→新文坐标映射，不用 hit.replacement
  *     去正文里搜（搜索会命中别处的同名词，随机替换候选也可能与实际写入不同）；
- *   - 单条命中失效只退回该处，不会拖垮整段，其余命中仍按整词显示；
- *   - 间隙与锚点拼接后严格重建两侧文本，撤回坐标始终精确。
+ *   - 逐条锚点局部自洽校验：单条失效只把该处退回字符级 diff，绝不拖垮整段；
+ *   - 拼接后严格重建两侧文本，撤回坐标始终精确。
  *
- * 字符级 diff 只留给没有命中事件的段落：AI 改写、用户手改、旧消息、命中数超限。
+ * 字符级 diff 只留给没有命中事件的段落：AI 改写、用户手改、旧消息。
  */
 import { getTextDiffOperations } from './textDiff.js';
 
@@ -51,6 +51,51 @@ function buildOldToNewMap(oldText, newText) {
     };
 }
 
+function createOperationBuilder(oldText, newText, section) {
+    const operations = [];
+    let oldCursor = 0;
+    let newCursor = 0;
+
+    /** 把 [oldCursor, oldEnd) 与 [newCursor, newEnd) 之间的间隙交给精确字符级 diff。 */
+    const pushGap = (oldEnd, newEnd) => {
+        const gapOld = oldText.slice(oldCursor, oldEnd);
+        const gapNew = newText.slice(newCursor, newEnd);
+        let o = oldCursor;
+        let n = newCursor;
+        for (const op of getTextDiffOperations(gapOld, gapNew)) {
+            const len = op.text.length;
+            if (!len) continue;
+            if (op.type === 'equal') {
+                operations.push({ type: 'equal', text: op.text, oldStart: o, oldEnd: o + len, newStart: n, newEnd: n + len });
+                o += len; n += len;
+            } else if (op.type === 'delete') {
+                operations.push({ type: 'delete', section, text: op.text, oldStart: o, oldEnd: o + len, newStart: n, newEnd: n });
+                o += len;
+            } else {
+                operations.push({ type: 'insert', section, text: op.text, oldStart: o, oldEnd: o, newStart: n, newEnd: n + len });
+                n += len;
+            }
+        }
+        oldCursor = oldEnd;
+        newCursor = newEnd;
+    };
+
+    return {
+        operations,
+        pushGap,
+        commit: (oldEnd, newEnd) => { oldCursor = oldEnd; newCursor = newEnd; },
+        getOldCursor: () => oldCursor,
+        getNewCursor: () => newCursor,
+    };
+}
+
+function rebuildBothSides(operations) {
+    return {
+        old: operations.filter(op => op.type !== 'insert').map(op => op.text).join(''),
+        new: operations.filter(op => op.type !== 'delete').map(op => op.text).join(''),
+    };
+}
+
 /**
  * 按命中事件构造 program 段 operations。
  *
@@ -58,7 +103,7 @@ function buildOldToNewMap(oldText, newText) {
  * @param {string} proposedText program 段 newText（只用于自洽校验）
  * @param {Array} hits 命中痕迹
  * @param {string} section 来源段名
- * @returns {Array|null} operations；无有效命中或校验失败时返回 null，由调用方回退字符级 diff
+ * @returns {Array|null} operations；无有效命中或整体校验失败时返回 null，由调用方回退字符级 diff
  */
 export function buildOperationsFromHits(originalText, proposedText, hits, section = 'program') {
     const oldText = String(originalText ?? '');
@@ -83,23 +128,31 @@ export function buildOperationsFromHits(originalText, proposedText, hits, sectio
     const merged = [];
     for (const range of ranges) {
         const last = merged[merged.length - 1];
-        if (last && range.start < last.end) last.end = Math.max(last.end, range.end);
-        else merged.push({ ...range });
+        if (last && range.start < last.end) {
+            last.end = Math.max(last.end, range.end);
+            last.merged = true;
+        } else {
+            merged.push({ ...range });
+        }
     }
 
     // 逐条核对原文区间：坐标轻微漂移时按查找词就近重定位；
-    // 核对不上的命中不参与锚定，由间隙 diff 兜底，不影响其他命中。
+    // 对不上的命中直接跳过（保留字符级 diff），不硬套一个删错词的锚点。
     let cursor = 0;
     const anchors = [];
     for (const range of merged) {
         let { start, end } = range;
         let matchedText = oldText.slice(start, end);
-        if (matchedText !== range.matchedText && range.matchedText) {
+        // 合并段以整段原文为准，不拿首条命中词去核对整段；
+        // 单条命中坐标漂移时按查找词就近重定位，对不上就跳过。
+        if (!range.merged && matchedText !== range.matchedText && range.matchedText) {
             const nearby = oldText.indexOf(range.matchedText, Math.max(0, start - 8));
             if (nearby >= cursor && nearby <= start + 8) {
                 start = nearby;
                 end = nearby + range.matchedText.length;
                 matchedText = oldText.slice(start, end);
+            } else {
+                continue;
             }
         }
         if (!matchedText || start < cursor) continue;
@@ -109,60 +162,69 @@ export function buildOperationsFromHits(originalText, proposedText, hits, sectio
     if (anchors.length === 0) return null;
 
     const mapOldToNew = buildOldToNewMap(oldText, newText);
-    const operations = [];
-    let oldCursor = 0;
-    let newCursor = 0;
-    const pushGap = (oldEnd, newEnd) => {
-        const gapOld = oldText.slice(oldCursor, oldEnd);
-        const gapNew = newText.slice(newCursor, newEnd);
-        let o = oldCursor;
-        let n = newCursor;
-        for (const op of getTextDiffOperations(gapOld, gapNew)) {
-            const len = op.text.length;
-            if (!len) continue;
-            if (op.type === 'equal') {
-                operations.push({ type: 'equal', text: op.text, oldStart: o, oldEnd: o + len, newStart: n, newEnd: n + len });
-                o += len; n += len;
-            } else if (op.type === 'delete') {
-                operations.push({ type: 'delete', section, text: op.text, oldStart: o, oldEnd: o + len, newStart: n, newEnd: n });
-                o += len;
-            } else {
-                operations.push({ type: 'insert', section, text: op.text, oldStart: o, oldEnd: o, newStart: n, newEnd: n + len });
-                n += len;
-            }
-        }
-        oldCursor = oldEnd;
-        newCursor = newEnd;
-    };
+    const builder = createOperationBuilder(oldText, newText, section);
+    const { operations, pushGap, commit, getOldCursor, getNewCursor } = builder;
 
     for (const anchor of anchors) {
-        const newStart = mapOldToNew(anchor.start);
-        const newEnd = mapOldToNew(anchor.end);
-        const replacement = newText.slice(newStart, newEnd);
-        pushGap(anchor.start, newStart);
-        // del 的 new 侧零宽，ins 的 old 侧零宽；配对键 ins.oldStart === del.oldEnd 成立。
-        operations.push({
-            type: 'delete', section,
-            text: anchor.matchedText,
-            oldStart: anchor.start, oldEnd: anchor.end,
-            newStart: newCursor, newEnd: newCursor,
-        });
-        if (replacement) {
-            operations.push({
-                type: 'insert', section,
-                text: replacement,
-                oldStart: anchor.end, oldEnd: anchor.end,
-                newStart: newCursor, newEnd: newCursor + replacement.length,
+        const oldStart = getOldCursor();
+        const newStart = getNewCursor();
+        const mappedOldStart = mapOldToNew(anchor.start);
+        const mappedOldEnd = mapOldToNew(anchor.end);
+        const replacement = newText.slice(mappedOldStart, mappedOldEnd);
+
+        // 该锚点必须严格单调落在当前光标之后；否则只把这一段退回字符级，
+        // 后面的锚点仍按整词显示，不再出现「一处失效、整段退回」。
+        const usable = anchor.start >= oldStart && mappedOldStart >= newStart
+            && mappedOldEnd >= mappedOldStart && mappedOldEnd <= newText.length;
+        if (usable) {
+            const trial = [];
+            let o = oldStart;
+            let n = newStart;
+            for (const op of getTextDiffOperations(oldText.slice(oldStart, anchor.start), newText.slice(newStart, mappedOldStart))) {
+                const len = op.text.length;
+                if (!len) continue;
+                if (op.type === 'equal') {
+                    trial.push({ type: 'equal', text: op.text, oldStart: o, oldEnd: o + len, newStart: n, newEnd: n + len });
+                    o += len; n += len;
+                } else if (op.type === 'delete') {
+                    trial.push({ type: 'delete', section, text: op.text, oldStart: o, oldEnd: o + len, newStart: n, newEnd: n });
+                    o += len;
+                } else {
+                    trial.push({ type: 'insert', section, text: op.text, oldStart: o, oldEnd: o, newStart: n, newEnd: n + len });
+                    n += len;
+                }
+            }
+            // del 的 new 侧零宽，ins 的 old 侧零宽；配对键 ins.oldStart === del.oldEnd 成立。
+            trial.push({
+                type: 'delete', section,
+                text: anchor.matchedText,
+                oldStart: anchor.start, oldEnd: anchor.end,
+                newStart: n, newEnd: n,
             });
+            if (replacement) {
+                trial.push({
+                    type: 'insert', section,
+                    text: replacement,
+                    oldStart: anchor.end, oldEnd: anchor.end,
+                    newStart: n, newEnd: n + replacement.length,
+                });
+            }
+            const trialSides = rebuildBothSides(trial);
+            if (trialSides.old === oldText.slice(oldStart, anchor.end)
+                && trialSides.new === newText.slice(newStart, mappedOldEnd)) {
+                operations.push(...trial);
+                commit(anchor.end, mappedOldEnd);
+                continue;
+            }
         }
-        oldCursor = anchor.end;
-        newCursor = newEnd;
+        // 局部回退：该锚点连同间隙用字符级 diff 兜底，不影响后续锚点。
+        const fallbackNewEnd = Math.max(newStart, mappedOldEnd);
+        pushGap(anchor.end, fallbackNewEnd);
     }
     pushGap(oldText.length, newText.length);
 
-    // 自洽校验：重建出的两侧文本必须与真实 pair 完全一致，绝不把错位坐标喂给撤回。
-    const rebuiltOld = operations.filter(op => op.type !== 'insert').map(op => op.text).join('');
-    const rebuiltNew = operations.filter(op => op.type !== 'delete').map(op => op.text).join('');
-    if (rebuiltOld !== oldText || rebuiltNew !== newText) return null;
+    // 最终自洽校验：两侧重建必须与真实 pair 完全一致，绝不把错位坐标喂给撤回。
+    const sides = rebuildBothSides(operations);
+    if (sides.old !== oldText || sides.new !== newText) return null;
     return operations;
 }

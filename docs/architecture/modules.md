@@ -73,7 +73,7 @@
 | `diff/compare.js` + `background.js` + `worker.js` | 差异计算；`compareTextPairsInBackground` / `renderDiffDocumentInBackground` 可取消后台任务。片段块与全文块都写 `data-diff-section`（ai/program）供来源筛选按块隐藏；`renderFullTextDiffBlocks` 第 4 参 `section` 可选，深度清理不传则不产生该属性 |
 | `diff/tracking.js` / `retention.js` | 谁被记录、按设置裁剪历史 |
 | `rules/ruleIdentity.js` | 规则稳定身份：`computeRuleFingerprint(rule, sub)` 用「分组名+模式+查找词+替换词」算指纹（备注不纳入），`findRuleByFingerprint(rules, fp)` 精确回查。不往用户数据写 id，删改规则后指纹自然失配 |
-| `diff/ruleHitTrace.js` | 命中痕迹：净化时用 `collectRuleHits` 采集（坐标还原到原文），存 `msg.__blai_diff_rule_trace[branchKey]`（独立于 diff 阶段元数据）；`findHitsForChange` 文本为主、原文坐标为兼容兜底：先按删除/插入文本匹配，文本包含失败（公共字改写只留最小差异）时由 `belongsToChange` 以命中范围与差异片段的原文坐标重叠兜底，重叠用半开区间（`start < oldEnd && end > oldStart`）避免端点相接串入相邻规则；坐标锚定净化输入快照，手改属独立 manual 段不参与这套坐标。`renderHitCandidate` 渲染可点击候选。窗口外消息清理时同步清除 |
+| `diff/ruleHitTrace.js` | 命中痕迹：净化时用 `collectRuleHits` 采集（坐标还原到原文），存 `msg.__blai_diff_rule_trace[branchKey]`（独立于 diff 阶段元数据，单分支上限 1000 条以免长回复被截断后退回字符级显示）；`findHitsForChange` 文本为主、原文坐标为兼容兜底：先按删除/插入文本匹配，文本包含失败（公共字改写只留最小差异）时由 `belongsToChange` 以命中范围与差异片段的原文坐标重叠兜底，重叠用半开区间（`start < oldEnd && end > oldStart`）避免端点相接串入相邻规则；坐标锚定净化输入快照，手改属独立 manual 段不参与这套坐标。`renderHitCandidate` 渲染可点击候选。窗口外消息清理时同步清除 |
 | `diff/view.js` | 尾部透视按钮投影；`syncBottomDiffButtonOffset` 按 `.swipes-counter` 实测矩形反推 `right/bottom`，与分支计数同行并留 8px，兼容 99/99 |
 | `settings/defaults.js` | `diffLineHeight`（1.5 / 1.8）与 `diffParagraphGap`（4 / 8 / 12）唯一默认与归一化来源，菜单切换后写回并持久化 |
 | `dom/protection.js` | `isProtectedNode`、`isAllowedChatInputElement`：哪些节点可净化 |
