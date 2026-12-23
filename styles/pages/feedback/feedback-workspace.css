@@ -57,9 +57,9 @@
     /* 顶栏底边分隔线由 layouts/01-responsive.css 提供，此处不再声明第二条。 */
     display: grid;
     gap: 0;
-    /* 顶栏不另铺底色：落在画布底上，正文才是唯一的容器色模块。
-       选中态只靠强调色文字 + 1px 指示条，不再出现「高亮色块内边距」的观感。 */
-    background: transparent;
+    /* 与全局顶栏同色，三个标签落在吸顶顶栏内；选中只靠强调色文字 + 底线，
+       不铺点击高亮底，避免顶栏里冒出色块。 */
+    background: var(--bg-surface);
     box-shadow: none;
 }
 
@@ -126,10 +126,12 @@
     border-radius: var(--blai-radius-sm);
     background: transparent;
     color: var(--text-main);
-}@media (hover: hover) {
-
-
-#blai-feedback-workspace .blai-feedback-workspace-header button:not(.is-active):not([aria-pressed="true"]):hover {
+}
+/* 三个视图标签（[data-feedback-view]）不铺悬停/按压高亮底：顶栏内只靠
+   强调色文字 + 贴合底线的指示条表达选中，避免点击时冒出高亮色块。
+   悬停与按压底色仍留给右侧「提交反馈」入口。 */
+@media (hover: hover) {
+#blai-feedback-workspace .blai-feedback-workspace-header button:not(.is-active):not([aria-pressed="true"]):not([data-feedback-view]):hover {
     background: var(--blai-state-hover-bg);
     color: var(--blai-state-hover-ink);
 }

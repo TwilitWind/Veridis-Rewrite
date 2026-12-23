@@ -53,4 +53,4 @@
 
 ## 关联改动
 
-日志页顶栏不再另铺一层容器底色，落在画布底上，正文才是唯一的容器色模块；选中标签只留强调色文字 + 1px 指示条，消除「高亮色块内边距」的观感。相关样式在 `styles/layouts/01-responsive.css` 与 `styles/pages/feedback/feedback-workspace.css`。
+日志页三个视图标签保留在吸顶顶栏内，顶栏与全局顶栏同铺 `--bg-surface`；标签 hover / 按压都不铺高亮底，选中只留强调色文字 + 贴合顶栏底线的 1px 指示条。相关样式在 `styles/layouts/01-responsive.css` 与 `styles/pages/feedback/feedback-workspace.css`。
