@@ -7,6 +7,7 @@
 | 模块 | 关键导出 / 职责 |
 | --- | --- |
 | `host/context.js` | `getSillyTavernContextSnapshot`、`getWorldInfoNames`、`getCurrentCharacterContext`、`getCurrentChatIdentity`、`getCurrentChatCompletionPresetName`、`getDeepCleanHostOwnershipSnapshot` |
+| `index.js` | `initAppContext` 注入宿主能力；其中 `setWorldInfoCacheAndSyncEditor` 在深度清理写回世界书后同步酒馆编辑器画面与内存缓存 |
 | `host/generationLifecycle.js` | 一次生成绑定确定的聊天 / 消息对象 / 楼层 / Swipe；结构变化即终止旧任务，不迁移写回位置 |
 | `host/lifecycleEvents.js` | `initRealtimeInterceptor`：订阅酒馆事件，驱动增量净化 |
 | `host/streaming.js`、`streamingState.js` | 流式 token 的视觉投影（只改显示，不改数据） |
@@ -78,7 +79,7 @@
 | `settings/defaults.js` | `diffLineHeight`（1.5 / 1.8）与 `diffParagraphGap`（4 / 8 / 12）唯一默认与归一化来源，菜单切换后写回并持久化 |
 | `dom/protection.js` | `isProtectedNode`、`isAllowedChatInputElement`：哪些节点可净化 |
 | `dom/message.js` / `observer.js` / `streaming.js` | DOM 取节点与原子换文、观察器、流式投影 |
-| `deepClean/` | `inventory`、`contentItems`、`scan`、`programProcessing` / `aiProcessing`、`review`、`apply/`（chat / worldBook / character / persona / io 分批落盘）、`lifecycle`（`startDeepCleanRun` / `runDeepCleanScan` / `runDeepCleanApply`、冻结 `frozenRunInput`）、`view`、`events`、`diagnostics` |
+| `deepClean/` | `inventory`、`contentItems`（`readWorldBookItems` 走 `context.loadWorldInfo`）、`scan`、`programProcessing` / `aiProcessing`、`review`、`apply/`（chat / worldBook / character / persona / io 分批写回；`worldBook.js` 调 `setWorldInfoCache` 后由 `index.js` 同步编辑器画面）、`lifecycle`（`startDeepCleanRun` / `runDeepCleanScan` / `runDeepCleanApply`、冻结 `frozenRunInput`）、`view`、`events`、`diagnostics` |
 
 ## 其余
 
