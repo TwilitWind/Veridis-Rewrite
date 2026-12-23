@@ -29,7 +29,7 @@ Veridis-Rewrite/
 ├── style.css               构建产物，勿手改
 ├── src/                    业务模块
 ├── styles/                 样式唯一真源：tokens/ base/ components/ layouts/ pages/
-├── templates/          工作台 DOM 分片：purifier-shell / -page-* / -modals / -diff / -forms
+├── templates/              工作台 DOM 分片：purifier-shell / -page-* / -modals / -diff / -forms
 ├── docs/architecture/      本文件的专项文档（模块 / 机制 / 样式 / 落点）
 ├── images/
 └── vendor/                 pinyin-pro、sql.js（本地化）

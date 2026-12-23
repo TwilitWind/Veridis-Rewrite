@@ -26,7 +26,7 @@
 
 **世界书不受标签作用域约束**：`cleanse-inside`（只处理 `<content>`/`<game>` 内文本）只对聊天消息有意义；世界书条目是配置数据、没有这类包裹标签，`scan.js` 的 `scopeSettingsForDeepCleanItem` 会把它的 `scopeTags` 清空并切回 `protect`。扫描（`scan.js`）、程序改写（`programProcessing.js` 的 `getProgramScopeSettings` 与 AI 改写项）三处都要调用该辅助函数，漏一处就会出现「勾选世界书却 0 命中、完成页照样报成功」的假成功。标签边界只由 `aiRewrite/planning.js` 的 `collectScopeRanges` 扫描，规则引擎与 AI 匹配器都消费它的结果；未闭合标签统一按「从起始标签到文末都受保护」处理。
 
-**预览是扫描后的可选层**：`scan.js` 在扫描时顺手记录 `affectedItemModes`，`preview.js` 据此提供「全部 / 程序改写 / AI 改写 / 已取消」筛选与逐条导航。程序预览用同一套规则引擎计算；AI 预览按需请求并缓存 `aiCandidate`，`executeDeepCleanAiRequests` 用 `previewCache` 跳过已生成条目的重复请求，正式执行仍是「AI 写回后再跑程序改写」。取消项只写进 `lifecycle.skippedItemIndexes`，`takeNextDeepCleanBatch` 直接跳过，完成页计入「已跳过」而不是伪装成成功写入。预览列表只渲染当前窗口条目，切换条目会取消上一个预览请求。
+**预览是扫描后的可选层**：`scan.js` 在扫描时顺手记录 `affectedItemModes`，`preview.js` 据此提供「全部 / 程序改写 / AI 改写 / 已取消」筛选与逐条导航。程序预览用同一套规则引擎计算；AI 预览按需请求并缓存 `aiCandidate`，`executeDeepCleanAiRequests` 用 `previewCache` 跳过已生成条目的重复请求，正式执行仍是「AI 写回后再跑程序改写」。取消项只写进 `lifecycle.skippedItemIndexes`，`takeNextDeepCleanBatch` 直接跳过，完成页计入「已跳过」而不是伪装成成功写入。切换条目时保留旧正文并加轻量提示，后台预热请求继续复用。
 
 **预览缓存与预热**：`preview.diffCache`（`${mode}:${itemIndex}`）与 `preview.aiCache` 只随本次 preview 会话存在，退出预览、执行清理或关闭工作区即释放，不写磁盘；`warmProgramPreviewEntries()` 在后台串行预热其余 program 条目，`prewarmInflight` 复用在途 Promise，切条目只取消当前 `abortController`、不取消 `prewarmController`。三档显示范围共用同一份 blocks，切换只重绘；AI 预览仍按需生成。扫描遍历整份聊天记录，不引用 `diffTrackedMessageLimit`，因此不受「净化结果楼层数」约束。
 
@@ -67,7 +67,7 @@ const name = await showPromptModal('分组名', '', { placeholder: '分组名' }
 
 **toast 语义色**：`showToast(message, description, type)`，`type` 取 `success` / `error` / `warning` / `info`（默认 info），图标随类型切换（`blai-ico-circle-check` / `blai-ico-circle-x` / `blai-ico-triangle-alert` / `blai-ico-info`）。四种背景是 `01-palette.css` 里写死的 `--blai-toast-*-bg`（绿/红/橙/蓝实心 + 白字），**不跟随主题背景变化**，02-themes.css 不覆盖它们。这组 token 只挂在插件自有提示（`.blai-toast`、`#blai-ai-toast-container`）上，宿主 toastr 读不到。新增调用点按内容语义显式传 type，别留默认 info 造成成功/失败一个样。插件 toast 位置固定在顶部居中留白（`top: 24px`），不是贴边也不是屏幕正中。
 
-**AI 改写提示独立容器**：`notifyAiRewriteStatus` 在 `#blai-ai-toast-container` 里自建 `.blai-ai-rewrite-toast`，不碰宿主 `toastApi`。sticky、关闭/终止按钮、进度标题/正文、自动消失与悬停暂停齐备；`data-type` 决定语义色与 FA 字形图标。这样能压在透视弹窗上、顶部居中，且不动宿主和其他插件的 toastr。
+**AI 改写提示独立容器**：`notifyAiRewriteStatus` 在 `#blai-ai-toast-container` 里自建 `.blai-ai-rewrite-toast`，不碰宿主 `toastApi`。sticky、关闭/终止按钮、进度标题/正文、自动消失与悬停暂停齐备；`data-type` 决定语义色与 Lucide mask 图标。这样能压在透视弹窗上、顶部居中，且不动宿主和其他插件的 toastr。
 
 ## 浮层几何与强声明
 
