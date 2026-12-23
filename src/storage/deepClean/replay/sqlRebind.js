@@ -404,5 +404,3 @@ export function parseMetadataJson(value, fieldName) {
         throw new Error(`深度清理 数据库 SQL metadata is invalid: ${fieldName}`);
     }
 }
-
-'
