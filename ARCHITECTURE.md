@@ -24,7 +24,7 @@ SillyTavern 扩展，无打包器、无 npm 依赖。`manifest.json` 只声明�
 
 ```
 Veridis-Rewrite/
-├── manifest.json           display_name「词汇映射」/ js index.js / css style.css / version 3.6.1 / loading_order 110
+├── manifest.json           display_name「词汇映射」/ js index.js / css style.css / version 3.6.3 / loading_order 110
 ├── index.js                入口：读宿主模块 → 注入 appContext → 依次初始化
 ├── style.css               构建产物，勿手改
 ├── src/                    业务模块
@@ -72,7 +72,7 @@ jQuery(() => { createDefaultSettings → 旧命名空间导入 → legacy 拷贝
 | 业务页 | `rules` `scope` `aiRewrite` `presets` `deepClean` `feedback` `zh` `update` | 每目录一套 model / view / events |
 | 文本内核 | `rules/engine.js`、`rules/regex.js`、`text/` | 规则编译成处理器、替换、正则、句子切分、变量块剥离 |
 | 净化与差异 | `chat/`、`diff/`、`dom/` | 执行净化、写回消息、记录阶段差异、渲染透视 |
-| 集成 | `integrations/`、`shujuku/` | TauriTavern / 柏宝箱 / LoreFrame / MVU / TavernHelper、Shujuku 只读联动 |
+| 集成 | `integrations/`、`shujuku/` | TauriTavern / 柏宝箱 / LoreFrame / MVU / TavernHelper、数据库只读联动 |
 
 各目录模块的职责与关键导出见 [modules.md](docs/architecture/modules.md)。
 
@@ -83,6 +83,7 @@ jQuery(() => { createDefaultSettings → 旧命名空间导入 → legacy 拷贝
 - **宿主与数据**：宿主能力只走 `host/appContext.js` + `host/context.js` 两层；设置主键 `ultimate_purifier_ai_rewrite` 不随显示名改动。
 - **净化与撤回**：`compileProcessors` 不含 AI 规则，先 AI 后程序；撤回只看 `meta` 是否存在，手动编辑后仍可撤回。
 - **深度清理**：只处理当前角色卡的世界书与聊天记录，`is_system === true` 不跳过，运行预设由 `frozenRunInput` 冻结。
+- **缓存边界**：净化对比的渲染结果按消息弱引用缓存在内存，以输入签名与楼层数保留窗口共同失效；深度清理的预览缓存与后台预热只随本次会话存在，扫描整份聊天，不受楼层数约束。详见 [render-cache-notes.md](qa/render-cache-notes.md)。
 - **界面与浮层**：五个 page id 与两套导航按钮成对；禁用原生对话框，大弹窗必须是 body 直属；层级只走 `--blai-z-*`，portal 定位只由 `ui/popover.js` 写。
 - **净化对比顶栏**：最多三行且滑动吸顶——标题行、工具行、搜索行（仅搜索态）。搜索、撤回所选、来源筛选三者共存：搜索占吸顶第三行，撤回所选是弹窗底部固定条，筛选是浮层，互不抢位。两套定位高亮分开（改写项 `.blai-diff-nav-current` / 搜索命中 `.blai-diff-search-current`），搜索态只留命中计数。筛选的「漏斗高亮」与「浮层开合」是两件事，分别由选中分类和 `diffFilterPanelOpen` 决定。落点见 [change-map.md](docs/architecture/change-map.md)。
 - **分端布局**：手机端差异只落在 `styles/pages/99-mobile-split.css` 的 `@media (max-width: 600px)` 内，桌面关键声明由 `styles/split-layout-baseline.json` 固定；提交前跑 `mobile-layout-guard.mjs`。净化页手机标签固定两项、日志页固定四项，`matchMedia('(max-width: 600px)')` 在 `feedback/view.js` / `ui/cleanMobileTabs.js` 隔离手机页内标签与桌面覆盖层行为，互不串改。

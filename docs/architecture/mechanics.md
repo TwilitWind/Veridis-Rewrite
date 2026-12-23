@@ -28,9 +28,13 @@
 
 **预览是扫描后的可选层**：`scan.js` 在扫描时顺手记录 `affectedItemModes`，`preview.js` 据此提供「全部 / 程序改写 / AI 改写 / 已取消」筛选与逐条导航。程序预览用同一套规则引擎计算；AI 预览按需请求并缓存 `aiCandidate`，`executeDeepCleanAiRequests` 用 `previewCache` 跳过已生成条目的重复请求，正式执行仍是「AI 写回后再跑程序改写」。取消项只写进 `lifecycle.skippedItemIndexes`，`takeNextDeepCleanBatch` 直接跳过，完成页计入「已跳过」而不是伪装成成功写入。预览列表只渲染当前窗口条目，切换条目会取消上一个预览请求。
 
+**预览缓存与预热**：`preview.diffCache`（`${mode}:${itemIndex}`）与 `preview.aiCache` 只随本次 preview 会话存在，退出预览、执行清理或关闭工作区即释放，不写磁盘；`warmProgramPreviewEntries()` 在后台串行预热其余 program 条目，`prewarmInflight` 复用在途 Promise，切条目只取消当前 `abortController`、不取消 `prewarmController`。三档显示范围共用同一份 blocks，切换只重绘；AI 预览仍按需生成。扫描遍历整份聊天记录，不引用 `diffTrackedMessageLimit`，因此不受「净化结果楼层数」约束。
+
 ## 差异记录与分支
 
 每个 Swipe 分支独立一套 `__blai_diff_branch_meta`，键为 `getMessageDiffBranchKey` 结果。历史窗口只裁剪插件自己的元数据；旧记录退出保留范围后不再提供阶段对比，但撤回保护与「切回 Swipe 不重复净化」仍有效。文本比较走可取消后台任务，切换复核条目或应用前等待当前比较完成。
+
+`diff/renderCache.js` 按消息对象弱引用缓存 worker 产出的 HTML 片段，变体键为「分支 + 显示档位 + 来源筛选」，输入签名覆盖全部 pair；命中时不进 worker、不显示「正在比较文本…」。`diff/messageMeta.js` 在裁剪楼层数、清除分支记录或删除 swipe 时同步 `clearDiffRenderCache()`，所以超出「净化结果楼层数」窗口的消息不会命中旧渲染结果。缓存只存派生 HTML，不写聊天记录或设置；跨刷新可复用的是消息里的阶段记录本身。详见 [render-cache-notes.md](../../qa/render-cache-notes.md)。
 
 ## 页面与导航
 
