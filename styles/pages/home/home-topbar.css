@@ -315,14 +315,8 @@
     color: var(--blai-menu-item-ink, var(--text-secondary));
 }
 
-/* 首页分组更多菜单：图标统一 14×14、文字统一起点。
-   带文字的菜单项里 <i> 是唯一元素子节点（文字是裸文本），会被 13-icon-optics.css
-   的 button > .blai-ico:only-child 放大到动作档 16px；排序项用 span 包了文案没被放大，
-   于是前两项与后面各项图标不同宽、文字起点错位。这里钉死同一档，消除缩进差。 */
-.blai-rule-menu-item > .blai-ico:only-child {
-    width: var(--blai-size-14);
-    height: var(--blai-size-14);
-}
+/* 分组规则 / 子规则 / 偏好菜单：图标统一 14×14、文字统一起点；
+   13-icon-optics.css 已把这三类菜单项排除出 :only-child 动作档放大。 */
 
 .blai-subrule-pref-item .blai-subrule-pref-check {
     margin-left: auto;
