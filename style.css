@@ -1161,8 +1161,9 @@ body.blai-group-sort-dragging{touch-action: none;user-select: none}
 .blai-diff-empty>i:first-child{flex: 0 0 auto;color: var(--accent-ink);line-height: inherit}
 .blai-diff-inline-action{display: inline-flex;align-items: center;gap: var(--blai-space-3)}
 .blai-diff-related-mode .blai-diff-change{cursor: inherit}
-.blai-diff-related-mode .blai-diff-change-anchor{cursor: crosshair;border-radius: var(--blai-radius-4);transition: outline-color 0.15s ease,box-shadow 0.15s ease}
-.blai-diff-related-mode .blai-diff-change-anchor:is(.is-anchor-selected,:hover){outline: var(--blai-border-1) solid var(--blai-border-highlight) !important;outline-offset: var(--blai-focus-offset) !important;box-shadow: 0 0 0 var(--blai-border-1) color-mix(in srgb,var(--blai-border-highlight) 18%,transparent) !important}
+.blai-diff-related-mode .blai-diff-change-anchor{cursor: crosshair;border-radius: var(--blai-radius-4);-webkit-box-decoration-break: clone;box-decoration-break: clone;transition: box-shadow 0.15s ease}
+.blai-diff-related-mode .blai-diff-change-anchor.is-anchor-selected{outline: none;box-shadow: var(--blai-ring-inset) var(--blai-border-highlight)}
+@media (hover: hover){.blai-diff-related-mode .blai-diff-change-anchor:hover{outline: none;box-shadow: var(--blai-ring-inset) var(--blai-border-highlight)}}
 #blai-diff-related-modal{z-index: var(--blai-z-modal)}
 .blai-diff-related-card{width: min(var(--blai-size-520),94vw);max-height: min(78vh,var(--blai-size-720));padding: var(--blai-modal-pad-x);border-radius: var(--blai-radius-lg);display: flex;flex-direction: column;gap: var(--blai-space-10)}
 .blai-diff-related-modal-header{display: flex;align-items: center;justify-content: space-between;gap: var(--blai-space-10);flex-shrink: 0}
@@ -2416,9 +2417,7 @@ body.blai-group-sort-dragging{touch-action: none;user-select: none}
 :is(#blai-purifier-popup,.blai-modal-shell) button:focus-visible{outline: none !important}
 :is(#blai-purifier-popup,.blai-modal-shell) .field.blai-proxy-field:is(:focus-visible,:active,.is-active),.blai-regex-replacement-chip.is-active{border-color: var(--blai-border-highlight) !important;background-color: var(--bg-surface) !important;outline: none !important;box-shadow: var(--blai-ring-inset) var(--blai-border-highlight) !important}
 :is(#blai-purifier-popup,.blai-modal-shell) :is(input:not([type="checkbox"]):not(.blai-ai-embedded-field),textarea,select:not(.blai-ai-embedded-field)):is(:focus,:focus-visible){background-color: var(--blai-field-bg) !important;outline: none !important}
-#blai-deep-clean-workspace :is(.blai-deep-clean-preview-bar [data-deep-clean-preview-nav],.blai-deep-clean-preview-nav-strip [data-deep-clean-preview-nav],.blai-deep-clean-preview-change-nav button,.blai-deep-clean-review-navigation button){font-size: var(--blai-fs-control);line-height: 1}
-@media (hover: hover){.blai-diff-related-mode .blai-diff-change-anchor:hover{outline: none !important;box-shadow: var(--blai-ring-inset) var(--blai-border-highlight) !important}}
-.blai-diff-related-mode .blai-diff-change-anchor.is-anchor-selected{outline: none !important;box-shadow: var(--blai-ring-inset) var(--blai-border-highlight) !important}}
+#blai-deep-clean-workspace :is(.blai-deep-clean-preview-bar [data-deep-clean-preview-nav],.blai-deep-clean-preview-nav-strip [data-deep-clean-preview-nav],.blai-deep-clean-preview-change-nav button,.blai-deep-clean-review-navigation button){font-size: var(--blai-fs-control);line-height: 1}}
 @media (max-width: 600px){.blai-modal.blai-modal-shell{padding: 0;align-items: stretch;justify-content: stretch}
 .blai-modal.blai-modal-shell>.blai-modal-card{width: 100vw;max-width: 100vw;height: var(--blai-viewport-h);max-height: var(--blai-viewport-h);margin: 0;padding: max(var(--blai-space-14),env(safe-area-inset-top)) max(var(--blai-space-14),env(safe-area-inset-right)) max(var(--blai-space-14),env(safe-area-inset-bottom)) max(var(--blai-space-14),env(safe-area-inset-left));border: 0;border-radius: 0;box-sizing: border-box}
 #blai-rule-edit-modal.blai-modal-shell,#blai-subrule-edit-modal.blai-modal-shell{padding: 0;align-items: stretch;justify-content: stretch}

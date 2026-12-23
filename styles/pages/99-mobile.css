@@ -203,16 +203,6 @@
         line-height: 1;
     }
 
-    @media (hover: hover) {
-        .blai-diff-related-mode .blai-diff-change-anchor:hover {
-            outline: none !important;
-            box-shadow: var(--blai-ring-inset) var(--blai-border-highlight) !important;
-        }
-    }
-    .blai-diff-related-mode .blai-diff-change-anchor.is-anchor-selected {
-        outline: none !important;
-        box-shadow: var(--blai-ring-inset) var(--blai-border-highlight) !important;
-    }
 }
 
 /* 手机表面分区：外壳画布色、模块卡容器色；全屏弹窗按一页处理，不叠三层底。 */
