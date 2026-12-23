@@ -468,7 +468,9 @@
 
 #blai-rule-search-modal .blai-rule-search-history-chip {
     display: inline-flex;
-    align-items: center;
+    align-items: var(--blai-icon-row-align);
+    font-size: var(--blai-fs-body);
+    line-height: var(--blai-icon-row-line-height);
     max-width: 100%;
     border: var(--blai-border-1) solid var(--border-color);
     border-radius: var(--blai-radius-sm);
@@ -476,11 +478,11 @@
     overflow: hidden;
 }
 
-/* 文本与叉号都用 flex 在 28px 高度内垂直居中，图标的 inline vertical-align 不再参与，
-   避免叉号相对关键词上浮；尺寸与间距全走现有 token。 */
+/* 关键词与叉号同字号同行高，flex 交叉轴走 icon-row 令牌垂直居中，不靠基线补偿。 */
 #blai-rule-search-modal .blai-rule-search-history-item {
     display: inline-flex;
-    align-items: center;
+    align-items: var(--blai-icon-row-align);
+    line-height: var(--blai-icon-row-line-height);
     max-width: var(--blai-size-200);
     height: var(--blai-size-28);
     padding: 0 var(--blai-space-4) 0 var(--blai-space-12);
@@ -497,8 +499,9 @@
 
 #blai-rule-search-modal .blai-rule-search-history-remove {
     display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    align-items: var(--blai-icon-row-align);
+    justify-content: var(--blai-icon-row-align);
+    line-height: var(--blai-icon-row-line-height);
     width: var(--blai-size-22);
     min-width: var(--blai-size-22);
     height: var(--blai-size-28);
@@ -506,7 +509,7 @@
     border: 0;
     background: transparent;
     color: var(--text-secondary);
-    font-size: var(--blai-fs-note);
+    font-size: var(--blai-fs-body);
     cursor: pointer;
 }@media (hover: hover) {
 
