@@ -64,7 +64,8 @@
 | `diff/messageMeta.js` | `{originalMes, aiMes, programMes, reverted}` 存在 `msg.__blai_diff_branch_meta[branchKey]`；`migrateChatDiffMetadata` 处理旧字段 |
 | `diff/revertMerge.js` | `computeRevertedText(currentText, programText, originalText)`：撤回唯一入口 |
 | `diff/pickRevert.js` | 撤回所选的 DOM 采集与计算：`assignDiffRevertItemIds` 编号相邻 del/ins，并给组内后续节点打 `blai-diff-change-paired`（一处改写只显示一个复选框），`collectPickedDiffItems` 用 `Map<itemId, 节点[]>` 索引回查勾选项（避免 O(n×m)），`computePickedRevert` 换算阶段文本 |
-| `diff/hitOperations.js` | 规则改写显示纯函数 `buildOperationsFromHits(originalText, proposedText, hits, section)`：按命中事件原文坐标切 equal，命中处直接输出 `del(整段查找) + ins(整段替换)`，一处命中对应一个撤回项；重叠/链式命中合并取最终替换值。重建两侧文本与真实 pair 不一致时返回 `null`，调用方回退字符级 diff（AI / 手改段无命中，本来就走字符级） |
+| `diff/textDiff.js` | 字符级精确差异 `getTextDiffOperations` 的唯一出处（`compare.js` re-export 保持外部接口）；供差异文档与命中分段对齐共用 |
+| `diff/hitOperations.js` | 规则改写显示纯函数 `buildOperationsFromHits(originalText, proposedText, hits, section)`：以有效命中原文区间为锚，输出 `del(整段查找) + ins(该处实际写入的替换文本)`，命中间隙用字符级 diff 补齐；替换文本由字符级 diff 的原文→新文坐标映射取得（不用 `hit.replacement` 去正文搜，避免命中别处同名词或随机替换候选不一致），单条命中失效只退回该处而不拖垮整段。重建两侧文本与真实 pair 不一致时返回 `null`，调用方回退字符级 diff（AI / 手改段无命中，本来就走字符级） |
 | `diff/search.js` | 正文搜索：在改写块内增量 `mark` 命中，返回命中 mark 数组供逐条定位；`clearDiffSearchUi` 只移除 mark、不重建正文。搜索态的显隐与计数在 `diff/events/interactions.js`，两者不要混写 |
 | `diff/typography.js` | 正文字号 / 行距 / 段距三项偏好的回显与落地：从 settings 归一化后把 `--blai-diff-body-line-height` / `--blai-diff-body-paragraph-gap` 写到弹窗、`data-diff-font-size` 交给 CSS 映射到语义刻度 |
 | `diff/preferences.js` | 透视「更多操作」菜单偏好的单一入口：`SPECS`（取值序列 + read/write）+ `cycleDiffPreference(key)` 统一切换并写 settings + `syncRelatedRuleRuntime` 打开弹窗时从 settings 恢复规则定位开关。模板按钮用 `data-blai-pref`（值必须等于 SPECS 键） |
