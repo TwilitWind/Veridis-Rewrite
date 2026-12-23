@@ -49,14 +49,12 @@
     --re-pair-underline: #B9CFF5;
 }
 
-.blai-scope:is([data-theme="light"], [data-theme="warm"]) {
-    /* 日间：画布取 ayu light 外壳色 #EBEEF0（L*93.9 / h244° 冷蓝灰）。
-       容器用 Primer 冷白 #F6F8FA（L*97.5 / h256°），ΔL*≈3.6：此前纯白 #FFFFFF
-       把落差拉到 6.1，大面积暗画布衬纯白卡片触发同时对比、显脏；压半档容器后
-       回到 Primer/AntD 的主流落差，分区仍在而脏感消。容器与画布同为冷蓝相。
-       控件阶梯同步下移半档，仍夹在容器与画布之间。 */
-    --bg-base: #EBEEF0;
-    --bg-surface: #F6F8FA;
+.blai-scope[data-theme="light"] {
+    /* 素白：画布提亮到淡灰蓝 #F2F3F7（L*95.9），容器用纯白 #FFFFFF（L*100），
+       两者 ΔL*≈4.1，分区清楚而纯白不显脏；画布与容器同为冷蓝相。
+       输入框 #EDF1F5 比纯白容器暗 5.0 级，不再与容器贴平。 */
+    --bg-base: #F2F3F7;
+    --bg-surface: #FFFFFF;
     /* 日间强调蓝降饱和：原 #2F6FED 饱和度 84% 压在白色卡片上刺眼，
        改成 62% 的柔和蓝，与灰白画布的冷暖一致。 */
     --accent-color: #4D79CB;
@@ -67,11 +65,11 @@
     /* 描边同样取中性灰：原 #E3E7EF 蓝-红差 12，压在灰白画布上会透出一层冷调，
        和「灰白」这个基调打架。改后亮度几乎不变（vs 白卡 1.24 → 1.26），只去掉色偏。 */
     --border-color: #E5E5E8;
-    /* 浅色控件取 Primer 冷蓝灰，参照容器 #F6F8FA：默认/hover/pressed 依次降档，
-       色相锁 256° 与容器同源，不混正文色，避免灰扑扑。 */
-    --blai-control-bg: #F2F5F8;
-    --blai-control-bg-hover: #EDF1F5;
-    --blai-control-bg-pressed: #E8EDF2;
+    /* 浅色控件取 Primer 冷蓝灰，默认/hover/pressed 依次降档，
+       色相与画布同源，不混正文色，避免灰扑扑。 */
+    --blai-control-bg: #EDF1F5;
+    --blai-control-bg-hover: #E6ECF2;
+    --blai-control-bg-pressed: #DEE6EE;
     --blai-input-bg: var(--blai-control-bg);
     --status-danger: #C0392B;
     --status-success: #4C8C2B;
