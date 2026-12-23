@@ -476,7 +476,11 @@
     overflow: hidden;
 }
 
+/* 文本与叉号都用 flex 在 28px 高度内垂直居中，图标的 inline vertical-align 不再参与，
+   避免叉号相对关键词上浮；尺寸与间距全走现有 token。 */
 #blai-rule-search-modal .blai-rule-search-history-item {
+    display: inline-flex;
+    align-items: center;
     max-width: var(--blai-size-200);
     height: var(--blai-size-28);
     padding: 0 var(--blai-space-4) 0 var(--blai-space-12);
@@ -492,6 +496,9 @@
 }
 
 #blai-rule-search-modal .blai-rule-search-history-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     width: var(--blai-size-22);
     min-width: var(--blai-size-22);
     height: var(--blai-size-28);
