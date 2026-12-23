@@ -1,7 +1,10 @@
 import { resolveFinalProposedText } from './aiProcessing.js';
 import { buildDeepCleanProgramText } from './programProcessing.js';
+import { collectDeepCleanAiMatches } from './scan.js';
 import { compareTextPairsInBackground } from '../diff/background.js';
-import { buildOperationsFromHits } from '../diff/hitOperations.js';
+import { getTextDiffOperations } from '../diff/textDiff.js';
+import { getAiProgramFallbackReplacement } from '../aiRewrite/matching/compile.js';
+import { buildStagedOperations, normalizeRuleHits, withCoordinates } from './reviewHits.js';
 
 // 在跳转或应用之前会先等待用户待定的编辑；被取代的工作会被终止。
 const pendingEdits = new WeakMap();
@@ -168,24 +171,85 @@ function getReviewEqualBlock(session, itemIndex, blockIndex) {
 }
 
 /**
- * 程序改写段用启动时冻结的语义重放一次规则，拿真实命中直接生成整段 del + ins。
- * 随机替换的候选值可能与正文写入不同，hitOperations 的两侧文本自洽校验会挡下，
- * 返回 null 后由字符级 diff 兜底；AI 改写段没有规则命中，始终走字符级。
+ * 与 applyAiProgramFallbackMatches 同口径逐条应用 AI 规则回退，并顺带记录命中区间。
+ * 倒序且跳过重叠，命中坐标直接落在内容项原文上。
  */
-function getProgramRewriteOperations(processedRun, itemIndex, oldText, newText) {
-    if (processedRun?.input?.processingMode !== 'program') return null;
+function collectAiFallbackHits(text, matches) {
+    const sorted = [...matches]
+        .filter(match => Number.isFinite(Number(match?.start)) && Number.isFinite(Number(match?.end)) && Number(match.end) > Number(match.start))
+        .sort((a, b) => Number(b.start) - Number(a.start) || Number(b.end) - Number(a.end));
+    const appliedRanges = [];
+    let output = text;
+    const hits = [];
+    for (const match of sorted) {
+        const start = Math.max(0, Math.min(output.length, Number(match.start)));
+        const end = Math.max(start, Math.min(output.length, Number(match.end)));
+        if (appliedRanges.some(range => start < range.end && range.start < end)) continue;
+        if (output.slice(start, end) !== String(match.matchedText || '')) continue;
+        const replacement = getAiProgramFallbackReplacement(match, text);
+        output = output.slice(0, start) + replacement + output.slice(end);
+        appliedRanges.push({ start, end });
+        hits.push({ start, end, matchedText: text.slice(start, end) });
+    }
+    return { text: output, hits };
+}
+
+/**
+ * 程序改写段用启动时冻结的语义重放一次规则，拿真实命中直接生成整段 del + ins。
+ * 重放基准必须与 resolveFinalProposedText 的实际链路一致：
+ *   - program 模式 + AI 总开关开启：先应用 AI 规则程序回退，再跑程序规则；
+ *   - program-ai 模式：AI 写回的文本作为程序规则源文本。
+ * 前置阶段的命中与程序命中统一映射回内容项原文坐标；随机候选不一致或映射失败时
+ * 由 hitOperations 的两侧自洽校验挡下并返回 null，退回字符级 diff。
+ */
+export function getProgramRewriteOperations(processedRun, itemIndex, oldText, newText) {
+    const input = processedRun?.input;
+    if (input?.processingMode !== 'program' && input?.processingMode !== 'program-ai') return null;
     const item = getContentItem(processedRun, itemIndex);
     const semantics = processedRun?.scanResult?.compiledSemantics;
     if (!item || !semantics?.programProcessors) return null;
+
+    let sourceText = oldText;
+    let baseOperations = null;
+    let baseHits = [];
+
+    if (input.processingMode === 'program') {
+        if (input.processingSemantics?.aiRewriteEnabled === true) {
+            const matches = collectDeepCleanAiMatches(input, item, semantics);
+            if (matches.length > 0) {
+                const fallback = collectAiFallbackHits(oldText, matches);
+                sourceText = fallback.text;
+                baseHits = fallback.hits;
+            }
+        }
+    } else {
+        // AI 发起/响应失败的内容项不进程序改写，保持原文。
+        if (Array.isArray(processedRun.aiFailedItemIndexes) && processedRun.aiFailedItemIndexes.includes(itemIndex)) return null;
+        const aiResult = processedRun.aiProposedResults?.find(entry => entry?.itemIndex === itemIndex);
+        const aiSource = aiResult ? String(aiResult.aiCandidate ?? '') : oldText;
+        if (aiSource !== oldText) {
+            sourceText = aiSource;
+            // AI 自由改写没有查找词，保留字符级；只把其 equal 段用作程序命中的坐标桥。
+            baseOperations = withCoordinates(getTextDiffOperations(oldText, aiSource));
+        }
+    }
+
     const hits = [];
     try {
-        buildDeepCleanProgramText(processedRun.input, item, semantics, oldText, {
+        buildDeepCleanProgramText(input, item, semantics, sourceText, {
             onRuleHit: (hit) => hits.push(hit),
         });
     } catch {
         return null;
     }
-    return buildOperationsFromHits(oldText, newText, hits, 'program');
+    return buildStagedOperations({
+        baseText: oldText,
+        sourceText,
+        finalText: newText,
+        baseHits,
+        baseOperations,
+        programHits: normalizeRuleHits(hits, sourceText),
+    });
 }
 
 export async function createDeepCleanReviewSession(processedRun, itemIndexes = null, { signal } = {}) {

@@ -9,6 +9,8 @@ import assert from 'node:assert/strict';
 import { buildOperationsFromHits } from '../src/diff/hitOperations.js';
 import { renderDiffDocument } from '../src/diff/compare.js';
 import { applyCompiledReplacementsWithTrackedRanges } from '../src/rules/engine/replace.js';
+import { compileAiMatchers } from '../src/aiRewrite/matching.js';
+import { getProgramRewriteOperations } from '../src/deepClean/review.js';
 
 const hit = (matchedText, start, replacement, originalEnd = start + matchedText.length, scopeStart = 0) => ({
     matchedText, start, replacement, originalEnd, scopeStart,
@@ -224,4 +226,65 @@ test('旧痕迹合并命中坐标漂移：相邻「一下」不落删除段', ()
     assert.ok(ops.some(op => op.type === 'equal' && op.text === '耸动了一下'), '「耸动了一下」必须保留为 equal');
     assert.ok(!ops.some(op => op.type === 'delete' && op.text.includes('一下')), '「一下」不能落在删除段');
     assertWholePair(ops, '，嘴角勾起一抹饶有兴致的弧度', null, '旧痕迹漂移');
+});
+
+const programProcessors = [
+    { kind: 'regex', regex: /背脊/g, replacements: ['后背'], source: { fingerprint: 'p1' } },
+];
+const aiRules = [{
+    name: 'AI 组',
+    subRules: [{ rewriteMode: 'ai', mode: 'text', targets: ['胯骨'], replacements: ['胯部'] }],
+}];
+const aiMatchers = compileAiMatchers({ rules: aiRules }, { useZhVariantCompat: false });
+
+test('深度清理 program + AI 回退：回退与程序命中都整词，不共用「背」字', () => {
+    const oldText = '他背脊发凉，胯骨也疼。';
+    const finalText = '他后背发凉，胯部也疼。';
+    const run = {
+        input: {
+            processingMode: 'program',
+            preset: aiRules,
+            processingSemantics: { aiRewriteEnabled: true, aiProtectXmlComments: false },
+        },
+        contentItems: [{ originalText: oldText, programEligible: true }],
+        scanResult: { compiledSemantics: { programProcessors, aiMatchers } },
+    };
+    const ops = getProgramRewriteOperations(run, 0, oldText, finalText);
+    assertInvariants(ops, oldText, finalText, '深度清理 AI 回退');
+    assertWholePair(ops, '背脊', '后背', '深度清理 AI 回退');
+    assertWholePair(ops, '胯骨', '胯部', '深度清理 AI 回退');
+});
+
+test('深度清理 program-ai：AI 写回后程序命中整词，AI 改写段保持字符级', () => {
+    const oldText = '他背脊发凉，神情冷漠。';
+    const aiCandidate = '他背脊微颤，神情淡漠。';
+    const finalText = '他后背微颤，神情淡漠。';
+    const run = {
+        input: {
+            processingMode: 'program-ai',
+            processingSemantics: { aiRewriteEnabled: true, aiProtectXmlComments: false },
+        },
+        contentItems: [{ originalText: oldText, programEligible: true, aiEligible: true }],
+        scanResult: { compiledSemantics: { programProcessors, aiMatchers: [] } },
+        aiProposedResults: [{ itemIndex: 0, aiCandidate }],
+    };
+    const ops = getProgramRewriteOperations(run, 0, oldText, finalText);
+    assertInvariants(ops, oldText, finalText, '深度清理 program-ai');
+    assertWholePair(ops, '背脊', '后背', '深度清理 program-ai');
+});
+
+test('深度清理 program-ai：程序命中落在 AI 改写区间内时安全回退，不误配原文', () => {
+    const oldText = '他背脊发凉，神情冷漠。';
+    const aiCandidate = '他脊背微颤，神情淡漠。';
+    const finalText = '他后背微颤，神情淡漠。';
+    const run = {
+        input: {
+            processingMode: 'program-ai',
+            processingSemantics: { aiRewriteEnabled: true, aiProtectXmlComments: false },
+        },
+        contentItems: [{ originalText: oldText, programEligible: true, aiEligible: true }],
+        scanResult: { compiledSemantics: { programProcessors, aiMatchers: [] } },
+        aiProposedResults: [{ itemIndex: 0, aiCandidate }],
+    };
+    assert.equal(getProgramRewriteOperations(run, 0, oldText, finalText), null);
 });
