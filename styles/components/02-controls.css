@@ -588,7 +588,7 @@
 }
 /* 点击反馈：主按钮同色加深，不落入通用中性 active。 */
 .blai-primary-btn:not(.blai-danger-btn):active {
-    background: var(--blai-state-primary-active-bg) !important;
+    background: var(--blai-active-bg, var(--blai-state-primary-active-bg)) !important;
 }
 
 .blai-primary-btn:disabled, .blai-primary-btn.blai-is-disabled {
@@ -680,7 +680,7 @@
 }
 /* 危险实心按钮点击：同色加深，双端生效；不放在 hover 查询里。 */
 .blai-plugin-dialog button.blai-danger-btn:active {
-    background: var(--blai-state-danger-solid-active-bg) !important;
+    background: var(--blai-active-bg, var(--blai-state-danger-solid-active-bg)) !important;
     border: 0;
     color: var(--danger-contrast);
 }

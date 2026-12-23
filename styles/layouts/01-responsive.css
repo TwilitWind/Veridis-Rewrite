@@ -199,8 +199,10 @@
     box-shadow: none;
 }
 
+/* 顶栏不另铺底色：落在画布底上，正文才是唯一的容器色模块；
+   选中标签只靠强调色文字 + 1px 指示条，不再形成「高亮色块内边距」的观感。 */
 #blai-purifier-popup .blai-feedback-page .blai-feedback-workspace-header {
-    background: var(--bg-surface);
+    background: transparent;
 }
 
 #blai-purifier-popup .blai-feedback-page .blai-feedback-workspace-content {

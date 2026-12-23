@@ -64,14 +64,14 @@
 .blai-ai-toast-stop:not(:disabled):active,
 #blai-mini-ball:not(:disabled):active,
 .blai-mode-sheet-option:not(.is-active):not(:disabled):active {
-    background-color: var(--blai-state-active-bg) !important;
+    background-color: var(--blai-active-bg, var(--blai-state-active-bg)) !important;
 }
 
 /* 只有红底文字主按钮（确认框「删除」、批量删除）按下同色加深。
    搜索历史「全部清除」是无背景红字入口，单独在 home-topbar.css 处理，不铺红底。 */
 :is(#blai-purifier-popup, .blai-modal-shell)
     .blai-home-danger-action:not(:disabled):active {
-    background-color: var(--blai-state-danger-solid-active-bg) !important;
+    background-color: var(--blai-active-bg, var(--blai-state-danger-solid-active-bg)) !important;
     color: var(--danger-contrast);
 }
 
@@ -80,14 +80,14 @@
    分段选择器 .blai-subrule-rewrite-option 也不参与：选中态由滑块表达，按压不铺高亮底。 */
 :is(#blai-purifier-popup, .blai-modal-shell, #blai-diff-modal, #blai-tour-layer, .blai-portal-menu, .blai-native-select-menu)
     :is([aria-pressed="true"], .is-active, [aria-selected="true"]):not([class*="switch"]):not(.blai-subrule-rewrite-option):not(.nav-item):not([data-feedback-view]):not([data-feedback-mobile-view]):not(:disabled):active {
-    background-color: var(--blai-state-selected-active-bg) !important;
+    background-color: var(--blai-active-bg, var(--blai-state-selected-active-bg)) !important;
 }
 
 /* 字段内图标空间不足：按下用 focus fill 给局部反馈，不铺中性块。
    连接配置右侧六个图标已统一走中性反馈，排除在外；自绘下拉触发器属于“展开选择”控件，
    不加悬停/点击底色，菜单展开本身就是反馈。 */
 #blai-purifier-popup :is(.blai-ai-compound-control .blai-ai-icon-button, .blai-ai-key-control .blai-ai-embedded-button):not(:disabled):not(.blai-ai-connection-icon):active {
-    background-color: var(--blai-state-selected-bg) !important;
+    background-color: var(--blai-active-bg, var(--blai-state-selected-bg)) !important;
 }
 
 /* 导览层按钮不挂在 #blai-purifier-popup 下，单独接同一组状态令牌。 */

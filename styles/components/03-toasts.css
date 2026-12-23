@@ -167,7 +167,7 @@
 }
 /* 主按钮点击：同色加深，双端生效；不放在 hover 查询里。 */
 :is(.blai-modal-shell, #blai-rule-transfer-modal) .blai-primary-btn:not(.blai-danger-btn):active {
-    background: var(--blai-state-primary-active-bg) !important;
+    background: var(--blai-active-bg, var(--blai-state-primary-active-bg)) !important;
 }
 
 #blai-risk-confirm-modal .blai-risk-confirm-card, #blai-risk-info-modal .blai-risk-info-card {

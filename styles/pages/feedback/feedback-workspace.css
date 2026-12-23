@@ -57,7 +57,9 @@
     /* 顶栏底边分隔线由 layouts/01-responsive.css 提供，此处不再声明第二条。 */
     display: grid;
     gap: 0;
-    background: var(--bg-surface);
+    /* 顶栏不另铺底色：落在画布底上，正文才是唯一的容器色模块。
+       选中态只靠强调色文字 + 1px 指示条，不再出现「高亮色块内边距」的观感。 */
+    background: transparent;
     box-shadow: none;
 }
 
