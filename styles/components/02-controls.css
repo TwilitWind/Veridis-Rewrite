@@ -292,8 +292,10 @@
    不再需要单独把 border 锁回字段边界——那条会连颜色一起覆盖掉高亮色。
    宿主 textarea:focus 临时长出边框的问题由主规则的 border-color !important 压制。 */
 
+/* 校验失败默认红边；个别字段（如编辑规则弹窗的语法报错）可用 --blai-invalid-border
+   改回主题强调色，保留错误文案但不改输入框高亮色。 */
 .blai-input.blai-invalid, .blai-textarea.blai-invalid {
-    border-color: var(--status-danger) !important;
+    border-color: var(--blai-invalid-border, var(--status-danger)) !important;
 }
 
 .blai-field-error {

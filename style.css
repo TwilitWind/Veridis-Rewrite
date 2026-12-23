@@ -198,7 +198,7 @@ input[type="checkbox"].blai-check-native:disabled{cursor: not-allowed;opacity: .
 .blai-textarea{padding: var(--blai-input-pad-area);min-height: var(--blai-size-88);resize: vertical;font-size: var(--blai-fs-sub);line-height: 1.5}
 .blai-input[type='number']{appearance: textfield;-moz-appearance: textfield}
 .blai-input[type='number']::-webkit-inner-spin-button,.blai-input[type='number']::-webkit-outer-spin-button{-webkit-appearance: none;appearance: none;margin: 0}
-.blai-input.blai-invalid,.blai-textarea.blai-invalid{border-color: var(--status-danger) !important}
+.blai-input.blai-invalid,.blai-textarea.blai-invalid{border-color: var(--blai-invalid-border,var(--status-danger)) !important}
 .blai-field-error{display: none;margin-top: var(--blai-space-6);font-size: var(--blai-fs-body);line-height: 1.45;color: var(--status-danger)}
 .blai-field-error.is-visible{display: block}
 .blai-icon-btn{padding: 0 var(--blai-space-10);min-height: var(--blai-size-30);min-width: var(--blai-size-30);font-size: var(--blai-fs-body);line-height: 1;border-radius: var(--blai-radius-sm);background: transparent;border: none;box-shadow: none;cursor: pointer;color: var(--text-main)}
@@ -2483,4 +2483,5 @@ body.blai-group-sort-dragging{touch-action: none;user-select: none}
 #blai-purifier-popup :is(input:not([type=checkbox]):not([type=radio]):not(.blai-ai-embedded-field):not(.blai-invalid):not(.blai-home-preset-select),textarea:not(.blai-invalid),select:not(.blai-ai-embedded-field):not(.blai-invalid)):focus,.blai-modal-shell :is(input:not([type=checkbox]):not([type=radio]):not(.blai-ai-embedded-field):not(.blai-invalid):not(.blai-home-preset-select),textarea:not(.blai-invalid),select:not(.blai-ai-embedded-field):not(.blai-invalid)):focus,.blai-plugin-dialog-input:focus{border-color: var(--blai-field-focus-border) !important}
 #blai-purifier-popup.blai-app-shell .blai-ai-key-control>.blai-input:focus{border-color: var(--blai-field-focus-border) !important}
 #blai-purifier-popup .blai-home-preset-select:focus-visible{--blai-field-border-color: var(--blai-field-focus-border)}
+#blai-subrule-edit-modal .blai-invalid{--blai-field-border-color: var(--blai-field-focus-border);--blai-invalid-border: var(--blai-field-focus-border)}
 /*# sourceMappingURL=style.css.map */
