@@ -29,3 +29,15 @@ button > .blai-ico:only-child {
     height: var(--blai-icon-fs-action);
     font-size: var(--blai-icon-fs-action);
 }
+
+/* 弹窗标题左侧返回箭头归导航强调档：按钮的 font-size 管不到 mask 图标尺寸，
+   这里按角色覆盖上面的通用动作档，让四处返回箭头真正放大到 18px。 */
+:is(
+    #blai-modal-sub-back,
+    #blai-rule-search-back,
+    .blai-deep-clean-header-back .blai-deep-clean-header-icon,
+    .blai-deep-clean-reverted-back
+) > .blai-ico {
+    width: var(--blai-icon-fs-emphasis);
+    height: var(--blai-icon-fs-emphasis);
+}

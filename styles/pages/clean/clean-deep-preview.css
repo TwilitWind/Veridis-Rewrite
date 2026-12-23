@@ -141,7 +141,7 @@
     align-items: center;
     gap: var(--blai-space-4);
     min-height: var(--blai-size-28);
-    padding: 0 var(--blai-space-8);
+    padding: var(--blai-topbar-trigger-pad);
     border: 0;
     border-radius: var(--blai-radius-sm);
     background: transparent;

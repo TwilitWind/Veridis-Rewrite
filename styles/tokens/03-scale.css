@@ -418,6 +418,9 @@
   --blai-head-inner-gap: var(--blai-space-10);
   --blai-modal-head-control-gap: var(--blai-space-4);
   --blai-modal-head-toolbar-gap: var(--blai-space-8);
+  /* 顶栏「图标 + 文字」筛选/下拉触发器的高亮背景内边距：hover 与手机端按压脉冲
+     共用这一档，避免高亮色紧贴文字与图标；纯图标方按钮靠自身尺寸 token 定热区。 */
+  --blai-topbar-trigger-pad: 0 var(--blai-space-8);
 
   /* 开关与同排文字/图标之间的横向间距：全站只有一个值，避免各行疏密不一。 */
   --blai-switch-gap: var(--blai-space-8);

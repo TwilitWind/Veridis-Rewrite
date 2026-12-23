@@ -80,6 +80,7 @@
     gap: var(--blai-space-10);
 }
 
+/* 弹窗顶栏左侧返回箭头：与其余三处同走导航强调档 + icon-row 对齐 token。 */
 .blai-rule-search-back {
     flex: 0 0 var(--blai-size-34);
     min-width: var(--blai-size-34);
@@ -87,7 +88,11 @@
     min-height: var(--blai-size-34);
     height: var(--blai-size-34);
     padding: 0;
+    display: inline-grid;
+    place-items: var(--blai-icon-row-align) var(--blai-icon-row-align);
     color: var(--text-main);
+    font-size: var(--blai-icon-fs-emphasis);
+    line-height: var(--blai-icon-row-line-height);
 }
 
 .blai-rule-search-field {
