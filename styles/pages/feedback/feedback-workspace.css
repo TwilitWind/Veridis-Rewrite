@@ -146,7 +146,10 @@
     display: flex;
     align-items: flex-end;
     gap: var(--blai-space-2);
-    overflow-x: auto;
+    /* 用 clip 而非 auto：auto 会把 overflow-y 一并变成 auto，裁掉压在顶栏底线上的
+       指示条伪元素；clip 不裁纵向溢出，标签行也无需横向滚动。 */
+    overflow-x: clip;
+    overflow-y: visible;
     scrollbar-width: none;
 }
 
@@ -204,7 +207,7 @@
     font-weight: var(--blai-weight-medium);
 }
 
-/* 1px 指示条压在页内顶栏那条唯一分隔线上，高亮描边双端统一 1px。 */
+/* 1px 强调色指示条压在页内顶栏那条唯一分隔线上，高亮描边双端统一 1px。 */
 #blai-feedback-workspace .blai-feedback-workspace-nav button.is-active > span::after {
     content: "";
     position: absolute;
