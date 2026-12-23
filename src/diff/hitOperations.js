@@ -130,32 +130,35 @@ export function buildOperationsFromHits(originalText, proposedText, hits, sectio
         const last = merged[merged.length - 1];
         if (last && range.start < last.end) {
             last.end = Math.max(last.end, range.end);
-            last.merged = true;
+            last.members.push(range);
         } else {
-            merged.push({ ...range });
+            merged.push({ ...range, members: [range] });
         }
     }
 
-    // 逐条核对原文区间：坐标轻微漂移时按查找词就近重定位；
-    // 对不上的命中直接跳过（保留字符级 diff），不硬套一个删错词的锚点。
+    // 逐条核对原文区间：坐标轻微漂移时按整段内最长的查找词就近重定位整簇；
+    // 合并段也必须核对成员查找词，绝不把「一下」这类漂移前的相邻正文误算进删除线。
     let cursor = 0;
     const anchors = [];
     for (const range of merged) {
-        let { start, end } = range;
-        let matchedText = oldText.slice(start, end);
-        // 合并段以整段原文为准，不拿首条命中词去核对整段；
-        // 单条命中坐标漂移时按查找词就近重定位，对不上就跳过。
-        if (!range.merged && matchedText !== range.matchedText && range.matchedText) {
-            const nearby = oldText.indexOf(range.matchedText, Math.max(0, start - 8));
-            if (nearby >= cursor && nearby <= start + 8) {
-                start = nearby;
-                end = nearby + range.matchedText.length;
-                matchedText = oldText.slice(start, end);
-            } else {
-                continue;
-            }
+        const leader = range.members.reduce((best, item) =>
+            item.matchedText.length > best.matchedText.length ? item : best, range.members[0]);
+        if (!leader.matchedText) continue;
+        const leaderOffset = leader.start - range.start;
+        const expected = range.start + leaderOffset;
+        const nearby = oldText.indexOf(leader.matchedText, Math.max(0, expected - 8));
+        if (nearby < 0 || nearby > expected + 8 || nearby - leaderOffset < cursor) continue;
+        const shift = nearby - expected;
+        const start = range.start + shift;
+        const end = range.end + shift;
+        if (start < cursor || end > oldText.length) continue;
+        const matchedText = oldText.slice(start, end);
+        if (!matchedText) continue;
+        if (range.members.length === 1) {
+            if (matchedText !== leader.matchedText) continue;
+        } else if (!range.members.every((item) => matchedText.includes(item.matchedText))) {
+            continue;
         }
-        if (!matchedText || start < cursor) continue;
         anchors.push({ start, end, matchedText });
         cursor = end;
     }

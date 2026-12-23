@@ -8,6 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildOperationsFromHits } from '../src/diff/hitOperations.js';
 import { renderDiffDocument } from '../src/diff/compare.js';
+import { applyCompiledReplacementsWithTrackedRanges } from '../src/rules/engine/replace.js';
 
 const hit = (matchedText, start, replacement, originalEnd = start + matchedText.length, scopeStart = 0) => ({
     matchedText, start, replacement, originalEnd, scopeStart,
@@ -177,4 +178,50 @@ test('随机组合不变量：永不产生错位或破损的撤回坐标', () =>
         checked++;
     }
     assert.equal(checked, 120);
+});
+
+test('链式删除命中：多处理器坐标锚定原文，不误删「耸动了一下」的「一下」', () => {
+    const oldText = '鼻翼微微耸动了一下，嘴角勾起一抹饶有兴致的弧度';
+    const hits = [];
+    const processors = [
+        { kind: 'regex', regex: /微微/g, replacements: [''], source: { fingerprint: 'p1' } },
+        { kind: 'regex', regex: /一抹/g, replacements: [''], source: { fingerprint: 'p2' } },
+        { kind: 'regex', regex: /，嘴角勾起饶有兴致的弧度/g, replacements: [''], source: { fingerprint: 'p3' } },
+    ];
+    const result = applyCompiledReplacementsWithTrackedRanges(oldText, processors, [], {
+        onRuleHit: (hitEvent) => hits.push(hitEvent),
+    });
+    assert.equal(result.text, '鼻翼耸动了一下');
+    const mapped = hits.map(h => ({
+        matchedText: h.matchedText,
+        start: h.originalStart,
+        originalEnd: h.originalEnd,
+        replacement: h.replacement,
+    }));
+    assert.equal(oldText.slice(mapped[0].start, mapped[0].originalEnd), '微微');
+    assert.equal(oldText.slice(mapped[1].start, mapped[1].originalEnd), '一抹');
+    assert.equal(oldText.slice(mapped[2].start, mapped[2].originalEnd), '，嘴角勾起一抹饶有兴致的弧度');
+    const ops = build(oldText, result.text, mapped);
+    assertInvariants(ops, oldText, result.text, '链式删除');
+    assert.ok(ops.some(op => op.type === 'equal' && op.text === '耸动了一下'), '「耸动了一下」必须保留为 equal');
+    assertWholePair(ops, '，嘴角勾起一抹饶有兴致的弧度', null, '链式删除');
+});
+
+test('旧痕迹合并命中坐标漂移：相邻「一下」不落删除段', () => {
+    const prefix = '前缀一二三四五六七八九十';
+    const body = '鼻翼微微耸动了一下，嘴角勾起一抹饶有兴致的弧度：';
+    const oldText = prefix + body;
+    const newText = prefix + '鼻翼耸动了一下：';
+    const at = (word) => body.indexOf(word);
+    // 旧版痕迹把「一抹」「，嘴角勾起…」错记成提前 2 字，并与前一处正文重叠。
+    const hits = [
+        hit('微微', at('微微'), '', at('微微') + 2, 10),
+        hit('一抹', at('一抹') - 2, '', at('一抹'), 10),
+        hit('，嘴角勾起饶有兴致的弧度', at('，嘴角勾起') - 2, '', at('，嘴角勾起') + 10, 10),
+    ];
+    const ops = build(oldText, newText, hits);
+    assertInvariants(ops, oldText, newText, '旧痕迹漂移');
+    assert.ok(ops.some(op => op.type === 'equal' && op.text === '耸动了一下'), '「耸动了一下」必须保留为 equal');
+    assert.ok(!ops.some(op => op.type === 'delete' && op.text.includes('一下')), '「一下」不能落在删除段');
+    assertWholePair(ops, '，嘴角勾起一抹饶有兴致的弧度', null, '旧痕迹漂移');
 });
