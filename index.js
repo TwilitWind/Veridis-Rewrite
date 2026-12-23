@@ -2,7 +2,7 @@ import * as extensionsModule from "../../../extensions.js";
 import * as scriptModule from "../../../../script.js";
 import { saveSettingsDebounced, eventSource, event_types, chat } from "../../../../script.js";
 import { user_avatar } from "../../../personas.js";
-import { world_info, worldInfoCache, world_names } from "../../../world-info.js";
+import { world_info, worldInfoCache, world_names, showWorldEditor } from "../../../world-info.js";
 import { applyStreamFadeIn } from "../../../util/stream-fadein.js";
 
 import { extensionName } from './src/settings/defaults.js';
@@ -84,13 +84,22 @@ function setWorldInfoCacheAndSyncEditor(name, data) {
     const previous = Map.prototype.get.call(worldInfoCache, name);
     worldInfoCache.set(name, data);
     if (!previous || previous === data || !previous.entries || !data?.entries) return;
+    let changed = false;
     for (const [entryKey, entry] of Object.entries(data.entries)) {
         const live = previous.entries[entryKey];
         if (!live || live.content === entry?.content) continue;
+        changed = true;
         const before = live.content;
         live.content = entry.content;
         const textarea = document.querySelector(`#world_entry_content_${entryKey}`);
         if (textarea && textarea.value === before) textarea.value = entry.content;
+    }
+    // 兜底：编辑器正打开时，用酒馆官方入口重绘，确保画面与缓存一致
+    if (changed) {
+        const popup = document.querySelector('#WorldInfo');
+        if (popup && (popup.offsetWidth || popup.offsetHeight)) {
+            Promise.resolve(showWorldEditor(name)).catch(() => {});
+        }
     }
 }
 
