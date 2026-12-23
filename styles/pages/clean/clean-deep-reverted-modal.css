@@ -68,7 +68,7 @@
     box-sizing: border-box;
 }
 
-/* 顶栏与深度清理工作区同构：标题在左、叉号在右，容器色包裹。 */
+/* 顶栏与弹窗容器同底色，只留一条底部分隔线；标题在左、叉号在右。 */
 #blai-deep-clean-reverted-modal .blai-deep-clean-reverted-header {
     min-height: var(--blai-size-58);
     padding: var(--blai-space-12) var(--blai-space-24);
@@ -77,7 +77,7 @@
     justify-content: flex-start;
     gap: var(--blai-space-10);
     border-bottom: var(--blai-border-1) solid var(--border-color);
-    background: var(--bg-surface);
+    background: var(--bg-base);
 }
 #blai-deep-clean-reverted-modal .blai-deep-clean-reverted-close {
     margin-left: auto;

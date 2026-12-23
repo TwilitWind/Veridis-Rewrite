@@ -70,7 +70,7 @@ export function openDeepCleanRevertedModal(entries, onUnrevert, onCloseAll) {
                 <div class="blai-deep-clean-reverted-original">${entry.rewriteHtml || '（空）'}</div>
                 <span class="blai-deep-clean-reverted-actions">
                     <button type="button" class="blai-deep-clean-reverted-view" aria-expanded="false" aria-label="查看原文片段" title="查看该条所在的原文片段"><i class="blai-ico blai-ico-eye" aria-hidden="true"></i></button>
-                    <button type="button" class="blai-deep-clean-reverted-unrevert" aria-label="取消撤回，恢复该条改写" title="取消撤回，恢复该条改写"><i class="blai-ico blai-ico-rotate-ccw" aria-hidden="true"></i></button>
+                    <button type="button" class="blai-deep-clean-reverted-unrevert" aria-label="取消撤回，恢复该条改写" title="取消撤回，恢复该条改写"><i class="blai-ico blai-ico-x" aria-hidden="true"></i></button>
                 </span>
             </div>`);
             $item.append(`<div class="blai-deep-clean-reverted-snippet" hidden>${entry.snippetHtml || '（无上下文）'}</div>`);

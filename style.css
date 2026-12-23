@@ -1728,7 +1728,7 @@ body.blai-group-sort-dragging{touch-action: none;user-select: none}
 #blai-deep-clean-reverted-modal.blai-modal-shell{padding: 0;background: var(--bg-base);backdrop-filter: none;-webkit-backdrop-filter: none}
 #blai-deep-clean-reverted-modal.blai-is-open{display: grid}
 #blai-deep-clean-reverted-modal *,#blai-deep-clean-reverted-modal *::before,#blai-deep-clean-reverted-modal *::after{box-sizing: border-box}
-#blai-deep-clean-reverted-modal .blai-deep-clean-reverted-header{min-height: var(--blai-size-58);padding: var(--blai-space-12) var(--blai-space-24);display: flex;align-items: center;justify-content: flex-start;gap: var(--blai-space-10);border-bottom: var(--blai-border-1) solid var(--border-color);background: var(--bg-surface)}
+#blai-deep-clean-reverted-modal .blai-deep-clean-reverted-header{min-height: var(--blai-size-58);padding: var(--blai-space-12) var(--blai-space-24);display: flex;align-items: center;justify-content: flex-start;gap: var(--blai-space-10);border-bottom: var(--blai-border-1) solid var(--border-color);background: var(--bg-base)}
 #blai-deep-clean-reverted-modal .blai-deep-clean-reverted-close{margin-left: auto}
 #blai-deep-clean-reverted-modal .blai-deep-clean-reverted-heading{flex: 1 1 auto;min-width: 0;display: flex;align-items: baseline;gap: var(--blai-head-row-gap)}
 #blai-deep-clean-reverted-modal .blai-deep-clean-reverted-header h3,#blai-deep-clean-reverted-modal .blai-deep-clean-reverted-header p{margin: 0}
