@@ -466,13 +466,14 @@
     gap: var(--blai-space-8);
 }
 
-/* 最近搜索 chip：左右内边距由 chip 统一给出，gap 控制关键词与叉号间距，
-   关键词按钮不再单侧留白，避免叉号贴右边框。 */
+/* 最近搜索 chip：左侧文案内边距 8px；叉号按钮 24px 宽、13px 图标在其中居中，
+   自带约 5.5px 右侧留白，故 chip 右内边距取 2px 使叉号右缘到边框同为 ~8px。
+   gap 保持不变，文案与叉号间距及整体高度均不受影响。 */
 #blai-rule-search-modal .blai-rule-search-history-chip {
     display: inline-flex;
     align-items: var(--blai-icon-row-align);
     gap: var(--blai-space-4);
-    padding: 0 var(--blai-space-8);
+    padding: 0 var(--blai-space-2) 0 var(--blai-space-8);
     font-size: var(--blai-fs-body);
     line-height: var(--blai-icon-row-line-height);
     max-width: 100%;
