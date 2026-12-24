@@ -46,21 +46,29 @@
     max-height: 28dvh;
 }
 
+/* 窄屏摘要靠背景分层与留白分组，去掉标题线、状态上下线与逐条内容线。 */
 #blai-deep-clean-workspace .blai-deep-clean-batch-head {
-    padding: var(--blai-space-10) var(--blai-space-16);
+    padding: var(--blai-space-12) var(--blai-space-16) var(--blai-space-6);
+    border-bottom: 0;
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-batch-body {
-    padding: var(--blai-space-12) var(--blai-space-16);
+    padding: var(--blai-space-6) var(--blai-space-16) var(--blai-space-16);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-batch-status {
-    margin-top: var(--blai-space-10);
-    padding: var(--blai-space-8) 0;
+    margin-top: var(--blai-space-14);
+    padding: 0;
+    border-block: 0;
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-batch-contents {
-    margin-top: var(--blai-space-10);
+    margin-top: var(--blai-space-14);
+}
+
+#blai-deep-clean-workspace .blai-deep-clean-batch-contents li {
+    padding-block: var(--blai-space-6);
+    border-bottom: 0;
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-review-main {
@@ -192,8 +200,11 @@
     width: 100%;
 }
 
+/* 停止按钮居中并与进度条拉开距离，不贴屏幕边缘。 */
 #blai-deep-clean-workspace .blai-deep-clean-processing-main > .blai-deep-clean-secondary-action {
-    margin-inline: 0;
+    display: block;
+    width: fit-content;
+    margin: var(--blai-space-18) auto 0;
 }
 
 /* 指标桌面与窄容器都保持 3 列并排，只收紧列间距与内边距，不退回逐条分隔线。 */

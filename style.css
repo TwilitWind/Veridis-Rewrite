@@ -1766,10 +1766,11 @@ body.blai-group-sort-dragging{touch-action: none;user-select: none}
 #blai-deep-clean-workspace .blai-deep-clean-processing-main{grid-row: 1;padding: var(--blai-space-20);overflow-y: visible}
 #blai-deep-clean-workspace .blai-deep-clean-processing>.blai-deep-clean-batch-summary{grid-row: 2;max-height: none;border-left: 0;border-bottom: 0;background: var(--bg-surface)}
 #blai-deep-clean-workspace .blai-deep-clean-processing>.blai-deep-clean-batch-summary .blai-deep-clean-batch-body{max-height: 28dvh}
-#blai-deep-clean-workspace .blai-deep-clean-batch-head{padding: var(--blai-space-10) var(--blai-space-16)}
-#blai-deep-clean-workspace .blai-deep-clean-batch-body{padding: var(--blai-space-12) var(--blai-space-16)}
-#blai-deep-clean-workspace .blai-deep-clean-batch-status{margin-top: var(--blai-space-10);padding: var(--blai-space-8) 0}
-#blai-deep-clean-workspace .blai-deep-clean-batch-contents{margin-top: var(--blai-space-10)}
+#blai-deep-clean-workspace .blai-deep-clean-batch-head{padding: var(--blai-space-12) var(--blai-space-16) var(--blai-space-6);border-bottom: 0}
+#blai-deep-clean-workspace .blai-deep-clean-batch-body{padding: var(--blai-space-6) var(--blai-space-16) var(--blai-space-16)}
+#blai-deep-clean-workspace .blai-deep-clean-batch-status{margin-top: var(--blai-space-14);padding: 0;border-block: 0}
+#blai-deep-clean-workspace .blai-deep-clean-batch-contents{margin-top: var(--blai-space-14)}
+#blai-deep-clean-workspace .blai-deep-clean-batch-contents li{padding-block: var(--blai-space-6);border-bottom: 0}
 #blai-deep-clean-workspace .blai-deep-clean-review-main{grid-template-columns: minmax(0,1fr);grid-template-rows: auto minmax(0,1fr)}
 #blai-deep-clean-workspace .blai-deep-clean-review-area{grid-row: 2;border-right: 0}
 #blai-deep-clean-workspace .blai-deep-clean-review-main>.blai-deep-clean-batch-summary{grid-row: 1;max-height: var(--blai-size-180);border-left: 0;border-bottom: var(--blai-border-1) solid var(--border-color)}}
@@ -1792,7 +1793,7 @@ body.blai-group-sort-dragging{touch-action: none;user-select: none}
 #blai-deep-clean-workspace .blai-deep-clean-processing-intro h3{display: none}
 #blai-deep-clean-workspace .blai-deep-clean-pipeline li{min-height: var(--blai-size-56)}
 #blai-deep-clean-workspace .blai-deep-clean-pipeline progress{width: 100%}
-#blai-deep-clean-workspace .blai-deep-clean-processing-main>.blai-deep-clean-secondary-action{margin-inline: 0}
+#blai-deep-clean-workspace .blai-deep-clean-processing-main>.blai-deep-clean-secondary-action{display: block;width: fit-content;margin: var(--blai-space-18) auto 0}
 #blai-deep-clean-workspace .blai-deep-clean-scan-metrics{gap: var(--blai-space-10) var(--blai-space-8)}
 #blai-deep-clean-workspace .blai-deep-clean-result{padding: var(--blai-space-6) var(--blai-space-16) var(--blai-space-16)}
 #blai-deep-clean-workspace :is(.blai-deep-clean-complete-topbar,.blai-deep-clean-complete-body,.blai-deep-clean-complete-bottombar){padding-inline: var(--blai-space-14)}
