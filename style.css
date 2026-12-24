@@ -1527,8 +1527,8 @@ body.blai-group-sort-dragging{touch-action: none;user-select: none}
 #blai-deep-clean-workspace .blai-deep-clean-scope-name{min-width: 0;flex: 0 1 auto;overflow: hidden;font-size: var(--blai-fs-body);font-weight: var(--blai-weight-normal);color: var(--text-main);text-overflow: ellipsis;white-space: nowrap}
 #blai-deep-clean-workspace .blai-deep-clean-scope-detail{flex: 1 0 100%;margin-left: 0;font-size: var(--blai-fs-note);line-height: 1.5;color: var(--text-secondary)}
 #blai-deep-clean-workspace .blai-deep-clean-scope-card.is-blocked .blai-deep-clean-scope-detail{color: var(--status-danger)}
-#blai-deep-clean-workspace .blai-deep-clean-processing{height: 100%;min-width: 0;min-height: 0;display: grid;grid-template-columns: minmax(0,1fr) 330px;overflow: hidden}
-#blai-deep-clean-workspace .blai-deep-clean-processing-main{min-width: 0;min-height: 0;padding: clamp(var(--blai-space-20),4vw,var(--blai-space-40));overflow-y: auto}
+#blai-deep-clean-workspace .blai-deep-clean-processing{height: 100%;min-width: 0;min-height: 0;display: grid;grid-template-columns: minmax(0,1fr) minmax(0,42%);overflow: hidden}
+#blai-deep-clean-workspace .blai-deep-clean-processing-main{min-width: 0;min-height: 0;padding: var(--blai-space-20);overflow-y: auto}
 #blai-deep-clean-workspace .blai-deep-clean-processing-intro{max-width: var(--blai-size-680);margin: 0 auto var(--blai-space-24)}
 #blai-deep-clean-workspace .blai-deep-clean-processing-intro h3{color: var(--text-main);font-size: var(--blai-fs-hero);font-weight: var(--blai-weight-medium);letter-spacing: -.02em}
 #blai-deep-clean-workspace .blai-deep-clean-processing-intro p{margin-top: var(--blai-space-7);color: var(--text-secondary);font-size: var(--blai-fs-body);line-height: 1.5}
@@ -1541,8 +1541,8 @@ body.blai-group-sort-dragging{touch-action: none;user-select: none}
 #blai-deep-clean-workspace .blai-deep-clean-pipeline li>div{min-width: 0;display: grid;align-content: start;gap: var(--blai-space-4)}
 #blai-deep-clean-workspace .blai-deep-clean-pipeline strong{color: inherit;font-size: var(--blai-fs-body);font-weight: var(--blai-weight-medium)}
 #blai-deep-clean-workspace .blai-deep-clean-pipeline li.is-active strong{color: var(--accent-ink)}
-#blai-deep-clean-workspace .blai-deep-clean-pipeline span{color: var(--text-secondary);font: var(--blai-fs-mono-template)/1.35 ui-monospace,SFMono-Regular,Consolas,monospace}
-#blai-deep-clean-workspace .blai-deep-clean-pipeline li>div>span{display: inline-flex;align-items: center;gap: var(--blai-space-5)}
+#blai-deep-clean-workspace .blai-deep-clean-pipeline span{color: var(--text-secondary);font-size: var(--blai-fs-note);line-height: 1.35;font-variant-numeric: tabular-nums}
+#blai-deep-clean-workspace .blai-deep-clean-pipeline li>div>span{display: inline-flex;align-items: center;flex-wrap: wrap;gap: var(--blai-space-2) var(--blai-space-5)}
 #blai-deep-clean-workspace .blai-deep-clean-pipeline progress{width: min(100%,var(--blai-size-400));height: var(--blai-size-5);margin-top: var(--blai-space-4);accent-color: var(--accent-color)}
 #blai-deep-clean-workspace .blai-deep-clean-pipeline progress.is-determinate{appearance: none;border: 0;border-radius: var(--blai-radius-full);background: color-mix(in srgb,var(--border-color) 72%,transparent);overflow: hidden}
 #blai-deep-clean-workspace .blai-deep-clean-pipeline progress.is-determinate::-webkit-progress-bar{background: color-mix(in srgb,var(--border-color) 72%,transparent)}
@@ -1762,9 +1762,10 @@ body.blai-group-sort-dragging{touch-action: none;user-select: none}
 @media (max-width: 900px){#blai-deep-clean-workspace .blai-deep-clean-header{min-height: var(--blai-size-44);padding-inline: var(--blai-modal-head-pad-x)}
 #blai-deep-clean-workspace .blai-deep-clean-two-column{grid-template-columns: minmax(0,1fr);gap: var(--blai-space-12)}
 #blai-deep-clean-workspace .blai-deep-clean-selection-scroll{padding: var(--blai-space-6) var(--blai-space-16)}
-#blai-deep-clean-workspace .blai-deep-clean-processing{grid-template-columns: minmax(0,1fr);grid-template-rows: auto minmax(0,1fr)}
-#blai-deep-clean-workspace .blai-deep-clean-processing-main{grid-row: 2;padding: var(--blai-space-20)}
-#blai-deep-clean-workspace .blai-deep-clean-processing>.blai-deep-clean-batch-summary{grid-row: 1;max-height: 30dvh;border-left: 0;border-bottom: var(--blai-border-1) solid var(--border-color)}
+#blai-deep-clean-workspace .blai-deep-clean-processing{grid-template-columns: minmax(0,1fr);grid-template-rows: auto auto;align-content: start;overflow-y: auto}
+#blai-deep-clean-workspace .blai-deep-clean-processing-main{grid-row: 1;padding: var(--blai-space-20);overflow-y: visible}
+#blai-deep-clean-workspace .blai-deep-clean-processing>.blai-deep-clean-batch-summary{grid-row: 2;max-height: none;border-left: 0;border-bottom: 0;background: var(--bg-surface)}
+#blai-deep-clean-workspace .blai-deep-clean-processing>.blai-deep-clean-batch-summary .blai-deep-clean-batch-body{max-height: 28dvh}
 #blai-deep-clean-workspace .blai-deep-clean-batch-head{padding: var(--blai-space-10) var(--blai-space-16)}
 #blai-deep-clean-workspace .blai-deep-clean-batch-body{padding: var(--blai-space-12) var(--blai-space-16)}
 #blai-deep-clean-workspace .blai-deep-clean-batch-status{margin-top: var(--blai-space-10);padding: var(--blai-space-8) 0}
@@ -1788,7 +1789,10 @@ body.blai-group-sort-dragging{touch-action: none;user-select: none}
 #blai-deep-clean-workspace .blai-deep-clean-selection-actions{min-height: var(--blai-size-56);padding: var(--blai-space-9) var(--blai-space-14)}
 #blai-deep-clean-workspace .blai-deep-clean-processing-main{padding: var(--blai-space-16) var(--blai-space-14)}
 #blai-deep-clean-workspace .blai-deep-clean-processing-intro{margin-bottom: var(--blai-space-16)}
-#blai-deep-clean-workspace .blai-deep-clean-processing-intro h3{font-size: var(--blai-fs-hero)}
+#blai-deep-clean-workspace .blai-deep-clean-processing-intro h3{display: none}
+#blai-deep-clean-workspace .blai-deep-clean-pipeline li{min-height: var(--blai-size-56)}
+#blai-deep-clean-workspace .blai-deep-clean-pipeline progress{width: 100%}
+#blai-deep-clean-workspace .blai-deep-clean-processing-main>.blai-deep-clean-secondary-action{margin-inline: 0}
 #blai-deep-clean-workspace .blai-deep-clean-scan-metrics{gap: var(--blai-space-10) var(--blai-space-8)}
 #blai-deep-clean-workspace .blai-deep-clean-result{padding: var(--blai-space-6) var(--blai-space-16) var(--blai-space-16)}
 #blai-deep-clean-workspace :is(.blai-deep-clean-complete-topbar,.blai-deep-clean-complete-body,.blai-deep-clean-complete-bottombar){padding-inline: var(--blai-space-14)}
