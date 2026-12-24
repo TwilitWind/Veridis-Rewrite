@@ -120,11 +120,16 @@ export function deepCleanHeaderStopAction() {
     return '<button id="blai-deep-clean-stop" class="blai-deep-clean-header-icon" type="button" aria-label="停止" title="停止"><i class="blai-ico blai-ico-x" aria-hidden="true"></i></button>';
 }
 
+/** 顶栏常驻注释入口，所有阶段都保留，指向模板里的统一说明气泡。 */
+export function deepCleanHeaderHelpAction() {
+    return '<button type="button" id="blai-deep-clean-info" class="blai-info-trigger" data-blai-info-trigger="blai-deep-clean-info-panel" aria-label="查看深度清理说明" aria-controls="blai-deep-clean-info-panel" aria-expanded="false" title="查看深度清理说明"><i class="blai-ico blai-ico-circle-help" aria-hidden="true"></i></button>';
+}
+
 export function setDeepCleanWorkspaceHeader(title, description, actionHtml = '', backHtml = '') {
     $('#blai-deep-clean-title').text(title).prop('hidden', !title);
     $('#blai-deep-clean-description').text(description).prop('hidden', !description);
     $('#blai-deep-clean-header-back').html(backHtml);
-    $('#blai-deep-clean-header-actions').html(actionHtml);
+    $('#blai-deep-clean-header-actions').html(`${deepCleanHeaderHelpAction()}${actionHtml}`);
     // 底栏默认收起，只有扫描结果等明确需要的阶段才显示；不跟随内容滚动。
     $('#blai-deep-clean-footer').prop('hidden', true).empty();
     // 停止态等无标题页面不留一条 58px 的空白顶栏，避免正文被顶到角落。

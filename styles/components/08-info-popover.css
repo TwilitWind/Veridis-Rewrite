@@ -2,7 +2,7 @@
 /* 通用说明按钮与说明气泡：工具页楼层数与 API 连接共用。
    气泡由 popover.js 挂到 body，字体、边框、投影都必须由自身令牌解析，不能依赖插件容器。 */
 
-:is(#blai-purifier-popup, #blai-ai-generation-modal, #blai-ai-prompt-modal) .blai-info-trigger {
+:is(#blai-purifier-popup, #blai-ai-generation-modal, #blai-ai-prompt-modal, #blai-deep-clean-workspace) .blai-info-trigger {
     flex: 0 0 auto;
     width: var(--blai-info-trigger-size);
     height: var(--blai-info-trigger-size);
