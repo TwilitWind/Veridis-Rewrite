@@ -2,8 +2,6 @@
 
 令牌分区、界面令牌落点、反馈页高亮约束。`!important` 台账见 [important-exceptions.md](important-exceptions.md)，样式文件职责见 [style-map.md](style-map.md)。
 
-## 样式体系
-
 `styles/` 是唯一真源，五层。`styles/ORDER.json` 的 `order` 数组即层叠顺序：同特异性靠先后决胜，**调顺序会改视觉结果**，故顺序写在 JSON 而非脚本；新增分文件只改 ORDER.json。
 
 | 目录 | 职责 | 约束 |
@@ -14,7 +12,7 @@
 | `layouts/` | 覆盖层骨架、顶栏、侧栏、底部导航、响应式 | 不含业务页规则 |
 | `pages/<page>/` | 单页排版 home/ai/clean/tools/feedback/diff/tour | 只写该页，禁止通用组件样式 |
 | `pages/99-mobile.css` | 手机端跨页收尾：标题降档、弹窗背景、字段底色等既有差异 | 按既有 `@media` 分段压过各页桌面声明 |
-| `pages/99-mobile-split.css` | 本轮双页分端布局唯一落点：日志 / 净化页容器色、页内标签、提交反馈第 4 标签 | 最后加载；每条带声明的规则都必须在 `@media (max-width: 600px)` 内，块外声明由 `mobile-layout-guard.mjs` 拦截；桌面基线由 `split-layout-baseline.json` 固定 |
+| `pages/99-mobile-split.css` | 手机端日志 / 净化双页分端布局唯一落点：容器色、页内标签、提交反馈第 4 标签 | 最后加载；每条带声明的规则都必须在 `@media (max-width: 600px)` 内，块外声明由 `mobile-layout-guard.mjs` 拦截；桌面基线由 `styles/split-layout-baseline.json` 固定 |
 
 四组令牌文件：`01-palette.css`（状态色、正则高亮 `--re-*`、差异来源色、菜单危险项 `--blai-menu-danger-ink`）、`02-themes.css`（auto/light/warm/dark/dim 五套主题的 `--bg-*` / `--text-*` / `--border-color` / `--accent-*`）、`03-scale.css`（`--blai-space-*` / `--blai-fs-*` 字号档 / `--blai-radius-*` / `--blai-border-*` / `--blai-size-*` 与语义层）、`04-icons-1/2/3.css`（构建期生成的图标 mask，见 [change-map.md](change-map.md)「换图标 / 加图标」）。同类重复值先在 `03-scale.css` 找，别在各页重写字面量。
 
@@ -44,13 +42,14 @@
 - 占位提示字走 `--blai-input-placeholder = --text-secondary`（默认灰在 dark/dim 冷灰字段上对比仅 2.3~2.7:1 且显黄）。酒馆对 `.text_pole`/`textarea` 的 `::placeholder` 用 `--SmartThemeEmColor !important`，只在这些控件把该变量重定向到占位符令牌，不新增 `!important`。色温层级保持：dark `#1B1D23`→`#262A33`→`#31353E`，dim `#262A30`→`#31363E`→`#3B4048`，B-R 8~13、层级比 1.16~1.19。
 - 交互反馈态：`01-palette.css` 的 `--blai-state-*` 是组件层唯一入口，按 hover/active/selected/primary/danger/row 分类，裸 `color-mix()` 只在令牌层。轻按钮 hover 走 `--blai-state-hover-bg`/`--blai-state-hover-ink`（仅 `@media (hover:hover)`），按下 `--blai-state-active-bg`，选中 `--blai-state-selected-active-bg`，主 / 危险按钮用同色加深令牌；active/focus/选中不包进 hover 查询。手机端一次性脉冲由 `pages/99-press-pulse.css` 用 `@property` 与 `--blai-active-bg` 逃生口接管，零新增 `!important`；规范见 [decisions-interaction-states.md](../decisions-interaction-states.md)。深色控件底只比容器微亮一档、沿用本主题色相：墨夜 `#31353E`、柔灰 `#3B4048`。
 - 弹窗背景按语义分层：中小对话框卡片 `--bg-surface`，大工作区弹窗（编辑分组 / 子规则、全局提示词、深度清理、净化对比、已撤销改写）显式 `--bg-base`；提示词格式说明按对话框用容器色、内部块用画布底。不要把大弹窗的画布底带到普通对话框。
-- 焦点态两类：普通字段常驻 1px `--blai-field-border`，focus 只把 `--blai-field-border-color` 换成 `--blai-field-focus-border`；`pages/99-field-focus.css` 必须最后加载，用变量覆盖页面级 `border: ... !important` 的透明占位边框，不再用外扩 ring / `border:0`，因此零位移。**仅字段内 UI 图标按钮**用 `--blai-focus-fill`（强调色 18% + 容器表面）铺满自身方块、不画描边。`.blai-native-select-trigger` 不做点击高亮；菜单项沿用 `--blai-state-selected-bg`。通用 outline 排除 `.blai-ai-icon-button`、`.blai-ai-embedded-button`、`.blai-native-select-trigger`、`.blai-preset-menu-item`。AI 连接输入框 / 下拉铺 `--blai-field-bg` + `--blai-control-radius`，字段本体与自绘下拉触发器同样常驻 1px 透明边框、聚焦换强调色；右侧眼睛 / 清空 / 保存 / 刷新 / ⋮ 是框外独立圆角控件；`.blai-ai-compound-control`/`.blai-ai-key-control` 外层只排列不铺色；模板保留 `.blai-ai-embedded-field` 让通用规则跳过，由 AI 页自己的 `:focus` 规则接管焦点色。第三方主题强声明通过 `--ui-color-sec` 重定向到 `--blai-field-bg`，复合内层 `--blai-surface-none`，不写裸 `!important`。`.pages`/`.page-panel` 保持 `--blai-surface-none` 让 `--bg-base` 透上。
+- 焦点态两类：普通字段常驻 1px `--blai-field-border`，focus 只把 `--blai-field-border-color` 换成 `--blai-field-focus-border`；`pages/99-field-focus.css` 必须最后加载，用变量覆盖页面级 `border: ... !important` 的透明占位边框，不再用外扩 ring / `border:0`，因此零位移。**仅字段内 UI 图标按钮**用 `--blai-focus-fill`（强调色 18% + 容器表面）铺满自身方块、不画描边。`.blai-native-select-trigger` 不做点击高亮；菜单项沿用 `--blai-state-selected-bg`。通用 outline 排除 `.blai-ai-icon-button`、`.blai-ai-embedded-button`、`.blai-native-select-trigger`、`.blai-preset-menu-item`。
+- AI 连接区字段：输入框 / 下拉铺 `--blai-field-bg` + `--blai-control-radius`，字段本体与自绘下拉触发器同样常驻 1px 透明边框、聚焦换强调色；右侧眼睛 / 清空 / 保存 / 刷新 / ⋮ 是框外独立圆角控件；`.blai-ai-compound-control` / `.blai-ai-key-control` 外层只排列不铺色；模板保留 `.blai-ai-embedded-field` 让通用规则跳过，由 AI 页自己的 `:focus` 规则接管焦点色。第三方主题强声明通过 `--ui-color-sec` 重定向到 `--blai-field-bg`，复合内层 `--blai-surface-none`，不写裸 `!important`。`.pages` / `.page-panel` 保持 `--blai-surface-none` 让 `--bg-base` 透上。
 - 自绘菜单三态统一走 `--blai-state-hover-bg`/`--blai-state-active-bg`/`--blai-state-selected-bg`（配套 ink）；`popover.js` 的 `THEME_VARS` 必须复制这组，否则 var 取不到值。不用实心 `--accent-color` + `--accent-contrast`（像原生 select）。AI 页 API 预设 / 模型由 `nativeSelectMenu.js` 包装，原生 select 只做数据锚点且 `display:none`。
 - 图标为构建期内联 Lucide（CSS mask data URI，离线可用），格式 `<i class="blai-ico blai-ico-<名>" aria-hidden="true"></i>`；禁内联 `<svg>` / CSS 拼三角对勾 / 字符箭头。伪元素勾选与下拉箭头走同一组 mask token；新增图标先加生成器映射再跑构建，不手写生成文件；省略号只用竖向 `ellipsis-vertical`。
 - 图标间距分三档：顶栏 / 卡片头部纯图标组用 `--blai-topbar-icon-gap`（8px）；编辑弹窗大图标组用 `--blai-icon-action-gap`（20px）+ `--blai-icon-action-inset`；连接配置右侧独立图标按钮盒 40px（左右各 8px 内边距），与字段 gap = `--blai-field-icon-gap`（8px），字形间距与顶栏同档；只改 gap 不改按钮盒会得到假间距。
 - 字号只用 5 档 `--blai-fs-*`（数字别名 `--blai-font-*` 已删，档值见 [`docs/design/03-text-icon.md`](../design/03-text-icon.md)）。次级入口图标（AI chevron、消息 history）固定 `--blai-fs-entry-icon`（11px）不随手机放大；mask 图标必须放按钮内 `<i>`、hover 底色加外层容器，挂按钮自身用 `background` 简写会盖 `currentColor` 使其悬停消失。手机页内标签标题 `--blai-fs-body` + `--blai-weight-normal`。间距语义层（`03-scale.css`）：`--blai-canvas-pad`(12)、`--blai-panel-pad`、`--blai-panel-pad-tight`(10)、`--blai-panel-gap`、`--blai-column-gap`、`--blai-head-gap`(6)、`--blai-head-pad`(8)、`--blai-row-pad`(10)、`--blai-head-row-gap`（桌8/手6）、`--blai-feedback-update-gap`。弹窗底栏按钮统一读 `--blai-modal-btn-font-size`/`--blai-modal-btn-font-weight`/`--blai-modal-btn-pad`/`--blai-modal-btn-margin`/`--blai-modal-btn-height`。页面不写裸 `gap:14px`。
 - 桌面滚动区：AI / 净化 / 工具 / 日志四页的 `.pages` padding 为 0，滚动视口铺满；内容留白统一走页面根容器 padding `--blai-canvas-pad`，随内容一起滚走。首页规则卡与日志正文沿用同一 token，不要在 `.pages` 上再设固定上下 padding。
-- 视口高度走 `--blai-viewport-h`（`100vh` 回退、支持时 `100svh`），外壳与大弹窗不写 `100dvh`。宿主 `interactive-widget=resizes-content` 让软键盘压缩所有 vh 单位；手机 `ui/viewportLock.js` 加载时锁成固定像素、只在宽度变化（旋转）时重测——弹窗不缩、底栏留底、输入框原生避让；桌面保持 `100svh`。弹窗打开不自动聚焦输入框。
+- 视口高度走 `--blai-viewport-h`（`100vh` 回退、支持时 `100dvh`），适配手机端软键盘弹出时的视口变化；弹窗打开不自动聚焦输入框。
 - 两栏统一 `minmax(0, 5fr) minmax(0, 3fr)`（两端都要 `minmax(0, ...)`）与 `align-items: stretch`，不退回 `start`；断点、`box-shadow`、`grid-template-columns`、`transform` 保留字面量是刻意的。
 
 ### 反馈页与高亮的实现约束
@@ -65,7 +64,7 @@
 
 配对高亮只在 `#blai-modal-sub-target` 真实 `click/keyup/select` 时调 `syncRegexBracketPairHighlight()`；打开弹窗 / 切模式 / 改开关 / 输入一律走无参 `renderRegexHighlightPreview()`，不读 `selectionStart`（刚 `.val()` 进去光标在开头符号会被误判贴括号）。
 
-两个规则弹窗顶栏叉号统一 `.blai-modal-close-x`，走 `.blai-icon-btn` 的 `border:none` 基线，不再需要 `!important` 例外。拆分样板见 `styles/pages/` 与各 `components/` 下的 `*-topbar.css` / `*-page.css` / `*-deep.css` / `*-processing.css` / `*-form.css` / `*-regex.css`。
+两个规则弹窗顶栏叉号统一 `.blai-modal-close-x`，走 `.blai-icon-btn` 的 `border:none` 基线，不再需要 `!important` 例外。各页样式按职责拆分在 `styles/pages/` 下，具体文件见 [style-map.md](style-map.md)。
 
 ### !important 例外登记
 

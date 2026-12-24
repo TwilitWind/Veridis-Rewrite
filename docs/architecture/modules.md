@@ -22,7 +22,7 @@
 | `ui/popover.js` | `openMenuPopover` 等：菜单挂 body，纯手动按视口定位（不用 Popper.js）；关闭时复位锚点标记与活动 id |
 | `ui/infoPopover.js` | `bindInfoPopoverEvents`：所有 `data-blai-info-trigger` 说明按钮共用的点击展开/收起，复用 `ui/popover.js` 的 portal 定位 |
 | `ui/theme.js` | `bindThemeEvents`：主题清单 `THEME_MODES`（ auto/light/warm/dark/dim）、顶栏图标点开下拉选择、给容器写 `data-theme`；新增主题时同步 `migration.js` 的合法值 |
-| `ui/viewportLock.js` | `initViewportHeightLock`：手机端把 `--blai-viewport-h` 锁成固定像素高度，只在宽度变化（旋转）时重测；宿主 `resizes-content` 下软键盘压缩视口时高度不动，底栏不被顶到键盘上方，输入框由浏览器原生避让。桌面端保持 `100svh` 响应式 |
+| `ui/scrollContainer.js`、`modalFocus.js`、`modalScrim.js`、`toggle.js` | 容器内滚动（`scrollIntoContainer`）、弹窗焦点收敛、多层遮罩抑制、开关状态同步 |
 | `ui/tour.js`、`ui/personaProtection.js`、`ui/html.js` | 导览定位、人设保护开关同步、`safeHtml` |
 
 ## 文本内核
@@ -33,22 +33,22 @@
 | `rules/engine/randomMacro.js` | 替换栏 `{{random::a::b::c}}` 宏的纯函数：`expandRandomMacros(text, options)` 按 `::` 切候选、多宏各自独立随机；有 `streamingChoices` 时以「替换串+宏序号」为 key 记住本次选择，跨帧与最终结果不重掷（候选/宏两类记忆以各自字段区分，混存同一 choices 不串）；无候选 / 单项 / 未闭合安全降级。`hasRandomMacro` 供快速判断 |
 | `rules/regex.js` | `compileRegexTarget`、`validateRegexTargetInput`、`translateRegexError`（英文错误 → 中文）、`buildSimpleWildcardPattern` |
 | `rules/regexHighlight.js` | `tokenizeRegexSource`、`renderRegexHighlightHtml` 行内高亮、`findBracketPairAt(source, caret)` 取光标侧括号与配对符号的两个下标；底纹只加在这两个符号字符上，不覆盖中间文本。配对高亮只由真实 `click/keyup/select` 触发（见下方「配对高亮触发时机」） |
-| `rules/view.js` | 规则卡片与顶栏、编辑弹窗（`syncRuleEditFilterUi`）、规则搜索（`buildRuleSearchResults(keyword)` 固定只查规则条目的查找词/替换词/备注、历史四件套；`localStorage blai-rule-search-history` 保留 10 条）。barrel 后接 `view-00-search` / `view-01-modal` / `view-02-panels` / `view-03-subrule-transfer`（子规则跨分组、跨预设移动） |
+| `rules/view.js` 与 `view/` | 规则卡片与顶栏、编辑弹窗（`syncRuleEditFilterUi`）、规则搜索（`buildRuleSearchResults(keyword)` 固定只查规则条目的查找词/替换词/备注、历史四件套；`localStorage blai-rule-search-history` 保留 10 条）。`view/` 下按职责拆为 `search.js`、`modal.js`、`panels.js`、`mode-sheet.js`、`groupSortModal.js`、`subrule-transfer.js`（子规则跨分组、跨预设移动） |
 | `text/sentences.js`、`text/variableUpdates.js` | 句子切分；`collectVariableUpdateRanges` / `omitVariableUpdates` 剥离完整变量块 |
 
 ## AI 改写
 
 | 模块 | 关键导出 / 职责 |
 | --- | --- |
-| `runtime.js`（最大模块） | 自动/手动改写调度、目标校验、过期拒绝、终稿合并；总开关关闭返回空任务 |
+| `runtime.js` 与 `runtime/` | 自动/手动改写调度、目标校验、过期拒绝、终稿合并；总开关关闭返回空任务。`runtime/` 下拆为 `apply.js`、`lifecycle.js`、`task.js`、`ui.js` |
 | `task.js` / `state.js` | 任务快照与新鲜度、运行时状态 |
 | `matching.js` | `collectAiScopeSegments`、`getAiScopeRequestText`、`compileAiMatchers`、`collectAiMatches`、`buildRewriteItems`、`resolveRewriteTrackedRanges`、`applyAiProgramFallbackMatches` |
-| `planning.js` / `generation.js` / `response.js` | 提示词渲染与分组、`generateRaw` 封装与错误分类、返回结构校验；`response.js` 接受裸 JSON、四种代码块与混合文字中的对象，只放宽外层包装，语义校验不变 |
+| `planning.js` / `generation.js` / `response.js` | 提示词渲染与分组、`generateRaw` 封装与错误分类、返回结构校验；`response.js` 接受裸 JSON、任意语言 Markdown 代码块与混合文字中的对象，只放宽外层包装，语义校验不变 |
 | `promptGuide.js` | 全局提示词格式说明弹窗（只读）与「宏」快速填入；在 `mousedown` 阶段捕获 textarea 选区，插入时恢复焦点与选区后 `setRangeText` |
 | `additionalParameters.js` | `parseYamlObject` / `parseYamlList` / `buildAdditionalApiParams` / `hasAdditionalParameters` |
 | `apply.js` | `applyAcceptedRewrites`、`applyProgramFallbackRewrites` |
 | `commentProtection.js` | XML 注释与 html 代码块范围不参与匹配 |
-| `debug.js` / `debugStore.js` / `debugView.js` / `communicationMonitor.js` | `debug.js` 对外入口（记录事件、导出文本）；`debugStore.js` 管常量、脱敏、localStorage 读写与事件合并（普通 100 条、关键 160 条）；`debugView.js` 中文标签表与时间线排版；`communicationMonitor.js` 通信记录（最近 10 次）。反馈页三面板数据源 |
+| `debug.js` / `debugStore.js` / `debugView.js` / `communicationMonitor.js` | `debug.js` 对外入口（记录事件、导出文本）；`debugStore.js` 管常量、脱敏、localStorage 读写与事件合并（普通与关键共用 100 条上限）；`debugView.js` 中文标签表与时间线排版；`communicationMonitor.js` 通信记录（最近 10 次）。反馈页三面板数据源 |
 | `composerButton.js` / `settingsEvents.js` | 输入框快捷按钮注入（canonical 脚本固定置顶到脚本树首位，不绑定具体按钮）、AI 页事件与两开关联动 |
 
 **执行顺序与失败边界**：开启 AI 改写时，普通聊天、透视重新净化与深度清理「程序 + AI 改写」一律先按序发起所有 AI 改写，AI 全部完成后再按序执行程序改写。`applyAiProgramFallback` 在总开关开启时直接拒绝回退；未发送、请求失败或写回失败只给非交互提示并带原因，绝不改跑程序改写。深度清理的 AI 请求基于原文构建，成功结果先落 AI 候选，最后才把程序规则作用到该候选；AI 失败项保持原文并计入失败摘要。关闭总开关时三条链路都只跑程序改写。
@@ -79,11 +79,12 @@
 | `settings/defaults.js` | `diffLineHeight`（1.5 / 1.8）与 `diffParagraphGap`（4 / 8 / 12）唯一默认与归一化来源，菜单切换后写回并持久化 |
 | `dom/protection.js` | `isProtectedNode`、`isAllowedChatInputElement`：哪些节点可净化 |
 | `dom/message.js` / `observer.js` / `streaming.js` | DOM 取节点与原子换文、观察器、流式投影 |
-| `deepClean/` | `inventory`、`contentItems`（`readWorldBookItems` 走 `context.loadWorldInfo`）、`scan`、`programProcessing` / `aiProcessing`、`review`、`apply/`（chat / worldBook / character / persona / io 分批写回；`worldBook.js` 调 `setWorldInfoCache` 后由 `index.js` 同步编辑器画面）、`lifecycle`（`startDeepCleanRun` / `runDeepCleanScan` / `runDeepCleanApply`、冻结 `frozenRunInput`）、`view`、`events`、`diagnostics` |
+| `deepClean/` | `inventory`、`contentItems`（`readWorldBookItems` 走 `context.loadWorldInfo`）、`scan`、`programProcessing` / `aiProcessing`（AI 超时跟随 `aiSettings.timeoutMs`，停止时中止底层生成）、`review`、`apply/`（chat / worldBook / character / persona / io 分批写回；`worldBook.js` 调 `index.js` 注入的 `setWorldInfoCacheAndSyncEditor` 同步酒馆编辑器画面与缓存）、`lifecycle`（`startDeepCleanRun` / `runDeepCleanScan` / `runDeepCleanApply`、冻结 `frozenRunInput`）、`view`（`selection.js` 统一输出顶栏常驻说明入口）、`events`、`diagnostics` |
 
 ## 其余
 
 - `presets/`：`bindings.js`（`getPresetBindingResolution` 三层解析、`getPresetBindingHistory` 含失效项、`cleanupInvalidPresetBindings`）、`application.js`（`applyPresetByName`、`applyCharacterPresetBinding`）、`view.js`（`updateToolbarUI`、`refreshCharacterBindingUI`、`renderBindingHistory`）。
 - `scope/`：`model.js` 标签/分组规范化与内置标签（CoT 跳过、MVU 占位符范围），`view.js` `renderScopeTagsModal`。
 - `feedback/`：payload 组装、附件校验（最多 5 个 / 每个 10 MiB）、提交客户端、四个页内标签。
-- `update/status.js`：启动自动检查更新（`autoCheckForUpdates`，每会话一次、失败静默）、工具页手动兜底检查、更新对话框。`zh/`：简繁词典包安装与变体匹配，`conversion.js` 变体函数被 `engine.js` 直接消费。
+- `update/status.js`：启动自动检查更新（`autoCheckForUpdates`，每会话一次、失败静默）、工具页手动兜底检查、更新对话框。
+- `zh/`：简繁词典包安装与变体匹配，`conversion.js` 变体函数被 `engine.js` 直接消费。

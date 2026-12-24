@@ -2,8 +2,6 @@
 
 净化管道、撤回、深度清理范围、差异记录、页面导航、弹窗浮层、命名空间与存储键。鸟瞰与边界见根目录 [ARCHITECTURE.md](../../ARCHITECTURE.md)。
 
-## 关键机制
-
 ## 净化管道
 
 `buildProcessors()` 每条规则编译成一个 processor。`compileProcessors` 调 `compileReplacementProcessors(rules, options, false)`——**永不收 AI 规则**，供最终写回；流式路径传 `settings.aiRewrite?.enabled === true` 作为 `includeAi`，只影响实时视觉投影。内层判断 `if (rewriteMode !== 'program' && !includeAi) continue;`。顺序固定：**先 AI 局部改写，再程序规则净化**；AI 结果经 `WithTrackedRanges` 变体精确写回命中范围，不重排整段文本。
@@ -81,7 +79,7 @@ const name = await showPromptModal('分组名', '', { placeholder: '分组名' }
 
 ## 下拉菜单
 
-**下拉菜单**一律走 `ui/popover.js` 挂 body，CSS `position:fixed` + 高 z-index，避免被父级 `overflow` 裁切；空间不足向上弹。所有下拉菜单（11 类 `-menu` 类）的首末/独行圆角统一在 `styles/components/07-menu-fill.css`：一份 `:is()` 清单配 `&:first-child/last-child/only-child` 原生嵌套，新增菜单类只补这一处清单（其余文件里的同类选择器只管各自配色/动画/定位，不重复圆角规则）。
+**下拉菜单**一律走 `ui/popover.js` 挂 body，CSS `position:fixed` + 高 z-index，避免被父级 `overflow` 裁切；空间不足向上弹。所有下拉菜单（13 类 `-menu`）的每行圆角统一在 `styles/components/07-menu-fill.css`：一份 `:is()` 清单配 `--blai-dropdown-item-radius`，菜单四周留白、行间留缝，高亮块不贴菜单边；新增菜单类只补这一处清单（其余文件里的同类选择器只管各自配色/动画/定位，不重复圆角规则）。
 
 **定位只手动计算，不用 Popper.js**：Popper 用非 `!important` 的内联 `left/top`，这里为压过主题注入必须用 `!important`，混用会「菜单停在视口右上角」（弹窗内必现，`.blai-modal-shell` 的 `backdrop-filter` 形成包含块）。切页入场不动锚点，弹卡 scale 只在卡片上，portal 菜单的入场位移只加在子元素上，因此菜单打开时定位一次即可；再加 `animationend` 或 200ms 兜底重算反而会让菜单「弹出后又往上跳」。`openMenus` 里必须存 `entry` 同一个对象，否则 `has(entry)` 恒 false、永不执行。导览提示框另走 `calculateTourPopoverPlacement`：按收缩后尺寸算坐标并夹回视口，贴边目标不能再用未收缩宽度算 left。没有锚点的居中步骤（欢迎页、完成页、错误页、preview）走 `positionCenteredTour`：显式关掉 CSS `translate(-50%,-50%)`，按视口中心与最终尺寸算 `left/top`，否则手机上 `top:50%` 被压成 0 时整张卡会飞出屏幕上方。
 

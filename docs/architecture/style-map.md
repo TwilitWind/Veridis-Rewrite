@@ -18,7 +18,7 @@
 | `components/04-motion.css` | 说明注释：切页 / 弹窗不设转场动画 |
 | `components/05-loading-overlay.css` | 加载遮罩与取消入口 |
 | `components/06-native-select.css` | 原生 select 自绘触发器与菜单 |
-| `components/07-menu-fill.css` | portal 菜单首末 / 独行圆角统一清单 |
+| `components/07-menu-fill.css` | 下拉菜单每行圆角统一清单 |
 | `components/08-info-popover.css` | 说明气泡与触发按钮 |
 | `components/09-mini-mode.css` | 悬浮球收起 / 展开与贴边位移 |
 | `components/10-mode-sheet.css` | 语法模式胶囊与顶部下拉面板 |
@@ -51,8 +51,8 @@
 | `pages/clean/clean-tag-list.css` | 净化页标签列表、分组开关、下拉菜单 |
 | `pages/clean/clean-deep-shell.css` | 深度清理外壳：遮罩、头部、内容区、选择与配置 |
 | `pages/clean/clean-deep-modes.css` | 深度清理：规则预设、处理模式、执行面板、处理范围信息行 |
-| `pages/clean/clean-deep-processing.css` | 深度清理：批处理进度、扫描与完成态 |
-| `pages/clean/clean-deep-results.css` | 深度清理：进度、结果、完成态 |
+| `pages/clean/clean-deep-processing.css` | 深度清理：批处理进度、流程线、批次摘要与停止按钮 |
+| `pages/clean/clean-deep-results.css` | 深度清理：完成统计、错误态与复核页 |
 | `pages/clean/clean-deep-preview.css` | 深度清理预览顶栏、筛选、三档显示与正文 |
 | `pages/clean/clean-deep-reverted-modal.css` | 已撤回改写弹窗：顶栏、单行条目、展开片段 |
 | `pages/clean/clean-deep-responsive.css` | 深度清理响应式：900 / 600 / 920 / 700 四档媒体查询 |

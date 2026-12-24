@@ -31,6 +31,8 @@ Veridis-Rewrite/
 ├── styles/                 样式唯一真源：tokens/ base/ components/ layouts/ pages/
 ├── templates/              工作台 DOM 分片：purifier-shell / -page-* / -modals / -diff / -forms
 ├── docs/architecture/      本文件的专项文档（模块 / 机制 / 样式 / 落点）
+├── docs/design/            界面设计取舍分册
+├── qa/                     缓存、按压反馈、主题配色与回归清单
 ├── images/
 └── vendor/                 pinyin-pro、sql.js（本地化）
 ```
@@ -72,7 +74,7 @@ jQuery(() => { createDefaultSettings → 旧命名空间导入 → legacy 拷贝
 | 业务页 | `rules` `scope` `aiRewrite` `presets` `deepClean` `feedback` `zh` `update` | 每目录一套 model / view / events |
 | 文本内核 | `rules/engine.js`、`rules/regex.js`、`text/` | 规则编译成处理器、替换、正则、句子切分、变量块剥离 |
 | 净化与差异 | `chat/`、`diff/`、`dom/` | 执行净化、写回消息、记录阶段差异、渲染透视 |
-| 集成 | `integrations/`、`shujuku/` | TauriTavern / 柏宝箱 / LoreFrame / MVU / TavernHelper、数据库只读联动 |
+| 集成 | `integrations/`、`storage/realtime.js` | TauriTavern / 柏宝箱 / LoreFrame / MVU / TavernHelper、数据库可选联动 |
 
 各目录模块的职责与关键导出见 [modules.md](docs/architecture/modules.md)。
 

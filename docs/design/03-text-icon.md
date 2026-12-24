@@ -27,7 +27,7 @@
 - 字重分配：正文与标题下说明文 400（`--blai-weight-normal`）；容器标题、选项标题、按钮、吐司标题、徽章等一律 500（`--blai-weight-medium`）；600（`--blai-weight-bold`）**仅**给顶栏页面标题 `.blai-global-heading`（首页 / AI / 净化 / 工具 / 日志 5 页），靠这一点建立全页唯一的最高层级。全站字重只引用 token，不写裸数字。
 - 手机页内标签标题用正文 `--blai-fs-body`（14px）+ `--blai-weight-normal`（400），含选中态；选中只靠强调色与指示条区分，不靠加粗。桌面标签字号字重不变。
 - 切页与弹窗不设转场令牌：`motion.js` 时长导出统一返回 0，`04-motion.css` 只留说明注释；`--blai-duration-*` 服务菜单、toast、开关滑块等控件微过渡与按压反馈（桌面 100ms 淡入 / 160ms 淡出，手机 200ms 一次性脉冲）。
-- 验证：`getComputedStyle` 实测不按 CSS 定义猜；档位与裸写由 `code-audit/build-check.mjs` 机械校验。
+- 验证：`getComputedStyle` 实测不按 CSS 定义猜；档位与裸写由构建检查脚本机械校验。
 
 ## 图标
 
@@ -36,7 +36,7 @@
 - 图标颜色继承 `currentColor`，粗细由 Lucide 源文件统一为 2px；不要给图标单独改字重。酒馆设置抽屉的折叠箭头依赖宿主 `.up` / `.down` 状态类，展开态在 `styles/components/01-entry.css` 里换 mask。
 - 图标与文字同处 flex 行，间距由父级 `gap` + token 控制；不为单个图标写裸 `margin`；负 margin 只用于消除按钮盒内缩，且必须走 token。
 - 图标与所在行文本用 flex 交叉轴居中，交叉轴值与行高统一走 `--blai-icon-row-align` / `--blai-icon-row-line-height`（`03-scale.css`），文字与图标必须同字号同行高；不给图标单独写 `vertical-align` / `transform` 补偿。
-- 图标尺寸按角色三档，不按图标名逐个猜：**跟随档** `--blai-icon-fs-follow`（1em）给文字旁图标；**动作 / 行尾档** `--blai-icon-fs-action`（取自 `--blai-fs-control-icon`，桌面 16 / 手机 18）给纯图标按钮与标签列表箭头、自绘下拉箭头这类行尾提示；**强调档** `--blai-icon-fs-emphasis`（18px）只给导航 / 层级 chevron。判断标准是按钮里有没有文字，不是记得哪些图形要放大；新增纯图标按钮自动吃动作档，页面文件不得再写裸 14px。
+- 图标尺寸按角色三档，不按图标名逐个猜：**跟随档** `--blai-icon-fs-follow`（1em）给文字旁图标；**动作 / 行尾档** `--blai-icon-fs-action`（取自 `--blai-fs-control-icon`，桌面 16 / 手机 18）给纯图标按钮与标签列表箭头、自绘下拉箭头这类行尾提示；**强调档** `--blai-icon-fs-emphasis`（18px）只给两类 chevron（见下条）。判断标准是按钮里有没有文字，不是记得哪些图形要放大；新增纯图标按钮自动吃动作档，页面文件不得再写裸 14px。
 - 确实拆不成 flex 的 inline 图标/复选框，基线补偿只写一次在 `--blai-icon-inline-shift`（`03-scale.css`），页面文件只引用该 token，不再散落 `translateY(-0.125em)` 之类的裸数值；flex 行会忽略 `vertical-align`，不受它影响。
 - 强调档只给两类 chevron：弹窗标题左侧返回箭头、附加/生成参数右箭头——线性 chevron 笔画细、墨迹面积小于中文实心笔画，几何同字号看着偏小，属字形差异而非字号错误，故放大一档做光学补偿；垂直居中仍走 icon-row 的 align / line-height。参数右箭头元素自带 32px 热区，`font-size` 与 `mask-size` 必须同时取强调档，只改 font-size 会被基类 `mask-size:contain` 撑满热区而无效；弹窗返回箭头由 `components/13-icon-optics.css` 按角色覆盖 `button > .blai-ico:only-child` 的 `width/height`，否则按钮级 `font-size` 同样管不到 mask 尺寸。编辑规则 / 编辑规则分组顶栏右侧的语法模式文案与筛选文案用常规字重，只有左侧标题加粗。
 - 自绘复选框 / 对勾禁止 `position:absolute; inset:0` 又写死宽高（over-constrained 会把对勾贴到左上角）；对勾走父级 flex 居中，伪元素只负责字形尺寸。
